@@ -20,8 +20,18 @@ A mechanical move is therefore not feasible.
 3. Pilot: `assistant_memory::now()` delegates to `pets_core::clock::now_ms()`,
    which covers the ~1231 existing call sites with no behaviour change.
 4. Then extract bottom-up, re-exporting with `pub use` to keep paths stable:
-   the 17 pure submodules → data types of `pet_config`/`assistant_memory`/
-   `settings` → modules free of `AppHandle` → cut Tauri use at the edges.
+   data types of `pet_config`/`assistant_memory`/`settings` → modules free of
+   `AppHandle` → cut Tauri use at the edges.
+   **Correction (attempted move):** the "17 pure submodules" were pure only with
+   respect to *host* modules. They all reach sibling `pet_runtime` modules
+   (`use super::*`, `model`, `messages`, `leases`, inherent `impl` blocks on
+   runtime types with `pub(in crate::pet_runtime)`). Of 314 files, only
+   `disclosure_consent.rs` (4 lines) has no `super::`/`crate::` reference, and
+   even `model.rs` points to `pet_memory`, `pet_calendar`, `local_tasks` and
+   ten sibling modules. Nothing can be moved in isolation; moving the 17 would
+   drag the cycle with it. The next step is a module-level SCC condensation to
+   pick the smallest cut (likely `model` + `plans` + `leases` value types with
+   their `pet_memory`/`pet_calendar` context types), tracked in #72.
 5. Each step keeps the root crate at 4083 passing tests.
 
 ## Consequences
