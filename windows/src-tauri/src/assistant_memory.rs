@@ -26,7 +26,7 @@ struct Disk {
     unavailable_history:Option<Retained>,
 }
 
-pub fn now()->u64 {std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64}
+pub fn now()->u64 {pets_core::clock::now_ms()}
 pub fn new_id()->String {
     static NEXT:std::sync::atomic::AtomicU64=std::sync::atomic::AtomicU64::new(0);
     let nonce=std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_nanos();

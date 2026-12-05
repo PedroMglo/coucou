@@ -888,6 +888,7 @@ dependencies = [
  "lopdf",
  "mdns-sd",
  "miniz_oxide 0.8.9",
+ "pets-core",
  "qrcode",
  "rcgen",
  "reqwest 0.12.28",
@@ -3552,6 +3553,10 @@ dependencies = [
  "hashbrown 0.15.5",
  "indexmap 2.14.2",
 ]
+
+[[package]]
+name = "pets-core"
+version = "0.5.1-mochi.53"
 
 [[package]]
 name = "phf"
