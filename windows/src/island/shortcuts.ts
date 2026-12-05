@@ -1,4 +1,5 @@
 import { providerForPill } from "../core/providers";
+import { petBlueprint } from "../core/pet-factory";
 // Keyboard shortcuts → island. Port of IslandWindowController.handleHotKey and
 // handleIslandKey from the macOS app.
 //
@@ -69,17 +70,31 @@ export function runGlobalShortcut(host: ShortcutHost, action: string, resume: ()
       }
       break;
 
-    case "openChat":
+    case "openChat": {
       resume();
-      {
-        const provider = providerForPill(State.focusTask?.id);
-        if (provider && !State.petCardsOnly) {
-          State.settings = { ...State.settings, chatProvider: provider };
-          void Bridge.saveSettings(State.settings).catch(Bridge.reportSettingsError);
+      const pet = State.focusId;
+      const provider = providerForPill((State.petCardsOnly ? pet : State.focusTask?.id) ?? undefined);
+      if (State.petCardsOnly) {
+        if (pet && provider && petBlueprint(pet)?.features.inference) {
+          // Explicit keyboard opens use a regular conversation window so the
+          // compositor can give it focus without an exclusive shell layer.
+          void Bridge.petChatOpen(pet).catch(error => {
+            if (State.focusId !== pet) return;
+            State.chatFeedback.set(provider, String(error).replace(/^Error:\s*/, ""));
+            host.alert("prompt");
+          });
+        } else {
+          host.alert("overview");
         }
+        break;
+      }
+      if (provider) {
+        State.settings = { ...State.settings, chatProvider: provider };
+        void Bridge.saveSettings(State.settings).catch(Bridge.reportSettingsError);
       }
       host.alert("prompt");
       break;
+    }
 
     case "goToAlert": {
       const asking = State.tasks.find((t) => t.state === "question");
@@ -206,10 +221,10 @@ function inTextField(target: EventTarget | null): boolean {
 }
 
 export function registerShortcutHandlers(host: ShortcutHost, resume: () => void) {
-  void onEvent<string>("shortcut", (action) => runGlobalShortcut(host, action, resume));
+  const shortcut = onEvent<string>("shortcut", (action) => runGlobalShortcut(host, action, resume));
   // The wardrobe shortcut comes as its own event (shortcuts.rs): it opens the
   // wardrobe (mochi/wardrobe.ts, views/wardrobe.ts), or closes it again.
-  void onEvent<null>("open-wardrobe", () => {
+  const wardrobe = onEvent<null>("open-wardrobe", () => {
     resume();
     host.wardrobeAnywhere();
   });
@@ -227,4 +242,5 @@ export function registerShortcutHandlers(host: ShortcutHost, resume: () => void)
     },
     true,
   );
+  return Promise.all([shortcut, wardrobe]);
 }

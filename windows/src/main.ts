@@ -142,7 +142,7 @@ async function main() {
   registerHookHandlers(island);
   registerPhoneLink(island);
   registerIntegrationHandlers(island);
-  registerShortcutHandlers(island, () => setPaused(false));
+  const shortcutsReady = registerShortcutHandlers(island, () => setPaused(false));
   registerVoiceHandlers();
   registerSpotifyHandlers(island);
   // Rust may have read Spotify before this page listened: ask once.
@@ -157,6 +157,9 @@ async function main() {
   await onEvent<null>("recap-check", checkRecap);
 
   island.launch();
+  void shortcutsReady.then(() => Bridge.dispatchPrimaryShortcut(), (error) => {
+    console.error("[coucou] shortcut listeners failed", error);
+  });
 
   // In a plain browser there is no wake strip behind the cursor: make the whole
   // page wake the island so the visuals can be checked with `npm run dev`.

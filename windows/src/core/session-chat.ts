@@ -1,4 +1,4 @@
-import type {PetAttachment,NativeTargetCapabilities,PetMemoryDecision} from './bridge';
+import {ChatAdmissionBusy,type PetAttachment,type NativeTargetCapabilities,type PetMemoryDecision} from './bridge';
 /** A conversation surface is pinned to an explicit origin, never the last pet
  * or terminal that happened to emit an event. Late reads and sends cannot move it. */
 export interface SessionTarget {
@@ -71,7 +71,7 @@ export class SessionChat {
   private pending=new Map<string,{query:string;messageIds:Set<string>;acknowledged:boolean}>();
   readonly drafts:Map<string,string>;
   readonly models=new Map<string,string>();
-  readonly failures=new Map<string,{query:string;message:string}>();
+  readonly failures=new Map<string,{query:string;message:string;admissionBusy:boolean}>();
   private transport:SessionTransport;
   private changed:()=>void;
   constructor(transport:SessionTransport,changed:()=>void,drafts:Map<string,string>=new Map()){this.transport=transport;this.changed=changed;this.drafts=drafts;}
@@ -114,16 +114,20 @@ export class SessionChat {
     const decision=memory?structuredClone(memory.decision):undefined,attachments=(memory?.attachments??snapshot.attachments??[]).map(a=>({...a}));
     const key=sessionTargetKey(target),model=expectedModel??this.models.get(key);this.failures.delete(key);this.pending.set(key,{query,messageIds:new Set(snapshot.messages.map(m=>m.id)),acknowledged:false});this.changed();
     this.invalidate(target);
-    let ok=false,error='';
+    let ok=false,error='',admissionBusy=false;
     try{if(decision)await this.transport.send(target,query,model,attachments,decision);else await this.transport.send(target,query,model,attachments);ok=true;}
-    catch(e){error=message(e);if(sameSession(target,this.target))this.error=error;}
+    catch(e){
+      error=message(e);
+      admissionBusy=target.origin==='mochi'&&e instanceof ChatAdmissionBusy;
+      if(!admissionBusy&&sameSession(target,this.target))this.error=error;
+    }
     finally{
       if(sameSession(target,this.target)){
-        await this.refresh();if(!ok&&sameSession(target,this.target))this.error=error;
+        await this.refresh();if(!ok&&!admissionBusy&&sameSession(target,this.target))this.error=error;
       }
       const acknowledged=this.pending.get(key)?.acknowledged;
       this.pending.delete(key);
-      if(!ok&&!acknowledged)this.failures.set(key,{query,message:error});
+      if(!ok&&!acknowledged)this.failures.set(key,{query,message:error,admissionBusy});
       if(sameSession(target,this.target))this.changed();
     }
     return ok;

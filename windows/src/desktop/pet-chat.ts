@@ -19,6 +19,7 @@ interface Session{id:string;backend:string;title:string;cwd:string;steps:string[
 interface Context{pet:string;name:string;provider:string;session?:Session;conversationId?:string;showSessions?:boolean;target?:SessionTarget}
 interface Rect{x:number;y:number;width:number;height:number}
 let context:Context|null=null,rect:Rect={x:100,y:80,width:760,height:620},large=false,opening=0,selectionIntent=0;
+let focusOnOpen = false;
 function acceptRect(value:Rect){rect=value;large=rect.width>760||rect.height>620;}
 let dragging=false,dragState:{id:number;origin:Rect;pointer:{x:number;y:number}|null}|null=null;
 const node=<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
@@ -160,8 +161,15 @@ async function choose(target:SessionTarget){
  if(innerWidth<=480)setSidebar(false);
 }
 function setSidebar(show:boolean){document.getElementById('sessions')!.hidden=!show;document.getElementById('chat-layout')!.classList.toggle('sidebar-collapsed',!show);document.getElementById('sessions-toggle')!.setAttribute('aria-expanded',String(show));if(show)void refreshSessions();}
+function focusComposer() {
+ if(!focusOnOpen||!session.target||!document.hasFocus())return;
+ focusOnOpen=false;
+ chat.focus?.();
+}
+window.addEventListener('focus',focusComposer);
+document.addEventListener('pointerdown',()=>{focusOnOpen=false;},true);
 async function open(c:Context){
- if(!c.pet)return;const ticket=++opening,intent=++selectionIntent;context=c;session.clear();summaries=[];managed=[];managedReading++;managedPanel.hidden=true;sessionLists.reset(c);search.value='';sessionLimits={mochi:50,external:50};report('');
+ if(!c.pet)return;const ticket=++opening,intent=++selectionIntent;context=c;focusOnOpen=!c.showSessions&&!c.target;session.clear();summaries=[];managed=[];managedReading++;managedPanel.hidden=true;sessionLists.reset(c);search.value='';sessionLimits={mochi:50,external:50};report('');
  document.getElementById('owner')!.textContent=c.name;
  document.getElementById('origin')!.textContent='';document.getElementById('source')!.textContent='A abrir a conversa…';document.getElementById('selected-session')!.textContent='';document.getElementById('terminal')!.hidden=true;
  State.upsertExternalAgent(c.pet,c.name,'#94a3b8');State.setFocus(c.pet);State.view='prompt';State.mode='expanded';State.notify();
@@ -175,7 +183,7 @@ async function open(c:Context){
   else if(c.session)target={petId:c.pet,provider:c.session.backend,origin:'external',sessionId:c.session.id};
   else if(c.provider){const current=await Bridge.chatConversation(c.provider);target=local(c,current.id);}
   else {report('Este pet ainda não tem um provider de chat configurado.');return;}
-  if(ticket!==opening||intent!==selectionIntent)return;await session.select(target);if(ticket!==opening||intent!==selectionIntent)return;void refreshSessions();
+  if(ticket!==opening||intent!==selectionIntent)return;await session.select(target);if(ticket!==opening||intent!==selectionIntent)return;focusComposer();void refreshSessions();
  }catch(e){if(ticket===opening&&intent===selectionIntent)report(String(e).replace(/^Error:\s*/,''));}
 }
 const boot=await Bridge.boot();if(boot)State.settings={...State.settings,...boot.settings,companionMode:true};await PetPreferences.init();
@@ -232,7 +240,7 @@ async function hideChat(){
  finally{closeButton.disabled=false;closeButton.removeAttribute('aria-busy');}
 }
 closeButton.onclick=()=>void hideChat();
-await onEvent('pet-chat-hidden',()=>{opening++;selectionIntent++;context=null;stopDrag();session.clear();sessionLists.reset(null);});
+await onEvent('pet-chat-hidden',()=>{opening++;selectionIntent++;context=null;focusOnOpen=false;stopDrag();session.clear();sessionLists.reset(null);});
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSidebar(true);search.focus();search.select();}
  else if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();void hideChat();}

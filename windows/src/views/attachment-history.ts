@@ -39,6 +39,7 @@ export function buildAttachmentHistory(onHeightChange: () => void) {
       );
       const coverage = preparation.get(file.id);
       if (coverage) row.append(h('span', { text: coverageLabels[coverage] }));
+      else if (record.phase === 'done') row.append(h('span', { text: 'Cobertura da preparação por confirmar' }));
       files.append(row);
     }
     const element = h('details', { class: 'chat-attachment-history' },

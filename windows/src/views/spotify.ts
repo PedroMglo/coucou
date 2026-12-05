@@ -87,8 +87,9 @@ let volumeSending = false;
 function setVolume(value: number) {
   if (!Spotify.state.running) return;
   const v = Math.min(100, Math.max(0, Math.round(value)));
-  if (pendingVolume === v || inFlightVolume === v) return;
-  pendingVolume = v;
+  if (pendingVolume === v) return;
+  // Returning to the value already being sent supersedes any queued adjustment.
+  pendingVolume = inFlightVolume === v ? null : v;
   if (volumeSending) return;
   volumeSending = true;
   void (async () => {

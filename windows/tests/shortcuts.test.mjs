@@ -335,6 +335,31 @@ test("a global shortcut arrives as an event and opens the chat", () => {
   assert.deepEqual(did, ["resume", "alert:prompt"]);
 });
 
+test("the pet chat shortcut opens the selected inference pet without saving settings", async () => {
+  State.petCardsOnly = true;
+  State.settings.activeIntegrations = ["ai_ollama"];
+  State.loadIntegrationTasks();
+  State.setFocus("ai_ollama");
+  emit("shortcut", "openChat");
+  await new Promise(setImmediate);
+  assert.deepEqual(did, ["resume"]);
+  assert.deepEqual(sent("pet_chat_open"), [
+    { request: { pet: "ai_ollama", session: undefined, showSessions: false } },
+  ]);
+  assert.deepEqual(sent("save_settings"), []);
+});
+
+test("the pet chat shortcut opens the service overview for n8n", () => {
+  State.petCardsOnly = true;
+  State.settings.activeIntegrations = ["integration_n8n"];
+  State.loadIntegrationTasks();
+  State.setFocus("integration_n8n");
+  emit("shortcut", "openChat");
+  assert.deepEqual(did, ["resume", "alert:overview"]);
+  assert.deepEqual(sent("pet_chat_open"), []);
+  assert.deepEqual(sent("save_settings"), []);
+});
+
 test("island keys are read before the chat field sees them, and only while open", () => {
   const keydown = listeners.find((l) => l.type === "keydown");
   assert.equal(keydown.capture, true);

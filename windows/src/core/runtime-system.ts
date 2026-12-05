@@ -1,3 +1,4 @@
+import {rpmPackageName} from './system-inventory';
 import type {RuntimeGoal,RuntimeStepInput,RuntimeCriterionInput,RuntimeAdmissionReview,RuntimeBudget,PetCapabilityDescriptor} from './bridge';
 export type SystemSoundAction={kind:'volume';percent:number}|{kind:'mute';muted:boolean};
 const key=(s:string)=>/^audio-[a-f0-9]{16}$/.test(s);
@@ -22,7 +23,24 @@ export function systemHealthBaselineGoalPlan(){return {criteria:['É registada u
 export function systemHealthBaselineFromGoal(g:RuntimeGoal){const p=systemHealthBaselineGoalPlan();return g.plans?.length===1&&g.plans[0].steps.length===1&&same(g.plans[0].steps[0].operation,p.steps[0].operation)&&same(g.spec.criteria,p.criteria)?p:null;}
 export function systemInventoryGoalPlan(){return {criteria:['É recolhido um inventário válido da distribuição e kernel do anfitrião autorizado, com origem e cobertura completas.'],verification:[{criterionIndex:0,predicate:{kind:'systemHostInventoryObserved' as const}}],steps:[{description:'Consultar distribuição e kernel autorizados',postcondition:'Inventário limitado verificável, sem diagnóstico de vulnerabilidades ou estado desejado.',operation:{operationId:'system.inventory.observe',version:1,arguments:{}}}]};}
 export function systemInventoryFromGoal(g:RuntimeGoal){const p=systemInventoryGoalPlan();return g.plans?.length===1&&g.plans[0].steps.length===1&&same(g.plans[0].steps[0].operation,p.steps[0].operation)&&same(g.spec.criteria,p.criteria)?p:null;}
-export const systemPlanFromGoal=(g:RuntimeGoal)=>systemInventoryFromGoal(g)??systemHealthBaselineFromGoal(g)??systemHealthFromGoal(g)??systemSoundFromGoal(g);
+export const systemRpmOperation='system.inventory.observeRpmPackage';
+export function systemRpmGoalPlan(name:string){
+ if(!rpmPackageName(name))throw Error('Escolhe um nome RPM da concessão deste pet.');
+ return {
+  criteria:[`É observada a versão instalada do pacote RPM ${name} no anfitrião autorizado.`],
+  verification:[{criterionIndex:0,predicate:{kind:'systemRpmPackageObserved' as const,name}}],
+  steps:[{description:`Consultar o pacote RPM ${name}`,postcondition:'Versão com origem no RPM. Se a consulta falhar, a versão fica por confirmar.',operation:{operationId:systemRpmOperation,version:1,arguments:{name}}}],
+ };
+}
+export function systemRpmFromGoal(g:RuntimeGoal){
+ if(g.plans?.length!==1||g.plans[0].steps.length!==1)return null;
+ const op=g.plans[0].steps[0].operation;
+ const args=op?.arguments as {name?:unknown}|undefined;
+ if(op?.operationId!==systemRpmOperation||!args||typeof args.name!=='string'||!rpmPackageName(args.name))return null;
+ const plan=systemRpmGoalPlan(args.name);
+ return same(op,plan.steps[0].operation)&&same(g.spec.criteria,plan.criteria)?plan:null;
+}
+export const systemPlanFromGoal=(g:RuntimeGoal)=>systemRpmFromGoal(g)??systemInventoryFromGoal(g)??systemHealthBaselineFromGoal(g)??systemHealthFromGoal(g)??systemSoundFromGoal(g);
 /** Routing of the built-in literal template only. Native Review remains authority. */
 export function systemSoundFromGoal(g:RuntimeGoal){
  if(!Array.isArray(g.plans)||g.plans.length!==1)return null;let outputKey='';const actions:SystemSoundAction[]=[];
@@ -40,12 +58,17 @@ export function validateSystemReview(r:RuntimeAdmissionReview,g:RuntimeGoal,budg
  if(!retained&&!same(p.executionStart,start?{schemaVersion:1,mode:'whenAvailable',scope:'nativeSystemPlan'}:undefined)||p.executionStart&&!same(p.executionStart,{schemaVersion:1,mode:'whenAvailable',scope:'nativeSystemPlan'}))throw Error('O arranque de Sistema não corresponde à escolha original.');
  if(n?.schemaVersion===2||n?.schemaVersion===3){
   const inventory=n.schemaVersion===3,h=inventory?n.inventory:n.health,host=h?.host,baseline=n.steps[0]?.operation.operationId==='system.health.baseline';
-  const operation=inventory?'system.inventory.observe':baseline?'system.health.baseline':'system.health.observe',predicate=inventory?'systemHostInventoryObserved':baseline?'systemHealthBaselineMeasured':'systemHealthObserved';
-  if(n.output!==undefined||(inventory?n.health!==undefined:n.inventory!==undefined)||!h||h.schemaVersion!==1||h.kind!==(inventory?'systemHostInventory':'systemHostHealth')||h.petId!==g.spec.owner.petId||!/^[a-f0-9]{32}$/.test(h.grantRevision)||!host||!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(host.bootId)||![host.pidNamespace,host.mountNamespace].every(v=>Number.isSafeInteger(v)&&v>0)||n.goalId!==g.id||p.goalId!==g.id||!same(n.owner,g.spec.owner)||!same(p.owner,g.spec.owner)||p.operation!=='goalDeterministic'||p.resolvedModel||p.engineBinding||p.memoryData||p.nativePeerPlan||p.resultDisclosure||p.workDisclosure||p.funding||p.planningPolicy||p.continuation||p.budget.payment!=='runtimeOnly'||p.budget.maxModelCalls!==0||!b||b.schemaVersion!==7||b.conditions.length!==1||b.criteriaCount!==1||b.conditions[0].predicate.kind!==predicate||n.steps.length!==1||n.steps[0].operation.operationId!==operation||n.steps[0].operation.version!==1||!same(n.steps[0].operation.arguments,{})||n.expiresAt!==p.budget.deadlineAt)throw Error('A revisão de Saúde/Inventário não corresponde ao pet, anfitrião, concessão e amostra sem modelo.');
+  const rpm=inventory&&n.inventory?.kind==='systemRpmInventory';
+  const name=rpm?n.inventory.rpmPackage:undefined;
+  const kind=rpm?'systemRpmInventory':inventory?'systemHostInventory':'systemHostHealth';
+  const operation=rpm?systemRpmOperation:inventory?'system.inventory.observe':baseline?'system.health.baseline':'system.health.observe';
+  const predicate=rpm?{kind:'systemRpmPackageObserved',name}:{kind:inventory?'systemHostInventoryObserved':baseline?'systemHealthBaselineMeasured':'systemHealthObserved'};
+  if(rpm ? typeof name!=='string'||!rpmPackageName(name) : inventory&&n.inventory?.rpmPackage!==undefined)throw Error('O pacote RPM da revisão é inválido.');
+  if(n.output!==undefined||(inventory?n.health!==undefined:n.inventory!==undefined)||!h||h.schemaVersion!==1||h.kind!==kind||h.petId!==g.spec.owner.petId||!/^[a-f0-9]{32}$/.test(h.grantRevision)||!host||!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(host.bootId)||![host.pidNamespace,host.mountNamespace].every(v=>Number.isSafeInteger(v)&&v>0)||n.goalId!==g.id||p.goalId!==g.id||!same(n.owner,g.spec.owner)||!same(p.owner,g.spec.owner)||p.operation!=='goalDeterministic'||p.resolvedModel||p.engineBinding||p.memoryData||p.nativePeerPlan||p.resultDisclosure||p.workDisclosure||p.funding||p.planningPolicy||p.continuation||p.budget.payment!=='runtimeOnly'||p.budget.maxModelCalls!==0||!b||b.schemaVersion!==7||b.conditions.length!==1||b.criteriaCount!==1||!same(b.conditions[0].predicate,predicate)||n.steps.length!==1||n.steps[0].operation.operationId!==operation||n.steps[0].operation.version!==1||!same(n.steps[0].operation.arguments,rpm?{name}:{})||n.expiresAt!==p.budget.deadlineAt)throw Error('A revisão de Saúde/Inventário não corresponde ao pet, anfitrião, concessão e amostra sem modelo.');
   if(retained)return;
   const steps=g.plans.flatMap(plan=>plan.steps.map(s=>({cause:{taskId:plan.taskId,planId:plan.id,stepId:s.id},operation:s.operation})));
   const bounds=(v:RuntimeBudget)=>({...v,maxTokens:v.maxTokens??null,maxCostMicros:v.maxCostMicros??null});
-  if(!(inventory?systemInventoryFromGoal(g):baseline?systemHealthBaselineFromGoal(g):systemHealthFromGoal(g))||p.revision!==g.revision||p.requestId!==requestId||n.sourceRevision!==g.revision||!same(p.context,g.executionContext)||p.intent!==g.spec.intent||!same(p.criteria,g.spec.criteria)||!same(n.steps,steps)||!same(b.conditions.map(({criterionIndex,predicate})=>({criterionIndex,predicate})),input)||!same(bounds(p.budget),bounds(budget)))throw Error('A revisão alterou o objetivo, critérios ou orçamento de Saúde/Inventário.');
+  if(!(rpm?systemRpmFromGoal(g):inventory?systemInventoryFromGoal(g):baseline?systemHealthBaselineFromGoal(g):systemHealthFromGoal(g))||p.revision!==g.revision||p.requestId!==requestId||n.sourceRevision!==g.revision||!same(p.context,g.executionContext)||p.intent!==g.spec.intent||!same(p.criteria,g.spec.criteria)||!same(n.steps,steps)||!same(b.conditions.map(({criterionIndex,predicate})=>({criterionIndex,predicate})),input)||!same(bounds(p.budget),bounds(budget)))throw Error('A revisão alterou o objetivo, critérios ou orçamento de Saúde/Inventário.');
   return;
  }
 

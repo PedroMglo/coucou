@@ -1,5 +1,9 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {approvalContext,sameApproval,canAnswerApproval,presentApproval} from '../src/core/approval-presentation.ts';
+import {Tracked} from '../src/core/anim.ts';
+import {State} from '../src/core/state.ts';
+import {Island} from '../src/island/island.ts';
+import {internals} from './tauri.mjs';
 const candidate=(id='A')=>({requestId:id,sessionId:'session-'+id,pillId:'agent_codex',presentationReady:false});
 const deferred=()=>{let resolve;return {promise:new Promise(r=>resolve=r),finish:v=>resolve(v)};};
 const flush=()=>new Promise(r=>setTimeout(r,0));
@@ -27,4 +31,66 @@ test('an answer needs its captured request, visible surface and confirmed presen
 });
 test('captured IDs are immutable and never rebind when the source object changes',()=>{
  const a=candidate(),context=approvalContext(a,'question');a.requestId='B';assert.equal(context.requestId,'A');assert.equal(Object.isFrozen(context),true);assert.equal(sameApproval(context,a),false);
+});
+
+test('the first decision lays out and prepares the complete surface with animation frames stalled', async (test) => {
+  const approval = candidate();
+  const context = approvalContext(approval, 'approval');
+  const previousState = {mode: State.mode, view: State.view, pendingApproval: State.pendingApproval, focusId: State.focusId};
+  const environment = {
+    document: {hidden: false}, innerWidth: 720, innerHeight: 560,
+    getComputedStyle: node => ({display: 'block', visibility: 'visible', opacity: node.opacity ?? '1'}),
+    requestAnimationFrame: () => 1,
+  };
+  const previousEnvironment = Object.fromEntries(Object.keys(environment).map(key => [key, globalThis[key]]));
+  Object.assign(globalThis, environment);
+  Object.assign(State, {mode: 'hidden', view: 'overview', pendingApproval: approval, focusId: approval.pillId});
+  test.after(() => {
+    Object.assign(globalThis, previousEnvironment);
+    Object.assign(State, previousState);
+  });
+
+  const card = Object.create(Island.prototype);
+  card.approvalEpoch = 0;
+  card.frames = {wake() {}};
+  card.width = new Tracked(184);
+  card.height = new Tracked(0);
+  card.radius = new Tracked(0);
+  card.contentEl = {opacity: '0'};
+  const control = {getBoundingClientRect: () => ({left: 167, right: 250, top: 100, bottom: 130, width: 83, height: 30})};
+  const view = {
+    isConnected: true, classList: {contains: value => value === 'on'},
+    querySelectorAll: () => [control], querySelector: () => control,
+  };
+  card.views = new Map([['approval', {el: view}]]);
+  card.targetSize = () => ({w: 640, h: 184, r: 20});
+  card.islandEl = {getBoundingClientRect: () => {
+    const {x, w, h} = card.islandRect();
+    return {left: x, right: x + w, top: 0, bottom: h};
+  }};
+  card.applyGeometry = () => {};
+  card.renderAlert = view => Object.assign(State, {mode: 'expanded', view});
+  const handoffs = [];
+  card.handoffApproval = scope => { handoffs.push(scope.requestId); };
+  card.syncDom = () => {
+    assert.equal(card.width.value, 640);
+    assert.equal(card.height.value, 184);
+    // A fully sized DOM under the hidden content shell is still ineligible.
+    assert.equal(card.approvalVisible(context), false);
+    card.contentEl.opacity = '1';
+  };
+
+  const wire = [];
+  test.mock.method(internals, 'invoke', async (command, args) => {
+    wire.push([command, args]);
+    return true;
+  });
+  assert.equal(await card.presentApproval(context), true);
+  assert.equal(approval.presentationReady, true);
+  assert.deepEqual(handoffs, []);
+  assert.deepEqual(wire, [
+    ['set_island_rect', {x: 40, y: 0, width: 640, height: 184}],
+    ['set_collapsed', {collapsed: false}],
+    ['approval_presented', {requestId: 'A', sessionId: 'session-A', petId: 'agent_codex'}],
+  ]);
 });

@@ -4,7 +4,7 @@ export interface ModelProfile {model:string;effort:string}
 export interface PetPermissions {documents:boolean;emailDrafts:boolean;music:boolean;openApps:boolean}
 export interface LocalExecutionPolicy {mode:'ask'|'disabled';taskTimeoutMs?:number;approvalTimeoutMs?:number;commandTimeoutMs?:number;maxCalls?:number;maxOutputBytes?:number;allowedPrograms?:string[]}
 export interface InferenceChoice {schemaVersion:1;backend:'ollama'|'lmstudio'|'custom';endpoint:string;model:string;credential:'none'|'configuredLmstudioEndpoint'|'configuredCustomEndpoint'}
-export type SystemGrant = {subplugin:'sound';operation:'observe'|'volume'|'mute';resource:{kind:'audioOutputs'}|{kind:'audioOutput';key:string}}|{subplugin:'health';operation:'observe';resource:{kind:'hostHealth'}}|{subplugin:'inventory';operation:'observe';resource:{kind:'hostComponents'}};
+export type SystemGrant = {subplugin:'sound';operation:'observe'|'volume'|'mute';resource:{kind:'audioOutputs'}|{kind:'audioOutput';key:string}}|{subplugin:'health';operation:'observe';resource:{kind:'hostHealth'}}|{subplugin:'inventory';operation:'observe';resource:{kind:'hostComponents'}|{kind:'rpmPackage';name:string}};
 export interface SystemAccessPolicy {schemaVersion:1;enabled:boolean;revision:string;grants:SystemGrant[]}
 export interface PetPreference {name:string;aliases:string[];provider:string;mode:'auto'|'fast'|'reasoning';fast:ModelProfile;reasoning:ModelProfile;permissions?:PetPermissions;localExecution?:LocalExecutionPolicy;inference?:InferenceChoice;inferenceRevision?:string;systemAccess?:SystemAccessPolicy}
 export type InferenceUpdate={kind:'set';choice:InferenceChoice}|{kind:'clear'};

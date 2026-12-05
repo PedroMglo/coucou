@@ -53,3 +53,32 @@ test('inventory query never redirects an in-flight result after changing pet',as
  const original=internals.invoke,f=fixture();let resolve;const calls=[];internals.invoke=(command,args)=>{calls.push({command,args});return new Promise(done=>resolve=done);};
  try{const editor=new PetSystemAccessEditor(f.hooks);editor.show(f.doc,'agent_system_guardian');assert.equal(calls.length,0);const pending=editor.observeInventory();assert.deepEqual(calls,[{command:'pet_host_inventory',args:{petId:'agent_system_guardian'}}]);editor.show(f.doc,'ai_ollama');const before=editor.status.textContent;resolve({petId:'agent_system_guardian',kind:'systemHostInventory',inferenceUsed:false,desiredState:'unknownNotCompared'});await pending;assert.equal(editor.status.textContent,before);}finally{internals.invoke=original;}
 });
+test('package inventory uses the reviewed per-pet RPM names and policy revision',async()=>{
+ const original=internals.invoke,f=fixture();
+ const result={kind:'systemRpmInventory',petId:'agent_system_guardian',source:'rpmdb',sourcePath:'/usr/lib/sysimage/rpm',observedAt:1,
+  desiredState:'unknownNotCompared',inferenceUsed:false,complete:false,packages:[
+   {name:'fixture-rpm',outcome:{status:'observed',versions:[{epoch:2,version:'3.1',release:'4.fc44',architecture:'x86_64'}]}},
+   {name:'missing-rpm',outcome:{status:'unavailable'}}]};
+ internals.invoke=async(command,args)=>command==='pet_host_rpm_packages'
+  ? (f.calls.push({command,args}),{...result,grantRevision:args.input.grantRevision})
+  : f.invoke(command,args);
+ try{
+  const doc=f.doc;doc.config.version=2;doc.config.pets.agent_system_guardian.systemAccess={schemaVersion:1,enabled:true,revision:'a'.repeat(32),grants:[{subplugin:'health',operation:'observe',resource:{kind:'hostHealth'}}]};f.doc=doc;
+  const editor=new PetSystemAccessEditor(f.hooks);editor.show(doc,'agent_system_guardian');
+  editor.rpmPackages.value=' fixture-rpm \n\n missing-rpm ';
+  await editor.observePackages();assert.equal(f.calls.length,0);
+  editor.prepare();assert.equal(f.calls.length,0);assert.match(editor.details.textContent,/Pacote RPM fixture-rpm/);
+  await editor.apply();assert.deepEqual(f.calls[0].args.request.grants,[
+   {subplugin:'health',operation:'observe',resource:{kind:'hostHealth'}},
+   {subplugin:'inventory',operation:'observe',resource:{kind:'rpmPackage',name:'fixture-rpm'}},
+   {subplugin:'inventory',operation:'observe',resource:{kind:'rpmPackage',name:'missing-rpm'}}]);
+  assert.deepEqual(f.doc.config.pets.ai_ollama,doc.config.pets.ai_ollama);
+  await editor.observePackages();
+  assert.deepEqual(f.calls[1],{command:'pet_host_rpm_packages',args:{input:{petId:'agent_system_guardian',
+   grantRevision:f.doc.config.pets.agent_system_guardian.systemAccess.revision,packages:['fixture-rpm','missing-rpm']}}});
+  assert.match(editor.status.textContent,/Cobertura parcial/);assert.match(editor.status.textContent,/2:3\.1-4\.fc44 \(x86_64\)/);
+  assert.match(editor.status.textContent,/missing-rpm · versão por confirmar/);
+  editor.rpmPackages.value='--all';editor.prepare();assert.equal(editor.choice,null);
+  await editor.observePackages();assert.equal(f.calls.length,2);
+ }finally{internals.invoke=original;}
+});

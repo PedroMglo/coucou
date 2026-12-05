@@ -5,7 +5,7 @@
 import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { installFakeDom } from "./fakedom.mjs";
-import { calls, sent } from "./tauri.mjs";
+import { calls, internals, sent } from "./tauri.mjs";
 
 const dom = installFakeDom();
 const { parseMarkdown, parseInline, renderMarkdown, safeWebUrl } = await import("../src/views/markdown.ts");
@@ -122,6 +122,41 @@ test("each block becomes its own element", () => {
   // Rendering again replaces, it never appends.
   renderMarkdown(root, "plain");
   assert.equal(root.children.length, 1);
+});
+
+test("desktop code copy uses the exact block and reports the native result", async (context) => {
+  const code = "const ação = 42;\n  // keep indentation\n\nconsole.log(ação);";
+  const root = dom.root();
+  const previous = globalThis.isTauri;
+  globalThis.isTauri = true;
+  context.after(() => {
+    if (previous === undefined) delete globalThis.isTauri;
+    else globalThis.isTauri = previous;
+  });
+  const requests = [];
+  let acknowledge;
+  context.mock.method(internals, "invoke", (command, args) => {
+    requests.push([command, args]);
+    return new Promise((resolve) => { acknowledge = resolve; });
+  });
+  renderMarkdown(root, "```js\n" + code + "\n```");
+  const button = root.find(".md-copy")[0];
+  button.fire("click");
+  button.fire("click");
+  assert.deepEqual(requests, [["flow_copy", { text: code }]]);
+  assert.equal(button.classList.contains("done"), false);
+  acknowledge(false);
+  await new Promise(setImmediate);
+  assert.equal(button.classList.contains("failed"), true);
+  assert.equal(button.getAttribute("aria-label"), "Clipboard unavailable");
+
+  button.fire("click");
+  acknowledge(true);
+  await new Promise(setImmediate);
+  assert.deepEqual(requests, Array(2).fill(["flow_copy", { text: code }]));
+  assert.equal(button.classList.contains("failed"), false);
+  assert.equal(button.classList.contains("done"), true);
+  assert.equal(button.getAttribute("aria-label"), "Copied");
 });
 
 test("a web link opens through Rust; anything else is plain text", () => {

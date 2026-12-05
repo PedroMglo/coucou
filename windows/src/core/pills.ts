@@ -10,7 +10,7 @@
 
 import type { AgentSource } from "./state";
 import { N_ } from "../i18n/i18n";
-import { petRetired } from "./pet-factory";
+import { petBlueprint, petRetired } from "./pet-factory";
 
 export type PillCategory = "workspace" | "agent" | "ai" | "service";
 
@@ -171,9 +171,16 @@ export function isHookPill(id: string): boolean {
   return pillDefinition(id)?.connect.kind === "hooks";
 }
 
-/** Workspace tools that can be the main pill. */
+/** Main pill choices include the conversational pet domain on Linux. */
 export function mainPillChoices(os: HostOs = HOST_OS): PillDefinition[] {
-  return availablePills(os).filter((p) => p.category === "workspace" && p.support !== "soon");
+  return availablePills(os).filter((pill) => {
+    if (pill.support === "soon") return false;
+    if (pill.category === "workspace") return true;
+    if (os !== "linux") return false;
+
+    const pet = petBlueprint(pill.id);
+    return pet?.runtime.kind === "llm" && pet.routing.chat !== null;
+  });
 }
 
 /** PillDefinition.sessionSubtitle — next to the name in a live session's card. */

@@ -135,10 +135,23 @@ test("no chat provider that works here says Coming soon", () => {
   assert.equal(pillDefinition("ai_google").connect.key, "google-api-key");
 });
 
-test("the main pill is a workspace tool that works here", () => {
-  assert.deepEqual(mainPillChoices("linux").map((p) => p.id), [
+test("Linux adds conversational pets to the workspace main pill choices", () => {
+  const workspace = [
     "integration_claude", "agent_cursor", "agent_antigravity", "agent_codex",
+  ];
+  assert.deepEqual(mainPillChoices("windows").map((p) => p.id), workspace);
+  assert.deepEqual(mainPillChoices("linux").map((p) => p.id), [
+    ...workspace, "agent_copilot", "ai_anthropic", "ai_google", "ai_openai",
+    "ai_ollama", "ai_lmstudio", "agent_system_guardian",
   ]);
+  const current = { mainPill: "ai_ollama", activeIntegrations: ["agent_codex", "ai_ollama"] };
+  assert.deepEqual(sanitizeDeclared(current, "linux"), {
+    mainPill: "ai_ollama", activeIntegrations: ["agent_codex"],
+  });
+  assert.deepEqual(chooseMainPill({ ...current, mainPill: "agent_codex" }, "ai_ollama", "linux"), {
+    mainPill: "ai_ollama", activeIntegrations: ["agent_codex"],
+  });
+  assert.equal(chooseMainPill(current, "ai_ollama", "windows"), null);
   assert.equal(DEFAULT_MAIN_PILL, "integration_claude");
 });
 

@@ -298,6 +298,28 @@ test('System finite start is an explicit existing checkbox and the review states
  finally{view.dispose();Bridge.petRuntimePrepareSystem=saved;f.restore();}
 });
 
+test('A Guardian RPM task offers a visible unchecked start choice without an inference adapter',async()=>{
+ const {systemGoal}=await import('./runtime-system-fixture.mjs');
+ const {systemRpmGoalPlan}=await import('../src/core/runtime-system.ts');
+ const f=mock(),g=systemGoal(),plan=systemRpmGoalPlan('coucou');
+ const petId='agent_system_guardian';
+ g.spec.owner={petId,provider:petId,adapter:petId,modelHint:null};
+ g.executionContext={...g.executionContext,petId,provider:petId};
+ g.spec.criteria=plan.criteria;
+ g.plans[0].steps=[{...g.plans[0].steps[0],...plan.steps[0]}];
+ f.setGoal(g);
+ const view=buildRuntimeGoals();
+ try{
+  view.setActive(true);
+  await flush();
+  const start=view.el.find('input').find(i=>i.getAttribute('aria-label')==='Iniciar quando houver recurso');
+  assert.equal(start.parentElement.hidden,false);
+  assert.equal(start.disabled,false);
+  assert.notEqual(start.checked,true);
+  assert.ok(!f.calls.some(([id])=>['claim','inference','start-driver'].includes(id)));
+ }finally{view.dispose();f.restore();}
+});
+
 test('own project memory starts with an explicit native source lookup and never borrows another pet result',async()=>{
  const f=mock(),oldCaps=Bridge.petCapabilities,oldChat=Bridge.chatConversation,calls=[];let resolve;
  Bridge.petCapabilities=async()=>({pets:[{...descriptor('ai_ollama','ollama','ollama'),capabilities:[{id:'goals.draft',support:'supported'},{id:'memory.goalContext',support:'supported'}]},descriptor('agent_codex','codex','codex')]});Bridge.chatConversation=provider=>{calls.push(provider);return new Promise(r=>resolve=r);};const view=buildRuntimeGoals({initialPet:'ai_ollama'});

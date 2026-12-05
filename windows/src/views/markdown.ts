@@ -7,7 +7,9 @@
 // a model writes can inject markup. Links open only when they are http(s), and
 // even then through Rust, which checks the scheme again.
 
+import { isTauri } from "@tauri-apps/api/core";
 import { Bridge } from "../core/bridge";
+import { FlowBridge } from "../core/flow";
 import { h, svg } from "./dom";
 import { ICONS } from "./icons";
 import { N_, t } from "../i18n/i18n";
@@ -15,6 +17,7 @@ import { N_, t } from "../i18n/i18n";
 const STRINGS = {
   copy: N_("Copy"),
   copied: N_("Copied"),
+  clipboardUnavailable: N_("Clipboard unavailable"),
 };
 
 export type Block =
@@ -197,34 +200,60 @@ function inline(text: string, into: HTMLElement) {
 
 // ── Blocks ────────────────────────────────────────────────────────────────────
 
-async function writeClipboard(text: string) {
+async function writeClipboard(text: string): Promise<boolean> {
+  // Desktop clipboard writes use the same native acknowledgement as Flow.
+  if (isTauri()) return (await FlowBridge.copy(text)) === true;
   try {
     await navigator.clipboard.writeText(text);
+    return true;
   } catch {
     // No clipboard API (or no permission): the old way, through a hidden field.
     const area = h("textarea", { style: "position:fixed;opacity:0" }) as HTMLTextAreaElement;
     area.value = text;
     document.body.append(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
+    try {
+      area.select();
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      area.remove();
+    }
   }
 }
 
 /** Puts the code on the clipboard; the check mark shows for a moment. */
 function copyButton(text: string): HTMLElement {
-  const btn = h("button", { class: "md-copy", title: t(STRINGS.copy), "aria-label": t(STRINGS.copy) }, svg(ICONS.copy, 11));
+  const btn = h("button", { type: "button", class: "md-copy", title: t(STRINGS.copy), "aria-label": t(STRINGS.copy) }, svg(ICONS.copy, 11));
+  let pending = false;
+  let resetTimer: number | undefined;
+  const show = (message: string) => {
+    btn.title = t(message);
+    btn.setAttribute("aria-label", btn.title);
+  };
   btn.addEventListener("click", async (e) => {
     e.stopPropagation();
-    await writeClipboard(text);
-    btn.replaceChildren(svg(ICONS.check, 11, { stroke: 2.2 }));
-    btn.classList.add("done");
-    btn.title = t(STRINGS.copied);
-    window.setTimeout(() => {
+    if (pending) return;
+    pending = true;
+    window.clearTimeout(resetTimer);
+    const reset = () => {
       btn.replaceChildren(svg(ICONS.copy, 11));
       btn.classList.remove("done");
-      btn.title = t(STRINGS.copy);
-    }, 1500);
+      btn.classList.remove("failed");
+      show(STRINGS.copy);
+    };
+    reset();
+    const copied = await writeClipboard(text);
+    pending = false;
+    if (copied) {
+      btn.replaceChildren(svg(ICONS.check, 11, { stroke: 2.2 }));
+      btn.classList.add("done");
+      show(STRINGS.copied);
+    } else {
+      btn.classList.add("failed");
+      show(STRINGS.clipboardUnavailable);
+    }
+    resetTimer = window.setTimeout(reset, 1500);
   });
   return btn;
 }

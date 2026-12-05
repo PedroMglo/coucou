@@ -14,6 +14,7 @@ const {rememberDialogue}=await import("../src/core/chat-dialogue.ts");
 const {PROVIDERS}=await import("../src/core/providers.ts");
 const {PetFactory}=await import("../src/core/pet-factory.ts");
 const {SessionChat}=await import('../src/core/session-chat.ts');
+const {Bridge}=await import('../src/core/bridge.ts');
 
 /** What the mocked Rust side answers, by command. */
 let answers;
@@ -101,10 +102,13 @@ test('floating chat keeps interrupted attachment evidence distinct from later me
   await session.select(target);
   const log=floating.el.querySelector('.chat-log'),cards=log.find('.chat-attachment-history');
   assert.equal(cards.length,2);
+  assert.deepEqual(cards[0].find('li').map(row=>row.find('span').at(-1).textContent),
+    ['Cobertura da preparação por confirmar','Cobertura da preparação por confirmar']);
   assert.equal(log.children[3],cards[1]);
   assert.equal(log.children[4].textContent,'A later unrelated question');
   assert.match(cards[1].textContent,/pedido sem mensagens guardadas.*Pedido interrompido/);
   assert.doesNotMatch(cards[1].textContent,/Texto preparado/);
+  assert.doesNotMatch(cards[1].textContent,/Cobertura da preparação por confirmar/);
   cards[0].open=true;
   await session.refresh();
   assert.equal(log.find('.chat-attachment-history')[0],cards[0]);
@@ -301,6 +305,54 @@ test('a floating session retains its failed response message after refresh and i
  floating=buildPrompt(()=>{},session);await session.select(a);await session.send('Mostrar código');await session.refresh();floating.sync();
  assert.equal(floating.el.querySelector('.chat-feedback').hidden,false);assert.match(floating.el.querySelector('.chat-feedback').textContent,/Resposta sintética incompleta/);assert.equal(sends,1);
  assert.deepEqual(session.snapshot.messages,[]);await session.select(b);floating.sync();assert.doesNotMatch(floating.el.querySelector('.chat-feedback').textContent,/Resposta sintética incompleta/);
+});
+
+test('a floating chat keeps an unsubmitted draft when the shared model is busy and retries only on a new click',async()=>{
+ State.settings={...DEFAULT_SETTINGS,chatProvider:'ollama'};State.focusId='ai_ollama';
+ const target={petId:'ai_ollama',provider:'ollama',origin:'mochi',sessionId:'shared-engine'};
+ let floating,release,attempts=0;
+ const session=new SessionChat({
+  history:async target=>({target,messages:[],busy:false,capabilities:{history:true,send:true,cancel:false}}),
+  send:(target,query)=>Bridge.chatSend(query,null,target.provider,target.sessionId),
+ },()=>floating?.sync());
+ answers.chat_send=()=>{
+  attempts++;
+  if(attempts===1)return new Promise((_,reject)=>{release=()=>reject({code:'chatAdmissionBusy',message:'O recurso do modelo está ocupado.'});});
+  return {text:'Sintético'};
+ };
+ floating=buildPrompt(()=>{},session);await session.select(target);
+ const input=floating.el.querySelector('.chat-input'),send=floating.el.querySelector('.send-btn');
+ const draft='  Mensagem  \n';
+ input.value=draft;input.fire('input');send.fire('click');
+ await flush();release();await flush();
+ assert.equal(input.value,draft);
+ assert.equal(send.disabled,false);
+ assert.match(floating.el.querySelector('.chat-feedback').textContent,/ocupado/);
+ assert.equal(floating.el.querySelector('.failed-request-review').hidden,true);
+ assert.equal(attempts,1);
+ send.fire('click');await flush();
+ assert.equal(attempts,2);
+ assert.equal(input.value,'');
+ assert.deepEqual(sent('chat_send').map(({query})=>query),['Mensagem','Mensagem']);
+});
+
+test('an admission refusal does not replace newer typing in the floating chat',async()=>{
+ State.settings={...DEFAULT_SETTINGS,chatProvider:'ollama'};State.focusId='ai_ollama';
+ const target={petId:'ai_ollama',provider:'ollama',origin:'mochi',sessionId:'shared-engine-edited'};
+ let floating,release;
+ const session=new SessionChat({
+  history:async target=>({target,messages:[],busy:false,capabilities:{history:true,send:true,cancel:false}}),
+  send:(target,query)=>Bridge.chatSend(query,null,target.provider,target.sessionId),
+ },()=>floating?.sync());
+ answers.chat_send=()=>new Promise((_,reject)=>{release=()=>reject({code:'chatAdmissionBusy',message:'O recurso do modelo está ocupado.'});});
+ floating=buildPrompt(()=>{},session);await session.select(target);
+ const input=floating.el.querySelector('.chat-input'),send=floating.el.querySelector('.send-btn');
+ input.value='Original';input.fire('input');send.fire('click');await flush();
+ input.value='Novo rascunho';input.fire('input');release();await flush();
+ assert.equal(input.value,'Novo rascunho');
+ assert.match(floating.el.querySelector('.failed-request-review').textContent,/Original/);
+ assert.equal(send.disabled,false);
+ assert.equal(sent('chat_send').length,1);
 });
 
 test("a CLI turn can be stopped without showing a failure screen", async () => {

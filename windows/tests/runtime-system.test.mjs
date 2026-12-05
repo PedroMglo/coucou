@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {Bridge} from '../src/core/bridge.ts';import {RuntimeGoalActions,nativeAdmission} from '../src/core/runtime-goals.ts';import {systemSoundGoalPlan,systemSoundFromGoal,systemSoundTaskAvailable,validateSystemReview} from '../src/core/runtime-system.ts';import {buildRuntimeSystemSound} from '../src/views/runtime-system-sound.ts';import {installFakeDom} from './fakedom.mjs';import {systemGoal,systemReview,outputKey} from './runtime-system-fixture.mjs';
+import {Bridge} from '../src/core/bridge.ts';import {RuntimeGoalActions,nativeAdmission} from '../src/core/runtime-goals.ts';import {systemRpmGoalPlan,systemRpmFromGoal,systemSoundGoalPlan,systemSoundFromGoal,systemSoundTaskAvailable,validateSystemReview} from '../src/core/runtime-system.ts';import {buildRuntimeSystemSound,systemAdmissionReview} from '../src/views/runtime-system-sound.ts';import {installFakeDom} from './fakedom.mjs';import {systemGoal,systemReview,outputKey} from './runtime-system-fixture.mjs';
 installFakeDom();const flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
 const budget=()=>({deadlineAt:Date.now()+60_000,maxModelCalls:0,maxToolCalls:2,maxOutputBytes:32768,maxTokens:null,maxCostMicros:null,payment:'runtimeOnly'});
 test('System final criteria follow the last state without granting another output or protocol',()=>{
@@ -33,4 +33,38 @@ test('Unrequested, missing or widened System start never becomes confirmable',as
   const g=systemGoal(),limits=budget(),r=systemReview(g,{requestId:'invalid-start',budget:limits});if(start)r.ticket.proposal.executionStart=start;
   const a=new RuntimeGoalActions(()=>{},{petRuntimePrepareSystem:async()=>r});await assert.rejects(a.prepareSystem(g,limits,'invalid-start',undefined,wanted),/arranque de Sistema/);assert.equal(a.reviews.size,0);
  }
+});
+
+
+test('RPM draft and native review bind one exact name, scope and criterion',()=>{
+ const name='libstdc++',g=systemGoal(),plan=systemRpmGoalPlan(name),limits={...budget(),maxToolCalls:1};
+ g.spec.criteria=plan.criteria;
+ g.plans[0].steps=[{...g.plans[0].steps[0],...plan.steps[0]}];
+ for(const invalid of ['','--all','/tmp/package','rpm*','two names','x'.repeat(97)])assert.throws(()=>systemRpmGoalPlan(invalid));
+ assert.deepEqual(systemRpmFromGoal(g),plan);
+ const requestId='rpm-exact-review',r=systemReview(g,{requestId,budget:limits}),p=r.ticket.proposal,n=p.nativeSystemPlan;
+ delete n.output;
+ n.schemaVersion=3;
+ n.inventory={schemaVersion:1,kind:'systemRpmInventory',rpmPackage:name,petId:g.spec.owner.petId,grantRevision:'d'.repeat(32),
+  host:{bootId:'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',pidNamespace:1,mountNamespace:2}};
+ p.nativeVerification.schemaVersion=7;
+ p.nativeVerification.criteriaCount=1;
+ p.nativeVerification.conditions=[{...p.nativeVerification.conditions[0],predicate:plan.verification[0].predicate}];
+ assert.doesNotThrow(()=>validateSystemReview(r,g,limits,plan.verification,requestId));
+ assert.ok(systemAdmissionReview(n).textContent.includes(name));
+ for(const mutate of [
+  v=>v.nativeSystemPlan.inventory.rpmPackage='other',
+  v=>v.nativeSystemPlan.inventory.kind='systemHostInventory',
+  v=>v.nativeSystemPlan.steps[0].operation.arguments.name='other',
+  v=>v.nativeSystemPlan.steps[0].operation.arguments.path='/tmp/package',
+  v=>v.nativeVerification.conditions[0].predicate={kind:'systemHostInventoryObserved'},
+  v=>v.nativeVerification.conditions[0].predicate.name='other',
+  v=>v.budget.maxModelCalls=1,
+ ]){
+  const changed=structuredClone(r);
+  mutate(changed.ticket.proposal);
+  assert.throws(()=>validateSystemReview(changed,g,limits,plan.verification,requestId));
+ }
+ g.plans[0].steps[0].operation.arguments.path='/tmp/package';
+ assert.equal(systemRpmFromGoal(g),null);
 });

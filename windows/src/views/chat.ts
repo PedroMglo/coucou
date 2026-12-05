@@ -791,7 +791,8 @@ function buildSessionPrompt(onHeightChange:()=>void,session:SessionChat,draftSta
   const taskStatus=buildTaskNotice(),requestHistory=buildRequestHistory();
   const attachmentHistory=buildAttachmentHistory(onHeightChange);
   const failedText=h('pre',{class:'failed-request-text'});
-  const failedReview=h('details',{class:'failed-request-review'},h('summary',{text:'Rever pedido original · confirma o histórico antes de repetir'}),failedText);failedReview.hidden=true;
+  const failedSummary=h('summary');
+  const failedReview=h('details',{class:'failed-request-review'},failedSummary,failedText);failedReview.hidden=true;
   const decisions=buildAgentRequests(()=>session.target,onHeightChange);
   const picker=buildPicker(()=>{body.classList.toggle('picking',picker.isOpen);onHeightChange();},(provider,model)=>{if(provider!=='ollama')session.chooseModel(model);},()=>session.target?.origin==='external',()=>session.model||session.snapshot?.model||'');
   const hint=h('p',{id:'session-composer-hint',class:'composer-hint',text:'Enter para enviar · Shift + Enter para mudar de linha'});
@@ -807,7 +808,8 @@ function buildSessionPrompt(onHeightChange:()=>void,session:SessionChat,draftSta
   PetPreferences.subscribe(()=>{sync();onHeightChange();});
   input.addEventListener('input',()=>{memory.invalidate();if(session.target)session.drafts.set(sessionTargetKey(session.target),input.value);fitInput();sync();});
   async function submit(){
-    const target=session.target?structuredClone(session.target):null,query=input.value.trim();if(!target||!query||preparingMemory.has(sessionTargetKey(target))||memory.pending||session.sending||session.snapshot?.busy||!session.snapshot?.capabilities.send||session.error||(target.provider==='ollama'&&OllamaModelSelection.pending))return;
+    const draft=input.value,query=draft.trim(),target=session.target?structuredClone(session.target):null;
+    if(!target||!query||preparingMemory.has(sessionTargetKey(target))||memory.pending||session.sending||session.snapshot?.busy||!session.snapshot?.capabilities.send||session.error||(target.provider==='ollama'&&OllamaModelSelection.pending))return;
     const key=sessionTargetKey(target),selected=memory.capture(),attachments=structuredClone(session.snapshot.attachments??[]),attachmentKey=JSON.stringify(attachments);
     const expectedModel=target.provider==='ollama'?activeModel({...State.settings,chatProvider:'ollama'}):session.model,shownModel=activeModel({...State.settings,chatProvider:target.provider as typeof State.chatProvider});
     const current=()=>!!session.target&&sessionTargetKey(session.target)===key&&input.value.trim()===query&&!session.error&&!session.snapshot?.busy&&JSON.stringify(session.snapshot?.attachments??[])===attachmentKey&&(target.provider==='ollama'?activeModel({...State.settings,chatProvider:'ollama'}):session.model)===expectedModel&&activeModel({...State.settings,chatProvider:target.provider as typeof State.chatProvider})===shownModel;
@@ -824,7 +826,12 @@ function buildSessionPrompt(onHeightChange:()=>void,session:SessionChat,draftSta
     }
     input.value='';session.drafts.set(key,'');fitInput();
     const sent=decision?await session.send(query,expectedModel,{target,attachments,decision}):await session.send(query,expectedModel);
-    if(decision&&!sent&&session.target&&sessionTargetKey(session.target)===key&&!input.value){input.value=query;session.drafts.set(key,query);}
+    const stillSelected=session.target&&sessionTargetKey(session.target)===key;
+    const refusal=session.failures.get(key)?.admissionBusy;
+    if(!sent&&(refusal||decision&&stillSelected)&&!session.drafts.get(key)&&(!stillSelected||!input.value)){
+      session.drafts.set(key,draft);
+      if(stillSelected){input.value=draft;fitInput();}
+    }
     sync();
   }
   send.addEventListener('click',()=>{if(session.snapshot?.busy)void session.cancel();else void submit();});
@@ -845,13 +852,16 @@ function buildSessionPrompt(onHeightChange:()=>void,session:SessionChat,draftSta
     requestHistory.sync(target,snapshot?.requestHistory,snapshot?.messages.length??0);
     taskStatus.sync(target,snapshot?{...snapshot,taskNotice:requestHistory.coversTask(snapshot.taskNotice?.taskId)?undefined:snapshot.taskNotice}:null,session.sending);
     attachmentPanel.sync(target?.origin==='mochi'?{provider:target.provider,conversationId:target.sessionId}:null,target?.origin==='mochi'?snapshot?.attachments??[]:[]);
-    failedReview.hidden=!session.failure;failedText.textContent=session.failure?.query??'';
+    const failure=session.failure;
+    failedReview.hidden=!failure||failure.admissionBusy&&failure.query===input.value.trim();
+    failedSummary.textContent=failure?.admissionBusy?'Ver texto que ficou por enviar':'Rever pedido original · confirma o histórico antes de repetir';
+    failedText.textContent=failure?.query??'';
     const messages=snapshot?.messages??[];
     attachmentHistory.sync(target,snapshot?.attachmentHistory,messages);
     // Preserve scroll position during live updates if the user is reading older
     // messages. Only a new selection or a reader already at the end follows it.
     const follow=log.scrollHeight-log.scrollTop-log.clientHeight<56||log.dataset.owner!==key;
-    const emptyState=taskStatus.el.hidden&&!requestHistory.hasEntries&&!attachmentHistory.hasEntries&&!messages.length&&!waiting&&!session.query?(session.failure?'failed':session.error?'error':session.loading?'loading':snapshot?'empty':'opening'):'';
+    const emptyState=taskStatus.el.hidden&&!requestHistory.hasEntries&&!attachmentHistory.hasEntries&&!messages.length&&!waiting&&!session.query?(failure&&!failure.admissionBusy?'failed':session.error?'error':session.loading?'loading':snapshot?'empty':'opening'):'';
     const signature=JSON.stringify([key,messages,waiting,session.query,emptyState,requestHistory.signature,attachmentHistory.signature]);
     if(signature!==rendered){
       rendered=signature;

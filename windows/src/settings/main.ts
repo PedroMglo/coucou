@@ -463,13 +463,13 @@ function apiSection(hasKey: boolean|null): HTMLElement {
 // ── Active pills section ──────────────────────────────────────────────────────
 
 /**
- * The tools you use (Mac 0.1.1–0.1.2): pick the main workspace tool, which is
+ * The tools you use (Mac 0.1.1–0.1.2): pick the main tool, which is
  * always on and takes no slot, and declare the agents and chat providers you
  * want as pills. Services are declared in Integrations below, next to their keys.
  */
 function activePillsSection(connected: Record<string, boolean>): HTMLElement {
   const slots = h("div", { class: "hint" });
-  const main = h("select", {}) as HTMLSelectElement;
+  const main = h("select", { "aria-label": t("Main tool") }) as HTMLSelectElement;
   for (const def of mainPillChoices()) main.append(h("option", { value: def.id, text: def.name }));
   main.addEventListener("change", () => {
     const id=main.value;main.value=settings.mainPill;

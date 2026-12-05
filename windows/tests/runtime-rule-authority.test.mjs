@@ -14,6 +14,33 @@ test('native expiry and clock uncertainty keep due admission disabled even when 
  for(const phase of ['expired','authorityTimeUncertain']){const{v,api,calls}=fixture();api.petRuntimeRuleAuthorityStatus=async i=>{calls.push(['status',i]);return{...status(phase),policy:ticket().proposal,dispatchAvailable:false,observedAt:1234};};button(v,'Consultar autorização da regra').fire('click');await flush();assert.equal(button(v,'Admitir ocorrência vencida autorizada').disabled,true);button(v,'Admitir ocorrência vencida autorizada').fire('click');await flush();assert.ok(calls.every(([k])=>k==='status'));assert.match(v.el.textContent,phase==='expired'?/expirou/:/hora nativa é anterior/);}
 });
 
+test('the schedule decision identifies the native slot and original deadline without admitting work',async()=>{
+ const{v,api,calls}=fixture();
+ const policy=ticket().proposal;
+ const at=Date.parse('2026-11-11T09:00:00Z');
+ policy.schedule.slots=[{localDateTime:'2026-11-11T09:00:00',resolution:'ordinary',at}];
+ let decision={kind:'late',slotIndex:0,deadlineAt:at+907_000};
+ let phase='scheduleDecisionRequired';
+ api.petRuntimeRuleAuthorityStatus=async i=>{
+  calls.push(['status',i]);
+  return {...status(phase),policy,scheduleDecision:decision};
+ };
+ button(v,'Consultar autorização da regra').fire('click');await flush();
+ assert.match(v.el.textContent,/2026-11-11 09:00 \(Europe\/Lisbon\).*ultrapassou a tolerância/);
+ assert.match(v.el.textContent,/Prazo original da ocorrência 2026-11-11 09:15:07 UTC/);
+ assert.equal(button(v,'Admitir ocorrência vencida autorizada').disabled,true);
+ button(v,'Admitir ocorrência vencida autorizada').fire('click');await flush();
+ decision={kind:'repeatedLocalTime',slotIndex:0,deadlineAt:null};
+ button(v,'Consultar autorização da regra').fire('click');await flush();
+ assert.match(v.el.textContent,/A hora local repete-se neste dia/);
+ assert.doesNotMatch(v.el.textContent,/Prazo original da ocorrência/);
+ phase='revoked';
+ button(v,'Consultar autorização da regra').fire('click');await flush();
+ assert.doesNotMatch(v.el.textContent,/A hora local repete-se neste dia/);
+ assert.deepEqual(calls.map(([operation])=>operation),['status','status','status']);
+ v.dispose();
+});
+
 function calendarFixture(){
  const own=rule();own.definition.dataScope={calendars:{sources:[{id:'work',revision:2}]}};const t=ticket();t.responseContract='calendar-observed-brief-v4';t.approvalScope=t.proposal.scope='boundedRuleRecurrenceWithFutureCalendarData';t.proposal.schemaVersion=3;t.proposal.rule=own;
  t.proposal.calendarData={schemaVersion:1,readerRevision:'f'.repeat(64),consent:'boundedRuleFutureCalendarData',sources:[{id:'work',revision:2,name:'Work private calendar',path:'/synthetic/work.ics',enrollmentBinding:'e'.repeat(64)}],dataClass:'nativeCalendarEventsV1',window:'occurrenceCivilDay',maxDataBytes:65536,maxInputBytes:262144,maxCaptureSeconds:10,maxReadsPerOccurrence:1};

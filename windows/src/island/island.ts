@@ -617,6 +617,7 @@ export class Island {
     if(document.hidden||!sameApproval(context,State.pendingApproval)||State.mode!=='expanded'||State.view!==context.view||State.focusId!==context.petId)return false;
     const view=this.views.get(context.view)?.el;
     if(!view?.isConnected||!view.classList.contains('on'))return false;
+    if (Number(getComputedStyle(this.contentEl).opacity) < 1 || Number(getComputedStyle(view).opacity) < 1) return false;
     const clip=this.islandEl.getBoundingClientRect();
     const controls=Array.from(view.querySelectorAll<HTMLElement>('.actions button'));
     const description=view.querySelector<HTMLElement>('.code,.question-text');
@@ -643,6 +644,15 @@ export class Island {
       prepare:async scope=>{
         if(!current(scope))return false;
         this.renderAlert(scope.view);
+        if(!current(scope)||State.mode!=='expanded'||State.view!==scope.view)return false;
+        // A fresh layer surface can throttle animation frames until it has drawn.
+        // Measure the complete decision card before preparing its native input region.
+        const { w, h, r } = this.targetSize();
+        this.width.jump(w);
+        this.height.jump(h);
+        this.radius.jump(r);
+        this.applyGeometry();
+        this.syncDom();
         const until=performance.now()+450;
         while(!visible(scope)&&performance.now()<until){
           if(!current(scope)||State.mode!=='expanded'||State.view!==scope.view)return false;
@@ -957,6 +967,8 @@ export class Island {
     const r = this.radius.value;
     this.islandEl.classList.toggle("companion-card", State.settings.companionMode || this.cardsOnly);
     this.islandEl.classList.toggle('companion-overview',(State.settings.companionMode || this.cardsOnly)&&State.view==='overview');
+    this.islandEl.classList.toggle("decision-surface", State.mode === "expanded" &&
+      (State.view === "approval" || State.view === "question"));
     this.islandEl.style.width = `${w}px`;
     this.islandEl.style.height = `${hh}px`;
     this.islandEl.style.borderRadius = State.settings.companionMode || this.cardsOnly ? `${r}px` : `0 0 ${r}px ${r}px`;
