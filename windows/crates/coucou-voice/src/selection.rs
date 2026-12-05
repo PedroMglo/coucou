@@ -1,9 +1,9 @@
 //! Selection only. No device IO, fallback, grant, or physical-identity claim.
 const MAX_INPUTS:usize=256;
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-pub(super)enum Failure{Missing,Ambiguous,Unavailable,InventoryLimit,Invalid}
+pub enum Failure{Missing,Ambiguous,Unavailable,InventoryLimit,Invalid}
 impl Failure{
-    pub(super)fn message(self)->String{match self{
+    pub fn message(self)->String{match self{
         Self::Missing=>"The selected audio source is unavailable; no other source was selected.",
         Self::Ambiguous=>"The selected audio source is ambiguous; choose an unambiguous source before recording.",
         Self::Unavailable=>"The audio source inventory could not be confirmed.",
@@ -11,8 +11,8 @@ impl Failure{
         Self::Invalid=>"The microphone selection could not be reviewed.",
     }.into()}
 }
-pub(super)struct Description{pub name:String,pub monitor:bool,pub default_alias:bool}
-pub(super)fn unique<T>(devices:impl IntoIterator<Item=T>,matches:impl Fn(&T)->bool)->Result<T,Failure>{
+pub struct Description{pub name:String,pub monitor:bool,pub default_alias:bool}
+pub fn unique<T>(devices:impl IntoIterator<Item=T>,matches:impl Fn(&T)->bool)->Result<T,Failure>{
     let mut selected=None;
     for(index,device)in devices.into_iter().enumerate(){
         if index>=MAX_INPUTS{return Err(Failure::InventoryLimit);}
@@ -22,7 +22,7 @@ pub(super)fn unique<T>(devices:impl IntoIterator<Item=T>,matches:impl Fn(&T)->bo
 }
 /// Legacy names remain exact, case-sensitive data. A missing or ambiguous
 /// explicit selection must never acquire the host's unrelated default device.
-pub(super)fn microphone<T,I:IntoIterator<Item=T>>(
+pub fn microphone<T,I:IntoIterator<Item=T>>(
     wanted:Option<&str>,devices:impl FnOnce()->Result<I,Failure>,default:impl FnOnce()->Option<T>,describe:impl Fn(&T)->Description,
 )->Result<T,Failure>{
     if let Some(name)=wanted{

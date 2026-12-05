@@ -1,5 +1,5 @@
 [workspace]
-members = ["src-tauri", "hook", "crates/pets-core"]
+members = ["src-tauri", "hook", "crates/pets-core", "crates/coucou-voice"]
 resolver = "2"
 
 [workspace.package]

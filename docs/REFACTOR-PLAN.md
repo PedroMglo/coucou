@@ -89,6 +89,13 @@ Passos (cada um é um PR que passa os mesmos testes):
 
 **Aceitação:** `pets-core` compila e testa em CI sem libs gráficas.
 
+**Estado (M3, medido):** o passo 1 não é mecânico. O kernel é um único SCC
+(ADR-0004), por isso `pets-core` guarda os ports. O passo 3 foi reenquadrado:
+tirar o código do fork dos ficheiros do upstream em vez de os partir
+(`chat.rs` 3 137 → 1 441, `lib.rs` 1 751 → 1 656, `spotify.rs` fica como está).
+`coucou-voice` existe com as peças sem dispositivo. `pets-adapters` e
+`pets-guardian` esperam pelos ports de provider e de sonda (M4/M5), ver ADR-0006.
+
 ## Fase 4 — Reutilização (ver `BUILD-VS-REUSE.md`)
 
 Executar os spikes S1–S5, um de cada vez, cada um com ADR. Não iniciar

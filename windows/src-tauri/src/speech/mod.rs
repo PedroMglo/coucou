@@ -9,7 +9,7 @@
 
 pub mod audio;
 pub mod local_tts;
-pub mod edge_tts;
+pub use coucou_voice::edge_tts;
 pub mod whisper;
 
 use std::io::Write;

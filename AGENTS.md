@@ -62,6 +62,10 @@ storage-governance build-run --project <worktree>/windows \
 ```
 Missing `alsa`/`libpipewire-0.3` from pkg-config means the environment was not
 loaded; do not install host packages for it.
+Pure crates (`crates/pets-core`, `crates/coucou-voice`; no Tauri/audio, see
+ADR-0004/0006) test in about a second: `... -- ~/.cargo/bin/cargo test --offline
+--locked -p coucou-voice`. Adding a workspace crate: update `Cargo.lock` with
+`cargo metadata --offline --format-version 1` (the governed run requires `--locked`).
 New dependencies after a merge: `cargo fetch --locked` once, with the project
 `CARGO_HOME` and network enabled. The checkout is sparse; `git sparse-checkout add
 extensions` is needed for the Tauri resources. Narrow with a test-name filter when

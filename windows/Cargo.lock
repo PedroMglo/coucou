@@ -879,6 +879,7 @@ version = "0.5.1-mochi.53"
 dependencies = [
  "arboard",
  "chrono",
+ "coucou-voice",
  "cpal",
  "dbus",
  "futures-util",
@@ -919,6 +920,13 @@ dependencies = [
  "libc",
  "serde_json",
  "windows 0.61.3",
+]
+
+[[package]]
+name = "coucou-voice"
+version = "0.5.1-mochi.53"
+dependencies = [
+ "serde_json",
 ]
 
 [[package]]
