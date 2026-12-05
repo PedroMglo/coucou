@@ -1,0 +1,10 @@
+[package]
+name = "coucou-voice"
+description = "Device-free voice pieces of Coucou: input selection policy and the Edge TTS helper protocol (no Tauri, no audio libraries)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# No audio or GUI libraries: audio IO (cpal) and models (sherpa-onnx) stay in the app until they sit behind ports.
+[dependencies]
+serde_json = "1"

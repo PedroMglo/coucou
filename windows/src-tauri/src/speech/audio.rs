@@ -17,7 +17,7 @@ use serde::Serialize;
 
 use super::SAMPLE_RATE;
 use crate::flow::logic::bands;
-#[path="audio_selection.rs"]mod selection;
+use coucou_voice::selection;
 #[path="audio_worker.rs"]mod worker;
 
 // ── Resampling ────────────────────────────────────────────────────────────────
