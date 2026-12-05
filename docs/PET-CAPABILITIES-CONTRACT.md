@@ -609,7 +609,7 @@ Projeção R43 no SDK850: `memory.manage` permite apenas gestão por `nativeUser
 integrados na composição759, com sessões/decisões nativas, primeira origem própria
 de receitas em chat/voz e entrada funcional de objetivos em Tarefas, ainda sem
 entrega desta composição.** Complementa a
-[arquitetura](PETS-ARCHITECTURE.md) e orienta o primeiro incremento do
+[arquitetura](archive/PETS-ARCHITECTURE.md) e orienta o primeiro incremento do
 [roadmap](archive/PETS-ROADMAP.md). Este ficheiro não é uma descrição de um endpoint já
 instalado nem concede autoridade de execução. O comando de leitura e a bridge
 tipada já existem nas fontes integradas. Há produtores a partir de histórico nativo e
@@ -867,7 +867,7 @@ o âmbito ao mudar o canal. Ligação externa ambígua continua sem controlo.
 Este aditamento não altera o schema1 nem anuncia capacidades novas como
 implementadas. Requer testes por adaptador de pedidos concorrentes/tardios,
 Stop, revogação e modos nativos suportados; áudio real para aceitação VOICE-02.
-Os contratos completos estão na [arquitetura, §9.1 e §11.1](PETS-ARCHITECTURE.md).
+Os contratos completos estão na [arquitetura, §9.1 e §11.1](archive/PETS-ARCHITECTURE.md).
 
 ### 3.5 Pet, runtime, motor e coordenação — objetivo revisto em 24/10
 
@@ -888,7 +888,7 @@ interseção da política do trabalho e das concessões do pet destinatário.
 
 Este aditamento mantém o schema1 e os 43 requisitos; não anuncia capacidades
 TEAM ou novos providers como já implementados. A fábrica/registo existentes são
-a origem comum. O [protocolo normativo](PETS-ARCHITECTURE.md#12-cooperacao-entre-pets)
+a origem comum. O [protocolo normativo](archive/PETS-ARCHITECTURE.md#12-cooperacao-entre-pets)
 e TEAM-01/02 definem a correlação, idempotência, limites e falhas a aceitar.
 
 ## 4. Catálogo inicial a resolver
@@ -914,7 +914,7 @@ O repositório RUN-01 acrescenta `goals.draft` e `goals.inspect` exclusivamente
 para `nativeUser`: guardar/rever propostas não concede execução. A disponibilidade
 depende do alvo/configuração; o primeiro backend de persistência é Linux.
 `goals.run` e execução continuam por implementar. O motor tem contrato e
-estado separados na secção 6.4 da [arquitetura](PETS-ARCHITECTURE.md).
+estado separados na secção 6.4 da [arquitetura](archive/PETS-ARCHITECTURE.md).
 
 Capacidades do motor ainda não implementadas ficam `unsupported` com
 `notImplemented`; não se anunciam porque o adaptador já consegue responder a

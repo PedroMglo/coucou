@@ -510,7 +510,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md) — `Arquitetura dos pets autónomos de AI`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/archive/PETS-ARCHITECTURE.md](archive/PETS-ARCHITECTURE.md) — `Arquitetura dos pets autónomos de AI`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
 - [docs/archive/PETS-ROADMAP.md](archive/PETS-ROADMAP.md) — `Plano de desenvolvimento dos pets autónomos`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
 
 **Prova disponível e alcance:**
@@ -1747,7 +1747,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 **Responsabilidade observada / bases a reutilizar:**
 
 - [docs/AI-LOCAL-REUSE.md](AI-LOCAL-REUSE.md) — `Aproveitamento do AI Local nos pets`, `Resultado`
-- [docs/PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md) — `Arquitetura dos pets autónomos de AI`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/archive/PETS-ARCHITECTURE.md](archive/PETS-ARCHITECTURE.md) — `Arquitetura dos pets autónomos de AI`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
 
 **Prova disponível e alcance:**
 

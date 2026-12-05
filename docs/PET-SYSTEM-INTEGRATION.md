@@ -1,6 +1,6 @@
 # Integração de Sistema com as definições e widgets existentes
 
-Decisão normativa de **07/11/2026**, por pedido explícito do utilizador. Complementa o capítulo 13 de [PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md), preserva SYS-01/02/03, EXE, VOICE e GUA e substitui a intenção anterior de construir definições próprias ou retirar o centro de controlo existente.
+Decisão normativa de **07/11/2026**, por pedido explícito do utilizador. Complementa o capítulo 13 de [PETS-ARCHITECTURE.md](archive/PETS-ARCHITECTURE.md), preserva SYS-01/02/03, EXE, VOICE e GUA e substitui a intenção anterior de construir definições próprias ou retirar o centro de controlo existente.
 
 ## Resultado pretendido
 

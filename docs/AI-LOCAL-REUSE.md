@@ -7,7 +7,7 @@ continua a ser concluir os pets, com backend prioritário. Desde 24/10, commits
 assinados e atualização do remoto estão autorizados após validação.
 
 Prioridade revista em 23/10/2026: arquitetura primeiro e desenvolvimento dos pets
-a seguir. A [arquitetura atual](PETS-ARCHITECTURE.md) e o
+a seguir. A [arquitetura atual](archive/PETS-ARCHITECTURE.md) e o
 [plano com dependências](archive/PETS-ROADMAP.md) integram os candidatos deste relatório;
 os relatos de versões abaixo são evidência histórica. O sistema AI Local
 continua descontinuado e não é uma dependência obrigatória dos pets.

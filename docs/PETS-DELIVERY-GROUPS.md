@@ -123,7 +123,7 @@ A entrega exige os cenários ponta a ponta do pedido integral: operação sem mo
 
 Mantêm-se agente único, suspensão de commits/publicações/instalação e preservação do anfitrião/dados. A versão32 instalada não recebe automaticamente os incrementos locais. PostgreSQL continua opcional, sujeito a benefício medido e autorização de dados.
 
-[Matriz canónica dos49 requisitos](PETS-REQUIREMENTS-AUDIT-2026-10-25.json) · [dados dos grupos e cálculo](PETS-DELIVERY-GROUPS.json) · [arquitetura integral](PETS-ARCHITECTURE.md).
+[Matriz canónica dos49 requisitos](PETS-REQUIREMENTS-AUDIT-2026-10-25.json) · [dados dos grupos e cálculo](PETS-DELIVERY-GROUPS.json) · [arquitetura integral](archive/PETS-ARCHITECTURE.md).
 
 Próxima unidade G2: [fila e dispatch autorizado R5](../.build/pet-goal-execution-next-r1/RUNTIME-QUEUE-DISPATCH-CONTRACT-R5.md). [Lifecycle R4 comprovado e limites](../.build/pet-goal-execution-next-r1/RUNTIME-LIFECYCLE-PARTIAL-CHECKPOINT-R4A1.json).
 

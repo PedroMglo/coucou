@@ -27,7 +27,7 @@ Autonomia **não** é auto-autorização. Invariantes que este plano nunca relax
 1. Identidade, contexto e autoridade próprios por pet; delegar não transfere
    privilégios ([PET-MESH-CONTRACT.md](PET-MESH-CONTRACT.md)).
 2. Suporte desconhecido ≠ suportado; sem troca silenciosa de conta, provider
-   ou modelo ([PETS-ARCHITECTURE.md:951-979](PETS-ARCHITECTURE.md)).
+   ou modelo ([PETS-ARCHITECTURE.md:951-979](archive/PETS-ARCHITECTURE.md)).
 3. Admissão/reserva persistidas **antes** de efeitos; efeito incerto é
    reconciliado, nunca repetido automaticamente
    ([PET-DETERMINISTIC-RUNTIME.md:129-139](PET-DETERMINISTIC-RUNTIME.md)).
@@ -95,7 +95,7 @@ com o passo 3 do método ("consolidar antes de aumentar a variedade").
 ```
 
 Sem daemon novo, sem broker externo, sem segundo scheduler/ledger, sem modelo
-residente por pet ([PETS-ARCHITECTURE.md:858-929](PETS-ARCHITECTURE.md)).
+residente por pet ([PETS-ARCHITECTURE.md:858-929](archive/PETS-ARCHITECTURE.md)).
 
 ### 3.2 Ciclo autónomo único
 
@@ -202,7 +202,7 @@ publicado; receita com commit; uma tabela de estado consistente.
 
 1. Matriz observada por adaptador: sessão/identidade, ferramentas, aprovações,
    streaming, cancelamento, consumo, falha do provider.
-2. Fechar os gaps registados em [PETS-ARCHITECTURE.md:1052-1066](PETS-ARCHITECTURE.md):
+2. Fechar os gaps registados em [PETS-ARCHITECTURE.md:1052-1066](archive/PETS-ARCHITECTURE.md):
    Codex (identidade de sessão, aprovações, consumo), Gravity (controlo,
    continuidade), Ollama (tarefas, memória, regras), LM Studio/APIs.
 3. Copilot: aceitação com protocolo sintético; prova real só com autorização

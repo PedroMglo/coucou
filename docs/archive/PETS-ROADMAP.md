@@ -1197,7 +1197,7 @@ Antes do restauro completo: persistência nativa dos rascunhos e migração tran
 **Atualização de estado R43F1A — 25/10/2026:** no SDK privado841 passou a preparação durável de memória selecionada para objetivos: referências exatas por pet/conversa de origem, contexto versão2 e objetivo versão11 apenas quando há seleção, sem copiar os dados brutos para o diálogo inicial. Passaram 2612 testes Rust/21 ignorados, check/build e o percurso Tauri privado130, incluindo reinício, revogação e recusa do leitor840 sem alterar os ficheiros. Não houve chamadas a modelos ou quota. A admissão autónoma com memória permanece deliberadamente recusada até R43F2 ligar revisão humana dos dados/destino, consentimento próprio do objetivo e mensagem anterior ao hash/reserva canónicos. A raiz aceite permanece834; a app instalada permanece .30. R43 e os 43 requisitos continuam abertos.
 
 Revisão: **25/10/2026**. Este plano executa a
-[arquitetura normativa](../PETS-ARCHITECTURE.md). O
+[arquitetura normativa](PETS-ARCHITECTURE.md). O
 [estado de implementação](PETS-IMPLEMENTATION-STATUS.md) identifica as provas.
 Os IDs abaixo são estáveis; fechar uma linha exige a sua aceitação, não apenas
 código ou um número de testes.

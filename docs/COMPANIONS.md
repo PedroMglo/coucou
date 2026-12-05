@@ -9,7 +9,7 @@ funcional dos objetivos em Tarefas. Passaram 2373 Rust/20 ignorados, 1153 JS e
 277 ensaios privados no anfitrião. A candidata `.31` anterior permanece histórica;
 esta composição ainda requer aceitação gráfica/áudio, migração/rollback e entrega.
 Estado e pendências em
-[PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md).
+[PETS-ARCHITECTURE.md](archive/PETS-ARCHITECTURE.md).
 
 A .30 integra consulta por dia com limites e fusos calculados no backend,
 conservando intervalos exatos, origem/CID/autorização e cobertura explícita.
@@ -31,7 +31,7 @@ rede igual à .29, sem nova aceitação visual de rede ou ações de rádio/disp
 Prioridade atual: arquitetura primeiro, desenvolvimento dos pets a seguir;
 Sistema segue os contratos dos pets e frontend/UX continua adiado salvo bloqueadores.
 O objetivo integral continua ativo. Arquitetura em
-[PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md), plano em
+[PETS-ARCHITECTURE.md](archive/PETS-ARCHITECTURE.md), plano em
 [PETS-ROADMAP.md](archive/PETS-ROADMAP.md) e estado/aceitação em
 [PETS-IMPLEMENTATION-STATUS.md](archive/PETS-IMPLEMENTATION-STATUS.md); avaliação de
 reaproveitamento em [AI-LOCAL-REUSE.md](AI-LOCAL-REUSE.md).
@@ -39,7 +39,7 @@ reaproveitamento em [AI-LOCAL-REUSE.md](AI-LOCAL-REUSE.md).
 # Living companions on Linux
 
 > Current Linux delivery status is maintained in
-> [PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md). The installed version is .30 (597 frozen source files);
+> [PETS-ARCHITECTURE.md](archive/PETS-ARCHITECTURE.md). The installed version is .30 (597 frozen source files);
 > native presentation/hotplug acceptance is incomplete. The five LLM cards passed count checks in .17. Own System sound mute
 > and unmute passed on a temporary virtual output in .18. Later version notes below are
 > historical evidence, not confirmation that every requested capability shipped.
@@ -253,7 +253,7 @@ Login mapping and actual compositor stacking are separately checked at delivery.
 
 The current implementation, per-pet roles, model defaults, conversation gaps,
 voice validation and remaining acceptance work are tracked in
-[PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md). This replaces the chronological
+[PETS-ARCHITECTURE.md](archive/PETS-ARCHITECTURE.md). This replaces the chronological
 implementation notes for mochi.7 through mochi.11. Earlier sections above describe
 the habitat baseline; the architecture guide is authoritative for newer provider,
 model-profile and service-assistant behavior.

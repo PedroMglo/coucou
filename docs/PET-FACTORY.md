@@ -19,7 +19,7 @@ mantêm essa escolha no respetivo domínio. No Flow, o padrão é transcrição
 local, com revisão desligada. Se a ativar, o utilizador escolhe o serviço,
 o destino e o modelo nas definições do próprio Flow. Esta escolha é
 independente do pet ativo, dos seus plugins e do coordenador.
-[Contrato e provas](PETS-ARCHITECTURE.md#2311--revisão-do-texto-ditado-no-flow).
+[Contrato e provas](archive/PETS-ARCHITECTURE.md#2311--revisão-do-texto-ditado-no-flow).
 
 Por instrução do proprietário, recuperar uma funcionalidade do Coucou oficial
 exige que ela faça sentido para o pet representado. Os moldes existentes

@@ -1,5 +1,5 @@
 > Arquivo histórico preservado em 23/10/2026. As prioridades e os requisitos ativos estão em
-> [PETS-ARCHITECTURE.md](../PETS-ARCHITECTURE.md). As afirmações de estado abaixo pertencem
+> [PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md). As afirmações de estado abaixo pertencem
 > às observações e versões que as acompanham. O corpo anterior foi conservado integralmente.
 
 # Arquitetura dos pets companheiros — Linux

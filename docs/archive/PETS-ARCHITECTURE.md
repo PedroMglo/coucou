@@ -7,7 +7,7 @@ próprias. UI legível, reinício e zero replay passaram no binário `bbac7a16�
 5 Rust/79 web/tipos. Registry2/Goal69/Admission32 conservados, sem novo ledger.
 Instalada44/RPM49 intactos; restauro nativo atual, uso prolongado, ações próprias,
 entrega instalada/humana e49 integrais continuam abertos.
-[Contrato, provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md).
+[Contrato, provas e limites](PETS-PROJECT-DECISION-2026-11-17.md).
 
 **17/11 — acompanhamento de objetivos de projeto validado na composição privada atual.**
 Source17/build5/native9 (`14036407…`): escolhas próprias de dados futuros,
@@ -16,7 +16,7 @@ sucessão6/revisão7, revogação da origem durante HTTP e reinício sem replay.
 71 Rust dirigidos,58 web/tipos; restauro novo em fixtures. Sem quota real,
 instalação ou aceitação humana. AUTO04 integral/pedido de decisão governado,
 uso prolongado e entrega instalada continuam abertos. Instalada44 e RPM49
-preservados. [Contrato, provas e limites](archive/PETS-PROJECT-FOLLOWUP-2026-11-17.md).
+preservados. [Contrato, provas e limites](PETS-PROJECT-FOLLOWUP-2026-11-17.md).
 
 **Candidata48 preparada16/11 — ainda não instalada.** O RPM normal atual passou
 n8n sem chat/modelos genéricos, conversa Codex sintética, calendários/reinício/
@@ -25,7 +25,7 @@ restaurada dos formatos6/7 e10 com execução recusada. Provas e falhas qualific
 no recibo; sem quota real no RPM, aceitação humana ou paridade global. Instalada44/
 Source35 e preferências preservadas;49 critérios intactos e abertos. A substituição
 requer autorização própria do artefacto e registo Coucou focado/assinado.
-[Âmbito, artefacto, provas e aplicação proposta](archive/PETS-INSTALLED-DELIVERY-48.md).
+[Âmbito, artefacto, provas e aplicação proposta](PETS-INSTALLED-DELIVERY-48.md).
 
 **16/11 — índice derivado no domínio; runtime e formatos reutilizados.**
 O índice global cronológico do domínio calendário conserva todos os eventos da
@@ -37,7 +37,7 @@ certificação geral. Há custo adicional de entrada/contexto, discriminado no r
 Histórico restaurado formato10 continua legível e sem execução na composição atual.
 Seguem candidata operacional e paridade pertinente; instalada44/Source35 preservada,
 sem nova instalação/publicação/quota paga.49 critérios intactos e abertos.
-[Contrato, provas e limites](PET-RULES.md).
+[Contrato, provas e limites](../PET-RULES.md).
 
 **16/11 — persistência robusta não certifica utilidade da inferência.**
 O mesmo writer/contexto e Store toleram Busy de metadados até500ms, dentro do
@@ -47,7 +47,7 @@ scheduler/saldos mantêm-se. O teste seguinte de semântica no modelo local esco
 falhou: dados completos no HTTP, resposta com factos inventados, contexto alocado4096
 perante máximo anunciado131072. O contrato do adaptador deve garantir a capacidade
 efetiva usada ou recusar o envio; essa correção ainda está pendente. Pertence ao
-motor/âmbito LLM e não concede chat a serviços. [Contrato e recibos](PET-RULES.md).
+motor/âmbito LLM e não concede chat a serviços. [Contrato e recibos](../PET-RULES.md).
 
 **16/11 — comunicação governada do resultado da rotina, integração parcial.**
 A regra de calendários pode consentir separadamente um aviso fixo do sistema,
@@ -57,7 +57,7 @@ o recibo do modelo é autenticado antes do envio. Formato9/Policy4 distinguem a
 extensão; os formatos sem aviso mantêm bytes/autoridade originais. Não promove
 permissões de sistema, ferramentas ou inferência por domínio. Os moldes `llm`/
 `application` continuam a delimitar as funcionalidades de cada pet.
-[Contrato, fontes, provas nativas e limites](PET-RULES.md). A aceitação pelo
+[Contrato, fontes, provas nativas e limites](../PET-RULES.md). A aceitação pelo
 serviço não certifica banner visível. A rotina integral permanece parcial:
 captura automática interrompida com contexto ainda sem binding no objetivo,
 semântica de modelo, ciclo das regras, janela restaurada e entrega por fechar.
@@ -68,9 +68,9 @@ runtime/scheduler/Authority/contexto/escritor existentes. Prova nativa sintétic
 inclui horário, reinício, revogação durante HTTP e preservação CLI. Falta a
 notificação deduplicada e a aceitação semântica/operacional; não há nova
 infraestrutura de agendamento ou consentimento de conversa fabricado.
-[Contrato e limites atuais](PET-RULES.md). A entrada14/11 abaixo é histórica.
+[Contrato e limites atuais](../PET-RULES.md). A entrada14/11 abaixo é histórica.
 
-**14/11 — CTX-04/AUTO-03:** revisão própria de dados futuros da rotina implementada no runtime comum, sem novo scheduler/ledger. A execução com calendários permanece indisponível até materialização, corpo real e aceitação coerentes. [Contrato e limites](PET-RULES.md).
+**14/11 — CTX-04/AUTO-03:** revisão própria de dados futuros da rotina implementada no runtime comum, sem novo scheduler/ledger. A execução com calendários permanece indisponível até materialização, corpo real e aceitação coerentes. [Contrato e limites](../PET-RULES.md).
 
 <!-- factory-domain-policy-20261113 -->
 **Regra normativa atual do proprietário —13/11:** as funcionalidades pertencem
@@ -80,213 +80,213 @@ extensões de conta e é aplicado no backend. Serviços representam operações 
 ferramenta; referências antigas a Codex e conversas antigas são dados preservados,
 sem nova inferência. LLMs continuam a exigir adaptador/configuração explícitos.
 Esta regra altera intencionalmente as descrições históricas de assistentes
-Codex genéricos nos serviços abaixo. Ver [fábrica](PET-FACTORY.md#funcionalidades-por-domínio-13112026)
-e [estado/provas atuais](archive/PETS-UPSTREAM-PARITY-2026-11-11.md).
+Codex genéricos nos serviços abaixo. Ver [fábrica](../PET-FACTORY.md#funcionalidades-por-domínio-13112026)
+e [estado/provas atuais](PETS-UPSTREAM-PARITY-2026-11-11.md).
 <!-- end-factory-domain-policy-20261113 -->
 
 <!-- publication-handoff-20261111 -->
-**Alocações/revisões7 — 11/11/2026:** a cadeia pode conter alocações finitas novas, cada uma com decisão própria; o saldo antigo não se soma nem se reabre. A restante continuação deriva apenas a alocação atual. Histórico cumulativo, autoridade antiga revogada e instante mínimo futuro mantêm-se. Pet/runtime/motor/papel e integração nos widgets existentes continuam independentes. [Passagem integral de contexto](../coucou-migration/HANDOFF-CONTINUIDADE-INTEGRAL-2026-11-11.md).
+**Alocações/revisões7 — 11/11/2026:** a cadeia pode conter alocações finitas novas, cada uma com decisão própria; o saldo antigo não se soma nem se reabre. A restante continuação deriva apenas a alocação atual. Histórico cumulativo, autoridade antiga revogada e instante mínimo futuro mantêm-se. Pet/runtime/motor/papel e integração nos widgets existentes continuam independentes. [Passagem integral de contexto](../../coucou-migration/HANDOFF-CONTINUIDADE-INTEGRAL-2026-11-11.md).
 
 <!-- rule-authority-succession-v1 -->
-**Sucessão 11/11/2026:** RuleGrant6 referencia raiz, predecessor, geração, fonte revista e digest estável dos compromissos. O Authority deriva uma única cadeia e o consumo cumulativo dos registos existentes, sem ledger/scheduler novo nem cópia de reservas. Pais ficam Revoked e admissões antigas conservam o ID recusado. Atualização de observações não devolve orçamento; mudança de fonte antes de publicar exige nova revisão. A unidade preserva exatamente a política/validade original; alteração de definição ou renovação permanece âmbito distinto por implementar. [Contrato e provas](PET-RULES.md#sucessão-com-saldo-restante--aceitação-parcial).
+**Sucessão 11/11/2026:** RuleGrant6 referencia raiz, predecessor, geração, fonte revista e digest estável dos compromissos. O Authority deriva uma única cadeia e o consumo cumulativo dos registos existentes, sem ledger/scheduler novo nem cópia de reservas. Pais ficam Revoked e admissões antigas conservam o ID recusado. Atualização de observações não devolve orçamento; mudança de fonte antes de publicar exige nova revisão. A unidade preserva exatamente a política/validade original; alteração de definição ou renovação permanece âmbito distinto por implementar. [Contrato e provas](../PET-RULES.md#sucessão-com-saldo-restante--aceitação-parcial).
 
 <!-- revoked-rule-intents-v1 -->
-**Consolidação sob revogação 11/11/2026:** o mesmo Authority reúne apenas dados assinados e monotónicos de reservas, admissões e sondagens. O canónico permanece Revoked em todas as fronteiras de publicação. RuleGrant5 conserva hashes/inventário e a escolha nativa; remove_exact/ACK apaga apenas temporários totalmente representados. Mantêm-se identidade, orçamento, prazo e desconhecidos. Metadados reconciliados não são prova de fim de worker nem concessão sucessora. [Contrato e provas](PET-RULES.md#intenções-pendentes-após-revogação--aceitação-parcial).
+**Consolidação sob revogação 11/11/2026:** o mesmo Authority reúne apenas dados assinados e monotónicos de reservas, admissões e sondagens. O canónico permanece Revoked em todas as fronteiras de publicação. RuleGrant5 conserva hashes/inventário e a escolha nativa; remove_exact/ACK apaga apenas temporários totalmente representados. Mantêm-se identidade, orçamento, prazo e desconhecidos. Metadados reconciliados não são prova de fim de worker nem concessão sucessora. [Contrato e provas](../PET-RULES.md#intenções-pendentes-após-revogação--aceitação-parcial).
 
 <!-- rule-temporal-status-v1 -->
-**Estado temporal 10/11/2026:** o estado da regra é observação nativa com `observedAt`, sem IO ao fornecedor ou autoridade de execução. A expiração e a regressão do relógio são recusas próprias e não podem ser sobrescritas pela frescura da configuração. Revogação e quarentena mantêm prioridade. A recuperação não renova prazos/saldo; os contratos persistidos e os domínios HMAC mantêm-se. [Contrato e provas](PET-RULES.md#estado-temporal-da-autorização--aceitação-parcial).
+**Estado temporal 10/11/2026:** o estado da regra é observação nativa com `observedAt`, sem IO ao fornecedor ou autoridade de execução. A expiração e a regressão do relógio são recusas próprias e não podem ser sobrescritas pela frescura da configuração. Revogação e quarentena mantêm prioridade. A recuperação não renova prazos/saldo; os contratos persistidos e os domínios HMAC mantêm-se. [Contrato e provas](../PET-RULES.md#estado-temporal-da-autorização--aceitação-parcial).
 
 <!-- rule-probe-recovery-20261110 -->
-**Recuperação10/11/2026:** metadados usam OperationId e dono nativo no diretório de owners existente, sem Goal/lease fictício. A prova é processo original ausente com flock exato retido ou lifetime nativo único terminado no mesmo backend, também com o flock exclusivo. FD livre/expiry não bastam. O writer comum só reconhece a intenção assinada/candidato exatos; não repete IO, devolve saldo ou renova autoridade. [Contrato, fontes e limites](PET-RULES.md#recuperação-de-prontidão10112026--aceitação-parcial).
+**Recuperação10/11/2026:** metadados usam OperationId e dono nativo no diretório de owners existente, sem Goal/lease fictício. A prova é processo original ausente com flock exato retido ou lifetime nativo único terminado no mesmo backend, também com o flock exclusivo. FD livre/expiry não bastam. O writer comum só reconhece a intenção assinada/candidato exatos; não repete IO, devolve saldo ou renova autoridade. [Contrato, fontes e limites](../PET-RULES.md#recuperação-de-prontidão10112026--aceitação-parcial).
 
 <!-- rule-scheduled-dispatch-20261110 -->
-**Recorrência10/11/2026:** o modo automático usa o serviço de leases, Authority e dispatcher existentes, com concessão própria e metadados limitados na reserva original. Não depende de uma janela/coordenador; exige o backend ativo. RulePolicy1/manual permanece manual; RulePolicy2/RuleGrant3 só após nova revisão explícita. [Contrato, fontes exatas e limites](PET-RULES.md#agendamento-automático-explícito10112026--aceitação-parcial).
+**Recorrência10/11/2026:** o modo automático usa o serviço de leases, Authority e dispatcher existentes, com concessão própria e metadados limitados na reserva original. Não depende de uma janela/coordenador; exige o backend ativo. RulePolicy1/manual permanece manual; RulePolicy2/RuleGrant3 só após nova revisão explícita. [Contrato, fontes exatas e limites](../PET-RULES.md#agendamento-automático-explícito10112026--aceitação-parcial).
 
 **Prioridade de providers:** LM Studio não está instalado e o desenvolvimento/QA adicional desse pet fica adiado por decisão do utilizador. Preservar o adaptador existente; concentrar a fase atual nos pets utilizados, Ollama e Guardian, sem fallback ou instalação implícita.
 
-**Ocorrências — runtime comum validado em privado,10/11/2026:** Admission29/Goal67 ligam a ocorrência à reserva original de RuleGrant2. A ação funcional, uma resposta sintética, reinício sem replay, revogação durante HTTP e preservação passaram na privada51. A materialização automática e o segundo protocolo local ainda não estão validados; a instalação permanece43. [Contrato, fontes, falha corrigida e limites](PET-RULES.md#ocorrências-ligadas-ao-runtime10112026--aceitação-parcial).
+**Ocorrências — runtime comum validado em privado,10/11/2026:** Admission29/Goal67 ligam a ocorrência à reserva original de RuleGrant2. A ação funcional, uma resposta sintética, reinício sem replay, revogação durante HTTP e preservação passaram na privada51. A materialização automática e o segundo protocolo local ainda não estão validados; a instalação permanece43. [Contrato, fontes, falha corrigida e limites](../PET-RULES.md#ocorrências-ligadas-ao-runtime10112026--aceitação-parcial).
 
-**Regras — autorização própria validada em privado,10/11/2026:** RuleGrant/reservas partilham a Authority e o writer existentes; revisão funcional, reinício, revogação e restauro de duas gerações passaram sem inferência. A execução das ocorrências ainda não está ligada, a instalação continua43 e AUTO-01/02 permanecem parciais. [Contrato, provas e próxima dependência](PET-RULES.md).
+**Regras — autorização própria validada em privado,10/11/2026:** RuleGrant/reservas partilham a Authority e o writer existentes; revisão funcional, reinício, revogação e restauro de duas gerações passaram sem inferência. A execução das ocorrências ainda não está ligada, a instalação continua43 e AUTO-01/02 permanecem parciais. [Contrato, provas e próxima dependência](../PET-RULES.md).
 
-**Regras persistentes e horário civil,10/11/2026:** a definição de rotina tem identidade/dono/revisão estáveis, CAS e prévia diária IANA limitada pelo worker selado já existente. `pet-rules.json` contém rascunhos e limites pretendidos; não é um ledger de autoridade e não tem campo de ativação por JSON. A prévia distingue horas repetidas/inexistentes e atrasos. A concessão própria, a reserva agregada e a criação durável de objetivos por ocorrência seguem na Authority/runtime comuns. [Contrato e prova](PET-RULES.md).
+**Regras persistentes e horário civil,10/11/2026:** a definição de rotina tem identidade/dono/revisão estáveis, CAS e prévia diária IANA limitada pelo worker selado já existente. `pet-rules.json` contém rascunhos e limites pretendidos; não é um ledger de autoridade e não tem campo de ativação por JSON. A prévia distingue horas repetidas/inexistentes e atrasos. A concessão própria, a reserva agregada e a criação durável de objetivos por ocorrência seguem na Authority/runtime comuns. [Contrato e prova](../PET-RULES.md).
 
-**Arranque diferido integrado,09/11/2026:** o runtime comum suporta uma hora UTC exata e assinada para a resposta local finita já autorizada. A fila espera sem ocupar recurso; admissão, lease e início do efeito recusam antecipação. Reinício conserva hora, destino e orçamento. Validado com janela Tauri privada e fornecedor HTTP sintético; regras/recorrência, serviço persistente e entrega instalada continuam separados. [Contrato e provas](PET-SCHEDULED-EXECUTION.md).
+**Arranque diferido integrado,09/11/2026:** o runtime comum suporta uma hora UTC exata e assinada para a resposta local finita já autorizada. A fila espera sem ocupar recurso; admissão, lease e início do efeito recusam antecipação. Reinício conserva hora, destino e orçamento. Validado com janela Tauri privada e fornecedor HTTP sintético; regras/recorrência, serviço persistente e entrega instalada continuam separados. [Contrato e provas](../PET-SCHEDULED-EXECUTION.md).
 
-**Fontes próprias do pet,09/11/2026:** inscrição explícita sem conversa, Source3/Selection2 e objetivo dedicado65/Context11/Grant10 integrados na composição de desenvolvimento build44, com janela Tauri e HTTP sintético. Revisão própria, corpo/hash/reserva e reinício sem repetir inferência passaram; foi corrigida a perda de âmbito na ponte e eliminada a seleção duplicada de formato da concessão. Inscrições antigas mantêm os seus âmbitos/bytes. Backup/restauro inativo, quarentena, ativação sem grants e leitura histórica dos novos formatos passaram em perfil gerado; a build anterior recusou-os sem alterar os dados. Regras/ocorrências e entrega continuam pendentes. A prova anterior de restauro/leitor aplica-se ao Goal64. Instalada normal43 preservada. [Contrato e limites](PET-GOAL-CALENDAR-CONTEXT.md).
+**Fontes próprias do pet,09/11/2026:** inscrição explícita sem conversa, Source3/Selection2 e objetivo dedicado65/Context11/Grant10 integrados na composição de desenvolvimento build44, com janela Tauri e HTTP sintético. Revisão própria, corpo/hash/reserva e reinício sem repetir inferência passaram; foi corrigida a perda de âmbito na ponte e eliminada a seleção duplicada de formato da concessão. Inscrições antigas mantêm os seus âmbitos/bytes. Backup/restauro inativo, quarentena, ativação sem grants e leitura histórica dos novos formatos passaram em perfil gerado; a build anterior recusou-os sem alterar os dados. Regras/ocorrências e entrega continuam pendentes. A prova anterior de restauro/leitor aplica-se ao Goal64. Instalada normal43 preservada. [Contrato e limites](../PET-GOAL-CALENDAR-CONTEXT.md).
 
-**Retenção de fontes1277,09/11/2026:** corrigida a perda de ligação de calendários inscritos numa conversa ainda vazia após reiniciar. O escritor comum fixa o CID duravelmente antes de publicar; reset conserva o arquivo referido. Quatro casos direcionados e a janela Tauri39 com consentimento/CAS/revogação/reinício passaram em perfil gerado, sem modelo. O arranque pedido de inventário Guardian/Ollama também passou na privada36. Instalada43 preservada; scopes autónomos e entrega continuam pendentes. [Contrato](PET-CALENDAR-SOURCES.md), [evidência](../.build/pet-goal-execution-next-r1/calendar-conversation-preservation/VERIFIED.json).
+**Retenção de fontes1277,09/11/2026:** corrigida a perda de ligação de calendários inscritos numa conversa ainda vazia após reiniciar. O escritor comum fixa o CID duravelmente antes de publicar; reset conserva o arquivo referido. Quatro casos direcionados e a janela Tauri39 com consentimento/CAS/revogação/reinício passaram em perfil gerado, sem modelo. O arranque pedido de inventário Guardian/Ollama também passou na privada36. Instalada43 preservada; scopes autónomos e entrega continuam pendentes. [Contrato](../PET-CALENDAR-SOURCES.md), [evidência](../../.build/pet-goal-execution-next-r1/calendar-conversation-preservation/VERIFIED.json).
 
-**Coleções persistentes1276,09/11/2026:** catálogo de várias fontes por pet/CID e gestão funcional no chat integrados no percurso de calendários existente. Parser nativo, limites/revogação, formato antigo, restauro e recusa segura da43 passaram em dados gerados; privada38 compilada. Janela nativa, grants de objetivo/regra e rotinas continuam pendentes. Instalada43 e candidata44 preservadas. [Contrato](PET-CALENDAR-SOURCES.md), [provas/limites](../.build/pet-goal-execution-next-r1/persistent-calendar-collections/VERIFIED.json).
+**Coleções persistentes1276,09/11/2026:** catálogo de várias fontes por pet/CID e gestão funcional no chat integrados no percurso de calendários existente. Parser nativo, limites/revogação, formato antigo, restauro e recusa segura da43 passaram em dados gerados; privada38 compilada. Janela nativa, grants de objetivo/regra e rotinas continuam pendentes. Instalada43 e candidata44 preservadas. [Contrato](../PET-CALENDAR-SOURCES.md), [provas/limites](../../.build/pet-goal-execution-next-r1/persistent-calendar-collections/VERIFIED.json).
 
-**Desenvolvimento local1274,09/11/2026:** arranque opcional de um plano finito de Sistema no Driver comum implementado e validado em componentes nativos privados e controlos funcionais simulados, com zero inferência. O restauro do novo modo passou na CLI; janela nativa, reinício operacional e entrega continuam pendentes. [Preservação e limites](../.build/pet-goal-execution-next-r1/system-requested-preservation/VERIFIED.json). Instalada43 e candidata44 preservadas; esta unidade posterior não integra a44. [Provas, falha corrigida e limites](../.build/pet-goal-execution-next-r1/system-requested-execution/VERIFIED.json).
+**Desenvolvimento local1274,09/11/2026:** arranque opcional de um plano finito de Sistema no Driver comum implementado e validado em componentes nativos privados e controlos funcionais simulados, com zero inferência. O restauro do novo modo passou na CLI; janela nativa, reinício operacional e entrega continuam pendentes. [Preservação e limites](../../.build/pet-goal-execution-next-r1/system-requested-preservation/VERIFIED.json). Instalada43 e candidata44 preservadas; esta unidade posterior não integra a44. [Provas, falha corrigida e limites](../../.build/pet-goal-execution-next-r1/system-requested-execution/VERIFIED.json).
 
-**Candidata44 preparada,09/11/2026:** pacote normal1272 compilado,13 ficheiros/relay/ELF/arquivo de fontes verificados e11 comandos CLI de preservação passaram sobre perfil gerado35. Medição curta e Inventário manual/TaskRuntime têm provas privadas35; **a janela normal44 ainda não foi ensaiada**, porque a sessão gráfica está bloqueada. A assinatura local e a ativação aguardam o percurso nativo adequado; não falta autorização para atualizar. Instalada43 preservada. As fontes da candidata ficaram congeladas num snapshot próprio para QA enquanto prossegue desenvolvimento independente. Sem commits/push Coucou ou novas alterações do anfitrião. [Estado, fontes, provas e limites](../.build/pet-goal-execution-next-r1/release44-native/VERIFIED-PARTIAL.json).49 critérios integrais continuam abertos.
+**Candidata44 preparada,09/11/2026:** pacote normal1272 compilado,13 ficheiros/relay/ELF/arquivo de fontes verificados e11 comandos CLI de preservação passaram sobre perfil gerado35. Medição curta e Inventário manual/TaskRuntime têm provas privadas35; **a janela normal44 ainda não foi ensaiada**, porque a sessão gráfica está bloqueada. A assinatura local e a ativação aguardam o percurso nativo adequado; não falta autorização para atualizar. Instalada43 preservada. As fontes da candidata ficaram congeladas num snapshot próprio para QA enquanto prossegue desenvolvimento independente. Sem commits/push Coucou ou novas alterações do anfitrião. [Estado, fontes, provas e limites](../../.build/pet-goal-execution-next-r1/release44-native/VERIFIED-PARTIAL.json).49 critérios integrais continuam abertos.
 
-**Inventário no runtime, privada35,09/11/2026:** Guardian/Ollama completaram dois objetivos finitos de distribuição/kernel com grant Inventory próprio, intenção/reserva antes da recolha e verificação do recibo original. O formulário e a revisão nativos funcionaram sem motor escolhido; reinício, replay recusado, revogação independente, leitor43 e restauro passaram em perfis gerados. A mesma correção elimina recolha antecipada na confirmação da medição curta. Metadados sintéticos cobrem oito rotas de dono, sem validar inferência real. **Instalada43 preservada; medição e inventário novos continuam fora dela.** ProviderModel, geração/delegação e arranque automático destas operações continuam fechados;49 critérios integrais abertos. [Fontes/provas/limites](../.build/pet-goal-execution-next-r1/guardian-inventory-runtime/VERIFIED.json).
+**Inventário no runtime, privada35,09/11/2026:** Guardian/Ollama completaram dois objetivos finitos de distribuição/kernel com grant Inventory próprio, intenção/reserva antes da recolha e verificação do recibo original. O formulário e a revisão nativos funcionaram sem motor escolhido; reinício, replay recusado, revogação independente, leitor43 e restauro passaram em perfis gerados. A mesma correção elimina recolha antecipada na confirmação da medição curta. Metadados sintéticos cobrem oito rotas de dono, sem validar inferência real. **Instalada43 preservada; medição e inventário novos continuam fora dela.** ProviderModel, geração/delegação e arranque automático destas operações continuam fechados;49 critérios integrais abertos. [Fontes/provas/limites](../../.build/pet-goal-execution-next-r1/guardian-inventory-runtime/VERIFIED.json).
 
-**Entrega incremental43, 09/11/2026:** Guardian/Saúde e objetivos finitos sem modelo estão na instalação normal43. O pacote passou migração25/26, dois objetivos Guardian/Ollama pelo runtime/autoridade comuns, reinício, revogação e replay; backup/restauro63/48 preservou dados com autoridade histórica em quarentena. A instalação conservou48/49 ficheiros iguais, só log mudou, nenhum desapareceu; settings.json/modelos/providers/endpoints/autostart e os5 pets selecionados ficaram iguais.26 são entradas do catálogo, não pets ativos nem conclusão funcional. A interface43 e a opção Guardian ainda desligada foram observadas; aprovação/grants continuam próprios. É verificação automatizada, não aceitação humana ou produção integral. Registo assinado sysworkspace pendente do dispositivo local; sem falta de autorização ou bypass. [Fontes exatas, provas e limites](../.build/pet-goal-execution-next-r1/release43-native/VERIFIED.json). Baselines, inventário completo, segurança/remediação/proatividade e49 critérios integrais continuam abertos.
+**Entrega incremental43, 09/11/2026:** Guardian/Saúde e objetivos finitos sem modelo estão na instalação normal43. O pacote passou migração25/26, dois objetivos Guardian/Ollama pelo runtime/autoridade comuns, reinício, revogação e replay; backup/restauro63/48 preservou dados com autoridade histórica em quarentena. A instalação conservou48/49 ficheiros iguais, só log mudou, nenhum desapareceu; settings.json/modelos/providers/endpoints/autostart e os5 pets selecionados ficaram iguais.26 são entradas do catálogo, não pets ativos nem conclusão funcional. A interface43 e a opção Guardian ainda desligada foram observadas; aprovação/grants continuam próprios. É verificação automatizada, não aceitação humana ou produção integral. Registo assinado sysworkspace pendente do dispositivo local; sem falta de autorização ou bypass. [Fontes exatas, provas e limites](../../.build/pet-goal-execution-next-r1/release43-native/VERIFIED.json). Baselines, inventário completo, segurança/remediação/proatividade e49 critérios integrais continuam abertos.
 
-**Entrega nativa42, 09/11/2026:** o pacote com identificador normal passou tarefas de Som Ollama/Spotify, revogação/Stop/replay e preservação dirigida sem inferência. A42 foi instalada e arrancou no perfil habitual; executável/hash/dono D-Bus confirmados, backup nativo preservado e48/49 ficheiros iguais (só log mudou, nenhum perdido). Verificação visual instalada pendente por sessão bloqueada; registo assinado sysworkspace pendente por disponibilidade do assinador, sem falta de autorização. Não fecha os49 requisitos integrais. [Provas e limites](../.build/pet-goal-execution-next-r1/release42-native/VERIFIED.json).
+**Entrega nativa42, 09/11/2026:** o pacote com identificador normal passou tarefas de Som Ollama/Spotify, revogação/Stop/replay e preservação dirigida sem inferência. A42 foi instalada e arrancou no perfil habitual; executável/hash/dono D-Bus confirmados, backup nativo preservado e48/49 ficheiros iguais (só log mudou, nenhum perdido). Verificação visual instalada pendente por sessão bloqueada; registo assinado sysworkspace pendente por disponibilidade do assinador, sem falta de autorização. Não fecha os49 requisitos integrais. [Provas e limites](../../.build/pet-goal-execution-next-r1/release42-native/VERIFIED.json).
 
-**Tarefas nativas de Som1261,09/11/2026:** transporte público e caller TaskRuntime habilitados só para volume/silêncio com autoridade original; ProviderModel continua fechado. Build25 privada42 passou Tauri completo para Ollama/Spotify sem inferência, conclusão assinada, recusa de replay, revogação independente e Stop durante IO. Tipos/bundle e testes dirigidos passaram. Próximo: composição do pacote42 com identificador normal, preservação e atualização instalada já autorizada; instalada38/pacote41 preservados. Não fecha restantes Sistema/voz/Guardian ou49 requisitos. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#adoção-pública-de-tarefas-determinísticas-de-som-09112026-em-integração), [provas e limites](../.build/pet-goal-execution-next-r1/system-task-public-adoption/VERIFIED.json).
+**Tarefas nativas de Som1261,09/11/2026:** transporte público e caller TaskRuntime habilitados só para volume/silêncio com autoridade original; ProviderModel continua fechado. Build25 privada42 passou Tauri completo para Ollama/Spotify sem inferência, conclusão assinada, recusa de replay, revogação independente e Stop durante IO. Tipos/bundle e testes dirigidos passaram. Próximo: composição do pacote42 com identificador normal, preservação e atualização instalada já autorizada; instalada38/pacote41 preservados. Não fecha restantes Sistema/voz/Guardian ou49 requisitos. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#adoção-pública-de-tarefas-determinísticas-de-som-09112026-em-integração), [provas e limites](../../.build/pet-goal-execution-next-r1/system-task-public-adoption/VERIFIED.json).
 
-**Reserva física de Som1261,09/11/2026:** writer herdado mantém exclusão após morte do backend enquanto o auxiliar vive, incluindo órfão parado numa sessão separada de teste. Reutiliza registry seguro, Session e recolha original; lock não concede autoridade. NativeUser/Som legado adotam a mesma reserva; ficheiros, cancelamento, helpers, efeitos nativos e crashes passaram. Build24 privada42 e Tauri endereçado sobre áudio virtual passaram. Próximo: capacidades por caller e execução de tarefas nativas; gate ainda fechado, instalada38/pacote41 preservados. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#reserva-física-de-áudio-entre-processos-09112026-em-implementação), [provas e limites](../.build/pet-goal-execution-next-r1/audio-effect-process-fence/VERIFIED.json).
+**Reserva física de Som1261,09/11/2026:** writer herdado mantém exclusão após morte do backend enquanto o auxiliar vive, incluindo órfão parado numa sessão separada de teste. Reutiliza registry seguro, Session e recolha original; lock não concede autoridade. NativeUser/Som legado adotam a mesma reserva; ficheiros, cancelamento, helpers, efeitos nativos e crashes passaram. Build24 privada42 e Tauri endereçado sobre áudio virtual passaram. Próximo: capacidades por caller e execução de tarefas nativas; gate ainda fechado, instalada38/pacote41 preservados. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#reserva-física-de-áudio-entre-processos-09112026-em-implementação), [provas e limites](../../.build/pet-goal-execution-next-r1/audio-effect-process-fence/VERIFIED.json).
 
-**Crash de efeito Sistema1260,09/11/2026:** três workers nativos privados foram terminados antes do despacho, após commit com ACK por ler e após observação antes do recibo. Tentativa/orçamento ficaram desconhecidos sem replay, recuperação fictícia ou sucesso; famílias nativas terminaram. Transporte10 e passos/receitas91 passaram. Alterações apenas de teste; build23 conserva equivalência de produção. Próximo: reserva física entre processos enquanto um auxiliar órfão permanece vivo/parado, depois execução Tauri/gate e entrega autorizada. Instalada38/pacote41 preservados. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#crash-no-limite-do-efeito-nativo-09112026-em-implementação), [provas e limites](../.build/pet-goal-execution-next-r1/system-effect-crash-recovery/VERIFIED.json).
+**Crash de efeito Sistema1260,09/11/2026:** três workers nativos privados foram terminados antes do despacho, após commit com ACK por ler e após observação antes do recibo. Tentativa/orçamento ficaram desconhecidos sem replay, recuperação fictícia ou sucesso; famílias nativas terminaram. Transporte10 e passos/receitas91 passaram. Alterações apenas de teste; build23 conserva equivalência de produção. Próximo: reserva física entre processos enquanto um auxiliar órfão permanece vivo/parado, depois execução Tauri/gate e entrega autorizada. Instalada38/pacote41 preservados. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#crash-no-limite-do-efeito-nativo-09112026-em-implementação), [provas e limites](../../.build/pet-goal-execution-next-r1/system-effect-crash-recovery/VERIFIED.json).
 
-**Tauri Sistema42/1259,09/11/2026:** gestão/revisão/admissão/Cancel passaram na aplicação nativa real com perfil e áudio virtual privados. SIGKILL do backend terminou o auxiliar readonly em cerca de50ms; reinício preservou objetivo62, grant48 e orçamento e recusou o token antigo. Não despachou efeitos nem prova crash após possível efeito ou aceitação humana. Build23 contém a correção das caches; instalada38/pacote41 preservados, atualização autorizada. Próximo: crash do worker no limite do efeito e recuperação sem replay; depois execução nativa/composição/entrega. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#tauri-nativo-revisão-admissão-e-crash-antes-do-efeito-09112026), [provas e limites](../.build/pet-goal-execution-next-r1/system-native-crash-lifecycle/VERIFIED.json).
+**Tauri Sistema42/1259,09/11/2026:** gestão/revisão/admissão/Cancel passaram na aplicação nativa real com perfil e áudio virtual privados. SIGKILL do backend terminou o auxiliar readonly em cerca de50ms; reinício preservou objetivo62, grant48 e orçamento e recusou o token antigo. Não despachou efeitos nem prova crash após possível efeito ou aceitação humana. Build23 contém a correção das caches; instalada38/pacote41 preservados, atualização autorizada. Próximo: crash do worker no limite do efeito e recuperação sem replay; depois execução nativa/composição/entrega. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#tauri-nativo-revisão-admissão-e-crash-antes-do-efeito-09112026), [provas e limites](../../.build/pet-goal-execution-next-r1/system-native-crash-lifecycle/VERIFIED.json).
 
-**Recolha Sistema1259,09/11/2026:** alvos expirados/recusados de passos e receitas passam a ser destruídos após soltar a lock da cache; os quatro percursos de libertação também soltam a lock do serviço antes de limpar. Dois testes nativos privados,91 regressões de passos/receitas e6 de manutenção passaram. Formatos, autoridade e gate público inalterados. Build22 antecede este incremento; próxima unidade é o lifecycle após terminação real do backend, antes de controlo nativo/composição/entrega autorizada. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#recolha-de-alvos-de-passos-e-receitas-09112026-em-implementação), [provas e limites](../.build/pet-goal-execution-next-r1/system-task-cache-reaping/VERIFIED.json).
+**Recolha Sistema1259,09/11/2026:** alvos expirados/recusados de passos e receitas passam a ser destruídos após soltar a lock da cache; os quatro percursos de libertação também soltam a lock do serviço antes de limpar. Dois testes nativos privados,91 regressões de passos/receitas e6 de manutenção passaram. Formatos, autoridade e gate público inalterados. Build22 antecede este incremento; próxima unidade é o lifecycle após terminação real do backend, antes de controlo nativo/composição/entrega autorizada. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#recolha-de-alvos-de-passos-e-receitas-09112026-em-implementação), [provas e limites](../../.build/pet-goal-execution-next-r1/system-task-cache-reaping/VERIFIED.json).
 
-**Preservação nativa System42,09/11/2026:** backup/restauro real de quatro perfis gerados preservou objetivos, grants48/retirada3 e consumo, suspendeu concessões System e recusou replay no runtime. Leitor41 recusou autoridade incompatível sem alterar dados. Build privada42 compilada; não é validação humana/janela, crash de hardware ou entrega instalada. A atualização da instalada está autorizada; instalada38 e candidata41 preservadas. Próxima dependência: recolha dos alvos de passos/receitas fora da lock global e lifecycle dos helpers. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#preservação-nativa-system6248--composição-privada42-09112026), [fontes e limites](../.build/pet-goal-execution-next-r1/system-preservation42/VERIFIED.json).
+**Preservação nativa System42,09/11/2026:** backup/restauro real de quatro perfis gerados preservou objetivos, grants48/retirada3 e consumo, suspendeu concessões System e recusou replay no runtime. Leitor41 recusou autoridade incompatível sem alterar dados. Build privada42 compilada; não é validação humana/janela, crash de hardware ou entrega instalada. A atualização da instalada está autorizada; instalada38 e candidata41 preservadas. Próxima dependência: recolha dos alvos de passos/receitas fora da lock global e lifecycle dos helpers. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#preservação-nativa-system6248--composição-privada42-09112026), [fontes e limites](../../.build/pet-goal-execution-next-r1/system-preservation42/VERIFIED.json).
 
-**Preservação System1255,09/11/2026:** grant48 preparado sem admissão pode ser retirado pela transação existente, com referência3 própria. Conserva origem autenticada/domínio, specHash, aprovação e hash System; não recria tarefa, modelo ou saldo. Três cenários privados passaram: três donos, perda/retoma/recusa de publicação e rejeição de admissão/claim omitido. Regressões de retirada/histórico/cache, painel, tipos, bundle e biblioteca passaram. Migração/restauro/leitor antigo, lifecycle e Tauri ainda pendentes; efeitos públicos fechados, candidata41/instalada38 preservadas. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#retirada-de-autorização-system-sem-admissão-09112026-em-implementação), [provas e limites](../.build/pet-goal-execution-next-r1/system-orphan-retirement/VERIFIED.json).
+**Preservação System1255,09/11/2026:** grant48 preparado sem admissão pode ser retirado pela transação existente, com referência3 própria. Conserva origem autenticada/domínio, specHash, aprovação e hash System; não recria tarefa, modelo ou saldo. Três cenários privados passaram: três donos, perda/retoma/recusa de publicação e rejeição de admissão/claim omitido. Regressões de retirada/histórico/cache, painel, tipos, bundle e biblioteca passaram. Migração/restauro/leitor antigo, lifecycle e Tauri ainda pendentes; efeitos públicos fechados, candidata41/instalada38 preservadas. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#retirada-de-autorização-system-sem-admissão-09112026-em-implementação), [provas e limites](../../.build/pet-goal-execution-next-r1/system-orphan-retirement/VERIFIED.json).
 
-**Controlos Sistema1254,09/11/2026:** comando nativo e confirmação System ligados ao painel de objetivos, com escolha de saída autorizada, volume/silêncio, critérios e revisão da concessão/encarnação exata, sem modelo. ACK perdido, revogação e recolha de revisões fora da lock global passaram em serviços nativos privados. Painel/controlador, tipos, bundle privado e biblioteca passaram; Tauri/janela humana, preservação48/62 e efeitos públicos permanecem pendentes. Candidata41/instalada38 preservadas. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#controlos-nativos-da-admissão-system-09112026-em-integração), [provas e limites](../.build/pet-goal-execution-next-r1/system-admission-controls/VERIFIED.json).
+**Controlos Sistema1254,09/11/2026:** comando nativo e confirmação System ligados ao painel de objetivos, com escolha de saída autorizada, volume/silêncio, critérios e revisão da concessão/encarnação exata, sem modelo. ACK perdido, revogação e recolha de revisões fora da lock global passaram em serviços nativos privados. Painel/controlador, tipos, bundle privado e biblioteca passaram; Tauri/janela humana, preservação48/62 e efeitos públicos permanecem pendentes. Candidata41/instalada38 preservadas. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#controlos-nativos-da-admissão-system-09112026-em-integração), [provas e limites](../../.build/pet-goal-execution-next-r1/system-admission-controls/VERIFIED.json).
 
-**Admissão Sistema1249,09/11/2026:** tarefas finitas de Som admitidas sem modelo pela fila/Authority/orçamento existentes, com concessão, encarnação nativa e critérios exatos revistos antecipadamente. Percurso privado de admissão→receita→conclusão passou para sete identidades, com providers sintéticos; reabertura, revisão invalidada e Stop/drain comprovados. Controlos/admissão Tauri e gate público continuam pendentes; candidata41/instalada38 preservadas. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#admissão-determinística-de-sistema--contrato-em-implementação-09112026), [provas e limites](../.build/pet-goal-execution-next-r1/deterministic-system-admission/VERIFIED.json).
+**Admissão Sistema1249,09/11/2026:** tarefas finitas de Som admitidas sem modelo pela fila/Authority/orçamento existentes, com concessão, encarnação nativa e critérios exatos revistos antecipadamente. Percurso privado de admissão→receita→conclusão passou para sete identidades, com providers sintéticos; reabertura, revisão invalidada e Stop/drain comprovados. Controlos/admissão Tauri e gate público continuam pendentes; candidata41/instalada38 preservadas. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#admissão-determinística-de-sistema--contrato-em-implementação-09112026), [provas e limites](../../.build/pet-goal-execution-next-r1/deterministic-system-admission/VERIFIED.json).
 
-**Integração nativa1245,09/11/2026:** chaves/grants existentes ligados ao alvo PipeWire e ao journal/Authority/orçamento de passos e receitas comuns. Cinco cenários nativos privados passaram, incluindo revogação durante IO, replay sem efeito, substituição/reinício e critérios finais independentes; identidade no serviço do utilizador validada só em leitura. Biblioteca fora de testes e regressões dirigidas passaram. A admissão determinística, controlos/preservação e autoridade/lifecycle Tauri ainda faltam; entrada pública fechada, candidata41/instalada38 preservadas. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#concessões-e-tarefas-nativas--raiz1245), [fontes/provas/limites](../.build/pet-goal-execution-next-r1/native-sound-task-adoption/VERIFIED.json).
+**Integração nativa1245,09/11/2026:** chaves/grants existentes ligados ao alvo PipeWire e ao journal/Authority/orçamento de passos e receitas comuns. Cinco cenários nativos privados passaram, incluindo revogação durante IO, replay sem efeito, substituição/reinício e critérios finais independentes; identidade no serviço do utilizador validada só em leitura. Biblioteca fora de testes e regressões dirigidas passaram. A admissão determinística, controlos/preservação e autoridade/lifecycle Tauri ainda faltam; entrada pública fechada, candidata41/instalada38 preservadas. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#concessões-e-tarefas-nativas--raiz1245), [fontes/provas/limites](../../.build/pet-goal-execution-next-r1/native-sound-task-adoption/VERIFIED.json).
 
-**Som nativo1243,09/11/2026:** executor tipado com prepare/commit único, intenção obrigatória, observador independente e recolha antes de libertar o recurso comum. Volume/silêncio, Stop, replay, substituição e reinício passaram num PipeWire privado com saídas virtuais; a leitura do serviço do utilizador e check fora de testes passaram. A integração de tarefas/concessões e admissão sem modelo continuam pendentes; fábrica pública fechada, sem alteração de áudio do utilizador ou nova instalação. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#efeito-nativo-tipado--executor1243), [fontes/provas/limites](../.build/pet-goal-execution-next-r1/pipewire-retained-effects/VERIFIED.json).
+**Som nativo1243,09/11/2026:** executor tipado com prepare/commit único, intenção obrigatória, observador independente e recolha antes de libertar o recurso comum. Volume/silêncio, Stop, replay, substituição e reinício passaram num PipeWire privado com saídas virtuais; a leitura do serviço do utilizador e check fora de testes passaram. A integração de tarefas/concessões e admissão sem modelo continuam pendentes; fábrica pública fechada, sem alteração de áudio do utilizador ou nova instalação. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#efeito-nativo-tipado--executor1243), [fontes/provas/limites](../../.build/pet-goal-execution-next-r1/pipewire-retained-effects/VERIFIED.json).
 
-**Incremento corrente — alvo físico/journal de Som,09/11/2026:** raiz1239 reutiliza os controllers de passos/receitas, Authority, orçamento, recursos e recuperação para ações tipadas de Som com grants próprios. Provas dirigidas e regressões afetadas passaram com helpers sintéticos; falta provar transporte nativo que retenha o objeto físico, migração/restauro e percurso completo. Captura real de tarefa de Som permanece recusada, sem nova capacidade TaskRuntime/ProviderModel. Na raiz1242, o leitor PipeWire pela API Quickshell existente já reteve um objeto em consultas reais, sem alteração de áudio; usa o mesmo supervisor. Efeito/ACK, recursos/grants e remoção/reconexão continuam pendentes; não se recriam definições. [Prova1242](../.build/pet-goal-execution-next-r1/pipewire-retained-reader/VERIFIED.json). Candidata41 e instalada38 não incluem este delta. Atualização local autorizada; nenhuma nova autorização é exigida por esta unidade. [Contrato](PET-SYSTEM-ACCESS-CONTRACT.md#tarefas-e-alvo-físico-comum--raiz1239), [provas/limites](../.build/pet-goal-execution-next-r1/runtime-system-sound-steps/VERIFIED.json).
+**Incremento corrente — alvo físico/journal de Som,09/11/2026:** raiz1239 reutiliza os controllers de passos/receitas, Authority, orçamento, recursos e recuperação para ações tipadas de Som com grants próprios. Provas dirigidas e regressões afetadas passaram com helpers sintéticos; falta provar transporte nativo que retenha o objeto físico, migração/restauro e percurso completo. Captura real de tarefa de Som permanece recusada, sem nova capacidade TaskRuntime/ProviderModel. Na raiz1242, o leitor PipeWire pela API Quickshell existente já reteve um objeto em consultas reais, sem alteração de áudio; usa o mesmo supervisor. Efeito/ACK, recursos/grants e remoção/reconexão continuam pendentes; não se recriam definições. [Prova1242](../../.build/pet-goal-execution-next-r1/pipewire-retained-reader/VERIFIED.json). Candidata41 e instalada38 não incluem este delta. Atualização local autorizada; nenhuma nova autorização é exigida por esta unidade. [Contrato](../PET-SYSTEM-ACCESS-CONTRACT.md#tarefas-e-alvo-físico-comum--raiz1239), [provas/limites](../../.build/pet-goal-execution-next-r1/runtime-system-sound-steps/VERIFIED.json).
 
-**Adenda vigente — planeamento financiado,09/11/2026:** uma delegação pode agora originar admissão de planeamento26 com F2/destino próprios, Funding9 e Grant47/Goal61 sobre a mesma Authority e reserva; nunca distribui o saldo integral a cada filho nem promove a autorização finita anterior. O broker deriva ancestrais e verifica o saldo antes da subdelegação16/Payload2; todas as fontes recebidas/memórias selecionadas conservam dependências até novos usos e efeitos. Cada ronda usa o corpo revisto antes do hash/reserva, sem transferir consentimento. Encargos incertos e decisões únicas mantêm-se; continuação após fecho controlado conserva guarda própria. Implementação/candidata39 verificadas em componentes e protocolos sintéticos, preservação61 e recusa do leitor38 comprovadas sem reativar autoridade; janela61/reinício/entrega instalada pendentes. Atualização local já autorizada; sessão gráfica bloqueada impede apenas o percurso visual. [Contrato](PET-MESH-CONTRACT.md); [estado](archive/PETS-IMPLEMENTATION-STATUS.md). As49exigências integrais mantêm-se. [Preservação61 e limites](../.build/pet-goal-execution-next-r1/funded-recipient-planning/PRESERVATION61-VERIFIED.json). Recuperação61 validada na raiz posterior à candidata39: fonte financiadora é revalidada sob o guard de autoridade ao capturar a retoma e antes de publicar o novo dono. Perda/recolha real do processo nos dois protocolos sintéticos preservou lease/escrow e enviou só a mensagem pendente, sem HTTP novo; cancelamento após preparar o worker recusou a publicação. Memória selecionada, contexto recebido e retoma base mantiveram as provas afetadas. Não está no RPM39 nem instalada, não abre continuação após fecho controlado e não equivale a aceitação da janela. [Fontes e prova de recuperação61](../.build/pet-goal-execution-next-r1/funded-planning-recovery/VERIFIED.json). Composição41 compilada/empacotada com a recuperação61, painéis nativos de Sistema, ausência de reclamação de widgets, [concessões próprias de Som](PET-SYSTEM-ACCESS-CONTRACT.md) e identidade lógica sem modelo pela fábrica. Backup/restauro nativos41 conservaram concessões de dois pets; projeção operacional suspendeu-as; leitor40 de configurações operacionais recusou-as sem mutação. O backup40 pode preservar dados opacos sem os ativar. A correção de identidade passou nos casos de fábrica, donos e runtime determinístico. Instalada38 permanece inalterada; atualização local autorizada, registo assinado sysworkspace e aceitação funcional/instalada pendentes. Depois da41, a raiz1236 adota estas concessões na voz NativeUser, antes da inferência, com alvo/revisão/sessão originais e recusa de fallback Spotify quando há política própria. Fixtures nativas passaram; captura física de áudio ficou ignorada e aceitação real/instalada pendente. TaskRuntime/ProviderModel, journal de tarefa para operações diretas e migração integral do legado continuam abertos; Guardian operacional continua pendente. [Prova1236](../.build/pet-goal-execution-next-r1/system-sound-voice-adoption/VERIFIED.json). [Fontes/provas/limites41](../.build/pet-goal-execution-next-r1/release41-native/CHECKPOINT.json).
+**Adenda vigente — planeamento financiado,09/11/2026:** uma delegação pode agora originar admissão de planeamento26 com F2/destino próprios, Funding9 e Grant47/Goal61 sobre a mesma Authority e reserva; nunca distribui o saldo integral a cada filho nem promove a autorização finita anterior. O broker deriva ancestrais e verifica o saldo antes da subdelegação16/Payload2; todas as fontes recebidas/memórias selecionadas conservam dependências até novos usos e efeitos. Cada ronda usa o corpo revisto antes do hash/reserva, sem transferir consentimento. Encargos incertos e decisões únicas mantêm-se; continuação após fecho controlado conserva guarda própria. Implementação/candidata39 verificadas em componentes e protocolos sintéticos, preservação61 e recusa do leitor38 comprovadas sem reativar autoridade; janela61/reinício/entrega instalada pendentes. Atualização local já autorizada; sessão gráfica bloqueada impede apenas o percurso visual. [Contrato](../PET-MESH-CONTRACT.md); [estado](PETS-IMPLEMENTATION-STATUS.md). As49exigências integrais mantêm-se. [Preservação61 e limites](../../.build/pet-goal-execution-next-r1/funded-recipient-planning/PRESERVATION61-VERIFIED.json). Recuperação61 validada na raiz posterior à candidata39: fonte financiadora é revalidada sob o guard de autoridade ao capturar a retoma e antes de publicar o novo dono. Perda/recolha real do processo nos dois protocolos sintéticos preservou lease/escrow e enviou só a mensagem pendente, sem HTTP novo; cancelamento após preparar o worker recusou a publicação. Memória selecionada, contexto recebido e retoma base mantiveram as provas afetadas. Não está no RPM39 nem instalada, não abre continuação após fecho controlado e não equivale a aceitação da janela. [Fontes e prova de recuperação61](../../.build/pet-goal-execution-next-r1/funded-planning-recovery/VERIFIED.json). Composição41 compilada/empacotada com a recuperação61, painéis nativos de Sistema, ausência de reclamação de widgets, [concessões próprias de Som](../PET-SYSTEM-ACCESS-CONTRACT.md) e identidade lógica sem modelo pela fábrica. Backup/restauro nativos41 conservaram concessões de dois pets; projeção operacional suspendeu-as; leitor40 de configurações operacionais recusou-as sem mutação. O backup40 pode preservar dados opacos sem os ativar. A correção de identidade passou nos casos de fábrica, donos e runtime determinístico. Instalada38 permanece inalterada; atualização local autorizada, registo assinado sysworkspace e aceitação funcional/instalada pendentes. Depois da41, a raiz1236 adota estas concessões na voz NativeUser, antes da inferência, com alvo/revisão/sessão originais e recusa de fallback Spotify quando há política própria. Fixtures nativas passaram; captura física de áudio ficou ignorada e aceitação real/instalada pendente. TaskRuntime/ProviderModel, journal de tarefa para operações diretas e migração integral do legado continuam abertos; Guardian operacional continua pendente. [Prova1236](../../.build/pet-goal-execution-next-r1/system-sound-voice-adoption/VERIFIED.json). [Fontes/provas/limites41](../../.build/pet-goal-execution-next-r1/release41-native/CHECKPOINT.json).
 
-**Adenda de implementação — 09/11/2026:** memória própria e contexto recebido selecionado usam a mesma admissão, Authority, orçamento, Driver e revisão exata de cada entrega, integrados/entregues na mochi.38. A extensão25 conserva referências/revisões transitivas até ao efeito, impõe profundidade8 antes de inferência e exige consentimento próprio; texto recebido não concede execução/política. ACK de criação confirmada precede expiração/revogação da origem, com identidade exata e sem nova autoridade; efeitos novos mantêm os fences atuais. Planeamento de entrada financiada e histórico copiado continuam dependências distintas. [Contrato, formatos e limites](PET-MESH-CONTRACT.md); [estado observado](archive/PETS-IMPLEMENTATION-STATUS.md). Entrega local não fecha TEAM/MEM nem49critérios.
+**Adenda de implementação — 09/11/2026:** memória própria e contexto recebido selecionado usam a mesma admissão, Authority, orçamento, Driver e revisão exata de cada entrega, integrados/entregues na mochi.38. A extensão25 conserva referências/revisões transitivas até ao efeito, impõe profundidade8 antes de inferência e exige consentimento próprio; texto recebido não concede execução/política. ACK de criação confirmada precede expiração/revogação da origem, com identidade exata e sem nova autoridade; efeitos novos mantêm os fences atuais. Planeamento de entrada financiada e histórico copiado continuam dependências distintas. [Contrato, formatos e limites](../PET-MESH-CONTRACT.md); [estado observado](PETS-IMPLEMENTATION-STATUS.md). Entrega local não fecha TEAM/MEM nem49critérios.
 
-**Decisão vigente — admissão iterativa no runtime comum (08/11/2026):** catálogo explícito e2–8 rondas próprias mantêm um único saldo/prazo/Authority. UI/core, revisão/certificação, Owned/Driver, receitas e DATA reutilizam as bases existentes; nenhum scheduler, ledger, schema ou grant novo. A build13 comprovou nativamente o percurso com inferência sintética e filho determinístico: resultado do destinatário é dado, não conclusão do pai. Captura passiva cedida e preparação do corpo sem depender do TTL de readiness não autorizam efeitos; destino/modelo e validação ativa continuam exatos antes do despacho. Instalada36 inclui este incremento; assinatura do commit host pendente. [Fontes, provas e limites](../.build/pet-goal-execution-next-r1/iterative-native-admission/CHECKPOINT.json).
+**Decisão vigente — admissão iterativa no runtime comum (08/11/2026):** catálogo explícito e2–8 rondas próprias mantêm um único saldo/prazo/Authority. UI/core, revisão/certificação, Owned/Driver, receitas e DATA reutilizam as bases existentes; nenhum scheduler, ledger, schema ou grant novo. A build13 comprovou nativamente o percurso com inferência sintética e filho determinístico: resultado do destinatário é dado, não conclusão do pai. Captura passiva cedida e preparação do corpo sem depender do TTL de readiness não autorizam efeitos; destino/modelo e validação ativa continuam exatos antes do despacho. Instalada36 inclui este incremento; assinatura do commit host pendente. [Fontes, provas e limites](../../.build/pet-goal-execution-next-r1/iterative-native-admission/CHECKPOINT.json).
 
-**R9C2C1 integrado localmente1126 (04/11/2026).** Primeira resposta finita financiada integrada: inferência é uma operação do runtime comum, independente da identidade/interface. O motor/endereço/modelo são explicitamente configurados, com F2/autoridade próprios do destinatário. Janela fechada não termina este Driver; backend encerrado continua a exigir recuperação existente, sem prometer trabalho com a máquina desligada. Resposta persistida não demonstra critérios do subobjetivo. Ver [fontes, comandos, provas e limites R9C2C1](../.build/pet-goal-execution-next-r1/FUNDED-RESPONSE-R9C2C1-FINAL-VERIFICATION-F1.json).
+**R9C2C1 integrado localmente1126 (04/11/2026).** Primeira resposta finita financiada integrada: inferência é uma operação do runtime comum, independente da identidade/interface. O motor/endereço/modelo são explicitamente configurados, com F2/autoridade próprios do destinatário. Janela fechada não termina este Driver; backend encerrado continua a exigir recuperação existente, sem prometer trabalho com a máquina desligada. Resposta persistida não demonstra critérios do subobjetivo. Ver [fontes, comandos, provas e limites R9C2C1](../../.build/pet-goal-execution-next-r1/FUNDED-RESPONSE-R9C2C1-FINAL-VERIFICATION-F1.json).
 
-**R9C2B integrado localmente1123 (04/11/2026).** R9C2B fecha a primeira rota nativa de cancelamento por ramo e contabilidade conservadora no runtime comum. Cancelar, drenar e reconciliar são acontecimentos distintos. Respostas/resultados anteriores não são apagados; saldo consumido/incerto não é renovado. O serviço partilhado de inferência continua separado das identidades. Inferência/continuação financiadas e delegação autónoma integral permanecem pendentes. Ver [fontes, comandos, falhas e limites R9C2B](../.build/pet-goal-execution-next-r1/DELEGATION-BRANCH-R9C2B-FINAL-VERIFICATION-F1.json).
+**R9C2B integrado localmente1123 (04/11/2026).** R9C2B fecha a primeira rota nativa de cancelamento por ramo e contabilidade conservadora no runtime comum. Cancelar, drenar e reconciliar são acontecimentos distintos. Respostas/resultados anteriores não são apagados; saldo consumido/incerto não é renovado. O serviço partilhado de inferência continua separado das identidades. Inferência/continuação financiadas e delegação autónoma integral permanecem pendentes. Ver [fontes, comandos, falhas e limites R9C2B](../../.build/pet-goal-execution-next-r1/DELEGATION-BRANCH-R9C2B-FINAL-VERIFICATION-F1.json).
 
 # Arquitetura dos pets autónomos de AI
 
-**R9C2A integrado localmente1120 (04/11/2026).** A delegação já liga uma reserva canónica a um objetivo/admissão determinística próprios do destinatário. Mesmo runtime/fila/autoridade/recursos; identidades e contexto separados. A fonte pode concluir apenas o seu recibo sem parar o filho autorizado. O saldo vinculado permanece retido até reconciliação/drenagem; inferência/continuação e delegação recursiva continuam pendentes. Ver [fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/FUNDED-DELEGATION-R9C2A-FINAL-VERIFICATION-F1.json).
+**R9C2A integrado localmente1120 (04/11/2026).** A delegação já liga uma reserva canónica a um objetivo/admissão determinística próprios do destinatário. Mesmo runtime/fila/autoridade/recursos; identidades e contexto separados. A fonte pode concluir apenas o seu recibo sem parar o filho autorizado. O saldo vinculado permanece retido até reconciliação/drenagem; inferência/continuação e delegação recursiva continuam pendentes. Ver [fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/FUNDED-DELEGATION-R9C2A-FINAL-VERIFICATION-F1.json).
 
 
-**R9C1 integrado localmente1116 (04/11/2026).** Reservas de delegação pertencem ao Grant do runtime comum, com recibo e débito próprios na mesma publicação. Identidade, inferência e papel mantêm-se separados; nenhum novo coordenador/scheduler/ledger. A aceitação e execução financiadas do destinatário são a próxima dependência, ainda recusadas explicitamente. Ver [fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/DELEGATION-R9C1-FINAL-VERIFICATION-F1.json).
+**R9C1 integrado localmente1116 (04/11/2026).** Reservas de delegação pertencem ao Grant do runtime comum, com recibo e débito próprios na mesma publicação. Identidade, inferência e papel mantêm-se separados; nenhum novo coordenador/scheduler/ledger. A aceitação e execução financiadas do destinatário são a próxima dependência, ainda recusadas explicitamente. Ver [fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/DELEGATION-R9C1-FINAL-VERIFICATION-F1.json).
 
 
-**R9B3B2 integrado localmente1110 (04/11/2026).** A autonomia de metadados tem âmbito próprio: uma tarefa finita da mesma identidade aguarda o estado aprovado na fila comum, sem bloquear o trabalho observado. Coordenação e inferência não são dependências desta operação. O Driver comum suporta este caminho determinístico além do planeamento local existente. Ver [fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/WORK-DISCLOSURE-R9B3B2-FINAL-VERIFICATION-F1.json).
+**R9B3B2 integrado localmente1110 (04/11/2026).** A autonomia de metadados tem âmbito próprio: uma tarefa finita da mesma identidade aguarda o estado aprovado na fila comum, sem bloquear o trabalho observado. Coordenação e inferência não são dependências desta operação. O Driver comum suporta este caminho determinístico além do planeamento local existente. Ver [fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/WORK-DISCLOSURE-R9B3B2-FINAL-VERIFICATION-F1.json).
 
 
-**R9B3B1 integrado localmente1107 (04/11/2026).** Identidade, tarefa e motor permanecem separados. O novo relatório é uma tarefa própria da identidade que recebeu o pedido, não usa o grant já cancelado do trabalho observado e não transforma observação em autoridade. Fonte/revisão/instante e destino certificado seguem no transporte comum. Ver [provas, fontes e limites](../.build/pet-goal-execution-next-r1/WORK-REPORT-R9B3B1-FINAL-VERIFICATION-F1.json).
+**R9B3B1 integrado localmente1107 (04/11/2026).** Identidade, tarefa e motor permanecem separados. O novo relatório é uma tarefa própria da identidade que recebeu o pedido, não usa o grant já cancelado do trabalho observado e não transforma observação em autoridade. Fonte/revisão/instante e destino certificado seguem no transporte comum. Ver [provas, fontes e limites](../../.build/pet-goal-execution-next-r1/WORK-REPORT-R9B3B1-FINAL-VERIFICATION-F1.json).
 
 
-**Checkpoint R9B3A (04/11/2026):** acompanhamento nativo do objetivo próprio ligado ao pedido integrado1102, com origem/revisão autenticadas, fila/reserva/tentativa/resposta/conclusão distintas e histórico com contagens desconhecidas. Store/reconciliação comuns, NativeUser apenas, sem novos efeitos ou inferência na consulta. Native415/403 validaram a interface privada e restauro com provider sintético; instalação32 preservada. [Contrato](PET-MESH-CONTRACT.md) e [evidência/limites](../.build/pet-goal-execution-next-r1/RECEIVED-WORK-R9B3A-FINAL-VERIFICATION-F1.json). Publicação durável de estados e delegação continuam pendentes;49requisitos integrais abertos.
+**Checkpoint R9B3A (04/11/2026):** acompanhamento nativo do objetivo próprio ligado ao pedido integrado1102, com origem/revisão autenticadas, fila/reserva/tentativa/resposta/conclusão distintas e histórico com contagens desconhecidas. Store/reconciliação comuns, NativeUser apenas, sem novos efeitos ou inferência na consulta. Native415/403 validaram a interface privada e restauro com provider sintético; instalação32 preservada. [Contrato](../PET-MESH-CONTRACT.md) e [evidência/limites](../../.build/pet-goal-execution-next-r1/RECEIVED-WORK-R9B3A-FINAL-VERIFICATION-F1.json). Publicação durável de estados e delegação continuam pendentes;49requisitos integrais abertos.
 
 
-**Checkpoint R9B2B (04/11/2026):** seleção e revisão própria do pedido recebido+notas para contexto autónomo local, corpo/hash/reserva comuns e leitura nativa separada de histórico implementados/integrados1097. Native391/381 validaram em privado o percurso com HTTP sintético, recuperação, leitor antigo e restauro; zero provider real/quota, instalação32 preservada. [Contrato](PET-MESH-CONTRACT.md) e [evidência/limites](../.build/pet-goal-execution-next-r1/RECEIVED-CONTEXT-R9B2B-FINAL-VERIFICATION-F1.json). Seguem estados/delegação;49requisitos integrais abertos.
+**Checkpoint R9B2B (04/11/2026):** seleção e revisão própria do pedido recebido+notas para contexto autónomo local, corpo/hash/reserva comuns e leitura nativa separada de histórico implementados/integrados1097. Native391/381 validaram em privado o percurso com HTTP sintético, recuperação, leitor antigo e restauro; zero provider real/quota, instalação32 preservada. [Contrato](../PET-MESH-CONTRACT.md) e [evidência/limites](../../.build/pet-goal-execution-next-r1/RECEIVED-CONTEXT-R9B2B-FINAL-VERIFICATION-F1.json). Seguem estados/delegação;49requisitos integrais abertos.
 
 
-**Checkpoint R9B2A (04/11/2026):** preparação do plano/contexto do objetivo recebido disponível pela interface, com escolha imutável e retoma de gravações parciais pelo runtime normal. Native371 comprovou as decisões separadas até uma resposta local, zero modelos; plano genérico também prepara dados sem inferência. Fontes1092 integradas; backend/formato1090 preservados. [Contrato](PET-MESH-CONTRACT.md) e [provas/limites](../.build/pet-goal-execution-next-r1/RECEIVED-PLAN-R9B2A-FINAL-VERIFICATION-F1.json). Segue contexto R43 da origem, estados/delegação; instalação32 e49requisitos integrais ainda não entregues.
+**Checkpoint R9B2A (04/11/2026):** preparação do plano/contexto do objetivo recebido disponível pela interface, com escolha imutável e retoma de gravações parciais pelo runtime normal. Native371 comprovou as decisões separadas até uma resposta local, zero modelos; plano genérico também prepara dados sem inferência. Fontes1092 integradas; backend/formato1090 preservados. [Contrato](../PET-MESH-CONTRACT.md) e [provas/limites](../../.build/pet-goal-execution-next-r1/RECEIVED-PLAN-R9B2A-FINAL-VERIFICATION-F1.json). Segue contexto R43 da origem, estados/delegação; instalação32 e49requisitos integrais ainda não entregues.
 
-**Checkpoint R9B1 (03/11/2026):** pedido recebido pode originar objetivo próprio revisto, com proveniência assinada e Goal24; criação não concede contexto de modelo, orçamento ou execução. A janela nativa privada comprovou decisões separadas, reinício, leitor anterior e restauro histórico. [Contrato](PET-MESH-CONTRACT.md) e [provas/limites](../.build/pet-goal-execution-next-r1/RECEIVED-TASK-R9B1-FINAL-VERIFICATION-F1.json). Fontes1090 integradas; instalada32 inalterada. Falta controlo de tarefa/plano do rascunho recebido, contexto R43 e restantes estados/delegação. Os49requisitos integrais continuam abertos.
+**Checkpoint R9B1 (03/11/2026):** pedido recebido pode originar objetivo próprio revisto, com proveniência assinada e Goal24; criação não concede contexto de modelo, orçamento ou execução. A janela nativa privada comprovou decisões separadas, reinício, leitor anterior e restauro histórico. [Contrato](../PET-MESH-CONTRACT.md) e [provas/limites](../../.build/pet-goal-execution-next-r1/RECEIVED-TASK-R9B1-FINAL-VERIFICATION-F1.json). Fontes1090 integradas; instalada32 inalterada. Falta controlo de tarefa/plano do rascunho recebido, contexto R43 e restantes estados/delegação. Os49requisitos integrais continuam abertos.
 
-**Checkpoint R9A (03/11/2026):** respostas locais correlacionadas integradas nas fontes1080. Cada pet responde com objetivo, sessão, orçamento e aprovação próprios; não recebe permissões do remetente. Janela nativa automatizada, reinício, leitor anterior e restauro passaram; o histórico restaurado não concede resposta/execução. [Contrato](PET-MESH-CONTRACT.md) e [provas/limites](../.build/pet-goal-execution-next-r1/CORRELATED-REPLY-R9A-FINAL-VERIFICATION-F1.json). Seguem aceitação autorizada/contexto próprio e delegação; os49critérios integrais continuam abertos. Instalada32 inalterada, sem publicação/host/quota.
+**Checkpoint R9A (03/11/2026):** respostas locais correlacionadas integradas nas fontes1080. Cada pet responde com objetivo, sessão, orçamento e aprovação próprios; não recebe permissões do remetente. Janela nativa automatizada, reinício, leitor anterior e restauro passaram; o histórico restaurado não concede resposta/execução. [Contrato](../PET-MESH-CONTRACT.md) e [provas/limites](../../.build/pet-goal-execution-next-r1/CORRELATED-REPLY-R9A-FINAL-VERIFICATION-F1.json). Seguem aceitação autorizada/contexto próprio e delegação; os49critérios integrais continuam abertos. Instalada32 inalterada, sem publicação/host/quota.
 
-**Checkpoint R8 C3B (03/11/2026):** revisão nativa de passos pendentes integrada localmente1074: preserva recibos, exige renovação explícita de prazo e separa aprovação dos dados da continuação/orçamento. Janela nativa automatizada, reinício, leitor anterior e restauro passaram; o restauro só conserva histórico. [Contrato](PET-DETERMINISTIC-RUNTIME.md) e [provas/limites](../.build/pet-goal-execution-next-r1/NATIVE-PLAN-REVISION-R8C3B-FINAL-VERIFICATION-F1.json). Seguem respostas/admissão própria do destinatário; inferência legada, delegação, Guardian/Sistema/voz e49critérios integrais continuam abertos. Instalada32 inalterada; sem commits/push/host/quota. Entradas anteriores são histórico.
+**Checkpoint R8 C3B (03/11/2026):** revisão nativa de passos pendentes integrada localmente1074: preserva recibos, exige renovação explícita de prazo e separa aprovação dos dados da continuação/orçamento. Janela nativa automatizada, reinício, leitor anterior e restauro passaram; o restauro só conserva histórico. [Contrato](../PET-DETERMINISTIC-RUNTIME.md) e [provas/limites](../../.build/pet-goal-execution-next-r1/NATIVE-PLAN-REVISION-R8C3B-FINAL-VERIFICATION-F1.json). Seguem respostas/admissão própria do destinatário; inferência legada, delegação, Guardian/Sistema/voz e49critérios integrais continuam abertos. Instalada32 inalterada; sem commits/push/host/quota. Entradas anteriores são histórico.
 
-**R8 C2 F1 — fecho e continuação no mesmo backend integrados localmente1062 (03/11):** o DrainProof original sela o fecho no mesmo Grant13 antes de publicar o Goal19. ACK apenas publica o alvo exato já assinado. Reference4/Spec7/Goal20 permitem nova revisão sem modelo após fecho confirmado, preservando recibos e encargos; Closed sozinho, Uncertain, cancelamento e JSON não concedem continuação. Native343 comprovou dois fechos/três admissões no mesmo processo, UI, reinício/ACK e leitor C1 anterior; native344 comprovou restauro/ativação com o mesmo binário, apenas como dados históricos. [Contrato](PET-DETERMINISTIC-RUNTIME.md), [composição](../.build/pet-goal-execution-next-r1/integration1062-native-controlled-continuation-r8c2/FINAL-CHECKPOINT.json) e [provas/limites](../.build/pet-goal-execution-next-r1/NATIVE-CONTROLLED-CONTINUATION-R8C2-FINAL-VERIFICATION-F1.json). Segue C3: revisão explícita de planos/passos expirados sem reenviar os cobertos, por mecanismos comuns.43+6requisitos integrais preservados/abertos; instalação32 inalterada, sem commits/push/merge/host/quota. As composições anteriores abaixo são histórico.
+**R8 C2 F1 — fecho e continuação no mesmo backend integrados localmente1062 (03/11):** o DrainProof original sela o fecho no mesmo Grant13 antes de publicar o Goal19. ACK apenas publica o alvo exato já assinado. Reference4/Spec7/Goal20 permitem nova revisão sem modelo após fecho confirmado, preservando recibos e encargos; Closed sozinho, Uncertain, cancelamento e JSON não concedem continuação. Native343 comprovou dois fechos/três admissões no mesmo processo, UI, reinício/ACK e leitor C1 anterior; native344 comprovou restauro/ativação com o mesmo binário, apenas como dados históricos. [Contrato](../PET-DETERMINISTIC-RUNTIME.md), [composição](../../.build/pet-goal-execution-next-r1/integration1062-native-controlled-continuation-r8c2/FINAL-CHECKPOINT.json) e [provas/limites](../../.build/pet-goal-execution-next-r1/NATIVE-CONTROLLED-CONTINUATION-R8C2-FINAL-VERIFICATION-F1.json). Segue C3: revisão explícita de planos/passos expirados sem reenviar os cobertos, por mecanismos comuns.43+6requisitos integrais preservados/abertos; instalação32 inalterada, sem commits/push/merge/host/quota. As composições anteriores abaixo são histórico.
 
-**R8 C1 F1 — continuação após perda do executor integrada localmente1057 (03/11):** a revisão explícita sem inferência conserva recibos e encargos originais; os passos cobertos não são enviados novamente. Reference3/NativeCarry, Spec6/Goal18 e Report2/Grant12 reutilizam Recovery/Store/Authority/Owned, sem outro ledger, modelo, saldo renovado ou autoridade restaurada. Provas privadas: duas perdas reais de processo, três admissões do mesmo objetivo, revisão/recusa pela UI, leitor B anterior e restauro do produto. O restauro só conserva dados históricos. [Contrato](PET-DETERMINISTIC-RUNTIME.md), [composição](../.build/pet-goal-execution-next-r1/integration1057-native-continuation-r8c/FINAL-CHECKPOINT.json) e [provas/limites](../.build/pet-goal-execution-next-r1/NATIVE-CONTINUATION-R8C-FINAL-VERIFICATION-F1.json). Segue C2: retoma após fecho controlado com prova do drain e revisão explícita dos passos expirados, sem ModelAttempt fictício. Critérios livres, respostas/admissão do destinatário e delegação mantêm-se abertos;43+6requisitos integrais preservados. Instalação32 inalterada; sem commits/push/merge/host/quota real. As composições anteriores abaixo são histórico.
+**R8 C1 F1 — continuação após perda do executor integrada localmente1057 (03/11):** a revisão explícita sem inferência conserva recibos e encargos originais; os passos cobertos não são enviados novamente. Reference3/NativeCarry, Spec6/Goal18 e Report2/Grant12 reutilizam Recovery/Store/Authority/Owned, sem outro ledger, modelo, saldo renovado ou autoridade restaurada. Provas privadas: duas perdas reais de processo, três admissões do mesmo objetivo, revisão/recusa pela UI, leitor B anterior e restauro do produto. O restauro só conserva dados históricos. [Contrato](../PET-DETERMINISTIC-RUNTIME.md), [composição](../../.build/pet-goal-execution-next-r1/integration1057-native-continuation-r8c/FINAL-CHECKPOINT.json) e [provas/limites](../../.build/pet-goal-execution-next-r1/NATIVE-CONTINUATION-R8C-FINAL-VERIFICATION-F1.json). Segue C2: retoma após fecho controlado com prova do drain e revisão explícita dos passos expirados, sem ModelAttempt fictício. Critérios livres, respostas/admissão do destinatário e delegação mantêm-se abertos;43+6requisitos integrais preservados. Instalação32 inalterada; sem commits/push/merge/host/quota real. As composições anteriores abaixo são histórico.
 
-**R8 B F1 — conclusão nativa integrada localmente1056 (03/11):** a revisão original inclui os predicados nativos suportados antes de certificar a admissão. Spec5/Goal17 selam Binding2; Grant11 guarda o relatório imutável no mesmo ledger de autoridade. O mesmo `Store.complete_certified` verifica e publica a conclusão, com origem explícita em recibos locais e sem recipeId fictício, novo modelo, orçamento ou aprovação no fim. Critérios livres continuam Unknown; persistência local não verifica trabalho do destinatário. Native339 demonstrou quatro conclusões automáticas do remetente, parciais/critério livre/Stop/reinício/ACK e revisão funcional pela UI automatizada; native340 verificou leitor A4 anterior e backup/inspeção/restauro/ativação reais do produto, conservando os dados históricos e recusando a autoridade antiga. [Contrato](PET-DETERMINISTIC-RUNTIME.md), [composição](../.build/pet-goal-execution-next-r1/integration1056-native-completion-r8b/FINAL-CHECKPOINT.json) e [provas/limites](../.build/pet-goal-execution-next-r1/NATIVE-COMPLETION-R8B-FINAL-VERIFICATION-F1.json). Segue R8 C: recuperação/continuação explícita do modo nativo, sem renovar autoridade ou saldo.43+6requisitos integrais preservados/abertos; instalação32 inalterada, sem commits/push/merge/host/quota real. As composições abaixo são histórico.
+**R8 B F1 — conclusão nativa integrada localmente1056 (03/11):** a revisão original inclui os predicados nativos suportados antes de certificar a admissão. Spec5/Goal17 selam Binding2; Grant11 guarda o relatório imutável no mesmo ledger de autoridade. O mesmo `Store.complete_certified` verifica e publica a conclusão, com origem explícita em recibos locais e sem recipeId fictício, novo modelo, orçamento ou aprovação no fim. Critérios livres continuam Unknown; persistência local não verifica trabalho do destinatário. Native339 demonstrou quatro conclusões automáticas do remetente, parciais/critério livre/Stop/reinício/ACK e revisão funcional pela UI automatizada; native340 verificou leitor A4 anterior e backup/inspeção/restauro/ativação reais do produto, conservando os dados históricos e recusando a autoridade antiga. [Contrato](../PET-DETERMINISTIC-RUNTIME.md), [composição](../../.build/pet-goal-execution-next-r1/integration1056-native-completion-r8b/FINAL-CHECKPOINT.json) e [provas/limites](../../.build/pet-goal-execution-next-r1/NATIVE-COMPLETION-R8B-FINAL-VERIFICATION-F1.json). Segue R8 C: recuperação/continuação explícita do modo nativo, sem renovar autoridade ou saldo.43+6requisitos integrais preservados/abertos; instalação32 inalterada, sem commits/push/merge/host/quota real. As composições abaixo são histórico.
 
-**R8 A4 — bases integradas localmente1051 (03/11):** o mesmo runtime admite trabalho literal de `pet.message` sem modelo, readiness, autenticação ou reserva de inferência. Reutiliza Store/Review/Approved/Authority, fila, Owned, recursos, orçamento e recuperação. Spec4/Goal16, Proof3 `goalDeterministic`, Lease2 e Grant10 selam `runtimeOnly` com0chamadas de modelo; os formatos legados conservam as suas guardas. [Contrato](PET-DETERMINISTIC-RUNTIME.md), [composição](../.build/pet-goal-execution-next-r1/integration1051-deterministic-runtime-r8a4/FINAL-CHECKPOINT.json) e [provas/limites](../.build/pet-goal-execution-next-r1/DETERMINISTIC-RUNTIME-R8-A4-VERIFICATION.json). Native338 comprovou API/controlo funcional/reinício em Ollama, LM Studio, OpenAI e Spotify sem pedidos de metadata/inferência; native336 comprovou leitor R7 anterior e backup/inspeção/restauro/ativação com recibo histórico inativo. Não é aceitação humana, hardware, inferência real ou entrega instalada. Faltam verificação nativa dos critérios e continuação explícita deste modo; receber uma mensagem não conclui o objetivo. Respostas, admissão do destinatário e delegação continuam abertas.43+6requisitos preservados; instalação32 inalterada; sem commits/push/merge/host. As entradas de composições anteriores abaixo conservam o histórico; o próximo passo vigente é R8 B, verificação/recuperação determinísticas.
+**R8 A4 — bases integradas localmente1051 (03/11):** o mesmo runtime admite trabalho literal de `pet.message` sem modelo, readiness, autenticação ou reserva de inferência. Reutiliza Store/Review/Approved/Authority, fila, Owned, recursos, orçamento e recuperação. Spec4/Goal16, Proof3 `goalDeterministic`, Lease2 e Grant10 selam `runtimeOnly` com0chamadas de modelo; os formatos legados conservam as suas guardas. [Contrato](../PET-DETERMINISTIC-RUNTIME.md), [composição](../../.build/pet-goal-execution-next-r1/integration1051-deterministic-runtime-r8a4/FINAL-CHECKPOINT.json) e [provas/limites](../../.build/pet-goal-execution-next-r1/DETERMINISTIC-RUNTIME-R8-A4-VERIFICATION.json). Native338 comprovou API/controlo funcional/reinício em Ollama, LM Studio, OpenAI e Spotify sem pedidos de metadata/inferência; native336 comprovou leitor R7 anterior e backup/inspeção/restauro/ativação com recibo histórico inativo. Não é aceitação humana, hardware, inferência real ou entrega instalada. Faltam verificação nativa dos critérios e continuação explícita deste modo; receber uma mensagem não conclui o objetivo. Respostas, admissão do destinatário e delegação continuam abertas.43+6requisitos preservados; instalação32 inalterada; sem commits/push/merge/host. As entradas de composições anteriores abaixo conservam o histórico; o próximo passo vigente é R8 B, verificação/recuperação determinísticas.
 
-R7 F1 está integrado nas fontes locais1048: controlo nativo de mensagens, recibos/inbox e consulta de histórico restaurado sem autoridade de execução. [Composição e provas](../.build/pet-goal-execution-next-r1/integration1048-mesh-r7-f1/CHECKPOINT.json). Não promove chamadas de modelo, respostas ou delegação. Próxima dependência: separar admissão/reserva de trabalho determinístico da disponibilidade de um motor, mantendo os grants/budgets/leases e a identidade do mesmo runtime. A instalação32 não foi alterada.
+R7 F1 está integrado nas fontes locais1048: controlo nativo de mensagens, recibos/inbox e consulta de histórico restaurado sem autoridade de execução. [Composição e provas](../../.build/pet-goal-execution-next-r1/integration1048-mesh-r7-f1/CHECKPOINT.json). Não promove chamadas de modelo, respostas ou delegação. Próxima dependência: separar admissão/reserva de trabalho determinístico da disponibilidade de um motor, mantendo os grants/budgets/leases e a identidade do mesmo runtime. A instalação32 não foi alterada.
 
-R7/TEAM-01 evolui pelo [contrato da mesh lógica](PET-MESH-CONTRACT.md): ingresso durável com origem nativa, mensagem/recibo/orçamento no Authority comum e sem autoridade implícita para o destinatário. Ingresso direto integrado localmente, com restantes caminhos TEAM em implementação. C4 privado aplica a ordem Store (objetivo autenticado sob leitor) → Authority (writer de mensagem/recibo/débito), reutilizando Commit para validar o registo protegido sem reentrar na autoridade. Retirada exige prova de ausência da entrega e identidade nativa/hash dos artefactos, sem novo scheduler ou ledger. As provas nativas, gates de compatibilidade/restauro e limite de integração estão no contrato ligado.
+R7/TEAM-01 evolui pelo [contrato da mesh lógica](../PET-MESH-CONTRACT.md): ingresso durável com origem nativa, mensagem/recibo/orçamento no Authority comum e sem autoridade implícita para o destinatário. Ingresso direto integrado localmente, com restantes caminhos TEAM em implementação. C4 privado aplica a ordem Store (objetivo autenticado sob leitor) → Authority (writer de mensagem/recibo/débito), reutilizando Commit para validar o registo protegido sem reentrar na autoridade. Retirada exige prova de ausência da entrega e identidade nativa/hash dos artefactos, sem novo scheduler ou ledger. As provas nativas, gates de compatibilidade/restauro e limite de integração estão no contrato ligado.
 
-A separação de dono lógico e motor evolui pelo [contrato de binding por pet](PET-INFERENCE-BINDING.md), integrado localmente no grupo R6 F1, com instalação .32 inalterada. Preserva identidades, escolhas legadas, autoridade e recursos comuns; não ativa o Guardian ou modelos por consulta de estado.
+A separação de dono lógico e motor evolui pelo [contrato de binding por pet](../PET-INFERENCE-BINDING.md), integrado localmente no grupo R6 F1, com instalação .32 inalterada. Preserva identidades, escolhas legadas, autoridade e recursos comuns; não ativa o Guardian ou modelos por consulta de estado.
 
 ## R5C1A4 — Esperas expiradas sem bloquear trabalho independente
 
 A manutenção do serviço de leases retira esperas canceladas/expiradas a partir dos limites nativos capturados, antes de IO do catálogo e durante o heartbeat de metadata. Retira só o handle mecânico; workers/futures/Pending mantêm o Hold até recolha real e seguem a drenagem existente. Respostas tardias não reativam a espera. Entradas inertes podem ser descartadas para admitir novo trabalho apenas depois do prazo assinado original; barreiras de Stop monotónico/recuo do relógio anteriores a esse prazo conservam-se. Estado passivo continua parado após expiração, sem nova autoridade, formato, scheduler ou serviço.
 
-[Composição, provas e limites](../.build/pet-goal-execution-next-r1/QUEUE-HOUSEKEEPING-CHECKPOINT-R5C1A4.json).
+[Composição, provas e limites](../../.build/pet-goal-execution-next-r1/QUEUE-HOUSEKEEPING-CHECKPOINT-R5C1A4.json).
 
 ## 02/11 — Aprovações externas sem interferência no desenvolvimento (R5D1A3)
 
 O encaminhamento de uma aprovação de terminal externo é uma escolha de apresentação, separada da autoridade do agente/pet. Na build de desenvolvimento o backend devolve imediatamente esses hooks ao terminal e observa o estado sem reservar cartão. A gestão nativa pode escolher Coucou/terminal só para a execução atual, com revisão CAS e Frame atual. Builds de distribuição conservam o defeito anterior Coucou. Não há nova preferência persistida, grant, bypass, alteração de hook ou acesso de Sistema. Retirar o modo invalida o epoch capturado, incluindo uma resposta já retirada de Pending mas ainda não enviada; voltar a Coucou não a ressuscita. Uma decisão já enviada não pode ser desfeita. Aprovações de tarefas próprias mantêm o controlo existente.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/EXTERNAL-APPROVAL-PARTIAL-CHECKPOINT-R5D1A3.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/EXTERNAL-APPROVAL-PARTIAL-CHECKPOINT-R5D1A3.json).
 
 ## 02/11 — Pedido durável de arranque e fila inicial (R5B1A2)
 
 O arranque pedido integra a política de planeamento já revista e assinada: Policy1 sem start conserva o modo manual e os bytes; Policy2/start whenAvailable pede início quando houver recurso, também após reinício apenas enquanto não houver claim e a admissão continuar válida. Record14 identifica esse histórico e o leitor anterior recusa-o sem reparação. O mesmo serviço de leases/worker de manutenção, Store/Authority, Coordinator e Controller/Driver tratam a fila inicial. ACK estabiliza admissão/grant antes de recursos/IO; dono, modelo, endpoint, dados, contexto, orçamento e prazo são capturados antes de esperar. A projeção interna de admissão ignora apenas ocupação, mantendo modelo/protocolo/prefs/saúde reais; estado público, claim e efeito usam ocupação/hold reais. Sem outro ledger, grant, scheduler ou serviço. Restauro conserva o pedido como histórico e não transfere execução; trabalho futuro nasce como rascunho13 independente.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/REQUESTED-DISPATCH-PARTIAL-CHECKPOINT-R5B1A2.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/REQUESTED-DISPATCH-PARTIAL-CHECKPOINT-R5B1A2.json).
 
 ## 02/11 — Fila de recursos e cancelamento independente (R5A5)
 
 O Coordinator comum mantém exclusão física e acrescenta FIFO para objetivos que pedem reaquisição após decisão humana. Até três aquisições interativas podem passar o primeiro objetivo; novos claims de background não ultrapassam a fila. Tickets Weak limitados e frescura mecânica não são grants nem renovam prazos ou orçamentos. Stop sinaliza imediatamente e remove só a própria espera; holds vivos continuam a exigir drain/yield nativo. DriverStatus e gestão mostram apenas a posição do próprio objetivo. Contenção Busy conhecida na leitura nativa permanece espera; falha desconhecida de persistência continua a exigir recuperação. Sem novo formato persistido, scheduler, ledger ou serviço. Dispatch durável e intenção explícita seguem em R5B.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/RUNTIME-ARBITRATION-PARTIAL-CHECKPOINT-R5A5.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/RUNTIME-ARBITRATION-PARTIAL-CHECKPOINT-R5A5.json).
 
 ## 01/11 — Objetivo com vistas fechadas e Stop durante IO (R4A1)
 
 Lifecycle mantém o Tauri como dono único enquanto a aplicação estiver viva, incluindo janelas ocultas. Ocultar chat/gestão é apresentação; cancelar conversa manual tem esse âmbito e Stop do objetivo usa goal/lease próprios. Contextos dedicados têm journal/fence independentes e partilham apenas o broker de recursos. Native304 confirma continuação e conclusão com vistas fechadas, Stop0.131s e reutilização do recurso após fecho nativo. Sair/crash/suspensão/logout/reboot são eventos distintos: conservar limites/intenções/incerteza e usar recuperação autenticada, sem renovar execução de JSON. Nenhum daemon/serviço persistente é necessário ou instalado por esta unidade.
 
-[Composição, comando, prova e limites](../.build/pet-goal-execution-next-r1/RUNTIME-LIFECYCLE-PARTIAL-CHECKPOINT-R4A1.json).
+[Composição, comando, prova e limites](../../.build/pet-goal-execution-next-r1/RUNTIME-LIFECYCLE-PARTIAL-CHECKPOINT-R4A1.json).
 
 ## 01/11 — Retirada de autorização com origem nativa (R3A1)
 
 A revisão de retirada de uma autorização não utilizada reutiliza a mesma identidade nativa de janela/documento de recuperação e admissão. Capture antes de Store; close/unmap/reload/replacement invalidam Review e tokens antigos. Approved mantém um único estado partilhado; reabrir permite apenas confirmar essa retirada original com os mesmos dados e tempos. Recibos HMAC após reinício não recriam uma decisão nem permitem execução. Sem novo formato persistido, scheduler, ledger ou serviço. Segue a verificação do lifecycle de objetivos com conversa/janelas fechadas, mantendo o Tauri como dono enquanto a aplicação estiver viva.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/RUNTIME-RETIREMENT-REVIEW-PARTIAL-CHECKPOINT-R3A1.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/RUNTIME-RETIREMENT-REVIEW-PARTIAL-CHECKPOINT-R3A1.json).
 
 ## 01/11 — Consentimento nativo de admissão e continuação (R2A3)
 
 Admissão simples, planeamento e continuação reutilizam Frame/Owner nativos, capturados antes de esperas e revalidados no consumo humano, além das verificações originais de contexto, dados, destino, política e limites. Fecho/reload invalida Review; Approved/Authority já consumidos ficam num único estado partilhado. Um alias numa janela reaberta só conclui essa escolha original, sem reconstruir Draft, trocar dados/modelo ou renovar orçamento. O mesmo callback coalescido limpa os caches fora de GTK. Sem esquema persistido ou runtime novo. A revisão de retirada de autorização ainda usa label e segue no R3; Frame continua a ser janela/documento, não prova de painel/finalidade.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/RUNTIME-ADMISSION-REVIEW-PARTIAL-CHECKPOINT-R2A3.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/RUNTIME-ADMISSION-REVIEW-PARTIAL-CHECKPOINT-R2A3.json).
 
 ## 01/11 — Contexto nativo da recuperação de objetivos (R1A1)
 
 Revisão de recuperação vinculada a Owner/Frame nativos de janela/documento, capturados antes de esperar por Store. Reutiliza a identidade settings::review e objetos GTK/WebKit exatos; o Controller de configuração continua exclusivo de Settings. Fecho, ocultação, reload ou substituição invalidam a revisão não consumida. Uma decisão já transformada em Approved conserva a mesma closure, autoridade e estado partilhado; reabrir apenas permite um novo ticket cleanup-only, sem voltar a decidir nem renovar orçamento. Não cria scheduler, ledger ou esquema persistido. A identidade da janela não prova o painel/finalidade apresentado; admissão/continuação e aceitação nas restantes superfícies são dependências seguintes. Nativo296 acrescenta Companions (ocultar/reabrir) e PetControl (reload/reabertura explícita pela navegação nativa),9.17s: revisão nova nas três superfícies Linux existentes, token anterior/caller errado recusados e objetivo/ficheiros inalterados,0inferência/quota.295 foi conservado: o reload recolhe PetControl e a nova revisão permanece recusada até à abertura explícita; não se alargaram ACLs nem se alteraram fontes para fazer passar o teste.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/RUNTIME-RECOVERY-REVIEW-PARTIAL-CHECKPOINT-R1A1-N296.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/RUNTIME-RECOVERY-REVIEW-PARTIAL-CHECKPOINT-R1A1-N296.json).
 
 ## 01/11 — Escrita Linux com driver próprio e confirmação (C6C4B2B1R3A6)
 
 A inicialização/escrita Linux do clipboard passa agora por um driver interno residente da própria imagem Coucou, sem thread/scheduler adicional no pai. Reutiliza mutex de escrita, Coordinator e OwnedChild: o hold mecânico dura até recolher o processo/família, mas não concede autoridade a novos pedidos. Cada put tem nova ocorrência, nonce, sequência, bytes/hash, rota e prazo capturados; Prepare só inicializa e prepara os bytes. Depois de Prepared, o pai revalida Current/prazo e envia Commit exato, que o filho valida antes do set. Abort só descarta a preparação e não renova escrita após Stop. Uma falha incerta não permite replay nem reutilização do stream. O residente observa o processo pai autenticado por pidfd, sem PIDFD_THREAD, e não a thread temporária de spawn_blocking. O monitor está no filho supervisionado; sem esse suporte falha antes do clipboard, sem fallback. Fecho explícito recolhe-o. Isto não prova posse/revisão/frescura ou persistência após crash/exit.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/CLIPBOARD-WRITER-PARTIAL-CHECKPOINT-C6C4B2B1R3A6.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/CLIPBOARD-WRITER-PARTIAL-CHECKPOINT-C6C4B2B1R3A6.json).
 
 ## 01/11 — Preservação e recuperação manual do texto (C6C4B2B1R2A4)
 
 A reposição do clipboard reutiliza a mesma observação limitada em helper próprio, fora do mutex de escrita. Estados tipados separam texto, ausência de dono observada, sem texto, indisponível, excessivo e contexto retirado. Só texto preservável ou seleção X11 observada sem dono admitem colagem automática; sem texto pode conter outro MIME type e bloqueia sem substituir conteúdo. Segunda observação revalida o pedido antes da reposição. Resultado e avisos distinguem despacho, preservação bloqueada e reposição aceite/incerta, sem afirmar inserção no destino. O texto produzido pode ficar no histórico/cache existente sob Current/retenção válidos. Copiar último texto é uma nova ocorrência manual; captura dono, texto, epoch/revisão antes de esperar, e limpar/substituir/recarregar invalida a origem antiga. Sem novo formato persistido ou runtime. Escrita/init, revisão/posse/frescura e janela nativas continuam pendentes.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/CLIPBOARD-RESTORE-PARTIAL-CHECKPOINT-C6C4B2B1R2A4.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/CLIPBOARD-RESTORE-PARTIAL-CHECKPOINT-C6C4B2B1R2A4.json).
 
 ## 01/11 — Leitura anterior do clipboard em helper próprio (C6C4B2B1R1A2)
 
 A leitura do texto anterior ao ditado/Paste again corre agora num helper somente de leitura da própria imagem Coucou, antes da inicialização Tauri. O pai usa /proc/self/exe, nonce/versão/hash de rota, protocolo limitado e UID/imagem iguais; isto não é uma ferramenta de modelo nem concede acesso de Sistema. Reutiliza pet_helper, Coordinator e OwnedChild, com Session síncrona consumida uma vez pelo worker Flow existente. Limites do filho: memória virtual768MiB, CPU2s, prazo3s, pedido/header1024 e texto8MiB. O hold fica até recolher a família, também em erro. A leitura não volta ao processo da UI por fallback. Rota lógica não certifica socket/seat/seleção físicos; a escrita e reposição continuam no percurso parcial anterior.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/CLIPBOARD-READ-PARTIAL-CHECKPOINT-C6C4B2B1R1A2.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/CLIPBOARD-READ-PARTIAL-CHECKPOINT-C6C4B2B1R1A2.json).
 
 ## 01/11 — Ditado: guards internos e resultados de colagem (C6C4B2A5)
 
 O ditado passa o mesmo Current até às esperas de clipboard e RemoteDesktop. A cópia e a colagem manual têm Work próprio, capturado antes do worker, sem depender de ASR nem herdar autoridade de um turno anterior. Os handlers Tauri são assíncronos; o worker conserva a ocorrência até devolver o controlo, incluindo a espera de reposição do clipboard. Foram reutilizados Flow, Work, o clipboard existente, D-Bus e os helpers de protocolo portal; não há outro scheduler ou ledger. Teclas não enviadas, despacho e ACK incerto têm resultados distintos; uma inserção no destino não é inferida do envio de teclas. A composição1010 está integrada localmente, sem alterar32.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/VOICE-PASTE-PARTIAL-CHECKPOINT-C6C4B2A5.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/VOICE-PASTE-PARTIAL-CHECKPOINT-C6C4B2A5.json).
 
 ## 01/11 — Whisper: validade durante IO e família própria (C6C4B1A3)
 
 O Whisper reutiliza o scope ASR capturado, o mesmo cache/mutex, OwnedChild e o IO nonblocking já existentes. Em Linux, espera, spawn, escrita, leitura e publicação observam Stop/prazo/validade; o slot só pode ser reutilizado depois de recolher a família própria e o leitor. O protocolo privado inclui versão e requestId, sem retry automático perante resposta incerta. O warmup de Whisper usa o mesmo RecognitionScope. Não há outro scheduler ou ledger; contexto e identidade do pipe não concedem permissões. A composição1008 está integrada localmente, sem alterar a app32.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/VOICE-WHISPER-IO-CHECKPOINT-C6C4B1A3.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/VOICE-WHISPER-IO-CHECKPOINT-C6C4B1A3.json).
 
 ## 01/11 — Contexto ASR e ditado antes do áudio (C6C4A4)
 
 O contexto ASR de Voice foi composto num RecognitionScope comum, reutilizando Recognition, Settings/CapturedOrigin e a configuração existente. O ditado captura esse contexto, microfone, tecla, estilo, cleanup, dicionário, snippets e retenção antes de abrir áudio. Revalida após esperas, entre segmentos ASR e antes de efeitos. O token da ocorrência existe desde a admissão e passa ao mesmo worker de áudio; Cancel não liberta o slot lógico antes de o trabalho devolver o controlo. Não se criou outro scheduler ou ledger. A composição usa 1007 fontes; esta alteração está integrada localmente e ainda não está na app32.
 
-[Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/VOICE-CAPTURE-CHECKPOINT-C6C4A4.json).
+[Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/VOICE-CAPTURE-CHECKPOINT-C6C4A4.json).
 
 ### 23/11 — revisão do texto ditado no Flow
 
@@ -307,25 +307,25 @@ serviço e do modelo. Até lá, o ditado cola a transcrição local com um aviso
 As escolhas explícitas feitas no Flow continuam válidas. No restauro de um
 perfil, a revisão fica desligada. Os modelos, plugins e capacidades
 selecionados nos pets continuam a pertencer aos respetivos domínios.
-[Provas e limites atuais](archive/PETS-VALIDATION.md#flow-escolha-independente-2311).
+[Provas e limites atuais](PETS-VALIDATION.md#flow-escolha-independente-2311).
 
 ## 01/11 — Fala nativa e candidata mochi.32 (C6C3)
 
 A fala nativa recebe apenas o ID da resposta; conteúdo, idioma, superfície GTK/WebKit, geração do documento e validade são conservados no backend. A execução reutiliza o supervisor de helpers e conserva o recurso até recolher a família própria. A origem capturada reutiliza as revisões e testemunhos de IO existentes, sem confundir leitores concorrentes com uma gravação nem conceder autoridade nova.
 
-[Composição, provas, entrega e limites](releases/0.5.1-mochi.32.md).
+[Composição, provas, entrega e limites](../releases/0.5.1-mochi.32.md).
 
 A versão.32 está agora instalada e ativa: nome D-Bus, executável empacotado e admissão nativa verificados; três originais de preferências/conversas e cópias nativas byte-exatas. A.30 foi preservada. O ensaio284 do próprio RPM passou com helper sintético; isto não fecha áudio real nem os49 requisitos.
 
 ## 31/10 — Seleção TTS e cancelamento por resposta (C6C2, fontes1000)
 
-Fontes1000 integradas: seleção TTS capturada na ocorrência de Voz e no preview, validade após esperas e cancelamento do renderer por resposta exata. Falha do motor escolhido conserva o texto; só a seleção explícita system pode usar síntese do sistema. [Provas e limites C6C2](../.build/pet-goal-execution-next-r1/VOICE-PLAYBACK-CHECKPOINT-C6C2A3.json).
+Fontes1000 integradas: seleção TTS capturada na ocorrência de Voz e no preview, validade após esperas e cancelamento do renderer por resposta exata. Falha do motor escolhido conserva o texto; só a seleção explícita system pode usar síntese do sistema. [Provas e limites C6C2](../../.build/pet-goal-execution-next-r1/VOICE-PLAYBACK-CHECKPOINT-C6C2A3.json).
 
 Reutiliza Plan/Input, Settings/Flow, epoch e processos TTS existentes. Edge/local conservam runtime/diretórios; ElevenLabs conserva serviço/modelo e limita descoberta, bytes/tempo/targets, sem redirects/retry e com verificação antes do POST. voice_say_native ainda precisa de associação exata à resposta/superfície/worker antes de concluir a ativação governada. Revogar não retira dados já entregues.
 
 ## 31/10 — Entradas imutáveis da Voz (C6C1, fontes999)
 
-Fontes999 integradas: entradas de captura/ASR e seleção de inferência imutáveis por ocorrência de Voz, usando os runners e a fábrica existentes. Alterar pet, perfil, endpoint ou preferências durante a espera não redireciona o pedido; o contexto inválido é recusado. O snapshot não renova grants. [Provas e limites C6C1](../.build/pet-goal-execution-next-r1/VOICE-TURN-CHECKPOINT-C6C1A4.json).
+Fontes999 integradas: entradas de captura/ASR e seleção de inferência imutáveis por ocorrência de Voz, usando os runners e a fábrica existentes. Alterar pet, perfil, endpoint ou preferências durante a espera não redireciona o pedido; o contexto inválido é recusado. O snapshot não renova grants. [Provas e limites C6C1](../../.build/pet-goal-execution-next-r1/VOICE-TURN-CHECKPOINT-C6C1A4.json).
 
 Manual/hotword conservam o provider inicial; a sessão contínua pode selecionar explicitamente um pet no enunciado, com os perfis dessa ocorrência. CLI conserva modelo/esforço/modo/pasta; Ollama conserva configuração/identidade/endpoint. A validade é reavaliada nos caminhos de efeitos existentes. TTS, alvo físico, anexos/conversa antes da captura e ativação após restauro continuam abertos.
 
@@ -339,7 +339,7 @@ A primeira versão B1 tinha exclusão global demasiado ampla; a auditoria dos ca
 
 Provas B2:19 dirigidos passaram/2 ignorados;3153 gerais passaram/38 ignorados; build595 inputs/100 avisos existentes. Inventários e streams são sintéticos, exercitando os mesmos seletores/donos de produção. Não foram abertos dispositivos ou modelos reais. Os421 inputs não-Rust e71 outputs web da raiz continuam exatos;1329 testes web/TSC/Vite anteriores são reutilizados por identidade, sem nova execução.
 
-[Checkpoint C6A/B2](../.build/pet-goal-execution-next-r1/VOICE-AUDIO-PARTIAL-CHECKPOINT-R43F10B2C3D2C6B2.json) · [Integração997 B2](../.build/pet-goal-execution-next-r1/integration997-r43f10b2c3d2c6b2/CHECKPOINT.json) · [Contrato de ativação e dependências](../.build/pet-goal-execution-next-r1/VOICE-ACTIVATION-CONTRACT-R43F10B2C3D2C.md). Instalação, HEAD/índice Git e10 ficheiros externos gravity_managed preservados; sem commits/publicação.
+[Checkpoint C6A/B2](../../.build/pet-goal-execution-next-r1/VOICE-AUDIO-PARTIAL-CHECKPOINT-R43F10B2C3D2C6B2.json) · [Integração997 B2](../../.build/pet-goal-execution-next-r1/integration997-r43f10b2c3d2c6b2/CHECKPOINT.json) · [Contrato de ativação e dependências](../../.build/pet-goal-execution-next-r1/VOICE-ACTIVATION-CONTRACT-R43F10B2C3D2C.md). Instalação, HEAD/índice Git e10 ficheiros externos gravity_managed preservados; sem commits/publicação.
 
 Pendente: Revisão de ativação Voz utilizável, com alvo nativo capturado e validado antes de esperar, estado/recibo de captura reais, autoridade distinta para captura/ASR/inferência/TTS/operação e bindings da fábrica; sem alterar modelos escolhidos. Defaults/aliases CPAL não são pinning físico. Depois Móvel/Hooks/Credenciais e restantes critérios integrais. Esta correção não demonstra pinning físico, áudio real/humano ou ativação governada completa. Todos os49 critérios integrais permanecem abertos.
 
@@ -349,9 +349,9 @@ A árvore `/home/pmglo/Projects/coucou-codex`, branch `feat/mochi-cli-accounts`,
 
 Os593 inputs Rust coincidem byte a byte com a build e os testes privados C4. TypeScript e Vite foram executados na árvore principal; os42 outputs comuns coincidem com o SDK. O bundle principal conserva mais29 WAV existentes de NotchBuddy/Resources/sounds, iguais às fontes e ao bundle anterior. A primeira comparação estrita de bundles falhou por essa diferença real e foi reconciliada por inspeção, sem remover sons nem repetir a build. Isto não prova reprodução de áudio real. Não houve nova execução da suite Rust nem build nativa na árvore principal: a reutilização tem como prova os inputs exatos, não uma alegação de teste adicional.
 
-[Checkpoint de integração](../.build/pet-goal-execution-next-r1/integration995-r43f10b2c3d2b3c4a1/CHECKPOINT.json) · [Verificação reconciliada](../.build/pet-goal-execution-next-r1/ROOT995-CURRENT-SCOPE-VERIFICATION-RECONCILED-R43F10B2C3D2B3C4A1.json). Os checkpoints anteriores que dizem root834 descrevem o estado antes desta adoção; não executar os seus verificadores de root834 sobre a árvore995.
+[Checkpoint de integração](../../.build/pet-goal-execution-next-r1/integration995-r43f10b2c3d2b3c4a1/CHECKPOINT.json) · [Verificação reconciliada](../../.build/pet-goal-execution-next-r1/ROOT995-CURRENT-SCOPE-VERIFICATION-RECONCILED-R43F10B2C3D2B3C4A1.json). Os checkpoints anteriores que dizem root834 descrevem o estado antes desta adoção; não executar os seus verificadores de root834 sobre a árvore995.
 
-C5 verificado em nativo privado: fechar a janela exata de Settings durante Bind pendente invalida o Frame, fecha a sessão própria e conserva Unconfirmed sem publicação. Uma preparação concorrente é recusada enquanto o worker detém o recurso; reabrir não renova a decisão antiga. Nativo277 passou com as mesmas fontes995/binário;276 não chegou ao fecho por navegação redundante da fixture, corrigida sem mudar produção ou remover asserções. Não se concedeu core:window:allow-close ao renderer: WM_DELETE_WINDOW foi dirigido ao PID/título/geometria observados no Xvfb privado, e hub-visible=false/diário/limpeza foram observados. [Prova e limites C5](../.build/pet-goal-execution-next-r1/SETTINGS-CLOSE-PARTIAL-CHECKPOINT-R43F10B2C3D2B3C5.json).
+C5 verificado em nativo privado: fechar a janela exata de Settings durante Bind pendente invalida o Frame, fecha a sessão própria e conserva Unconfirmed sem publicação. Uma preparação concorrente é recusada enquanto o worker detém o recurso; reabrir não renova a decisão antiga. Nativo277 passou com as mesmas fontes995/binário;276 não chegou ao fecho por navegação redundante da fixture, corrigida sem mudar produção ou remover asserções. Não se concedeu core:window:allow-close ao renderer: WM_DELETE_WINDOW foi dirigido ao PID/título/geometria observados no Xvfb privado, e hub-visible=false/diário/limpeza foram observados. [Prova e limites C5](../../.build/pet-goal-execution-next-r1/SETTINGS-CLOSE-PARTIAL-CHECKPOINT-R43F10B2C3D2B3C5.json).
 
 Próxima unidade: controlo próprio de ativação da Voz, seguido de Móvel/Hooks/Credenciais. Preservar os ASR/TTS/modelos selecionados e usar fixtures, sem abrir áudio real na QA genérica. Objetivos autónomos e fecho de chat têm lifecycle próprio e não ficam validados por C5. Os49 critérios integrais continuam abertos, incluindo autonomia/TEAM/Sistema/Guardian e aceitação/entrega.
 
@@ -363,7 +363,7 @@ Formato8 impede leitores7 de ignorarem a incerteza histórica de Slots Verified/
 
 Provas: 68 dirigidos passaram/2 ignorados; 3138 gerais passaram/38 ignorados; 1329 web/0 omitidos, TypeScript, Vite e build. Nativos274/275 atravessam Tauri/WebKit, quatro confirmações, registo/callback, segunda revisão, leitor7, reinício e restauro8. Portal sintético e X11 virtual; não aceitação humana/hardware/instalação.270/271 e272/273 conservam falhas de fixture (bindings deliberadamente desligados no restauro; profundidade2 indicada por Admission3), corrigidas sem alterar fontes/binário nem remover asserções.
 
-[Checkpoint privado C4](../.build/pet-goal-execution-next-r1/SHORTCUTS-CURRENT-SCOPE-PARTIAL-CHECKPOINT-R43F10B2C3D2B3C4A1.json)
+[Checkpoint privado C4](../../.build/pet-goal-execution-next-r1/SHORTCUTS-CURRENT-SCOPE-PARTIAL-CHECKPOINT-R43F10B2C3D2B3C4A1.json)
 
 Decisão C4: nova autoridade para o registrar/cliente atual, sem usar endereços históricos para limpeza. Histórico é uma dependência validada antes e durante IO. Não existe segundo runtime, ledger ou scheduler. A recuperação não altera os49 critérios integrais nem substitui a entrega.
 
@@ -373,13 +373,13 @@ Decisão C4: nova autoridade para o registrar/cliente atual, sem usar endereços
 
 A decisão exige a versão2 e as três confirmações; controlos antigos, alterações de origem/instância/transporte, argumentos desconhecidos e replay continuam recusados. Validadores de processo/ambiente são partilhados entre revisão e reconciliação. Não se cria nova autoridade, formato persistente ou infraestrutura.
 
-Privado: 992 fontes/591 entradas nativas. Passaram 55 testes dirigidos, 3134 gerais (38 ignorados), 1326 web/0 ignorados, TypeScript, Vite, build e nativos266/268/269. [Fontes, provas e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-ORIGINAL-OWNER-PARTIAL-CHECKPOINT-R43F10B2C3D2B3C3A2.json).
+Privado: 992 fontes/591 entradas nativas. Passaram 55 testes dirigidos, 3134 gerais (38 ignorados), 1326 web/0 ignorados, TypeScript, Vite, build e nativos266/268/269. [Fontes, provas e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-ORIGINAL-OWNER-PARTIAL-CHECKPOINT-R43F10B2C3D2B3C3A2.json).
 
 ## R43F10B2C3D2B3C2A1 — restauro 7 e suspensão de todas as componentes
 
 O ensaio de restauro264 encontrou uma omissão real: o diário copiado suspendia apenas componentes com recibos. `restored_record` passa a suspender as seis operações existentes nos formatos com diário por componente, mantendo versão/slots/fases/referências. Formatos 1/2 conservam o formato e exigem a revisão global existente; uma publicação global incerta continua byte-exata. Não há nova infraestrutura ou autoridade.
 
-Composição privada: 992 fontes/591 entradas nativas. Passaram 43 testes do módulo no A1. A execução geral C2 passou 3130 testes e teve duas expectativas antigas corrigidas no reteste dirigido; 38 ignorados. A1 altera apenas cfg(test), sem nova execução geral/build/nativa. Build e ensaio nativo 265 de C2, web1324/TSC/Vite B3 são reutilizados por identidade explícita dos respetivos inputs. [Fontes, provas e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-RESTORE-PARTIAL-CHECKPOINT-R43F10B2C3D2B3C2A1.json).
+Composição privada: 992 fontes/591 entradas nativas. Passaram 43 testes do módulo no A1. A execução geral C2 passou 3130 testes e teve duas expectativas antigas corrigidas no reteste dirigido; 38 ignorados. A1 altera apenas cfg(test), sem nova execução geral/build/nativa. Build e ensaio nativo 265 de C2, web1324/TSC/Vite B3 são reutilizados por identidade explícita dos respetivos inputs. [Fontes, provas e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-RESTORE-PARTIAL-CHECKPOINT-R43F10B2C3D2B3C2A1.json).
 
 ## R43F10B2C3D2B3B8 — recuperação dos atalhos e leitores antigos
 
@@ -387,23 +387,23 @@ Composição privada: 992 fontes/591 entradas nativas. Passaram 43 testes do mó
 
 A observação mantém intenção/outcome/hash anteriores, sem novo registo nem sucesso passado. Outra tentativa exige novo consentimento; restart e outro ecrã/transporte não herdam continuidade. Protocolo 7 antecede a nova intenção porque o leitor 6 reconhece a fase reconciliada, mas desconhece estas condições; o leitor antigo recusa sem modificar. Não há outro runtime/ledger/grant.
 
-Composição privada: 992 ficheiros de fonte e 591 entradas nativas; backend e binário B7, uma correção de fixture cfg(test) B8. 52 testes dirigidos B8 passaram; a execução geral B7 teve 3129 testes aprovados, uma falha de fixture e 38 testes ignorados; a falha foi conservada e corrigida com reteste dirigido.Os 1324 testes web, TypeScript e Vite de B3 e os 18 testes D-Bus de B5 reutilizados por identidade explícita; build B7 e ensaios nativos 261 (X11) e 262 (portal) passaram. Não houve nova execução dessas suites no B8. [Fontes, provas e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-RECONCILIATION-PARTIAL-CHECKPOINT-R43F10B2C3D2B3B8.json).
+Composição privada: 992 ficheiros de fonte e 591 entradas nativas; backend e binário B7, uma correção de fixture cfg(test) B8. 52 testes dirigidos B8 passaram; a execução geral B7 teve 3129 testes aprovados, uma falha de fixture e 38 testes ignorados; a falha foi conservada e corrigida com reteste dirigido.Os 1324 testes web, TypeScript e Vite de B3 e os 18 testes D-Bus de B5 reutilizados por identidade explícita; build B7 e ensaios nativos 261 (X11) e 262 (portal) passaram. Não houve nova execução dessas suites no B8. [Fontes, provas e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-RECONCILIATION-PARTIAL-CHECKPOINT-R43F10B2C3D2B3B8.json).
 
 ## R43F10B2C3D2B3A1 — resultado pendente e publicação
 
-27/10/2026: o facto nativo verificado fica primeiro retido como Unconfirmed/publication=pending. O input só é publicado com esse witness; Verified final exige publicação observada, autoridade ainda válida e a referência exata ao pendente. Um handle local limpa os seus alvos se a finalização falhar; crash conserva a barreira sem depender de Drop. Mesmos diário6/Registry/atores. Falta observação/reconciliação independente B3B. [Provas e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-PUBLICATION-PARTIAL-CHECKPOINT-R43F10B2C3D2B3A1.json).
+27/10/2026: o facto nativo verificado fica primeiro retido como Unconfirmed/publication=pending. O input só é publicado com esse witness; Verified final exige publicação observada, autoridade ainda válida e a referência exata ao pendente. Um handle local limpa os seus alvos se a finalização falhar; crash conserva a barreira sem depender de Drop. Mesmos diário6/Registry/atores. Falta observação/reconciliação independente B3B. [Provas e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-PUBLICATION-PARTIAL-CHECKPOINT-R43F10B2C3D2B3A1.json).
 
 
 ## R43F10B2C3D2B2B3 — aprovação dos atalhos e suspensão X11
 
-27/10/2026: revisão2 inclui o estado nativo anterior, destino e impacto; três confirmações autorizam uma tentativa nativeUser. Reutiliza Settings6, Registry e o mesmo portal/plugin, com intenção antes do efeito, guards durante IO e publicação após observação durável. Nenhuma permissão de pet/modelo é criada. B3 permanece aberto para publicação/limpeza incerta e crash/reinício antes de nova admissão. [Checkpoint e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-APPROVAL-PARTIAL-CHECKPOINT-R43F10B2C3D2B2B3.json).
+27/10/2026: revisão2 inclui o estado nativo anterior, destino e impacto; três confirmações autorizam uma tentativa nativeUser. Reutiliza Settings6, Registry e o mesmo portal/plugin, com intenção antes do efeito, guards durante IO e publicação após observação durável. Nenhuma permissão de pet/modelo é criada. B3 permanece aberto para publicação/limpeza incerta e crash/reinício antes de nova admissão. [Checkpoint e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-APPROVAL-PARTIAL-CHECKPOINT-R43F10B2C3D2B2B3.json).
 
 
 ## R43F10B2C3D2B2A2 — dados dos atalhos e barreira de novo registo
 
 27/10/2026: privado980/582inputs. O editor usa patch nativeUser por ação com valor anterior/CAS e ACK; snapshots gerais antigos deixam de sobrescrever shortcuts. O mesmo diário Settings6 pausa novos registos antes de publicar dados, preservando IDs desconhecidos, campos alheios e slots incertos. Uma publicação falhada conserva a barreira. Verified de shortcuts continua a ser facto de uma sessão, sem remover a barreira persistida. Recusa de admissão mantém teclas existentes e o callback de navegação; suspensão explícita deixa de mostrar Active obsoleto.
 
-Passaram37dirigidos,3104Rust/29ignorados/build582 e1312web/0skip/TSC/Vite A1 (A2 só converte o erro Rust; web reutilizado por identidade). Build101avisos, menos o novo aviso deprecação B1. Caso nativo247 passou: UI real, CAS/ACK, snapshot geral antigo, callback genuíno, suspensão e leitor976/reinício980 sem novos registos. O wrapper original terminou1 na auditoria posterior de uma fixture derivada; verificador de leitura reconstituiu a derivação exata e concluiu as verificações sem repetir efeitos. O retorno separado do contentor não ficou guardado. [Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-DATA-PARTIAL-CHECKPOINT-R43F10B2C3D2B2A2.json).
+Passaram37dirigidos,3104Rust/29ignorados/build582 e1312web/0skip/TSC/Vite A1 (A2 só converte o erro Rust; web reutilizado por identidade). Build101avisos, menos o novo aviso deprecação B1. Caso nativo247 passou: UI real, CAS/ACK, snapshot geral antigo, callback genuíno, suspensão e leitor976/reinício980 sem novos registos. O wrapper original terminou1 na auditoria posterior de uma fixture derivada; verificador de leitura reconstituiu a derivação exata e concluiu as verificações sem repetir efeitos. O retorno separado do contentor não ficou guardado. [Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-DATA-PARTIAL-CHECKPOINT-R43F10B2C3D2B2A2.json).
 
 A aprovação e o despacho duráveis continuam por implementar sobre a mesma captura B1; este incremento é de dados/revogação, não reativação ou paridade instalada. Seguem consumo da reserva, guards durante IO e resultado antes de Active, depois reconciliação/lifecycle/composição. Root834/.30 e os49critérios integrais permanecem abertos/intactos.
 
@@ -412,21 +412,21 @@ A aprovação e o despacho duráveis continuam por implementar sobre a mesma cap
 
 27/10/2026: privado976/580inputs. A revisão reutiliza planner, Registry/worker, Context/Revision/Frame e Bridge/definições existentes. Captura preferências completas, ações/conflitos, perfil/revisões e instância nativa; o portal reserva peer/client/session/requests sem criar, registar ou fechar atalhos. Preparar/inspecionar/cancelar não concede ativação. Mudanças de janela, dados ou estado nativo invalidam a captura. O recurso identifica o registrar; mudar teclas ou caminhos reservados não cria independência. Geração u64 mantém decimal exato no TS; dados hostis e IDs legados são dados.
 
-Passaram29dirigidos,9D-Bus privados,3098Rust/29ignorados/build580,1308web/0skip/TSC/Vite A1 e nativos245/246. A2 só corrige duas fixtures Rust: web A1 reutilizado por identidade, sem nova execução.245 usa portal sintético;246 usa plugin X11 real em Xvfb.243/244 conservam falhas da instrumentação do teste, corrigida sem alterar produto/binário. Há um novo aviso de depreciação atómica, registado para B2. [Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-REVIEW-PARTIAL-CHECKPOINT-R43F10B2C3D2B1A2.json).
+Passaram29dirigidos,9D-Bus privados,3098Rust/29ignorados/build580,1308web/0skip/TSC/Vite A1 e nativos245/246. A2 só corrige duas fixtures Rust: web A1 reutilizado por identidade, sem nova execução.245 usa portal sintético;246 usa plugin X11 real em Xvfb.243/244 conservam falhas da instrumentação do teste, corrigida sem alterar produto/binário. Há um novo aviso de depreciação atómica, registado para B2. [Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-REVIEW-PARTIAL-CHECKPOINT-R43F10B2C3D2B1A2.json).
 
 Segue B2: consumir esta mesma captura na aprovação exata, intenção/despacho/resultado Settings6 e gravação só do campo de atalhos; depois reconciliação/lifecycle/composição. B1 não é reativação nem entrega. Root834/.30 intactos;49critérios integrais abertos.
 
 
 ## R43F10B2C3D2A3A1 — perda do dono nativo dos atalhos
 
-27/10/2026: privado970/577inputs. A subscrição do peer único antecede a consulta de vida; só a transição exata emitida pelo daemon retira disponibilidade. Troca do nome do serviço com o peer antigo vivo conserva a sessão; morte do peer termina o worker e cancela Flow sem novo comando, sem seguir substituto ou afirmar rollback remoto. Passaram12portal/8ignorados,8D-Bus privados/0ignorados,3093Rust/28ignorados/build e nativo242. Este último usa Tauri/WebKit reais e broker sintético/Xvfb: não é compositor/áudio/humano/instalado. Web/TSC/Vite reutilizados por identidade exata, sem nova execução. [Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-OWNER-LOSS-PARTIAL-CHECKPOINT-R43F10B2C3D2A3A1.json).
+27/10/2026: privado970/577inputs. A subscrição do peer único antecede a consulta de vida; só a transição exata emitida pelo daemon retira disponibilidade. Troca do nome do serviço com o peer antigo vivo conserva a sessão; morte do peer termina o worker e cancela Flow sem novo comando, sem seguir substituto ou afirmar rollback remoto. Passaram12portal/8ignorados,8D-Bus privados/0ignorados,3093Rust/28ignorados/build e nativo242. Este último usa Tauri/WebKit reais e broker sintético/Xvfb: não é compositor/áudio/humano/instalado. Web/TSC/Vite reutilizados por identidade exata, sem nova execução. [Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-OWNER-LOSS-PARTIAL-CHECKPOINT-R43F10B2C3D2A3A1.json).
 
 Segue revisão/controlo durável próprio de Atalhos pelo mesmo diário Settings6, depois Voz/Móvel/Hooks/Credenciais e composição/adoção. Root834/.30 intactos;49critérios integrais permanecem abertos.
 
 
 ## R43F10B2C3D2A2C3 — origem dos atalhos e conflito CAS
 
-27/10/2026: privado970/577inputs. O portal autentica o peer único real, prende chamadas/sessão/geração e aceita apenas ações pedidas/aceites; release/rebind excluem callbacks antigos e Flow conserva release/cancel. A composição revelou um conflito real na leitura da memória: `load_for_update` partilhado distingue conflito anterior à publicação, recusa do guard, dados inválidos e commit incerto, sem retry/default ou renovação de autoridade. Passaram3092Rust/25ignorados com1024disputas,4provas CAS,11memória/build e nativo241 privado. Cinco testes D-Bus B1 são reutilizados por identidade dos três ficheiros; web/TSC/Vite E4 reutilizados por identidade não-Rust/bundle, sem nova execução. [Fontes, provas, falhas retidas e limites](../.build/pet-goal-execution-next-r1/SHORTCUTS-CALLBACK-PARTIAL-CHECKPOINT-R43F10B2C3D2A2C3.json).
+27/10/2026: privado970/577inputs. O portal autentica o peer único real, prende chamadas/sessão/geração e aceita apenas ações pedidas/aceites; release/rebind excluem callbacks antigos e Flow conserva release/cancel. A composição revelou um conflito real na leitura da memória: `load_for_update` partilhado distingue conflito anterior à publicação, recusa do guard, dados inválidos e commit incerto, sem retry/default ou renovação de autoridade. Passaram3092Rust/25ignorados com1024disputas,4provas CAS,11memória/build e nativo241 privado. Cinco testes D-Bus B1 são reutilizados por identidade dos três ficheiros; web/TSC/Vite E4 reutilizados por identidade não-Rust/bundle, sem nova execução. [Fontes, provas, falhas retidas e limites](../../.build/pet-goal-execution-next-r1/SHORTCUTS-CALLBACK-PARTIAL-CHECKPOINT-R43F10B2C3D2A2C3.json).
 
 Falta detetar desaparecimento do dono nativo; depois revisão/controlo durável próprios de Atalhos, Voz/Móvel/Hooks/Credenciais e composição/adoção/entrega. O nativo241 usa broker sintético em Xvfb, não compositor/áudio/aceitação humana ou instalada. Root834/.30 intactos;49critérios integrais abertos.
 
@@ -435,7 +435,7 @@ Falta detetar desaparecimento do dono nativo; depois revisão/controlo durável 
 
 27/10/2026:970fontes privadas/577inputs. `Target` identifica o slot pelos dev/inode/birth-time da base retida e nomes relativos, com domínio2, sem fallback por caminho. Substituição da base muda a identidade; rename/alterações normais mantêm-na. O plano vivo continua a prender alvo/launcher/revisões. Origem legada1 é desconhecida: revisão específica/4ACK observa só o presente, conserva raw Unknown e não afirma equivalência física/sucesso passado nem reativa. Elegibilidade requer recurso físico, perfil e revisão de dados exatos. A intenção/diário e o controlo funcional reutilizam o percurso existente. Settings6 protege a nova semântica e é conservado em migração/backup/restauro.
 
-45dirigidos/3082Rust21ignorados/build577 passaram. E4 executou24web/TSC/Vite;1302testes web E3 são reutilizados (o TSC E3 falhou; não houve nova execução completa E4). Nativo239 passou140.45s: arquivo5 real sintético readonly, D5 anterior abre5 e recusa6 sem alterar roots, decisão legada própria, freshSet/reinício, troca física conservando caminho/perfil, nova revisão e efeito só na base nova, backup6 byte-exato e restauro/custody/config/admissão depth4 com6componentes suspensas e observações antigas inelegíveis. E1 confirmou a falha real; E2/E3 conservam falhas intermédias de guardas/fixture/tipagem corrigidas. [Prova, fontes e limites](../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-PHYSICAL-PARTIAL-CHECKPOINT-R43F10B2C3D1B2E4.json).
+45dirigidos/3082Rust21ignorados/build577 passaram. E4 executou24web/TSC/Vite;1302testes web E3 são reutilizados (o TSC E3 falhou; não houve nova execução completa E4). Nativo239 passou140.45s: arquivo5 real sintético readonly, D5 anterior abre5 e recusa6 sem alterar roots, decisão legada própria, freshSet/reinício, troca física conservando caminho/perfil, nova revisão e efeito só na base nova, backup6 byte-exato e restauro/custody/config/admissão depth4 com6componentes suspensas e observações antigas inelegíveis. E1 confirmou a falha real; E2/E3 conservam falhas intermédias de guardas/fixture/tipagem corrigidas. [Prova, fontes e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-PHYSICAL-PARTIAL-CHECKPOINT-R43F10B2C3D1B2E4.json).
 
 Segue revisão própria dos atalhos sobre `plan/apply`/portal/registry e o mesmo diário; Voz/Móvel/Hooks/Credenciais continuam suspensos. Root834/instalação .30 intactos. Sem aceitação humana/login/hardware/powerloss, publicação ou fecho dos49requisitos.
 
@@ -443,13 +443,13 @@ Segue revisão própria dos atalhos sobre `plan/apply`/portal/registry e o mesmo
 
 27/10/2026:970fontes privadas/577inputs. O novo controlo seleciona um EffectId incerto na cadeia local validada, apresenta o plano nativo e exige decisão própria; reutiliza diário, artefactos imutáveis, gate, Frame/TTL, cancelamento e cerca física. A observação mantém o Unknown antigo, preferência, registo e suspensão; não prova o resultado passado. Revisão de dados ou perfil diferentes retiram elegibilidade, conservando a evidência. A operação atual incerta no mesmo recurso é reconciliada primeiro. Outra alteração exige novo plano/decisão.
 
-3074Rust/21ignorados/build577 passaram;1299web/TSC/Vite D3 reutilizados por identidade exata (sem nova execução web D5). Nativos236/238 privados passaram: revisão histórica/3ACK, cancelamento/replay/seletores recusados, leitor5 anterior conservador antes/depois de freshSet, revisão de dados, reinício/backup5 e restauro real do arquivo montado read-only para novo perfil, onde observações anteriores ficam inelegíveis.237 recusou corretamente origem/destino no mesmo dispositivo através de mounts distintos;238 usa a mesma origem sintética byte-exata num tmpfs distinto e readonly, sem relaxar essa proteção.235 revelou uma falha real: lock_shared abria o ficheiro com O_RDWR; a correção usa O_RDONLY só na leitura, preservando exclusão e O_RDWR dos escritores. Fixtures dirigidas provam consulta0400, Busy com escritor e recusa de concessão.233 foi preparação incompleta dos pais legados sintéticos;234/236 preservam-nos offline, sem limpar dados. [Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-HISTORICAL-PARTIAL-CHECKPOINT-R43F10B2C3D1B2D5.json).
+3074Rust/21ignorados/build577 passaram;1299web/TSC/Vite D3 reutilizados por identidade exata (sem nova execução web D5). Nativos236/238 privados passaram: revisão histórica/3ACK, cancelamento/replay/seletores recusados, leitor5 anterior conservador antes/depois de freshSet, revisão de dados, reinício/backup5 e restauro real do arquivo montado read-only para novo perfil, onde observações anteriores ficam inelegíveis.237 recusou corretamente origem/destino no mesmo dispositivo através de mounts distintos;238 usa a mesma origem sintética byte-exata num tmpfs distinto e readonly, sem relaxar essa proteção.235 revelou uma falha real: lock_shared abria o ficheiro com O_RDWR; a correção usa O_RDONLY só na leitura, preservando exclusão e O_RDWR dos escritores. Fixtures dirigidas provam consulta0400, Busy com escritor e recusa de concessão.233 foi preparação incompleta dos pais legados sintéticos;234/236 preservam-nos offline, sem limpar dados. [Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-HISTORICAL-PARTIAL-CHECKPOINT-R43F10B2C3D1B2D5.json).
 
 Limite por resolver antes da integração: o plano prende o destino físico durante IO, mas o identificador persistido D5 ainda deriva do caminho; falta distinguir a substituição da pasta-base pelo mesmo nome e definir tratamento dos registos legados. Segue esse caso concreto, depois composição/outras5componentes. Root834/instalação .30 intactos; sem modelos/quota, aceitação humana/login/hardware ou fecho dos49requisitos.
 
 ## R43F10B2C3D1B2C3 — backup5 restaurado e admitido numa terceira geração
 
-27/10/2026: mesmas969fontes B2, novo nativo232 privado/0modelos. O backup5 real foi restaurado, revisto e admitido pelo percurso de época/custody existente; o caminho operacional é o payloadDepth=2 selado nesta cadeia. Novo scope suspende o recibo atual e conserva o ancestral incerto. Outra aprovação nativa altera só o novo recurso, mantém5 e só revalida autostart; reinício conserva ficheiro/inode/diário/autoridade/orçamentos. Root1/Root2 permanecem byte-exatos e o terceiro backup5 inclui os roots completos, controlos, originais e histórico.230/231 conservam erros de expectativa do harness (ordem custody→configuração e prefixo operacional);232 corrige essas expectativas, sem modificar produção.3066Rust/21ignorados,1294web/TSC/Vite/build B2 são reutilizados por identidade exata; não foram repetidos. [Prova e limites](../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-PORTABLE5-PARTIAL-CHECKPOINT-R43F10B2C3D1B2C3.json).
+27/10/2026: mesmas969fontes B2, novo nativo232 privado/0modelos. O backup5 real foi restaurado, revisto e admitido pelo percurso de época/custody existente; o caminho operacional é o payloadDepth=2 selado nesta cadeia. Novo scope suspende o recibo atual e conserva o ancestral incerto. Outra aprovação nativa altera só o novo recurso, mantém5 e só revalida autostart; reinício conserva ficheiro/inode/diário/autoridade/orçamentos. Root1/Root2 permanecem byte-exatos e o terceiro backup5 inclui os roots completos, controlos, originais e histórico.230/231 conservam erros de expectativa do harness (ordem custody→configuração e prefixo operacional);232 corrige essas expectativas, sem modificar produção.3066Rust/21ignorados,1294web/TSC/Vite/build B2 são reutilizados por identidade exata; não foram repetidos. [Prova e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-PORTABLE5-PARTIAL-CHECKPOINT-R43F10B2C3D1B2C3.json).
 
 Segue controlo explícito para observar o recurso de um efeito incerto arquivado quando voltar a ser o alvo nativo atual; permanece recusado até essa revisão. Depois composição/outras5componentes. Sem instalação/aceitação humana/login/hardware;49critérios integrais continuam abertos.
 
@@ -457,13 +457,13 @@ Segue controlo explícito para observar o recurso de um efeito incerto arquivado
 
 27/10/2026, privado969/B2/Linux: setIndependentRegistration exige perfil **e** recurso nativos diferentes e quarto ACK próprio da incerteza externa, ligado ao mesmo plano/hash/Owner-epoch. Reutiliza Controller/gate, diário/Revision, preferência guardada e cerca física. O slot/artefactos anteriores conservam a fase incerta; nenhum caminho arquivado é seguido e não há falsa reconciliação. Status/UI mantêm visíveis os ancestrais incertos após novas operações; leitura local limitada/hash-bound recusa corrupção/ciclos e novo trabalho no recurso antigo até reconciliação própria. Primeira operação independente usa marker/Record5: o leitor4 anterior recusa; gravações comuns, revisão e backup preservam5, sem downgrade.
 
-13testes do controlador/22diário-protocolo,3066Rust/21ignorados,build576 e nativo229 passaram.1294web/0skip/TSC/Vite foram executados B1 e reutilizados B2 por inputs/bundle idênticos.229 prova backup4→restauro/admissão→UI4acks→novo efeito5 com incerteza antiga conservada/visível, cancel/wrongwindow/args/replay,reinício/revisão5,recusa do leitor4 e backup5,0modelos/quota. Unknown é fixture após registo privado real; não powerloss físico. [Fontes, provas e limites](../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-INDEPENDENT-PARTIAL-CHECKPOINT-R43F10B2C3D1B2B2.json).
+13testes do controlador/22diário-protocolo,3066Rust/21ignorados,build576 e nativo229 passaram.1294web/0skip/TSC/Vite foram executados B1 e reutilizados B2 por inputs/bundle idênticos.229 prova backup4→restauro/admissão→UI4acks→novo efeito5 com incerteza antiga conservada/visível, cancel/wrongwindow/args/replay,reinício/revisão5,recusa do leitor4 e backup5,0modelos/quota. Unknown é fixture após registo privado real; não powerloss físico. [Fontes, provas e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-INDEPENDENT-PARTIAL-CHECKPOINT-R43F10B2C3D1B2B2.json).
 
 Seguem restauro do backup5 numa nova Root3 e controlo explícito de reconciliação histórica do recurso antigo, depois composição/outras5componentes. Sem instalação, aceitação humana/login/hardware;49critérios integrais continuam abertos.
 
 ## R43F10B2C3D1B2A4 — restauro nativo e nova revisão de autostart
 
-27/10/2026: mesmas969fontes A6, novo ensaio nativo228 privado,38.56s/0modelos. Backup4→restauro→configuração/autoridade independente/admissão→nova revisão nativa no destino Root2 passou. O restauro mantém o recibo anterior como dado suspenso e desativa a preferência; nova aprovação afeta apenas o recurso atual e revalida só autostart, sem modificar pendingFeatures imutável. Reinício não repete efeitos. Nova revisão de dados conserva formato4 e recibos, mas volta a suspender as6componentes; exige outra aprovação. Leitores958/protocolo3 recusam e o segundo backup conserva os roots completos, controlos e originais. Rust/web/build A6 reutilizados por identidade exata, sem nova execução. [Prova e limites](../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-RESTORED-PARTIAL-CHECKPOINT-R43F10B2C3D1B2A4.json).
+27/10/2026: mesmas969fontes A6, novo ensaio nativo228 privado,38.56s/0modelos. Backup4→restauro→configuração/autoridade independente/admissão→nova revisão nativa no destino Root2 passou. O restauro mantém o recibo anterior como dado suspenso e desativa a preferência; nova aprovação afeta apenas o recurso atual e revalida só autostart, sem modificar pendingFeatures imutável. Reinício não repete efeitos. Nova revisão de dados conserva formato4 e recibos, mas volta a suspender as6componentes; exige outra aprovação. Leitores958/protocolo3 recusam e o segundo backup conserva os roots completos, controlos e originais. Rust/web/build A6 reutilizados por identidade exata, sem nova execução. [Prova e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-RESTORED-PARTIAL-CHECKPOINT-R43F10B2C3D1B2A4.json).
 
 Continua aberto o efeito antigo incerto num recurso diferente; não alegar reconciliação desse caso. Seguem esse percurso explícito, composição exata e outras5componentes. Sem aceitação humana/instalada/login/host;49critérios integrais continuam abertos.
 
@@ -471,7 +471,7 @@ Continua aberto o efeito antigo incerto num recurso diferente; não alegar recon
 
 27/10/2026, privado969/A6/Linux: percurso funcional de preview/3acks/decisão nativa de uso único e5min, ligada ao Owner/epoch da janela C3B. Reutiliza Controller/gate, diário/artefactos/WriterLock/Target/Witness existentes. Intenção precede preferência guardada com guard; Dispatched precede registo. IO ocorre fora de Shared, a validade usa Witness/Observation e epoch fraco da Revision real, cancelamento atómico não espera esse mutex e o gate dura até retorno do worker. Cerca física com flock prende o recurso entre instâncias. Scope/configuração/plano/recibo e referência da revisão dos dados são revalidados; observação recuperada mantém suspensão e exige outra aprovação para alterar. Não há novo grant/scheduler/ledger de objetivos.
 
-Linux recusa a API antiga de mutação e startup só observa drift. UI/Bridge tipados mostram efeito distinto de preferência e login, sem retry implícito; evento Settings atualiza disponibilidade após revisão de dados.3061Rust/21ignorados A6,1288web/0skip/TSC/Vite A3 reutilizados por bytes iguais e buildA6 passaram. Nativo224 prova UI Root1,6suspensões→sóautostart,wrongwindow/args/replay/close recusados,registo/remover/restart/drift,reconciliação sem repetição e novo consentimento,recusa958 e protocolo3 anterior, recibo3 sódados e backup4completo,0modelos/quota.219 encontrou estado visual desatualizado; corrigidoA3.220/221 identificaram settingsBusy por leitor passivo; A5corrigiu com guard da revisão real,10+2testes e nativo222. A6 cria barreira4 contra escritores legados3 e valida em224. Toda evidência anterior conservada. [Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-REVIEW-PARTIAL-CHECKPOINT-R43F10B2C3D1B1A6.json).
+Linux recusa a API antiga de mutação e startup só observa drift. UI/Bridge tipados mostram efeito distinto de preferência e login, sem retry implícito; evento Settings atualiza disponibilidade após revisão de dados.3061Rust/21ignorados A6,1288web/0skip/TSC/Vite A3 reutilizados por bytes iguais e buildA6 passaram. Nativo224 prova UI Root1,6suspensões→sóautostart,wrongwindow/args/replay/close recusados,registo/remover/restart/drift,reconciliação sem repetição e novo consentimento,recusa958 e protocolo3 anterior, recibo3 sódados e backup4completo,0modelos/quota.219 encontrou estado visual desatualizado; corrigidoA3.220/221 identificaram settingsBusy por leitor passivo; A5corrigiu com guard da revisão real,10+2testes e nativo222. A6 cria barreira4 contra escritores legados3 e valida em224. Toda evidência anterior conservada. [Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-REVIEW-PARTIAL-CHECKPOINT-R43F10B2C3D1B1A6.json).
 
 Falta Root2/restauro/overlay/scope e composição conjunta antes de avançar às outras5componentes. Unknown em224 é fixture controlada, não powerloss físico; ficheiro verificado não prova login. Sem aceitação humana/instalada ou host real. Raiz834/.30 preservadas;49critérios integrais continuam abertos. Segue C3D1B2.
 
@@ -479,58 +479,58 @@ Falta Root2/restauro/overlay/scope e composição conjunta antes de avançar às
 
 27/10/2026, privado963/A3/Linux: primeiro incremento de C3D, ainda sem percurso nativo de reativação. O plano congela launcher, alvo, bytes anteriores, diff e pós-condição; reutiliza Directory/Witness e o gerador existente. Record3 estende o mesmo diário com intenção, despacho e outcome por componente, artefactos imutáveis limitados e binding de perfil/configuração/recurso/plano. Preferências normais e revisão de dados preservam estados; restauro não reativa recibos. Observação recuperada não é autorização para replay. Marker3 exige1/2; compatibilidade e promoção de upgrade interrompido são verificadas por fixtures.
 
-3046Rust/21ignorados em A3, 21dirigidos/0ignorados e1ACKperdido/0ignorados em A4 e build573customprotocol A4 passaram. A4 altera apenas3fontes do plano/Target/testes; a regressão A3 é reutilizada com essa diferença explícita, sem alegar suite completa A4. Inclui9testes de plano e16do diário/perfil: efeito real apenas em ficheiros privados, ACK perdido após rename, recusa de replay/configuração trocada, revogação antes de despacho e persistência de suspensões. A1 passou7testes mas revelou hash semântico incorreto; SHA256 e known-answer test corrigidos antes destas provas. A4 conserva o Witness devolvido pelo escritor e recusa substituição do ficheiro/pai/raiz mesmo com bytes iguais antes da confirmação. [Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-JOURNAL-PARTIAL-CHECKPOINT-R43F10B2C3D1A4.json).
+3046Rust/21ignorados em A3, 21dirigidos/0ignorados e1ACKperdido/0ignorados em A4 e build573customprotocol A4 passaram. A4 altera apenas3fontes do plano/Target/testes; a regressão A3 é reutilizada com essa diferença explícita, sem alegar suite completa A4. Inclui9testes de plano e16do diário/perfil: efeito real apenas em ficheiros privados, ACK perdido após rename, recusa de replay/configuração trocada, revogação antes de despacho e persistência de suspensões. A1 passou7testes mas revelou hash semântico incorreto; SHA256 e known-answer test corrigidos antes destas provas. A4 conserva o Witness devolvido pelo escritor e recusa substituição do ficheiro/pai/raiz mesmo com bytes iguais antes da confirmação. [Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-AUTOSTART-JOURNAL-PARTIAL-CHECKPOINT-R43F10B2C3D1A4.json).
 
 Faltam ligar os handlers/UI nativos à aprovação exata/cancelamento/reconciliação e provar o percurso conjunto, backup/leitor antigo e restante reativação. Registo de ficheiro não prova login; fixtures não são aceitação nativa/humana/instalada. Sem novos grants/ledger/scheduler, efeitos reais de host/cofre/quota ou instalação. Raiz834/.30 e49critérios integrais abertos. Segue C3D1B; as outras5componentes continuam pendentes.
 
 ## R43F10B2C3B1B4 — revisão exata dos dados, sem reativar componentes
 
-27/10/2026, privado958/B4/Linux: revisão nativa de uma janela,5min e uso único captura valores efetivos/propostos/defaults, origem/revisões, configuração/pets/modelos/destinos e referências de credenciais sem consultar o cofre. Recusa janela errada, argumentos adicionais, replay, alterações e revogação antes da publicação. Epoch nativo invalida após fechar/recriar a janela; os guards não fazem query GTK sob mutex Settings. O original e o outcome anterior ficam retidos antes da intenção nova; aprovar dados conserva6componentes suspensas e não aprova objetivos ou efeitos antigos. [Contrato e limites](../.build/pet-goal-execution-next-r1/SETTINGS-HUMAN-REVIEW-NEXT-CONTRACT-R43F10B2C3B.md).
+27/10/2026, privado958/B4/Linux: revisão nativa de uma janela,5min e uso único captura valores efetivos/propostos/defaults, origem/revisões, configuração/pets/modelos/destinos e referências de credenciais sem consultar o cofre. Recusa janela errada, argumentos adicionais, replay, alterações e revogação antes da publicação. Epoch nativo invalida após fechar/recriar a janela; os guards não fazem query GTK sob mutex Settings. O original e o outcome anterior ficam retidos antes da intenção nova; aprovar dados conserva6componentes suspensas e não aprova objetivos ou efeitos antigos. [Contrato e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-HUMAN-REVIEW-NEXT-CONTRACT-R43F10B2C3B.md).
 
 Marker2 precede Record2 e recusa leitores950/anteriores; gravações normais de v1 mantêm compatibilidade. Registo/backup/restauro conservam suspensões e history. Preferências incompletas persistem os valores revistos; Root1 conserva campos opacos, o restaurado retém originais e publica o formato canónico. Um perfil já admitido com preferências danificadas abre apenas dados protegidos para revisão; root/chave/manifesto/custódia desconhecidos continuam recusados antes do carregamento.
 
-3022Rust/21ignorados,build568 e nativos217/218 passaram.217 prova UI nos3percursos Root1/Root2/Root2danificado,stale recusado,7operações bloqueadas após aprovação,reinícios/runtime/backup e old950Root1+Root2 recusados;2HTTP2CLI sintéticos0quota.218 prova fecho normal do único hub/PID próprio em Xvfb e token recusado após reabrir,0modelos; ACL de fecho JS não foi alargada.1278web/TSC/Vite B2 reutilizados por bytes exatos da web/bundle. [Fontes, provas e diagnósticos](../.build/pet-goal-execution-next-r1/SETTINGS-HUMAN-REVIEW-PARTIAL-CHECKPOINT-R43F10B2C3B1B4.json).
+3022Rust/21ignorados,build568 e nativos217/218 passaram.217 prova UI nos3percursos Root1/Root2/Root2danificado,stale recusado,7operações bloqueadas após aprovação,reinícios/runtime/backup e old950Root1+Root2 recusados;2HTTP2CLI sintéticos0quota.218 prova fecho normal do único hub/PID próprio em Xvfb e token recusado após reabrir,0modelos; ACL de fecho JS não foi alargada.1278web/TSC/Vite B2 reutilizados por bytes exatos da web/bundle. [Fontes, provas e diagnósticos](../../.build/pet-goal-execution-next-r1/SETTINGS-HUMAN-REVIEW-PARTIAL-CHECKPOINT-R43F10B2C3B1B4.json).
 
 Seguem reativação por componente e intenções/recibos/reconciliação de listeners/chaves/hooks/registo (C3D), antes de integrar/adotar. Sem host/cofre/instalação/áudio reais, aceitação humana, sandbox sameUID ou powerloss físico. Raiz834/.30 preservadas;49critérios integrais abertos.
 
 ## R43F10B2C3B0 — origem confirmada antes de componentes opcionais
 
-27/10/2026, privado950/B0A1: Voice/Mobile/Autostart/Shortcuts/Hooks/Credentials reutilizam a origem de IO do Shared atual antes de novos efeitos. Mantêm as barreiras de restauro e repetem a verificação após consulta ao perfil; microfone/listener repetem depois da espera pelo recurso/cofre. Stop e histórico conservam os seus caminhos. As preferências desejadas não são desligadas para contornar a revisão. O relatório de atalhos identifica suspensão por preferências não confirmadas; erro ao eliminar uma credencial vazia deixa de ser sucesso falso. [Contrato e limites](../.build/pet-goal-execution-next-r1/SETTINGS-OPTIONAL-EFFECTS-ADR-R43F10B2C3B0.md).
+27/10/2026, privado950/B0A1: Voice/Mobile/Autostart/Shortcuts/Hooks/Credentials reutilizam a origem de IO do Shared atual antes de novos efeitos. Mantêm as barreiras de restauro e repetem a verificação após consulta ao perfil; microfone/listener repetem depois da espera pelo recurso/cofre. Stop e histórico conservam os seus caminhos. As preferências desejadas não são desligadas para contornar a revisão. O relatório de atalhos identifica suspensão por preferências não confirmadas; erro ao eliminar uma credencial vazia deixa de ser sucesso falso. [Contrato e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-OPTIONAL-EFFECTS-ADR-R43F10B2C3B0.md).
 
-7dirigidos/3000Rust21ignorados/1272web/TSC/Vite/build563/nativo215 passaram. Tauri real recusa7comandos antes do efeito em Changed e ReviewRequired; flags autostart/phoneLink true conservadas, listener bloqueado após dois reinícios/nova gravação, estado de atalhos visível. Providers/helpers sintéticos,0quota; áudio real, cofre real, aceitação humana e instalação não exercidos. [Fontes, comandos e provas](../.build/pet-goal-execution-next-r1/SETTINGS-OPTIONAL-PARTIAL-CHECKPOINT-R43F10B2C3B0A1.json).
+7dirigidos/3000Rust21ignorados/1272web/TSC/Vite/build563/nativo215 passaram. Tauri real recusa7comandos antes do efeito em Changed e ReviewRequired; flags autostart/phoneLink true conservadas, listener bloqueado após dois reinícios/nova gravação, estado de atalhos visível. Providers/helpers sintéticos,0quota; áudio real, cofre real, aceitação humana e instalação não exercidos. [Fontes, comandos e provas](../../.build/pet-goal-execution-next-r1/SETTINGS-OPTIONAL-PARTIAL-CHECKPOINT-R43F10B2C3B0A1.json).
 
 É uma pré-condição de C3B, não revisão humana nem revalidação operacional. Seguem captura/decisão humana exatas, suspensão persistente separada da aprovação de dados e intenções/recibos de listeners/chaves/hooks. Sem integração/instalação antes da prova conjunta. Raiz834/.30 preservadas;49critérios integrais abertos.
 
 ## R43F10B2C3A4 — intenção de gravação e revisão duráveis
 
-27/10/2026, composição privada 948/C3A4/Linux: o writer comum persiste Prepared antes de publicar preferências e Committed depois de fsync/readback; uma falha anterior distingue NotPublished. A revisão de valores recuperados sobrevive a load/save/restart. O registo usa Document/Snapshot/WriterLock existentes e contém hashes/estado, sem conceder permissões. O marcador imutável na raiz impede leitores anteriores de carregar o novo perfil; o registo mutável acompanha o payload no backup e na inicialização revista de restauro. Prepared e revisão pendente não são convertidos em sucesso. A consulta de IO usa um descritor de formato capturado, sem tomar o mutex geral do perfil. [Contrato e limites](../.build/pet-goal-execution-next-r1/SETTINGS-DURABLE-IO-ADR-R43F10B2C3A.md).
+27/10/2026, composição privada 948/C3A4/Linux: o writer comum persiste Prepared antes de publicar preferências e Committed depois de fsync/readback; uma falha anterior distingue NotPublished. A revisão de valores recuperados sobrevive a load/save/restart. O registo usa Document/Snapshot/WriterLock existentes e contém hashes/estado, sem conceder permissões. O marcador imutável na raiz impede leitores anteriores de carregar o novo perfil; o registo mutável acompanha o payload no backup e na inicialização revista de restauro. Prepared e revisão pendente não são convertidos em sucesso. A consulta de IO usa um descritor de formato capturado, sem tomar o mutex geral do perfil. [Contrato e limites](../../.build/pet-goal-execution-next-r1/SETTINGS-DURABLE-IO-ADR-R43F10B2C3A.md).
 
-Passaram 13 casos dirigidos, 2 993 testes Rust (21 ignorados), build de 561 inputs e nativo212. O Tauri conserva o bloqueio após dados diferentes e reinício; num perfil sintético separado, mantém ReviewRequired por dois reinícios e outra gravação, com o estado visível na UI. Leitores945/915 recusam no arranque, antes de Settings/Chat; esta execução não chega ao RPC Spec13 antigo. Mantém a regressão de runtime/Stop/reinício/backup e pipe parcial de 4 096 bytes; 2HTTP/2CLI sintéticos, quota real zero. Web1272/TSC/Vite reutilizados por igualdade exata de fontes/bundle. [Fontes, comandos, falhas conservadas e alcance](../.build/pet-goal-execution-next-r1/SETTINGS-DURABLE-PARTIAL-CHECKPOINT-R43F10B2C3A4.json).
+Passaram 13 casos dirigidos, 2 993 testes Rust (21 ignorados), build de 561 inputs e nativo212. O Tauri conserva o bloqueio após dados diferentes e reinício; num perfil sintético separado, mantém ReviewRequired por dois reinícios e outra gravação, com o estado visível na UI. Leitores945/915 recusam no arranque, antes de Settings/Chat; esta execução não chega ao RPC Spec13 antigo. Mantém a regressão de runtime/Stop/reinício/backup e pipe parcial de 4 096 bytes; 2HTTP/2CLI sintéticos, quota real zero. Web1272/TSC/Vite reutilizados por igualdade exata de fontes/bundle. [Fontes, comandos, falhas conservadas e alcance](../../.build/pet-goal-execution-next-r1/SETTINGS-DURABLE-PARTIAL-CHECKPOINT-R43F10B2C3A4.json).
 
 C3 permanece aberto: seguem a revisão/reconciliação humana exata e as intenções/recibos de listeners e chaves. Não revalidar funcionalidades restauradas nem adotar/instalar antes da prova conjunta. Metadados/hashes não são sandbox, CAS contra sameUID ou prova de powerloss. Raiz834 e instalação.30 preservadas; os 43+6 critérios integrais continuam abertos.
 
 ## R43F10A4 — recusa antes de guardar e preferências privadas
 
-26/10/2026,privado925/A4: nativo200 demonstrou autostart guardado como ativo e sucesso devolvido apesar da barreira de restauro, além de settings.json0644 incompatível com o leitor privado. O mesmo escritor comum passa a validar sob mutex antes de guardar/publicar; a verificação antes do efeito mantém-se. Erro de registo posterior indica preferência guardada/efeito não confirmado. Temporário exclusivo0600 conserva ficheiros alheios e a compatibilidade legacy. O controlo funcional consulta o valor nativo após erro, sem repetir a ação. [Decisão e limites](../.build/pet-goal-execution-next-r1/RESTORED-FEATURE-PRECOMMIT-ADR-R43F10A.md).
+26/10/2026,privado925/A4: nativo200 demonstrou autostart guardado como ativo e sucesso devolvido apesar da barreira de restauro, além de settings.json0644 incompatível com o leitor privado. O mesmo escritor comum passa a validar sob mutex antes de guardar/publicar; a verificação antes do efeito mantém-se. Erro de registo posterior indica preferência guardada/efeito não confirmado. Temporário exclusivo0600 conserva ficheiros alheios e a compatibilidade legacy. O controlo funcional consulta o valor nativo após erro, sem repetir a ação. [Decisão e limites](../../.build/pet-goal-execution-next-r1/RESTORED-FEATURE-PRECOMMIT-ADR-R43F10A.md).
 
-81dirigidos/2892Rust21ignorados/1266web/TSC/Vite/build542/native201 passaram. Este prova recusa na UI/IPC sem mudar memória/bytes/eventos,erro real de registo num caminho sintético bloqueado,gravação normal0600/reinício/backup e regressão do runtime13/consentimento/decisões/Stop.2HTTP1CLI sintéticos/DBus privado; HOME vazio privado ligado só no container,nenhuma entrada/serviço de arranque criado,nem HOME autenticado copiado. [Fontes,prova negativa e checkpoint](../.build/pet-goal-execution-next-r1/RESTORED-FEATURE-PARTIAL-CHECKPOINT-R43F10A4.json).
+81dirigidos/2892Rust21ignorados/1266web/TSC/Vite/build542/native201 passaram. Este prova recusa na UI/IPC sem mudar memória/bytes/eventos,erro real de registo num caminho sintético bloqueado,gravação normal0600/reinício/backup e regressão do runtime13/consentimento/decisões/Stop.2HTTP1CLI sintéticos/DBus privado; HOME vazio privado ligado só no container,nenhuma entrada/serviço de arranque criado,nem HOME autenticado copiado. [Fontes,prova negativa e checkpoint](../../.build/pet-goal-execution-next-r1/RESTORED-FEATURE-PARTIAL-CHECKPOINT-R43F10A4.json).
 
 Voz,móvel e arranque continuam pendentes; não foi criada uma concessão de revalidação. Antes dela,fechar intenção por campo/concorrência e confirmação após publicação/fsync do diretório no escritor comum. Aceitação humana/instalada/áudio/hardware e49critérios integrais abertos. Raiz834/.30 preservadas,sem commits/publicação; seguir migrações/revalidações/adoção e dependências restantes.
 
 ## R43F9B4A1 — limites conjuntos da retenção comprovados
 
-26/10/2026: três casos no RetentionReview/fixture existentes aceitam4096 entradas (diretórios incluídos) e64MiB repartidos por um original retido e a preparação atual; recusam4097,64MiB+1 e um ficheiro8MiB+1. As recusas preservam bytes/inodes e não publicam nova autoridade. A contagem não reinicia por pasta. [Fontes, comando e prova](../.build/pet-goal-execution-next-r1/RETENTION-BOUNDARY-CHECKPOINT-R43F9B4A1.json).
+26/10/2026: três casos no RetentionReview/fixture existentes aceitam4096 entradas (diretórios incluídos) e64MiB repartidos por um original retido e a preparação atual; recusam4097,64MiB+1 e um ficheiro8MiB+1. As recusas preservam bytes/inodes e não publicam nova autoridade. A contagem não reinicia por pasta. [Fontes, comando e prova](../../.build/pet-goal-execution-next-r1/RETENTION-BOUNDARY-CHECKPOINT-R43F9B4A1.json).
 
 Só mudou o ficheiro de testes; produção/web são byte idênticos à composição923/B3F2A7 comprovada. B4 tem3dirigidos/0ignorados; a suite2886Rust/21ignorados,web1262/build542/native199 pertencem exatamente aA7 e não foram repetidos como se fossem novos ensaios. Sem quota/host/instalação/commits. Seguem migrações/revalidações/adoção das fontes exatas e restantes dependências;49critérios integrais continuam abertos.
 
 
 ## R43F9B3F2 — trabalho futuro com origem restaurada, validado em privado
 
-26/10/2026, composição923/A7: revisão nativa da origem/revisão e intenção/critérios futuros, destino capturado e aceitação explícita da incerteza cria outro GoalId do mesmo pet. Spec.restoredFrom13 sela apenas a criação de dados pelo HMAC/Authority/Store existentes; não concede execução, saldo, memória ou autoridade anterior. Contexto, consentimento, modelo, limites e decisões seguintes passam pelo runtime comum. Idempotência reconhece o original sem renovar escolhas; validade/origem são verificadas nas fronteiras da publicação. [Contrato e decisão](../.build/pet-goal-execution-next-r1/RESTORED-FUTURE-DRAFT-ADR-R43F9B3F2.md).
+26/10/2026, composição923/A7: revisão nativa da origem/revisão e intenção/critérios futuros, destino capturado e aceitação explícita da incerteza cria outro GoalId do mesmo pet. Spec.restoredFrom13 sela apenas a criação de dados pelo HMAC/Authority/Store existentes; não concede execução, saldo, memória ou autoridade anterior. Contexto, consentimento, modelo, limites e decisões seguintes passam pelo runtime comum. Idempotência reconhece o original sem renovar escolhas; validade/origem são verificadas nas fronteiras da publicação. [Contrato e decisão](../../.build/pet-goal-execution-next-r1/RESTORED-FUTURE-DRAFT-ADR-R43F9B3F2.md).
 
 Objetivos antigos concluídos são consultáveis como estado declarado no snapshot, sem exigir a Authority original para leitura. read_control/mutate/context/admissão recusam controlo antigo; UI identifica o histórico e só oferece consulta e revisão de trabalho futuro. Não se infere consumo zero, morte do dono ou desfazer de efeitos.
 
-32dirigidos,2886Rust/21ignorados,1262web/TSC/Vite e build542 passaram. Nativo199 atravessa cartão/revisão/checkbox/criação, contexto e consentimento próprios, driver/decisão/verificação/conclusão, Stop, reinício/ACK com arquivo offline e backup portátil. Leitor915 real recusa13 preservando os ficheiros. Época seguinte13 e cortes/tamper/expiração são fixtures. [Checkpoint com fontes, comandos, falhas retidas e limites](../.build/pet-goal-execution-next-r1/RESTORED-FUTURE-PARTIAL-CHECKPOINT-R43F9B3F2A7.json).
+32dirigidos,2886Rust/21ignorados,1262web/TSC/Vite e build542 passaram. Nativo199 atravessa cartão/revisão/checkbox/criação, contexto e consentimento próprios, driver/decisão/verificação/conclusão, Stop, reinício/ACK com arquivo offline e backup portátil. Leitor915 real recusa13 preservando os ficheiros. Época seguinte13 e cortes/tamper/expiração são fixtures. [Checkpoint com fontes, comandos, falhas retidas e limites](../../.build/pet-goal-execution-next-r1/RESTORED-FUTURE-PARTIAL-CHECKPOINT-R43F9B3F2A7.json).
 
 Aplicação privada com HTTP2/CLI1 sintéticos e DBus privado,0quota/modelos reais; sem aceitação humana/instalada/áudio/hardware. Raiz834 e instalação.30 preservadas,sem publicação. A prova fecha este percurso privado, não os49 requisitos integrais. Seguem fronteiras conjuntas4096/64MiB, migrações/revalidações e adoção das fontes exatas; restantes dependências e entrega continuam abertas. Secções anteriores conservam as fotografias históricas datadas.
 
@@ -538,7 +538,7 @@ Aplicação privada com HTTP2/CLI1 sintéticos e DBus privado,0quota/modelos rea
 
 Privado915/A2 fecha um falso zero demonstrado por prova negativa: o histórico comum ignorava corretamente grants históricos para execução, mas apresentava total zero a um objetivo sem admissões ligadas. A consulta nativa existente agora verifica GoalRef/hash/dono da boundary HMAC e os mesmos bytes/assinaturas/fences do leitor histórico. Resposta2/restoredSnapshotOnly liga a origem exata, mantém cumulativeCharge desconhecido e recusa autoridade, continuação ou retirada de grants históricos. Trabalho novo conserva resposta1; sem migração/escrita passiva, provider ou ledger novo.
 
-O controlo funcional de histórico mostra proveniência e incerteza, sem subtotal zero enganador. Passaram os dirigidos,2870Rust/21ignorados,1256web/TSC/Vite,build536 e nativo196. Este prova IPC real/todas as origens antigas/revisões/bytes só leitura antes de IO e resposta1 para trabalho novo, compondo retenção/admissão/consentimento/Stop/reinício/backup já comprovados. HTTP2/CLI1 sintéticos e DBus privado;0quota/modelos reais. [Fontes, comandos, prova negativa e limites](../.build/pet-goal-execution-next-r1/RESTORED-HISTORY-PARTIAL-CHECKPOINT-R43F9B3A.json).
+O controlo funcional de histórico mostra proveniência e incerteza, sem subtotal zero enganador. Passaram os dirigidos,2870Rust/21ignorados,1256web/TSC/Vite,build536 e nativo196. Este prova IPC real/todas as origens antigas/revisões/bytes só leitura antes de IO e resposta1 para trabalho novo, compondo retenção/admissão/consentimento/Stop/reinício/backup já comprovados. HTTP2/CLI1 sintéticos e DBus privado;0quota/modelos reais. [Fontes, comandos, prova negativa e limites](../../.build/pet-goal-execution-next-r1/RESTORED-HISTORY-PARTIAL-CHECKPOINT-R43F9B3A.json).
 
 B3F2/continuação histórica ainda não está implementada: exige revisão própria da origem/dados/efeitos incertos e novo consentimento/contexto/destino/limites/causalidade no mesmo runtime. Três épocas/tamper são fixtures; UI testada em JS e IPC nativo,sem aceitação visual humana/áudio/hardware/instalação. Raiz834/.30 intactas,sem publicação;revalidações/adoção/restantes dependências e49critérios integrais abertos.
 
@@ -548,7 +548,7 @@ Privado914/B1 compõe a retenção opaca913 com preparação nativa separada. Bi
 
 Configuração4 apenas inspeciona, num recibo por head; preserva recibos1/3/4 anteriores. Activation usa esse caminho exato e a mesma chave preparada em Admission4/Bound/runtime. Opened/reinício/ACK conservam trabalho novo sem recapturá-lo como histórico e dispensam o arquivo externo. Backup2 conserva a raiz e custódia completas; fixture de época seguinte mantém Custody2 e negações de IDs anteriores.
 
-7dirigidos novos,2864Rust/21ignorados/build535 e nativo195 passaram. Este ensaio usa CLI/Tauri reais: duas retenções, chaves distintas sob aprovações próprias, mesmos inodes/bytes originais, recibos preservados, recusa de leitor913, admissão4, sessão CLI sintética nova, objetivo com consentimento próprio, decisão/2efeitos no DBus privado, Stop, reinício/ACK offline e backup/inspeção portátil. São2pedidos HTTP e1turno CLI sintéticos,0quota/modelos reais. [Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/RETAINED-ADMISSION-PARTIAL-CHECKPOINT-R43F9B2D4D2B.json).
+7dirigidos novos,2864Rust/21ignorados/build535 e nativo195 passaram. Este ensaio usa CLI/Tauri reais: duas retenções, chaves distintas sob aprovações próprias, mesmos inodes/bytes originais, recibos preservados, recusa de leitor913, admissão4, sessão CLI sintética nova, objetivo com consentimento próprio, decisão/2efeitos no DBus privado, Stop, reinício/ACK offline e backup/inspeção portátil. São2pedidos HTTP e1turno CLI sintéticos,0quota/modelos reais. [Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/RETAINED-ADMISSION-PARTIAL-CHECKPOINT-R43F9B2D4D2B.json).
 
 Composição privada, não entregue nem instalada; raiz834/.30 intactas,sem commits/publicação. Época seguinte é fixture neste incremento; áudio/hardware/móvel/autostart/aceitação humana e fronteiras conjuntas4096/64MiB não foram fechados por este ensaio. Seguem migrações/revalidações/B3/adoção a partir de fontes exatas; restantes dependências e49critérios integrais mantêm-se abertos.
 
@@ -556,7 +556,7 @@ Composição privada, não entregue nem instalada; raiz834/.30 intactas,sem comm
 
 Privado913/A2 acrescenta o comando CLI de retenção, reutilizando Claim/Review/Dir/inventário. Exige Header2/archive1 não admitido, ausência original/operacional e payload exato. Cadeia privada versionada conserva JOB opaco e o seu inode após intenção durável; transferência entre pais fixados sem substituição, fsync e verificação precedem ready. Dados retidos nunca são políticas/grants; não há geração de chave. Leitores normais recusam todas as pendências. Nova preparação permanece bloqueada até a composição separada D4D2B.
 
-11dirigidos,2855Rust/21ignorados/build534 e nativo193 passaram. CLI real prova revisão sem escrita, recusa de hash/leitor antigo, retenção de chave perdida e pre-manifest hostil com bytes/inodes exatos, cadeia2, retoma só do recibo após falha sintética e bloqueio de preparação nova.0modelos/quota/CLIagents/efeitos físicos. A1 passou9/full2853 mas a revisão encontrou contentor apenas com protocolo aceite por leitor normal; A2 fecha essa fase e acrescenta regressões de pendência válida e conteúdo portátil versus identidade física. [Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/INDEPENDENT-RETENTION-PARTIAL-CHECKPOINT-R43F9B2D4D2A.json).
+11dirigidos,2855Rust/21ignorados/build534 e nativo193 passaram. CLI real prova revisão sem escrita, recusa de hash/leitor antigo, retenção de chave perdida e pre-manifest hostil com bytes/inodes exatos, cadeia2, retoma só do recibo após falha sintética e bloqueio de preparação nova.0modelos/quota/CLIagents/efeitos físicos. A1 passou9/full2853 mas a revisão encontrou contentor apenas com protocolo aceite por leitor normal; A2 fecha essa fase e acrescenta regressões de pendência válida e conteúdo portátil versus identidade física. [Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/INDEPENDENT-RETENTION-PARTIAL-CHECKPOINT-R43F9B2D4D2A.json).
 
 Conteúdo portátil foi verificado em fixture, não backup/admissão operacional. D4D2B ainda deve ligar manifesto2/Custody2/configuração/Activation/Bound/backup/época sob outra revisão, sem renovar autoridade. Limites conjuntos4096entradas/64MiB implementados, fronteiras exatas ainda sem ensaio próprio. Migrações/revalidações/B3/adoção/TEAM/Guardian/entrega e49critérios integrais abertos; raiz834/instalação.30 intactas,sem publicação.
 
@@ -564,7 +564,7 @@ Conteúdo portátil foi verificado em fixture, não backup/admissão operacional
 
 Privado910/D4D1a reutiliza KeyFile::parse no runtime e na preparação, acrescentando inspeção só de leitura. Chave truncada/inválida é keyInvalid/manualReconciliationRequired, com geração indisponível; geração incerta mantém essa barreira. apply recusa ambos antes de qualquer escrita, mesmo com hash atual aprovado. Preparação válida retoma a mesma chave; ready com custódia alterada continua recusado. Sem formatos/grants/ledger novos, reparação ou regeneração.
 
-Passaram11dirigidos,2844Rust/21ignorados,build531 e nativo192. O CLI real compara o leitor anterior (keyPresent/manualfalse para chave truncada), prova8variantes inválidas com recusa aprovada sem escrita, retoma válida, chave ausente incerta e ready adulterado recusado. Source/payload conservados;0modelos/quota/CLI de agentes/efeitos físicos; web1255/TSC/Vite reutilizada por bytes iguais. [Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/INDEPENDENT-RECOVERY-REVIEW-PARTIAL-CHECKPOINT-R43F9B2D4D1.json).
+Passaram11dirigidos,2844Rust/21ignorados,build531 e nativo192. O CLI real compara o leitor anterior (keyPresent/manualfalse para chave truncada), prova8variantes inválidas com recusa aprovada sem escrita, retoma válida, chave ausente incerta e ready adulterado recusado. Source/payload conservados;0modelos/quota/CLI de agentes/efeitos físicos; web1255/TSC/Vite reutilizada por bytes iguais. [Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/INDEPENDENT-RECOVERY-REVIEW-PARTIAL-CHECKPOINT-R43F9B2D4D1.json).
 
 É pré-condição da recuperação explícita, que continua por implementar para jobs incertos/pre-manifest/staging anónimo: retenção durável e atos separados de abandono/futura autoridade, sem renovar saldo nem confiar em dados retidos. Migrações/revalidações/B3/adoção/TEAM/Guardian/entrega e49critérios integrais continuam abertos. Raiz834/instalação.30 intactas,sem publicação.
 
@@ -572,7 +572,7 @@ Passaram11dirigidos,2844Rust/21ignorados,build531 e nativo192. O CLI real compar
 
 Privado910/C2 acrescenta preflight só de leitura no writer comum, antes de metadata/inferência e novamente antes de criar/reservar a tentativa com o corpo real. Reutiliza Authority/results/protocol_directory: recusa raiz/decisão incompatível sem reparar ou criar namespaces, conserva bytes/orçamento, admite ausência e rondas anteriores válidas. Não prevê falhas futuras; falha depois de dispatch mantém consumo/reconciliação e proíbe replay automático.
 
-18 testes dirigidos (1ignorado),2841Rust (21ignorados),build531 e nativo191 passaram. O nativo conserva o percurso operacional/Stop, introduz depois um catálogo inválido privado e prova recusa funcional sem novo envio/tentativa/alteração de ledger, reinício sem replay e backup portátil. Providers sintéticos,0quota/modelos reais; web1255/TSC/Vite reutilizada por bytes iguais. C1 reteve2erros de preparação dos novos testes LMStudio; C2 só corrige esses helpers/configuração.189 falhou antes de boot por omissão da opção de build custom-protocol;190 usa a composição correta com fontesC2 idênticas, perfil fresco e espera passiva pela página incorporada.190 provou a recusa mas falhou ao esperar validação de conclusão com recibos globais corrompidos;191 exige a recusa dessa conclusão e preservação exata dos bytes, sem alterar produção. [Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/MODEL-RESULT-SINK-PREFLIGHT-PARTIAL-CHECKPOINT-R43F9B2D4C.json).
+18 testes dirigidos (1ignorado),2841Rust (21ignorados),build531 e nativo191 passaram. O nativo conserva o percurso operacional/Stop, introduz depois um catálogo inválido privado e prova recusa funcional sem novo envio/tentativa/alteração de ledger, reinício sem replay e backup portátil. Providers sintéticos,0quota/modelos reais; web1255/TSC/Vite reutilizada por bytes iguais. C1 reteve2erros de preparação dos novos testes LMStudio; C2 só corrige esses helpers/configuração.189 falhou antes de boot por omissão da opção de build custom-protocol;190 usa a composição correta com fontesC2 idênticas, perfil fresco e espera passiva pela página incorporada.190 provou a recusa mas falhou ao esperar validação de conclusão com recibos globais corrompidos;191 exige a recusa dessa conclusão e preservação exata dos bytes, sem alterar produção. [Fontes, comandos, provas e limites](../../.build/pet-goal-execution-next-r1/MODEL-RESULT-SINK-PREFLIGHT-PARTIAL-CHECKPOINT-R43F9B2D4C.json).
 
 Próximo: recuperação explícita de geração incerta/seed inválido/pre-manifest/staging; depois migrações/revalidações/B3/adoção antes TEAM/Guardian. Raiz834/instalação.30 intactas;49critérios integrais abertos.
 
@@ -582,7 +582,7 @@ SDK909/B5 admite a MESMA chave preparada pela variante NoOriginalAuthority. Mani
 
 Antes de opened valida originais sem Authority, referências/objetivos antigos e pacote/custódia exatos; depois usa metadados/Blobs locais sem recapturar novos objetivos/grants como históricos ou depender do arquivo externo. IDs antigos são negados antes de Chat/IO; objetivos novos têm consentimento e orçamento próprios. Backup2 reconhece4 e conserva trabalho novo, preparação e originais; fixture de nova época C3/D1/D2 mantém chave/proveniência e nega todas as gerações.
 
-Passaram2837Rust/21ignorados/7novos,focused7,build530 e nativo188: configuração3, mesma chave/admission4, leitor907/wronghash recusados sem escrita, novo SID sintético, objetivo/decisão próprios com2efeitos no leitor privado, Stop na segunda HTTP sintética, reinício/ACK com arquivo ausente sem replay e backup4 portátil com fonte offline. Providers sintéticos,0modelos/quota reais; web1255/TSC/Vite reutilizada por bytes iguais. B2 reteve erros de acesso a wrappers privados nos testes; B3 reteve ContextRequired num helper novo sem contexto; B4 corrige a preparação real do contexto no helper;186/187 conservaram recusa de um catálogo de resultados criado sem protocolo pela fixture. B5 move o dado opaco para inbox, produção B2/B3/B4/B5 idêntica. Falta antecipar a deteção de catálogo inválido antes do IO de modelo. [Checkpoint/fontes/provas/ignorados/limites](../.build/pet-goal-execution-next-r1/INDEPENDENT-ADMISSION-PARTIAL-CHECKPOINT-R43F9B2D4B.json).
+Passaram2837Rust/21ignorados/7novos,focused7,build530 e nativo188: configuração3, mesma chave/admission4, leitor907/wronghash recusados sem escrita, novo SID sintético, objetivo/decisão próprios com2efeitos no leitor privado, Stop na segunda HTTP sintética, reinício/ACK com arquivo ausente sem replay e backup4 portátil com fonte offline. Providers sintéticos,0modelos/quota reais; web1255/TSC/Vite reutilizada por bytes iguais. B2 reteve erros de acesso a wrappers privados nos testes; B3 reteve ContextRequired num helper novo sem contexto; B4 corrige a preparação real do contexto no helper;186/187 conservaram recusa de um catálogo de resultados criado sem protocolo pela fixture. B5 move o dado opaco para inbox, produção B2/B3/B4/B5 idêntica. Falta antecipar a deteção de catálogo inválido antes do IO de modelo. [Checkpoint/fontes/provas/ignorados/limites](../../.build/pet-goal-execution-next-r1/INDEPENDENT-ADMISSION-PARTIAL-CHECKPOINT-R43F9B2D4B.json).
 
 Continuam por resolver explicitamente geração incerta/seed inválido/pre-manifest/staging anónimo, migrações/revalidações voz/mobile/autostart/B3/adoção e aceitação integral. Nova época Admission4 tem prova de fixtures, não nativa. Raiz834/instalação.30 intactas,sem publicação;49critérios integrais abertos.
 
@@ -590,7 +590,7 @@ Continuam por resolver explicitamente geração incerta/seed inválido/pre-manif
 
 SDK907/A5 liga o comando nativo existente a uma variante só para ausência real da Authority na origem e no destino Header2. O job tipado .restore-authority persiste manifest, referências e intenção de geração antes do RNG; o mesmo índice/HMAC nega objetivos/decisões antigos, sem grants nem alteração do payload. Modelos/configuração e revisões exatas fazem parte da revisão. A chave preparada permanece fora do caminho operacional.
 
-A3 reproduziu uma falha da primeira implementação: remover a chave única fazia o seed vazio parecer não iniciado. A4/A5 consome a oportunidade de geração na chamada que persiste generation.json; chave ausente depois disso significa keyGenerationUncertain/manualReconciliationRequired, sem regeneração. Cortes duráveis com chave válida retomam o mesmo manifest/chave/índice; seed parcial ilegível ou desconhecido é conservado/recusado. A4 reteve uma falha de observação imediata da morte de um descendente num teste existente de helper; A5 usa a mesma espera limitada1s do teste vizinho, mantendo timeout400ms e produção idênticos. Passaram2830Rust/21ignorados/8novos,build528 e nativo185 sem inferência/quota: app cria perfil privado, catálogo sintético é inserido offline sem Authority, CLI prepara e reconhece o mesmo recibo/chave sem escrever no payload; leitor904 recusa sem escrita. Web1255/TSC/Vite reutilizada por bytes iguais. [Checkpoint, prova negativa, fontes e limites](../.build/pet-goal-execution-next-r1/INDEPENDENT-AUTHORITY-PREPARATION-PARTIAL-CHECKPOINT-R43F9B2D4A.json).
+A3 reproduziu uma falha da primeira implementação: remover a chave única fazia o seed vazio parecer não iniciado. A4/A5 consome a oportunidade de geração na chamada que persiste generation.json; chave ausente depois disso significa keyGenerationUncertain/manualReconciliationRequired, sem regeneração. Cortes duráveis com chave válida retomam o mesmo manifest/chave/índice; seed parcial ilegível ou desconhecido é conservado/recusado. A4 reteve uma falha de observação imediata da morte de um descendente num teste existente de helper; A5 usa a mesma espera limitada1s do teste vizinho, mantendo timeout400ms e produção idênticos. Passaram2830Rust/21ignorados/8novos,build528 e nativo185 sem inferência/quota: app cria perfil privado, catálogo sintético é inserido offline sem Authority, CLI prepara e reconhece o mesmo recibo/chave sem escrever no payload; leitor904 recusa sem escrita. Web1255/TSC/Vite reutilizada por bytes iguais. [Checkpoint, prova negativa, fontes e limites](../../.build/pet-goal-execution-next-r1/INDEPENDENT-AUTHORITY-PREPARATION-PARTIAL-CHECKPOINT-R43F9B2D4A.json).
 
 **NoAuthority ainda não tem admissão operacional.** D4B tem de publicar/admitir a mesma chave sob revisão, preservar proveniência na admissão/backup e resolver a recuperação explícita de geração incerta. Não é autoridade recuperada da origem ou consentimento autónomo. Restantes migrações/revalidações/B3/adoção e49critérios integrais abertos; raiz834/instalação.30 intactas,sem publicação.
 
@@ -600,7 +600,7 @@ SDK904/D3A5 conserva o contentor2 para os roots completos de um admitido Header3
 
 A cópia de originais C3 valida as revisões imutáveis por descritores/Stamp, bindings, controlos e Claim em cada entrada, conservando hashes integrais antes de ready e efeitos. Não usa TTL ou ausência de eventos como integridade; se o orçamento de FDs não permitir retenção, percorre as mesmas revisões. Native183 reteve timeout120s provocado por validação integral repetida por entrada;184 passa o mesmo cenário/limite com seed sintético182 fresco. A3 reteve dois erros de chamada nos testes; A4 corrige o acesso à variante Next. A4 full reteve uma expectativa errada de hash após interrupção; A5 exige nova revisão da fase e recusa o hash antigo, conservando o mesmo manifest/custody.
 
-Passaram2822Rust/21ignorados/11novos desdeD2,build525 e nativo184: backup3 atual completo, origem offline, leitor902 recusa sem escrita, restauro Header3/depth3, nova autoridade/configuração/admissão, quarto SID distinto e objetivo com consentimento próprio, efeitos verificados no leitor privado, reinício/ACK com arquivo ausente sem replay e grants anteriores intactos. Providers sintéticos; web1255/TSC/Vite reutilizada por bytes iguais. [Checkpoint, fontes, ignorados, falhas e limites](../.build/pet-goal-execution-next-r1/RECURSIVE-BACKUP-PARTIAL-CHECKPOINT-R43F9B2D3.json).
+Passaram2822Rust/21ignorados/11novos desdeD2,build525 e nativo184: backup3 atual completo, origem offline, leitor902 recusa sem escrita, restauro Header3/depth3, nova autoridade/configuração/admissão, quarto SID distinto e objetivo com consentimento próprio, efeitos verificados no leitor privado, reinício/ACK com arquivo ausente sem replay e grants anteriores intactos. Providers sintéticos; web1255/TSC/Vite reutilizada por bytes iguais. [Checkpoint, fontes, ignorados, falhas e limites](../../.build/pet-goal-execution-next-r1/RECURSIVE-BACKUP-PARTIAL-CHECKPOINT-R43F9B2D3.json).
 
 Seguem NoAuthority/revalidações voz/mobile/autostart/B3/adoção, migrações e aceitação integral. A unidade privada não está integrada na raiz834 nem entregue na instalação.30. Todos os49critérios integrais continuam abertos; sem commits/publicação/modelos ou quota reais.
 
@@ -608,19 +608,19 @@ Seguem NoAuthority/revalidações voz/mobile/autostart/B3/adoção, migrações 
 
 SDK902/D2A4 reutiliza Activation/Projection/Approved/Bound/Storage/Chat para manifest/admission3 com extensão tipada (payloadDepth2 e Scope D1 exato). O job .restore-admission não substitui a custody .restore-activation nem duplica os originais. O mesmo inicializador admite só os deltas canónicos/staging previstos, sob escolhas/revisão nativa nova. Índice2 entra antes de Chat; IDs anteriores e atuais ficam históricos. HMAC/chave/protocolo/antepassados/custody são ligados por Blobs e dados operacionais usam os caminhos aninhados corretos. Arranque e ACK após admissão dependem dos dados locais, não da localização do arquivo externo. Manifest1/admission2 mantêm bytes; leitores antigos recusam3.
 
-Passaram2 811Rust/21ignorados/7novos,build523 e nativo182 com Tauri/CLI reais e providers sintéticos. O percurso cria terceira sessão CLI distinta e objetivo/decisão novos, executa duas operações no leitor privado, interrompe inferência por Stop, reinicia e reconhece ACK sem repetir efeitos ou reescrever trabalho posterior; arquivo externo ausente não impede reabertura/ACK. Grants/consumo anteriores e custody/originais ficam intactos. A2 reteve falhas da preparação create_new; A3 reteve Busy de duas posses na mesma fixture; A4 corrige só esses testes, produção idêntica.181 parou no peer de teste com path antigo;182/A5 declara depth2 e verifica Admission3, sem alterar produção ou repetir suites sem necessidade. [Checkpoint, fontes, ignorados e limites](../.build/pet-goal-execution-next-r1/EPOCH-ADMISSION-PARTIAL-CHECKPOINT-R43F9B2D2.json). Web1255/TSC/Vite reutilizada por igualdade exata.
+Passaram2 811Rust/21ignorados/7novos,build523 e nativo182 com Tauri/CLI reais e providers sintéticos. O percurso cria terceira sessão CLI distinta e objetivo/decisão novos, executa duas operações no leitor privado, interrompe inferência por Stop, reinicia e reconhece ACK sem repetir efeitos ou reescrever trabalho posterior; arquivo externo ausente não impede reabertura/ACK. Grants/consumo anteriores e custody/originais ficam intactos. A2 reteve falhas da preparação create_new; A3 reteve Busy de duas posses na mesma fixture; A4 corrige só esses testes, produção idêntica.181 parou no peer de teste com path antigo;182/A5 declara depth2 e verifica Admission3, sem alterar produção ou repetir suites sem necessidade. [Checkpoint, fontes, ignorados e limites](../../.build/pet-goal-execution-next-r1/EPOCH-ADMISSION-PARTIAL-CHECKPOINT-R43F9B2D2.json). Web1255/TSC/Vite reutilizada por igualdade exata.
 
 **Backup do admitido3 ainda recusa sem escrita** e é a próxima dependência antes de adoção/entrega. NoAuthority/revalidações voz/mobile/autostart/B3/adoção e aceitação integral permanecem abertos.902 privados não foram integrados na raiz834 nem substituíram a instalação.30;49critérios integrais abertos,sem commits/publicação ou modelos/quota reais.
 
 ## Contexto anterior a D3 — planeamento conservado (superado pelo checkpoint acima)
 
-O backup do perfil admitido3 recusa por agora. A próxima unidade tem de preservar os roots completos, metadados, trabalho novo e autoridade histórica, com leitura portátil e percurso de restauro coerente. Avaliar a extensão explícita do contentor2/Headerv3 com profundidade validada, sem criar uma versão de header por cada cópia nem flexibilizar leitores antigos. [Contrato, limites e provas necessárias](../.build/pet-goal-execution-next-r1/HEADER3-BACKUP-CONTINUITY-CONTRACT-R43F9B2D3.md). Não é suporte já disponível ou entrega.
+O backup do perfil admitido3 recusa por agora. A próxima unidade tem de preservar os roots completos, metadados, trabalho novo e autoridade histórica, com leitura portátil e percurso de restauro coerente. Avaliar a extensão explícita do contentor2/Headerv3 com profundidade validada, sem criar uma versão de header por cada cópia nem flexibilizar leitores antigos. [Contrato, limites e provas necessárias](../../.build/pet-goal-execution-next-r1/HEADER3-BACKUP-CONTINUITY-CONTRACT-R43F9B2D3.md). Não é suporte já disponível ou entrega.
 
 ## R43F9B2D1 — revisão da configuração e referências Header3, 26/10/2026
 
 SDK901/D1A1 liga o comando nativo existente à configuração do payload operacional de Header3, após C3 inteiramente publicado e originais verificados. Recibo2 continua configurationInspectionOnly: liga manifest/ready/histórico C3, modelo/endpoint e índice2 de referências. Esse índice une CID/SID/tarefa atuais aos anteriores selados, conserva proveniência limitada e não copia mensagens nem concede controlo. Índice1/recibo1 conservam bytes; Admission2 continua a exigir índice1.
 
-Passaram2 804Rust/21ignorados/9novos,build522 e nativo180 com CLI/Tauri reais e providers sintéticos. O ensaio compõe independentemente o índice a partir dos bytes anteriores/atuais e confirma o mesmo hash e os dois conjuntos de CID/SID; verifica revisão sem escrita, só recibo2 acrescentado, hash errado/replay/ACK, modelos/destinos e recusa pelo binário901 anterior. Web1255/TSC/Vite reutilizada com fontes não Rust idênticas. [Checkpoint, fontes exatas, ignorados e limites](../.build/pet-goal-execution-next-r1/EPOCH-CONFIGURATION-PARTIAL-CHECKPOINT-R43F9B2D1.json).
+Passaram2 804Rust/21ignorados/9novos,build522 e nativo180 com CLI/Tauri reais e providers sintéticos. O ensaio compõe independentemente o índice a partir dos bytes anteriores/atuais e confirma o mesmo hash e os dois conjuntos de CID/SID; verifica revisão sem escrita, só recibo2 acrescentado, hash errado/replay/ACK, modelos/destinos e recusa pelo binário901 anterior. Web1255/TSC/Vite reutilizada com fontes não Rust idênticas. [Checkpoint, fontes exatas, ignorados e limites](../../.build/pet-goal-execution-next-r1/EPOCH-CONFIGURATION-PARTIAL-CHECKPOINT-R43F9B2D1.json).
 
 **Header3 continua inativo.** Segue D2: seleção/inicialização/admissão operacional com os mesmos originais e referências, sem substituir o manifest C3 nem reativar sessões/aprovações antigas. NoAuthority/revalidações/B3/adoção/entrega permanecem abertos;49critérios integrais abertos,raiz834/instalação.30 preservadas,sem commits/publicação ou quota/modelos reais.
 
@@ -629,19 +629,19 @@ Passaram2 804Rust/21ignorados/9novos,build522 e nativo180 com CLI/Tauri reais e 
 
 SDK901/C3A6 conserva, na mesma Authority/chave/locks/ledger, a cadeia limitada de índices HMAC anteriores e a união de decisões/objetivos históricos negados. Corpo1/protocolo2 mantém os bytes compatíveis; corpo2/domínio2/protocolo3 liga o antepassado exato e recusa leitores antigos/downgrade/cadeias adulteradas. Grants, consumo e incerteza mantêm os seus bytes; não se renova saldo ou prova de morte do dono. O comando nativo Header3 retém os dois roots originais completos antes de alterar os três metadados previstos, sob o mesmo Claim.
 
-Passaram 2 795 Rust/21 ignorados,19 casos novos desdeC2, build/522 inputs e nativo179 com CLI/Tauri reais e providers sintéticos. Provas de duas/três épocas, recusa de IDs antigos/atuais, consentimento novo independente, consumo incerto com dono original ainda vivo, cortes de publicação, instância em cache, originais, ACK/replay e adulteração. A4/178 também passou e fica conservado. A5/A6 acrescentam recuperação revista de temporários: só prefixos exatos do antepassado autenticado são removidos por Stamp depois de guardar o antepassado inteiro; identidade da transação mantém-se e consentimento inclui a fase. Em179 o resíduo de prefixo é sintético, não uma morte nativa a meio dessa escrita. Web1255/TSC/Vite reutilizada por fontes não Rust idênticas. [Contrato](../.build/pet-goal-execution-next-r1/MULTI-EPOCH-AUTHORITY-CONTRACT-R43F9B2C3.md) e [checkpoint/provas/limites](../.build/pet-goal-execution-next-r1/MULTI-EPOCH-AUTHORITY-PARTIAL-CHECKPOINT-R43F9B2C3.json).
+Passaram 2 795 Rust/21 ignorados,19 casos novos desdeC2, build/522 inputs e nativo179 com CLI/Tauri reais e providers sintéticos. Provas de duas/três épocas, recusa de IDs antigos/atuais, consentimento novo independente, consumo incerto com dono original ainda vivo, cortes de publicação, instância em cache, originais, ACK/replay e adulteração. A4/178 também passou e fica conservado. A5/A6 acrescentam recuperação revista de temporários: só prefixos exatos do antepassado autenticado são removidos por Stamp depois de guardar o antepassado inteiro; identidade da transação mantém-se e consentimento inclui a fase. Em179 o resíduo de prefixo é sintético, não uma morte nativa a meio dessa escrita. Web1255/TSC/Vite reutilizada por fontes não Rust idênticas. [Contrato](../../.build/pet-goal-execution-next-r1/MULTI-EPOCH-AUTHORITY-CONTRACT-R43F9B2C3.md) e [checkpoint/provas/limites](../../.build/pet-goal-execution-next-r1/MULTI-EPOCH-AUTHORITY-PARTIAL-CHECKPOINT-R43F9B2C3.json).
 
 **Header3 continua inativo:** falta inicialização/configuração e admissão CID/SID/tarefa sob revisão nova. Temporários desconhecidos/fora do prefixo ou staging anterior ao manifest não são reparados automaticamente. Seguem NoAuthority/revalidações voz/mobile/autostart/B3/adoção e aceitação integral. Raiz834/instalação.30 intactas;49critérios integrais abertos,0quota/modelos reais, sem commits/publicação.
 
 ## R43F9B2D — admissão por fases
 
-D1/revisão nativa e união de referências estão comprovadas acima. D2/seleção, inicialização e admissão operacional3 continuam pendentes: conservar o job/originais C3 e o índice anterior selado, reaproveitando Projection/History/Activation/Storage/Chat. Active3 permanece bloqueado. [Contrato e aceitação](../.build/pet-goal-execution-next-r1/HEADER3-ADMISSION-CONTRACT-R43F9B2D.md).
+D1/revisão nativa e união de referências estão comprovadas acima. D2/seleção, inicialização e admissão operacional3 continuam pendentes: conservar o job/originais C3 e o índice anterior selado, reaproveitando Projection/History/Activation/Storage/Chat. Active3 permanece bloqueado. [Contrato e aceitação](../../.build/pet-goal-execution-next-r1/HEADER3-ADMISSION-CONTRACT-R43F9B2D.md).
 
 ## R43F9B2C2 — restauro dos dados da época seguinte, 26/10/2026
 
 SDK898/C2A4 restaura arquivos2 completos por revisão/cópia/retoma comuns num Header3 inativo. Preserva ambos os roots antigos integrais sob payload, incluindo trabalho posterior, consumo/efeitos incertos, chaves/índices/originais e a admissão anterior como dados. Arquivos1 mantêm Header2; open()1 continua separado do leitor explícito de restauro1/2. Active/bootstrap e autoridade/configuração/ativação2 recusam3. O backend distingue dataRestorationAvailable de runtimeActivationAvailable e exige revisão; o campo antigo restorationAvailable continua false por compatibilidade de ativação executável.
 
-Passaram 2 776 Rust/21 ignorados, seis casos novos e build/519 inputs. Nativo177 usa CLI/Tauri reais e providers sintéticos: recibo1 criado pelo binário898 anterior é reconhecido com bytes/hash/par inalterados; uma cópia2 própria foi interrompida/recolhida e retomada sob nova revisão no mesmo par; todos os bytes ficaram preservados, ACK não repete cópia e os leitores/ativadores anteriores recusam3. Zero inferência/efeitos adicionais para restaurar; não é aceitação humana/instalada ou de providers reais. Web1255/TSC/Vite reutilizada por igualdade das fontes não Rust. [Checkpoint, falhas e âmbito](../.build/pet-goal-execution-next-r1/NEXT-EPOCH-DATA-RESTORE-PARTIAL-CHECKPOINT-R43F9B2C2.json).
+Passaram 2 776 Rust/21 ignorados, seis casos novos e build/519 inputs. Nativo177 usa CLI/Tauri reais e providers sintéticos: recibo1 criado pelo binário898 anterior é reconhecido com bytes/hash/par inalterados; uma cópia2 própria foi interrompida/recolhida e retomada sob nova revisão no mesmo par; todos os bytes ficaram preservados, ACK não repete cópia e os leitores/ativadores anteriores recusam3. Zero inferência/efeitos adicionais para restaurar; não é aceitação humana/instalada ou de providers reais. Web1255/TSC/Vite reutilizada por igualdade das fontes não Rust. [Checkpoint, falhas e âmbito](../../.build/pet-goal-execution-next-r1/NEXT-EPOCH-DATA-RESTORE-PARTIAL-CHECKPOINT-R43F9B2C2.json).
 
 Na retoma, ficheiros já completos e diretórios também são sincronizados antes de completion: digest igual não demonstra que o writer interrompido terminou o fsync. A3 expôs quatro recusas SourceChanged por usar confirmação de ficheiro num diretório; A4 corrige com binding de Node/Dir e passa. O ensaio de kill/recolha não testa alimentação/disco físicos. **Header3 permanece inativo:** seguem reconciliação de autoridade/consumo de todas as épocas e inicialização/admissão próprias, depois NoAuthority/revalidações/B3/adoção. Raiz834/instalação.30 preservadas,49critérios integrais abertos, sem commits/publicação.
 
@@ -649,7 +649,7 @@ Na retoma, ficheiros já completos e diretórios também são sincronizados ante
 
 SDK898/C1A1 permite rever/criar/inspecionar backup nativo Root2: formato2 conserva ambos os roots completos, incluindo trabalho posterior ao restauro, admissão/planos/índices/selos e originais retidos. Root1 mantém o formato1 de payloads. Reutiliza Claim/Active, inventário/cópia e limites existentes; os metadados não entram na configuração operacional. A inspeção verifica vínculos e HMAC históricos e não concede execução. Os limites de ficheiros/nós/caminhos/profundidade/bytes contam payload e recuperação em conjunto; excesso recusa, sem omissões silenciosas.
 
-Passaram 2 770 Rust/21 ignorados, seis casos novos, build/519 inputs e nativo174: perfil restaurado com novo objetivo/CLI/Stop/reinício, aprovação exata de backup, todos os bytes dos roots conservados, inspeção com origem indisponível, adulteração recusada sem reparação e leitor897/restauro1 recusam2 sem publicar payload. IPC/CLI são reais; HTTP/CLI de inferência são sintéticos e MPRIS privado, sem quota/modelos reais. Web1255/TSC/Vite reutilizada com fontes não Rust idênticas. [Checkpoint e provas](../.build/pet-goal-execution-next-r1/PORTABLE-RESTORED-BACKUP-PARTIAL-CHECKPOINT-R43F9B2C.json).
+Passaram 2 770 Rust/21 ignorados, seis casos novos, build/519 inputs e nativo174: perfil restaurado com novo objetivo/CLI/Stop/reinício, aprovação exata de backup, todos os bytes dos roots conservados, inspeção com origem indisponível, adulteração recusada sem reparação e leitor897/restauro1 recusam2 sem publicar payload. IPC/CLI são reais; HTTP/CLI de inferência são sintéticos e MPRIS privado, sem quota/modelos reais. Web1255/TSC/Vite reutilizada com fontes não Rust idênticas. [Checkpoint e provas](../../.build/pet-goal-execution-next-r1/PORTABLE-RESTORED-BACKUP-PARTIAL-CHECKPOINT-R43F9B2C.json).
 
 A unidade fecha a recusa de backup Root2 da revisão897 para os dados dentro dos limites. **Restauro/ativação da época seguinte continuam pendentes:** o restauro1 recusa2 antes de escrever payloads. Não se transfere autorização pela admissão arquivada. NoAuthority, revalidações voz/mobile/autostart, B3/adoção e aceitação integral continuam abertos; raiz834/instalação.30 preservadas,49critérios integrais abertos, sem commits/publicação.
 
@@ -657,7 +657,7 @@ A unidade fecha a recusa de backup Root2 da revisão897 para os dados dentro dos
 
 SDK897/B2B2C1 acrescenta plano nativo tipado ligado ao recibo B2A e configuração efetiva, cópia integral dos originais antes de transformar Settings/pets/fontes/Flow e Admission2 selada. Reutiliza Claim/Active/Storage/Authority e os escritores existentes. O índice CID/SID/tarefa é agora capturado dos dados reais e carregado antes de Chat; o índice HMAC B1 continua a negar objetivos/decisões antigos. Modelo/endpoint permanecem os revistos e a rota lógica vem da fábrica. Autorização de trabalho novo continua própria; a admissão não renova grants históricos.
 
-Passaram 2 764 Rust/21ignorados,10casos novos,build/518inputs e nativo173 com IPC Tauri real em perfil isolado. HTTP/CLI são sintéticos e MPRIS privado: novo SID, objetivo com decisão exata, Stop durante inferência, reinício e ACK sem repetir inicialização; IDs antigos recusados e fonte/arquivo/grant preservados. Não é aceitação de providers reais/humana/instalada. Web1255/TSC/Vite reutilizada por igualdade das fontes não Rust. [Checkpoint e provas exatas](../.build/pet-goal-execution-next-r1/RESTORED-ACTIVATION-PARTIAL-CHECKPOINT-R43F9B2B2.json). A prova anterior893 limitava-se às guardas/fixtures e regressão Root1.
+Passaram 2 764 Rust/21ignorados,10casos novos,build/518inputs e nativo173 com IPC Tauri real em perfil isolado. HTTP/CLI são sintéticos e MPRIS privado: novo SID, objetivo com decisão exata, Stop durante inferência, reinício e ACK sem repetir inicialização; IDs antigos recusados e fonte/arquivo/grant preservados. Não é aceitação de providers reais/humana/instalada. Web1255/TSC/Vite reutilizada por igualdade das fontes não Rust. [Checkpoint e provas exatas](../../.build/pet-goal-execution-next-r1/RESTORED-ACTIVATION-PARTIAL-CHECKPOINT-R43F9B2B2.json). A prova anterior893 limitava-se às guardas/fixtures e regressão Root1.
 
 **Limites abertos:** primeira via exige Authority original genuíno já quarentenado. Backup Root2 recusa até incluir metadados/originais; épocas seguintes, NoAuthority operacional, staging anterior ao manifest, migrações e B3/adoção permanecem por concluir. Voz/mobile/autostart ficam suspensos e bloqueados até revalidação própria. Raiz834 e instalação.30 intactas; todos os 49 critérios integrais abertos, sem commits/publicação. Segue backup/restauro completo e restantes dependências R43 antes de TEAM/Guardian.
 
@@ -667,7 +667,7 @@ SDK890/F9B2A5 acrescenta `--pets-profile-restore-configuration WORKSPACE ID [--a
 
 A revisão liga arquivo, destino/par/estado, hash histórico, bytes e proposta. O recibo imutável `.configuration-review.json` significa **`configurationInspectionOnly`**: não aprova ativação, não renova grants e não admite o perfil. Perfis sem Authority podem rever estes dados sem criar chave/autoridade. Revalidação antes/depois da publicação recusa alterações e perda do dono; ACK perdido reconhece o mesmo recibo sem mudar payloads. Header2 continua bloqueado.
 
-Passaram12testes novos incluídos nos2737Rust/21ignorados/build511 e nativo168 real/CLI/IPC/HMAC,0inferência/quota. O ensaio prova grupos/modelo/endpoint exatos, revisão sem escrita, hash errado, recibo único/ACK, payloads intactos e recusa pelo leitor anterior. Web1255/TSC/Vite reutilizada com bytes não Rust idênticos. B2B (seleção de ativações, concessões/sessões e Admission2), B3 (continuação histórica), épocas/semAuthority operacional e adoção/entrega permanecem abertos. [Checkpoint e limites](../.build/pet-goal-execution-next-r1/RESTORED-CONFIGURATION-PARTIAL-CHECKPOINT-R43F9B2A.json). Sem alterações à raiz834/instalação.30, commits, anfitrião ou aceitação humana;49critérios integrais abertos.
+Passaram12testes novos incluídos nos2737Rust/21ignorados/build511 e nativo168 real/CLI/IPC/HMAC,0inferência/quota. O ensaio prova grupos/modelo/endpoint exatos, revisão sem escrita, hash errado, recibo único/ACK, payloads intactos e recusa pelo leitor anterior. Web1255/TSC/Vite reutilizada com bytes não Rust idênticos. B2B (seleção de ativações, concessões/sessões e Admission2), B3 (continuação histórica), épocas/semAuthority operacional e adoção/entrega permanecem abertos. [Checkpoint e limites](../../.build/pet-goal-execution-next-r1/RESTORED-CONFIGURATION-PARTIAL-CHECKPOINT-R43F9B2A.json). Sem alterações à raiz834/instalação.30, commits, anfitrião ou aceitação humana;49critérios integrais abertos.
 
 
 
@@ -677,7 +677,7 @@ SDK888/F9B1C acrescenta revisão nativa offline `--pets-profile-restore-authorit
 
 Passaram12testes novos dirigidos,2725Rust/21ignorados e build509inputs. Web1255/TSC/Vite reutilizada com fontes não Rust byte idênticas. Nativo165 usa consentimento/claim HMAC reais, CLI/IPC e perfis privados: revisão/hash errado, apenas protocolo+índice alterados, assinatura histórica válida, originais intactos, ACK idempotente, tamper recusado e leitores operacionais anterior/atual recusam o perfil. Zero inferência/quota. O consumo incerto e a admissão/claim de trabalho novo têm prova Rust; não foram executados num runtime restaurado ativo.
 
-**Header2 continua inativo**, sem `.admitted.json` ou configuração sensível ativada. F9B2 (admissão/configuração) e F9B3 (continuação histórica com consentimento/saldo próprios) permanecem abertos. Arquivos sem Authority, múltiplas épocas e staging interrompido antes da publicação do índice precisam de percurso próprio; não há reparação automática. Não se prova ausência de dono nem estado posterior ao snapshot. [Checkpoint, falhas retidas e limites](../.build/pet-goal-execution-next-r1/RESTORED-AUTHORITY-PARTIAL-CHECKPOINT-R43F9B1.json). Raiz834/instalação.30 intactas;49critérios integrais abertos, sem commits/publicação.
+**Header2 continua inativo**, sem `.admitted.json` ou configuração sensível ativada. F9B2 (admissão/configuração) e F9B3 (continuação histórica com consentimento/saldo próprios) permanecem abertos. Arquivos sem Authority, múltiplas épocas e staging interrompido antes da publicação do índice precisam de percurso próprio; não há reparação automática. Não se prova ausência de dono nem estado posterior ao snapshot. [Checkpoint, falhas retidas e limites](../../.build/pet-goal-execution-next-r1/RESTORED-AUTHORITY-PARTIAL-CHECKPOINT-R43F9B1.json). Raiz834/instalação.30 intactas;49critérios integrais abertos, sem commits/publicação.
 
 
 
@@ -687,7 +687,7 @@ SDK885/F9A implementa `--pets-profile-restore WORKSPACE ID` e `--pets-profile-re
 
 Cada root recebe atomicamente cabeçalho2, intenção vinculada à origem e proveniência portátil completa antes dos payloads. A cópia preserva os dois payloads byte a byte. Retoma exige revisão explícita do mesmo arquivo e valida todo o subset/prefixo antes de acrescentar bytes; não trunca/substitui. Se existir alguma completion, dados desaparecidos ou alterados não são reconstruídos. Recibo perdido regressa ao mesmo par/recibo sem repetir a cópia. Originais e trabalho parcial são conservados.
 
-O resultado é **`dataRestoredInactive`**: não se cria `.admitted.json`, não se ativa configuração/serviços/hooks/modelos e não se recupera autoridade executável. O bootstrap atual e os leitores operacionais anteriores recusam estes roots. Esta é a primeira parte da transação de restauro; F9B tem de implementar admissão revista e reconciliação/quarentena histórica antes de permitir arranque e novos trabalhos. Não equivale a uma aplicação restaurada operacionalmente. [Checkpoint e limites](../.build/pet-goal-execution-next-r1/CURRENT-PROFILE-RESTORE-PARTIAL-CHECKPOINT-R43F9.json).
+O resultado é **`dataRestoredInactive`**: não se cria `.admitted.json`, não se ativa configuração/serviços/hooks/modelos e não se recupera autoridade executável. O bootstrap atual e os leitores operacionais anteriores recusam estes roots. Esta é a primeira parte da transação de restauro; F9B tem de implementar admissão revista e reconciliação/quarentena histórica antes de permitir arranque e novos trabalhos. Não equivale a uma aplicação restaurada operacionalmente. [Checkpoint e limites](../../.build/pet-goal-execution-next-r1/CURRENT-PROFILE-RESTORE-PARTIAL-CHECKPOINT-R43F9.json).
 
 Passaram2713Rust/21ignorados/check/build506inputs. As fontes não Rust são byte idênticas às1255JS/TSC/Vite já validadas, cuja prova foi reutilizada. Nativo163 usa CLI/IPC reais em perfil privado: origem normalv1, rascunho/arquivo original, backup, revisão antes dos roots, hash errado recusado, par/origem preservados, recusa por leitores novo/anterior, recibo idempotente, interrupção/recolha do processo próprio e retoma do mesmo par; subset divergente recusado antes de mais cópia. Removeu-se apenas o ficheiro de corrupção que o próprio teste tinha inserido. Fonte/arquivo/instalação/anfitrião intactos; zero modelos/quota.
 
@@ -700,7 +700,7 @@ SDK882/F8B2 acrescenta revisão humana de ambas as origens, política explícita
 
 Controlos comuns inline/flutuante permitem rever origens, escolher política e recuperar texto conservado para conversa existente do mesmo dono. Fonte/bytes/revisões/destino/prazo são revalidados. Catálogo3 lê1/2 sem mutação passiva; reconciliação válida migra e escritas posteriores conservam3. Leitor2 congelado e backend anterior real recusam3 sem destruir. Os mesmos private_registry, dono dos dados, retenção, fábrica e backup são reutilizados.
 
-Passaram2700Rust/21ignorados e compilação503inputs. JS/TSC/Vite passaram1255 emB1;B2 só atualiza uma fixture Rust de versão futura3 para4. Produção Rust/JS/testesJS e binários B1/B2 são idênticos. Nativo162 correu nessa produção com IndexedDB e IPC reais, escolhas scriptadas: ambas as origens, fusão conservadora, RAM em conflito conservada, original arquivado, mesma origem alterada, ACK deliberadamente omitido/reinício sem replay, reconhecimento posterior sem nova fusão, cópia do arquivo pela UI, alteração após revisão recusada, leitor anterior e backup byte a byte das três origens. Zero modelos/quota/anfitrião. [Checkpoint e limites](../.build/pet-goal-execution-next-r1/DIVERGENT-DRAFT-RECONCILIATION-PARTIAL-CHECKPOINT-R43F8B.json).
+Passaram2700Rust/21ignorados e compilação503inputs. JS/TSC/Vite passaram1255 emB1;B2 só atualiza uma fixture Rust de versão futura3 para4. Produção Rust/JS/testesJS e binários B1/B2 são idênticos. Nativo162 correu nessa produção com IndexedDB e IPC reais, escolhas scriptadas: ambas as origens, fusão conservadora, RAM em conflito conservada, original arquivado, mesma origem alterada, ACK deliberadamente omitido/reinício sem replay, reconhecimento posterior sem nova fusão, cópia do arquivo pela UI, alteração após revisão recusada, leitor anterior e backup byte a byte das três origens. Zero modelos/quota/anfitrião. [Checkpoint e limites](../../.build/pet-goal-execution-next-r1/DIVERGENT-DRAFT-RECONCILIATION-PARTIAL-CHECKPOINT-R43F8B.json).
 
 Falhas iniciais preservadas: a fixture Rust antiga tratava3 como desconhecido; agora4 continua a ser recusado. Nativo161 procurava PetId numa mensagem que é substituída pelo erro de migração;162 observa o provider no aria-label real. Não se alterou navegação/IPC para contornar guardas. Mutação da origem durante IO nativo não tem prova temporal nativa; alteração após revisão e releitura transacional têm provas próprias. A ilha compacta usa scroll existente; não houve aceitação humana de legibilidade.
 
@@ -711,14 +711,14 @@ O backup inclui o payload e origens aceites/pendentes conservadas; não copia pe
 
 SDK874/F8A implementa listagem nativa limitada por dono/provider e revisão, classificação observada de destinos e revisão/cópia explícita para conversa existente do mesmo pet/provider. O backend liga fonte/revisões/bytes UTF16/destino/prazo de5min ao hash, recompõe a revisão e aplica CAS; recusa replay, seleção alterada, falta de confirmação e destino não vazio diferente. Conserva o registo original, usa os mesmos controlos inline/flutuante e publica apenas hints de identidade. Não envia mensagens, invoca motores, concede dados/permissões ou assume controlo de CLI. Reutiliza catálogo2, private_registry, dono, retenção e backup existentes.
 
-Passaram2684Rust/21ignorados,check499inputs,1240JS/TSC/Vite/build. Nativo160 usa a entrada pet-cards e IPC reais num perfil privado: consulta passiva, original órfão, confirmação pelos controlos, ação antiga após trocar de pet recusada, texto hostil como texto, original conservado, sincronização inline/flutuante, replay/conflito recusados, reinício, leitor anterior869 do mesmo formato e backup byte a byte. Escolhas automatizadas, zero modelos/quota/anfitrião; não é aceitação humana/instalada. [Checkpoint, fontes e limites](../.build/pet-goal-execution-next-r1/ORPHAN-DRAFT-RECOVERY-PARTIAL-CHECKPOINT-R43F8.json).
+Passaram2684Rust/21ignorados,check499inputs,1240JS/TSC/Vite/build. Nativo160 usa a entrada pet-cards e IPC reais num perfil privado: consulta passiva, original órfão, confirmação pelos controlos, ação antiga após trocar de pet recusada, texto hostil como texto, original conservado, sincronização inline/flutuante, replay/conflito recusados, reinício, leitor anterior869 do mesmo formato e backup byte a byte. Escolhas automatizadas, zero modelos/quota/anfitrião; não é aceitação humana/instalada. [Checkpoint, fontes e limites](../../.build/pet-goal-execution-next-r1/ORPHAN-DRAFT-RECOVERY-PARTIAL-CHECKPOINT-R43F8.json).
 
 A reconciliação entre IndexedDB e nativo divergentes continua por implementar: a migração normal recusa-a e conserva os dados. Próxima unidade F8B deve preservar a origem perdedora em artefacto imutável incluído no backup e rever as fontes exatas antes do ACK. Depois restauro/adoção e restantes dependências. Raiz834 e instalação .30 preservadas; todos os43+6 critérios integrais continuam abertos. Sem novos commits/publicação.
 
 
 ## R43F7A — rascunhos inline e sem conversa, 26/10/2026
 
-SDK869/F7A: 2674 testes Rust passaram, 21 ignorados, check/compilação nativa e 1230 JS/TSC/Vite. O inline usa agora o mesmo repositório nativo/CAS e controlos de estado/conflito/retry da janela flutuante. A fábrica resolve o dono pelo canal de chat completo. O texto anterior à identificação do CID fica num slot `unbound` por pet/provider, separado de `SessionTarget`, memória, envio e autoridade. Cópia/abertura da conversa exige escolha explícita e conserva a origem. Trocas de pet/CID/modelo e decisões antigas não redirecionam texto; sucesso de envio limpa apenas a captura original ainda inalterada, enquanto falha ou nova edição conservam o rascunho. [Checkpoint e limites](../.build/pet-goal-execution-next-r1/INLINE-DRAFTS-PARTIAL-CHECKPOINT-R43F7.json).
+SDK869/F7A: 2674 testes Rust passaram, 21 ignorados, check/compilação nativa e 1230 JS/TSC/Vite. O inline usa agora o mesmo repositório nativo/CAS e controlos de estado/conflito/retry da janela flutuante. A fábrica resolve o dono pelo canal de chat completo. O texto anterior à identificação do CID fica num slot `unbound` por pet/provider, separado de `SessionTarget`, memória, envio e autoridade. Cópia/abertura da conversa exige escolha explícita e conserva a origem. Trocas de pet/CID/modelo e decisões antigas não redirecionam texto; sucesso de envio limpa apenas a captura original ainda inalterada, enquanto falha ou nova edição conservam o rascunho. [Checkpoint e limites](../../.build/pet-goal-execution-next-r1/INLINE-DRAFTS-PARTIAL-CHECKPOINT-R43F7.json).
 
 O catálogo nativo2 lê1 sem o alterar; uma mutação válida migra atomicamente. O parser antigo congelado e o backend privado anterior recusam2 sem sobrescrever. Importações concorrentes do mesmo original esperam até1s apenas por contenção anterior à publicação, com dono revalidado e recibo idempotente; incerteza/revogação não se repetem. Os limites UTF16/u64 mantêm-se.
 
@@ -729,12 +729,12 @@ Compatibilidade não nativa: os rascunhos associados mantêm IndexedDB v1; texto
 
 ## R43F7A em implementação — produtor inline (26/10/2026)
 
-O produtor inline passa a partilhar o repositório nativo/CAS e a identidade completa da conversa. Texto anterior à resolução de CID fica num slot de rascunho `unbound`, separado de sessões/autorização, e só uma escolha explícita o copia para a conversa identificada; a origem conserva-se. Formato nativo2 lê1, migra em mutação válida e deve ser recusado pelo leitor anterior. Controlos funcionais de estado/retry/conflito são comuns às duas superfícies. [Contrato da unidade](../.build/pet-goal-execution-next-r1/INLINE-DRAFTS-CONTRACT-R43F7A.md). Provas em execução futura; inline/reconciliação/restauro continuam abertos até validação própria.
+O produtor inline passa a partilhar o repositório nativo/CAS e a identidade completa da conversa. Texto anterior à resolução de CID fica num slot de rascunho `unbound`, separado de sessões/autorização, e só uma escolha explícita o copia para a conversa identificada; a origem conserva-se. Formato nativo2 lê1, migra em mutação válida e deve ser recusado pelo leitor anterior. Controlos funcionais de estado/retry/conflito são comuns às duas superfícies. [Contrato da unidade](../../.build/pet-goal-execution-next-r1/INLINE-DRAFTS-CONTRACT-R43F7A.md). Provas em execução futura; inline/reconciliação/restauro continuam abertos até validação própria.
 
 
 ## R43F6D — rascunhos nativos privados, 26/10/2026
 
-SDK865/F6D: 2669 testes Rust passaram, 21 ignorados, compilação nativa e1219 JS/TSC/Vite (fontes web idênticas aA). A janela de conversa usa agora `SessionDrafts` com armazenamento nativo, dono/CAS existentes, revisões u64 e UTF16 exatos. A migração lê todos os registos conhecidos pela API IndexedDB, cerca v1 com versão2, conserva a origem após ACK e não repete importação sobre edições posteriores. Novo rascunho Mochi retém o CID existente antes de publicar, sem mensagem/modelo/consentimento; o arquivo conserva referências após reinício. O teste de capacidade máxima mantém os limites lógicos anteriores. [Checkpoint e limites](../.build/pet-goal-execution-next-r1/NATIVE-DRAFTS-PARTIAL-CHECKPOINT-R43F6.json).
+SDK865/F6D: 2669 testes Rust passaram, 21 ignorados, compilação nativa e1219 JS/TSC/Vite (fontes web idênticas aA). A janela de conversa usa agora `SessionDrafts` com armazenamento nativo, dono/CAS existentes, revisões u64 e UTF16 exatos. A migração lê todos os registos conhecidos pela API IndexedDB, cerca v1 com versão2, conserva a origem após ACK e não repete importação sobre edições posteriores. Novo rascunho Mochi retém o CID existente antes de publicar, sem mensagem/modelo/consentimento; o arquivo conserva referências após reinício. O teste de capacidade máxima mantém os limites lógicos anteriores. [Checkpoint e limites](../../.build/pet-goal-execution-next-r1/NATIVE-DRAFTS-PARTIAL-CHECKPOINT-R43F6.json).
 
 Nativo154 usa IPC e janela reais em perfil privado: origem858/F5D com três rascunhos sintéticos (incluindo Gravity/Copilot inativos e tombstone), importação/edição/conflito/ação explícita/reinício e uma nova conversa vazia retida só pelo rascunho; o catálogo nativo entra byte a byte no backup dos payloads. Zero chamadas de modelo/quota.154 foi executado na produçãoC;D altera só uma fixture de teste e o binário foi comparado byte a byte, preservando o alcance exato da prova.152 é falha do setup de origem;153 revelou CID vazio perdido, corrigido porC; ambos preservados. Não se provou callback de escritor v1 vivo: o backend de origem foi recolhido antes da atualização, e a nova abertura v1 é recusada.
 
@@ -743,25 +743,25 @@ Ainda faltam o produtor inline, resolução funcional de importação divergente
 
 ## Em desenvolvimento — R43F6A, rascunhos nativos (26/10/2026)
 
-A dependência de preservação registada em F5 passa pelo repositório nativo de rascunhos, sob o mesmo dono dos dados e `private_registry`, e pelo adaptador partilhado de `SessionDrafts`. A migração lê apenas os registos conhecidos de `coucou.sessionDrafts.v1` pela API IndexedDB, cerca escritores v1 através de versão2 e retém os registos antigos após ACK nativo. Tuplo exato de destino, revisões u64 decimais, texto UTF16 e tombstones são dados; não são pedidos de envio nem autoridade. Importação atómica, fingerprint e replay idempotente impedem substituir edições nativas após ACK perdido. Divergência conserva ambas as origens e recusa a importação. Sem fallback por erro, sem cópia de perfis WebKit. [Contrato privado da unidade](../.build/pet-goal-execution-next-r1/NATIVE-DRAFTS-CONTRACT-R43F6A.md).
+A dependência de preservação registada em F5 passa pelo repositório nativo de rascunhos, sob o mesmo dono dos dados e `private_registry`, e pelo adaptador partilhado de `SessionDrafts`. A migração lê apenas os registos conhecidos de `coucou.sessionDrafts.v1` pela API IndexedDB, cerca escritores v1 através de versão2 e retém os registos antigos após ACK nativo. Tuplo exato de destino, revisões u64 decimais, texto UTF16 e tombstones são dados; não são pedidos de envio nem autoridade. Importação atómica, fingerprint e replay idempotente impedem substituir edições nativas após ACK perdido. Divergência conserva ambas as origens e recusa a importação. Sem fallback por erro, sem cópia de perfis WebKit. [Contrato privado da unidade](../../.build/pet-goal-execution-next-r1/NATIVE-DRAFTS-CONTRACT-R43F6A.md).
 
 A primeira integração funcional é a janela de conversa existente, com recuperação/conflito/retry já presentes. A integração inline e a reconciliação humana de origens divergentes ficam explicitamente pendentes até terem implementação/prova própria. F6A em desenvolvimento não fecha R43, DATA-01 ou REL-01, nem altera a instalação.
 
 
-**R43F5D validado em privado — 26/10:** SDK858 acrescenta revisão/confirmação/inspeção de backup dos dois payloads nativos admitidos e corrige a conclusão sob locks transitórios, conservando prova/aprovação e prioridade de Stop. Passaram2655 Rust/21 ignorados,23 dirigidos/1 ignorado,check-tests/build e composição nativa151;149 cobre as recusas e integridade do arquivo. São perfis, motores e escolhas sintéticos. **Rascunhos IndexedDB/inline ainda ficam fora desta cobertura**: segue persistência nativa/migração dos rascunhos, depois restauro/adoção. Raiz834 e instalação .30 preservadas; os49 critérios integrais continuam abertos. [Provas e limites](archive/PETS-VALIDATION.md#backup-payload-conclusao-r43f5) · [Uso e cobertura](PETS-DATA-BACKUP.md).
+**R43F5D validado em privado — 26/10:** SDK858 acrescenta revisão/confirmação/inspeção de backup dos dois payloads nativos admitidos e corrige a conclusão sob locks transitórios, conservando prova/aprovação e prioridade de Stop. Passaram2655 Rust/21 ignorados,23 dirigidos/1 ignorado,check-tests/build e composição nativa151;149 cobre as recusas e integridade do arquivo. São perfis, motores e escolhas sintéticos. **Rascunhos IndexedDB/inline ainda ficam fora desta cobertura**: segue persistência nativa/migração dos rascunhos, depois restauro/adoção. Raiz834 e instalação .30 preservadas; os49 critérios integrais continuam abertos. [Provas e limites](PETS-VALIDATION.md#backup-payload-conclusao-r43f5) · [Uso e cobertura](../PETS-DATA-BACKUP.md).
 
-**R43F3/F4 validado em privado — 25/10:** a composição854/F4 conserva a memória selecionada ao continuar objetivos com novo consentimento e orçamento adicional explícitos. Tauri146/147 provam duas rondas, aprovações separadas, revogação durante IO e preservação por reinício/leitor antigo, com motores sintéticos. A importação legada passa a recusar proveniência nova escondida em formato antigo e catálogos de runtime que seriam omitidos. Passaram2641 Rust/21 ignorados,check/build e a composição nativa147. O timeout145 permanece sem causa exata confirmada; não é uma regressão dada como corrigida. [Provas e limites](archive/PETS-VALIDATION.md#retoma-memoria-importacao-r43f4). Seguem backup/restauro coerente do perfil atual e adoção; raiz834 e instalação .30 preservadas. Sem novos commits ou aceitação integral dos49 requisitos.
+**R43F3/F4 validado em privado — 25/10:** a composição854/F4 conserva a memória selecionada ao continuar objetivos com novo consentimento e orçamento adicional explícitos. Tauri146/147 provam duas rondas, aprovações separadas, revogação durante IO e preservação por reinício/leitor antigo, com motores sintéticos. A importação legada passa a recusar proveniência nova escondida em formato antigo e catálogos de runtime que seriam omitidos. Passaram2641 Rust/21 ignorados,check/build e a composição nativa147. O timeout145 permanece sem causa exata confirmada; não é uma regressão dada como corrigida. [Provas e limites](PETS-VALIDATION.md#retoma-memoria-importacao-r43f4). Seguem backup/restauro coerente do perfil atual e adoção; raiz834 e instalação .30 preservadas. Sem novos commits ou aceitação integral dos49 requisitos.
 
-**R43F2E2 validado em privado — 25/10:** SDK854 liga a seleção/revisão de memória aos chats manuais, vincula anexos/contexto ao token e apresenta destinos API conhecidos sem prometer contenção do fornecedor. Passaram2638 Rust/21 ignorados,1212 JS/TSC/Vite/check/build e Tauri143/144. A janela de conversa passou nos dois motores locais, três CLI e Notion/Codex; o inline tem provas de controller/unidade, com aceitação nativa pendente após falha de ativação em Xvfb. São escolhas automatizadas e providers sintéticos. [Alcance e limites](archive/PETS-VALIDATION.md#memoria-chat-contexto-r43f2e2). Raiz834/instalação .30 preservadas; seguem retoma com memória e migração/adoção.
+**R43F2E2 validado em privado — 25/10:** SDK854 liga a seleção/revisão de memória aos chats manuais, vincula anexos/contexto ao token e apresenta destinos API conhecidos sem prometer contenção do fornecedor. Passaram2638 Rust/21 ignorados,1212 JS/TSC/Vite/check/build e Tauri143/144. A janela de conversa passou nos dois motores locais, três CLI e Notion/Codex; o inline tem provas de controller/unidade, com aceitação nativa pendente após falha de ativação em Xvfb. São escolhas automatizadas e providers sintéticos. [Alcance e limites](PETS-VALIDATION.md#memoria-chat-contexto-r43f2e2). Raiz834/instalação .30 preservadas; seguem retoma com memória e migração/adoção.
 
-**Histórico R43F2E1 — 25/10:** SDK850 acrescenta catálogo/seleção por revisão e revisão completa com consentimento próprio nos controlos reais de objetivos Ollama/LMStudio, além da projeção de memória por caller. Reutiliza CRUD/CAS, admissão, concessão e writer existentes. Passaram2634 Rust/21 ignorados (487 inputs nativos iguais entre E1a/E1b),1200 JS/TSC/Vite/check/build e Tauri139. Os cliques/consentimentos foram automatizados e os motores sintéticos: não é aceitação humana ou instalada. Seguem revisão manual de chat, retoma com memória e adoção/migração/entrega; os49 requisitos continuam abertos nos critérios integrais. [Provas e limites](archive/PETS-VALIDATION.md#memoria-controlos-objetivos-r43f2e1). Raiz834 e instalação .30 preservadas.
+**Histórico R43F2E1 — 25/10:** SDK850 acrescenta catálogo/seleção por revisão e revisão completa com consentimento próprio nos controlos reais de objetivos Ollama/LMStudio, além da projeção de memória por caller. Reutiliza CRUD/CAS, admissão, concessão e writer existentes. Passaram2634 Rust/21 ignorados (487 inputs nativos iguais entre E1a/E1b),1200 JS/TSC/Vite/check/build e Tauri139. Os cliques/consentimentos foram automatizados e os motores sintéticos: não é aceitação humana ou instalada. Seguem revisão manual de chat, retoma com memória e adoção/migração/entrega; os49 requisitos continuam abertos nos critérios integrais. [Provas e limites](PETS-VALIDATION.md#memoria-controlos-objetivos-r43f2e1). Raiz834 e instalação .30 preservadas.
 
 Revisão normativa: **25 de outubro de 2026**. Projeto: `coucou-codex`, branch
 `feat/mochi-cli-accounts`. Este documento define o sistema a construir e os
 contratos que orientam o desenvolvimento. Um contrato definido aqui pode ainda
 não estar implementado; a prova de implementação tem localização própria.
 
-**Revisão posterior de 25/10 — Guardian e execução integral:** os 43 requisitos originais conservam os seus critérios; acrescentam-se GUA-01..06 no [contrato System Guardian](SYSTEM-GUARDIAN-ARCHITECTURE.md) e na [auditoria rastreável](PETS-REQUIREMENTS-AUDIT-2026-10-25.md). Pet, runtime comum, motor de inferência e papel funcional são entidades distintas. `ai_ollama` continua coordenador preferencial configurável, sem ser router obrigatório ou concedente de permissões. Guardian é especialista da mesma fábrica, sem autoridade própria adicional. Não há um pet Guardian operacional por esta atualização documental.
+**Revisão posterior de 25/10 — Guardian e execução integral:** os 43 requisitos originais conservam os seus critérios; acrescentam-se GUA-01..06 no [contrato System Guardian](../SYSTEM-GUARDIAN-ARCHITECTURE.md) e na [auditoria rastreável](../PETS-REQUIREMENTS-AUDIT-2026-10-25.md). Pet, runtime comum, motor de inferência e papel funcional são entidades distintas. `ai_ollama` continua coordenador preferencial configurável, sem ser router obrigatório ou concedente de permissões. Guardian é especialista da mesma fábrica, sem autoridade própria adicional. Não há um pet Guardian operacional por esta atualização documental.
 
 **Estado verificado nesta continuação:** raiz integrada834 e instalação .30 preservadas. SDK843/R43F2A passou 21 testes dirigidos de contexto, 2617 Rust/21 ignorados e cargo check em 483 inputs nativos imutáveis. O novo contrato de revisão mostra dados completos e destino nativo, separa consentimento de objetivo e verifica âmbito/credencial/revogação. É fundação privada: ainda falta a ligação à admissão, concessão assinada e corpo real anterior ao hash/reserva. Não foi acrescentada prova Tauri ou build instalada por este incremento. A barreira F1 permanece fechada; não declarar R43 concluído.
 
@@ -797,14 +797,14 @@ humana para cada leitura já autorizada. O âmbito das ações continua explíci
 | Documento | Responsabilidade |
 | --- | --- |
 | Este ficheiro | Arquitetura e requisitos normativos do produto |
-| [PET-SYSTEM-INTEGRATION.md](PET-SYSTEM-INTEGRATION.md) | Integração dos widgets/definições existentes, sem segunda UI de Sistema |
-| [PETS-GOAL.md](PETS-GOAL.md) | Texto integral revisto para o objetivo persistente da sessão |
-| [PET-CAPABILITIES-CONTRACT.md](PET-CAPABILITIES-CONTRACT.md) | Contrato v1 do registo de identidade/capacidades, próximo incremento |
-| [PETS-ROADMAP.md](archive/PETS-ROADMAP.md) | Unidades de desenvolvimento, dependências, IDs e aceitação |
-| [PETS-IMPLEMENTATION-STATUS.md](archive/PETS-IMPLEMENTATION-STATUS.md) | Código existente, lacunas, versões, provas e próxima execução |
-| [AI-LOCAL-REUSE.md](AI-LOCAL-REUSE.md) | Avaliação do projeto AI Local descontinuado e peças aproveitáveis |
-| [Arquivo anterior](archive/PETS-ARCHITECTURE-HISTORY-2026-10-23.md) | Requisitos detalhados e evidência histórica preservados |
-| [COMPANIONS.md](COMPANIONS.md) | Contexto funcional e evolução da integração desktop |
+| [PET-SYSTEM-INTEGRATION.md](../PET-SYSTEM-INTEGRATION.md) | Integração dos widgets/definições existentes, sem segunda UI de Sistema |
+| [PETS-GOAL.md](../PETS-GOAL.md) | Texto integral revisto para o objetivo persistente da sessão |
+| [PET-CAPABILITIES-CONTRACT.md](../PET-CAPABILITIES-CONTRACT.md) | Contrato v1 do registo de identidade/capacidades, próximo incremento |
+| [PETS-ROADMAP.md](PETS-ROADMAP.md) | Unidades de desenvolvimento, dependências, IDs e aceitação |
+| [PETS-IMPLEMENTATION-STATUS.md](PETS-IMPLEMENTATION-STATUS.md) | Código existente, lacunas, versões, provas e próxima execução |
+| [AI-LOCAL-REUSE.md](../AI-LOCAL-REUSE.md) | Avaliação do projeto AI Local descontinuado e peças aproveitáveis |
+| [Arquivo anterior](PETS-ARCHITECTURE-HISTORY-2026-10-23.md) | Requisitos detalhados e evidência histórica preservados |
+| [COMPANIONS.md](../COMPANIONS.md) | Contexto funcional e evolução da integração desktop |
 
 A prioridade deste documento prevalece sobre prioridades antigas. Requisitos
 históricos ainda sem substituição explícita permanecem no âmbito do produto e
@@ -897,7 +897,7 @@ do backend; mudar de vista não altera o destinatário de uma resposta ou ação
 ### 3.1 Pets de primeira classe, runtime e motores de IA
 
 O objetivo revisto pelo utilizador em 24/10, conservado integralmente em
-[PETS-GOAL.md](PETS-GOAL.md), mantém os 43 requisitos e distingue quatro elementos:
+[PETS-GOAL.md](../PETS-GOAL.md), mantém os 43 requisitos e distingue quatro elementos:
 
 | Camada | Identidade e disponibilidade |
 | --- | --- |
@@ -955,7 +955,7 @@ O contrato a implementar é um `PetDescriptor` versionado: ID, tipo
 capacidade publica suporte, disponibilidade, motivo, origem da observação e
 frescura. Suporte desconhecido não equivale a suportado.
 Os campos, estados, motivos, origens e critérios exatos estão no
-[contrato v1 de capacidades](PET-CAPABILITIES-CONTRACT.md). O núcleo de leitura e as observações de histórico nativo por alvo estão
+[contrato v1 de capacidades](../PET-CAPABILITIES-CONTRACT.md). O núcleo de leitura e as observações de histórico nativo por alvo estão
 integrados nas fontes, com adoção inicial no chat comum, preparação da voz e
 observabilidade da gestão. A entrega da composição atual continua pendente. A preparação separa presença do adaptador, configuração e identidade
 de autenticação/modelo pronto; voz conserva o perfil e dono próprios do pet.
@@ -1029,8 +1029,8 @@ preservando os defaults e as fontes653. A primeira suite Rust teve uma falha
 num helper de recuperação de rede anterior; esse caso passou isoladamente e
 a suite completa passou com quatro testes em paralelo, sem alterar fontes.
 Esta prova não é aceitação nativa nem instalação. Ver
-[estado e limites](archive/PETS-IMPLEMENTATION-STATUS.md) e
-[checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+[estado e limites](PETS-IMPLEMENTATION-STATUS.md) e
+[checkpoint](PETS-VALIDATION.md#evidencia-local).
 
 A validação dos donos de objetivos deve consumir as rotas e adaptadores da mesma
 fábrica, incluindo o assistente opcional de um serviço. O provider lógico do
@@ -1047,7 +1047,7 @@ nativa do dono a partir do descritor. Sete regressões novas, 2141 Rust/17 ignor
 1109 JS, check/TSC/Vite e 181 ensaios privados do runtime no host, sem novos avisos.
 Os schemas e os 25 defaults permanecem iguais. Não implementa executores de APIs
 ou suporte autónomo adicional: compatibilidade estática não é autorização.
-[Prova e limites](archive/PETS-VALIDATION.md#evidencia-local).
+[Prova e limites](PETS-VALIDATION.md#evidencia-local).
 
 ### 4.4 Cobertura a desenvolver
 
@@ -1377,7 +1377,7 @@ privada. Um fecho assinado com a projeção impedida foi confirmado após reiní
 uma conclusão anterior manteve objetivo/certificado exatos. Nenhuma destas
 confirmações repetiu inferência/ações. A app instalada .30 permanece intacta;
 retoma com nova admissão, paridade/voz/migração e entrega continuam abertas.
-[Provas e limites](archive/PETS-VALIDATION.md#fecho-recuperacao-local808).
+[Provas e limites](PETS-VALIDATION.md#fecho-recuperacao-local808).
 
 **Continuação após fecho — critérios concretizados no incremento815 abaixo:** a continuação
 pertence ao mesmo objetivo e conserva identidade, intenção, critérios, contexto,
@@ -1422,7 +1422,7 @@ o percurso Tauri com duas admissões/consumo anterior conservado. Os quatro pets
 32 admissões, omissões, origem incompleta, overflow e leitores concorrentes têm testes nativos. O ciclo
 anterior e quatro crashes/reinícios passaram; web exato à prova1164 JS/TSC/Vite.
 A nova revisão/admissão de continuação mantém implementação e aceitação próprias.
-[Provas e limites](archive/PETS-VALIDATION.md#historico-cumulativo-local811).
+[Provas e limites](PETS-VALIDATION.md#historico-cumulativo-local811).
 
 Planos, receitas e aprovações antigos permanecem históricos. A continuação não
 os reproduz nem lhes atribui um controlador novo. Efeitos desconhecidos exigem
@@ -1491,7 +1491,7 @@ O primeiro percurso de continuação após modelo interrompido passou em Tauri
 privado, até conclusão nativa do mesmo objetivo, conservando consumo e histórico.
 A revisão de proveniência é comum aos quatro adaptadores; execução limitada
 verificada em Ollama local/Spotify, com receitas aprovadas individualmente.
-[Provas, falhas originais e pendências](archive/PETS-VALIDATION.md#continuacao-local815).
+[Provas, falhas originais e pendências](PETS-VALIDATION.md#continuacao-local815).
 Não está instalado. A inspeção/retirada nativa após perda do processo entre
 publicações está concretizada no incremento822 abaixo.
 
@@ -1528,7 +1528,7 @@ autenticada de controlo, mantendo a validade nativa e executionAvailable:false.
 A aceitação local822 passou 2546 Rust/21 ignorados, 536 ensaios privados/check,
 1177 JS/TSC/Vite e o percurso Tauri privado com cinco crashes/reinícios,
 retirada/ACK e continuação separadamente autorizada até conclusão. O consumo
-anterior desconhecido e os bytes assinados mantiveram-se. [Provas, falhas preservadas e limites](archive/PETS-VALIDATION.md#retirada-local822).
+anterior desconhecido e os bytes assinados mantiveram-se. [Provas, falhas preservadas e limites](PETS-VALIDATION.md#retirada-local822).
 A app instalada .30 está intacta. Segue a reconciliação de ferramentas sem recibo
 recuperável: estado atual não prova autoria passada, nem autoriza repetição.
 RUN-04, paridade por provider, migração/entrega e o objetivo completo continuam
@@ -1569,7 +1569,7 @@ evidência ausente. A consulta de Finished/Settled sobrevive à ausência do sid
 opcional porque o recibo canónico já está autenticado. Uma continuação com novo
 dono/decisão concluiu depois da consulta; não atribuiu essa conclusão à receita
 histórica. Passaram os ciclos nativos anteriores e 2549 Rust/21 ignorados,
-539 ensaios privados/check e 1180 JS/TSC/Vite. [Provas e falhas preservadas](archive/PETS-VALIDATION.md#recuperacao-local823).
+539 ensaios privados/check e 1180 JS/TSC/Vite. [Provas e falhas preservadas](PETS-VALIDATION.md#recuperacao-local823).
 RUN-04, restantes adaptadores, migração/entrega e o objetivo completo permanecem
 abertos; a instalação .30 mantém-se intacta.
 
@@ -1610,7 +1610,7 @@ A app privada passou a nova revisão, recusa sem escrita, Busy, publicação par
 com a mesma aprovação, ACK, lease nova e receita separadamente aprovada até
 conclusão. Outro reinício conservou o objetivo legível, a ferramenta antiga
 desconhecida e a mesma contabilização; Cancel antes da escolha recusou a admissão.
-Os cinco percursos nativos anteriores passaram. [Provas e limites](archive/PETS-VALIDATION.md#incerteza-local825).
+Os cinco percursos nativos anteriores passaram. [Provas e limites](PETS-VALIDATION.md#incerteza-local825).
 Schema1 sem o campo opcional mantém os bytes antigos; schema2 exige um leitor
 compatível, e migração/rollback/entrega conservam aceitação própria. Esta decisão
 não torna envios, lançamentos, comandos relativos ou operações sem proveniência
@@ -1673,7 +1673,7 @@ incerto. A compatibilidade de leitores/entrega e os demais43 requisitos continua
 com aceitação própria. A composição828 integra este âmbito limitado, com dez
 percursos nativos privados e regressões comuns. Motor/cofre reais, voz, restantes
 providers e entrega não são comprovados por estes ensaios.
-[Âmbito e evidência](archive/PETS-VALIDATION.md#paridade-local828).
+[Âmbito e evidência](PETS-VALIDATION.md#paridade-local828).
 
 ### 6.4 Primeiro repositório do runtime — decisão de implementação
 
@@ -1768,7 +1768,7 @@ O input revisto do modelo tem limite agregado de 256 KiB, com recusa antes da
 inferência se não couber. As fixtures não executaram modelos ou dispositivos
 reais. A app instalada continua na .30; o dispatcher de planos/ferramentas e a
 verificação dos critérios permanecem pendentes.
-[Prova e limites](archive/PETS-VALIDATION.md#evidencia-local).
+[Prova e limites](PETS-VALIDATION.md#evidencia-local).
 
 ### 6.6 Entrada operacional e supervisão dos objetivos
 
@@ -1815,15 +1815,15 @@ cinco helpers do runtime são invocados pelos pais, sem novos avisos/modelos/quo
 O controlador e os controlos funcionais têm fixtures; os metadados e o broker
 exercitam IO nativo privado. Não se comprovou o ciclo gráfico completo da app,
 microfone/TTS, inferência real ou entrega. A app instalada continua na .30.
-[Aceitação e limites](archive/PETS-VALIDATION.md#evidencia-local).
-[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+[Aceitação e limites](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](PETS-VALIDATION.md#evidencia-local).
 
 A mesma unidade continua: planeamento/replaneamento limitado, despacho nativo,
 restantes operações/verificadores/adaptadores e aceitação operacional/entrega.
 As revisões v2 selam os planos originais; replanear exige uma transação nativa
 explícita que preserve o orçamento comum, e não remover a guarda dos planos ou
 das chamadas internas das CLI. Os 43 requisitos permanecem no âmbito.
-[Contrato seguinte](archive/PETS-VALIDATION.md#evidencia-local).
+[Contrato seguinte](PETS-VALIDATION.md#evidencia-local).
 
 ### 6.7 Planeamento limitado com publicação autenticada — desenho escolhido
 
@@ -1897,7 +1897,7 @@ feedback autenticado para replaneamento, equidade durante espera de aprovação 
 ativação por uma única projeção nativa continuavam pendentes. Era também necessário
 validar o tamanho/clareza da revisão com intenções grandes, incluindo o contexto
 de consentimento de planeamento já existente. A aplicação .30 permanece intacta;
-[a validação e os limites](archive/PETS-VALIDATION.md#execucao-gerada-local770) não concluem
+[a validação e os limites](PETS-VALIDATION.md#execucao-gerada-local770) não concluem
 RUN/EXE, a entrega ou os 43 requisitos. Commits e pushes estão suspensos por
 instrução do utilizador; o último remoto continua em `bbe12e2`.
 
@@ -1952,7 +1952,7 @@ privados no anfitrião. Isto é integração local do código; ainda faltam acei
 real de app/Tauri/eventos/voz/providers, cedência e retoma durante aprovação,
 recuperação após perder o dono e expansão dos adaptadores/operadores. Migração,
 backup, rollback, entrega e todos os restantes requisitos continuam exigidos.
-[A prova e os limites](archive/PETS-VALIDATION.md#ciclo-nativo-local778) não concluem
+[A prova e os limites](PETS-VALIDATION.md#ciclo-nativo-local778) não concluem
 RUN/EXE nem o sistema completo. A instalação .30 continua intacta; não houve
 modelos/quota reais, novos agentes, commits ou pushes.
 
@@ -1965,7 +1965,7 @@ com eventos nativos. Passaram 2434 Rust/20 ignorados, check e 424 ensaios no
 anfitrião; web sem alterações. Isto não comprova providers/leitores reais,
 botões/formulários completos, janela fechada, voz ou entrega. Segue a cedência e
 retoma autenticada enquanto espera decisão; o objetivo e os 43 requisitos
-permanecem abertos. [Aceitação e limites atuais](archive/PETS-VALIDATION.md#aprovacoes-concorrentes-local779).
+permanecem abertos. [Aceitação e limites atuais](PETS-VALIDATION.md#aprovacoes-concorrentes-local779).
 
 ## 7. Fila, regras, limites e recursos
 
@@ -2034,7 +2034,7 @@ anfitrião. O grant schema5 acrescenta o histórico assinado de recursos; os sch
 anteriores continuam legíveis. Migração/backup/rollback de entrega e providers
 reais não foram aceites por este ensaio. A fábrica conserva o suporte limitado
 existente; não há novas permissões de Sistema. A .30 continua instalada, sem
-commits/pushes. [Provas e limites](archive/PETS-VALIDATION.md#cedencia-e-retoma-local783).
+commits/pushes. [Provas e limites](PETS-VALIDATION.md#cedencia-e-retoma-local783).
 
 Cada objetivo prepara uma biblioteca privada com CID próprio, identificada pelo
 objetivo/pet/provider, sem modificar a conversa ou rascunho visível. Quando o
@@ -2252,7 +2252,7 @@ do mesmo recurso físico e primeira resposta textual Ollama ligada ao writer
 HTTP real com fixtures. Passaram 1916 Rust/12 ignorados, 1101 JS e check/TSC/Vite,
 sem novos avisos e sem chamadas reais de modelos. O teste de Stop durante um
 stream HTTP já recebido conservou o slot até à drenagem do guard; recibo ficou
-incerto e não houve reenvio. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+incerto e não houve reenvio. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
 
 A aceitação seguinte deve separar prontidão fresca antes de cada efeito da
 validade da operação já em curso: envelhecer uma observação de prontidão após
@@ -2281,7 +2281,7 @@ check/TSC/Vite, sem novos avisos. Inclui 12 novas regressões e HTTP real simula
 que expira a prontidão depois de receber o pedido, preserva a resposta autorizada
 e continua a bloquear a próxima chamada; revogar a política invalida a resposta.
 A captura interna usa as mesmas configurações para descritor e revisão de
-política. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+política. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
 A continuação de integração é CTX-01. A evidência terminal durável/descoberta
 e remoção de metadados foi verificada na unidade675; restam aceitação de
 restauro parcial/limpeza interrompida e migração/rollback. As fontes continuam
@@ -2351,7 +2351,7 @@ O incremento702 implementa o percurso textual e a consulta, está integrado no
 checkout e passou 2077 Rust/16 ignorados, 1105 JS, check/TSC/Vite e 14 ensaios nativos
 privados no host, incluindo outro processo após pausa. Não executou providers
 reais nem fecha planos/ferramentas/critérios ou entrega da aplicação.
-[Prova e limites](archive/PETS-VALIDATION.md#evidencia-local).
+[Prova e limites](PETS-VALIDATION.md#evidencia-local).
 
 ## 8. Ferramentas, execução e verificação
 
@@ -2418,7 +2418,7 @@ simulados, sem ações reais de dispositivos/CLI ou inferência. O resultado JSO
 completo tem limite de 16000 bytes partilhado com a voz local; não cortar o JSON
 silenciosamente a meio no consumidor. As permissões/configuração mantêm o schema
 existente; a matriz de Sistema e o âmbito das fontes não são substituídos por
-estes metadados. [Evidência e limites](archive/PETS-VALIDATION.md#evidencia-local).
+estes metadados. [Evidência e limites](PETS-VALIDATION.md#evidencia-local).
 
 ### 8.2 Primeiro percurso de execução com efeitos: Spotify capturado
 
@@ -2489,7 +2489,7 @@ e completar a publicação do recibo, incluindo após pausa/reinício. Não envi
 comando nem altera o resultado já observado. A prova não vem do IPC/modelo; uma
 resposta ambígua continua ambígua. Se nem a prova ficou publicada, conservar a
 incerteza e a reserva: contabilização liquidada sem recibo não inventa evidência.
-[Contrato da recuperação](archive/PETS-VALIDATION.md#evidencia-local).
+[Contrato da recuperação](PETS-VALIDATION.md#evidencia-local).
 
 **Incremento744 integrado:** consulta coerente de passo/orçamento/prova e comando
 explícito de recuperação por referências, revisão atual e concessão original.
@@ -2503,8 +2503,8 @@ privados de runtime/leitor/operações no anfitrião. Os três helpers são exec
 pelos pais; sem avisos novos, chamadas a modelos ou mudanças na app .30.
 A reconciliação sem prova canónica, planeamento/iterações, critérios, restantes
 executores e entrega permanecem RUN/EXE/REL.
-[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
-[Matriz e limites](archive/PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Matriz e limites](PETS-VALIDATION.md#evidencia-local).
 
 O bloqueio do recurso físico usa bus e owner único, sem depender do nome legível
 mutável do leitor. O alvo conserva a identidade completa revista. Stop, revogação
@@ -2519,7 +2519,7 @@ execução. Sem novos avisos Rust, chamadas de modelos, quota Copilot ou altera�
 a dispositivos/perfis reais. O percurso inicial exige objetivo Ollama já possuído,
 admissão schema2 e leitor MPRIS Linux existente. A aprovação utilizável na app,
 os restantes providers/operações, ciclo autónomo, critérios e entrega permanecem
-abertos. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+abertos. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
 
 ### 8.3 Planos revistos e execução limitada de receitas
 
@@ -2554,7 +2554,7 @@ aprovações em chat/voz continuam na mesma unidade de desenvolvimento e em RUN/
 O contrato comum não promove automaticamente outras operações ou pets a suporte
 de execução. Auditar os adaptadores separadamente; CLI com pedidos/ferramentas
 internos sem limites verificáveis mantém a recusa atual para execução autónoma.
-[Contrato da unidade](archive/PETS-VALIDATION.md#evidencia-local).
+[Contrato da unidade](PETS-VALIDATION.md#evidencia-local).
 
 **Incremento749 integrado:** kernel de receita revista com manifesto imutável,
 ativação após ACK durável, concessões individuais, limite de saída dividido,
@@ -2565,8 +2565,8 @@ check/TSC/Vite e 246 ensaios privados de runtime/leitor/operações no anfitriã
 sem novos avisos ou chamadas a modelos. Os quatro helpers são invocados pelos
 pais. A app continua na .30. O progresso da sequência não conclui critérios ou
 objetivo. A unidade inteira continua aberta para os contratos seguintes.
-[Checkpoint parcial](archive/PETS-VALIDATION.md#evidencia-local).
-[Aceitação e limites](archive/PETS-VALIDATION.md#evidencia-local).
+[Checkpoint parcial](PETS-VALIDATION.md#evidencia-local).
+[Aceitação e limites](PETS-VALIDATION.md#evidencia-local).
 
 Os critérios textuais originais precisam de associações explícitas a verificadores
 tipados. Cada associação conserva o índice/hash do critério original, operação,
@@ -2625,8 +2625,8 @@ privados no anfitrião; cinco helpers executados pelos pais, sem avisos novos ou
 modelos. O primeiro verificador cobre reprodução/volume Spotify; não comprova
 os restantes critérios/adaptadores, GUI/áudio ou entrega. A app continua na .30.
 Segue a adoção utilizável das revisões de objetivo na mesma unidade.
-[Checkpoint parcial](archive/PETS-VALIDATION.md#evidencia-local).
-[Aceitação e limites](archive/PETS-VALIDATION.md#evidencia-local).
+[Checkpoint parcial](PETS-VALIDATION.md#evidencia-local).
+[Aceitação e limites](PETS-VALIDATION.md#evidencia-local).
 
 A adoção das revisões em chat/voz tem origem própria de objetivo/receita e mantém
 o dono/contexto exatos. Não apresentar uma revisão de background como pedido
@@ -2664,8 +2664,8 @@ controlos e execução posterior; ciclo gráfico, microfone/TTS e aceitação re
 continuam pendentes. A mesma unidade prossegue com adoção real, operações/
 verificadores/adaptadores e planeamento/replaneamento; os 43 requisitos continuam
 abertos à aceitação aplicável. A app instalada permanece .30.
-[Aceitação e limites](archive/PETS-VALIDATION.md#evidencia-local).
-[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+[Aceitação e limites](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](PETS-VALIDATION.md#evidencia-local).
 
 
 
@@ -2680,7 +2680,7 @@ e orçamento originais. Uma capacidade ou política efetivamente diferente exige
 nova revisão. Três regressões incluem o produtor real de revisões e confirmação
 após expirar a observação inicial. A composição passou 2373 Rust/20 ignorados,
 1153 JS, check/TSC/Vite e 277 ensaios privados; sem inferência/quota real.
-[Validação versionada](archive/PETS-VALIDATION.md).
+[Validação versionada](PETS-VALIDATION.md).
 
 ## 9. Sessões nativas, background e interação humana
 
@@ -2695,7 +2695,7 @@ antigas não revalidam uma sessão após eventos, mutações ou desconexão. O
 consumidor comum cruza a projeção com o histórico, turno e identidade originais
 e volta a confirmar a frescura ao atuar. O contrato detalhado e os limites do
 primeiro incremento estão na secção 3.2 do
-[contrato de capacidades](PET-CAPABILITIES-CONTRACT.md).
+[contrato de capacidades](../PET-CAPABILITIES-CONTRACT.md).
 
 Reutilizar código de transporte e validação entre adaptadores preserva a
 independência dos pets. Por exemplo, a bridge local de Copilot e Gravity tem
@@ -2767,7 +2767,7 @@ Quatro cenários de protocolo sintético verificam criação/retoma com a opçã
 ligada/desligada, aprovação e stream; 80 testes RPC, biblioteca completa e
 416 ensaios privados no anfitrião passaram. Esta prova local não fecha PET-03,
 a paridade real com os terminais ou a entrega.
-[Validação e limites](archive/PETS-VALIDATION.md#retoma-nativa-codex-local778).
+[Validação e limites](PETS-VALIDATION.md#retoma-nativa-codex-local778).
 
 **Decisão R41 integrada localmente em 830 fontes — continuidade exata dos três agentes CLI:** o
 resolvedor comum não transforma uma sessão guardada incompatível em ausência de
@@ -2793,7 +2793,7 @@ correção para Codex, Gravity, Copilot e uma integração assistida por Codex.
 Retoma exata, recusa sem enviar prompt e Nova conversa com arquivo preservado
 passaram com processos de protocolo sintéticos. Não comprova adoção de um
 terminal externo, política operacional real ou execução autónoma limitada de
-ferramentas internas das CLI. [Provas](archive/PETS-VALIDATION.md#continuidade-local830).
+ferramentas internas das CLI. [Provas](PETS-VALIDATION.md#continuidade-local830).
 
 Um pedido de aprovação tem uma identidade canónica: adaptador/endpoint, perfil,
 sessão, turno e ID nativo do pedido, mais operação/argumentos/alvo e validade.
@@ -2864,8 +2864,8 @@ A cobertura de política parcial/desconhecida não é convertida em permissão.
 Fixtures não comprovam providers reais, terminal/GUI/áudio ou entrega; PET-02/03
 e EXE-02 continuam abertos. A recusa por turno não é reconciliação durável de
 efeitos após reinício; segue esse desenvolvimento RUN/EXE.
-[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
-[Matriz de aceitação](archive/PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Matriz de aceitação](PETS-VALIDATION.md#evidencia-local).
 
 A revisão deve distinguir as escolhas nativas: uma operação, turno, cache de
 sessão, alteração recordada de política, recusa e cancelamento do turno. O Rust
@@ -2881,7 +2881,7 @@ booleana comum continua uma decisão de uma operação/turno segundo o método e
 se transforma em concessão de sessão/política. IDs ou valores de outro pedido,
 âmbitos acrescentados pela UI e origem inválida são recusados sem consumir a
 revisão atual. Concessões locais, por pet e por objetivo continuam independentes.
-[Contrato de decisões nativas](archive/PETS-VALIDATION.md#evidencia-local).
+[Contrato de decisões nativas](PETS-VALIDATION.md#evidencia-local).
 
 Uma resposta positiva deve manter a origem até à fila e a cada tentativa de
 escrita não bloqueante. Pedido resolvido antes do primeiro byte retira a resposta;
@@ -2912,8 +2912,8 @@ explícitas. Uma concessão `grantRoot` nunca decorre apenas de `allow: true`.
 A disponibilidade de um formulário na UI não comprova validação dos seus tipos
 nem suporte aos modos de autenticação. A conversão deve validar conteúdo,
 constantes e limites antes de devolver `accept` ao agente.
-[Continuação corrente](archive/PETS-VALIDATION.md#evidencia-local).
-[Auditoria legada/MCP](archive/PETS-VALIDATION.md#evidencia-local).
+[Continuação corrente](PETS-VALIDATION.md#evidencia-local).
+[Auditoria legada/MCP](PETS-VALIDATION.md#evidencia-local).
 
 O formulário MCP conserva em Rust o pedido/origem e o mapa de campos/opções.
 A apresentação recebe IDs próprios e rótulos; o valor/constante original e o tipo
@@ -2953,7 +2953,7 @@ nem inutiliza a nota de calendário ainda válida. Uma escrita de resposta parci
 ou incerta retira o canal próprio, sem executar outra vez para reparar o resultado.
 A resposta nativa tem limites próprios de bytes/escape; truncar ou recusar a saída
 não demonstra que o efeito físico falhou.
-[Auditoria de operações](archive/PETS-VALIDATION.md#evidencia-local).
+[Auditoria de operações](PETS-VALIDATION.md#evidencia-local).
 
 O cliente ACP não escolhe silenciosamente `agent`/`interactive`, não força
 `allow_all` para on/off e não elimina as opções nativas de aprovação herdadas.
@@ -2971,7 +2971,7 @@ sessão permitida pelo protocolo, mas recusa um eco contraditório e não cria u
 sessão de substituição. Verificar modelo/esforço explícitos antes do prompt e da
 publicação; opções nativas de política não selecionadas pela aplicação não são
 tratadas como fallback de modelo nem motivo para as reconfigurar.
-[Desvios encontrados na aceitação](archive/PETS-VALIDATION.md#evidencia-local).
+[Desvios encontrados na aceitação](PETS-VALIDATION.md#evidencia-local).
 
 A notificação ACP `$/cancel_request` retira apenas o pedido identificado nesse
 endpoint, preservando a distinção entre IDs numéricos e textuais. Uma revisão
@@ -3083,7 +3083,7 @@ revisão originais. Passaram 18 regressões novas, total 1946 Rust/12 ignorados,
 1101 JS, check/TSC/Vite e nenhum aviso novo. A injeção de falha percorre todas
 as fronteiras finais para cópias repostas/eliminadas, preserva dados estranhos
 e recusa substituições de nós/protocolo/catalog lock. Staging parcial permanece
-indisponível. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+indisponível. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
 Isto resolve o desaparecimento da prova terminal, sem fechar CTX-01 ou a entrega.
 
 ### 10.1.2 Retoma nativa de restauro e limpeza parcial
@@ -3119,7 +3119,7 @@ novas, total 1954 Rust/12 ignorados, 1101 JS e check/TSC/Vite, sem novos avisos.
 Inclui todos os oito donos de metadados, vários itens, nomes ocupados, árvore
 não UTF-8, reivindicação por outro registo/CID e publicação incerta final;
 mensagens específicas usam apenas motivos nativos fechados.
-[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](PETS-VALIDATION.md#evidencia-local).
 Não é uma nova instalação nem conclusão de CTX-01: falta compatibilidade dos
 leitores antigos, backup/migração/rollback e aceitação integrada.
 
@@ -3212,7 +3212,7 @@ retenção só existe em RAM; a persistência usa o escritor/arquivo anteriores 
 catálogo de memória restaura a referência após reinício. Não se serializa um
 novo campo de conversa nem se inventa uma mensagem. Os12 percursos anteriores
 passaram; três precisaram de corrigir apenas a ativação LM Studio nas fixtures.
-[Provas e limites](archive/PETS-VALIDATION.md#memoria-local834).
+[Provas e limites](PETS-VALIDATION.md#memoria-local834).
 
 **Unidade seguinte R43 — seleção e contexto comuns:** definir captura explícita
 das recordações, origem/revisão/validade e destino autorizado antes de acrescentar
@@ -3460,7 +3460,7 @@ na estação. O Coucou integra as definições/widgets existentes e não constr�
 outros painéis de Wi-Fi, Bluetooth, Som ou Energia para os substituir. A UI e
 os pets mantêm autoridades distintas e usam as operações/serviços existentes;
 um pet não precisa de abrir um widget para cada operação autorizada. O contrato
-atual completo está em [PET-SYSTEM-INTEGRATION.md](PET-SYSTEM-INTEGRATION.md).
+atual completo está em [PET-SYSTEM-INTEGRATION.md](../PET-SYSTEM-INTEGRATION.md).
 
 A matriz é **pet × subplugin × operação × recurso/âmbito**. O plugin principal
 Sistema habilita a configuração, sem conceder o sistema inteiro. Subplugins têm
@@ -3589,7 +3589,7 @@ providers/pets declarados, com guardas de cancelamento/drenagem, projeção de
 fontes desconhecidas e apresentação funcional separada. Passaram 1887 Rust/12
 ignorados e 1101 JS, check/TSC/Vite. Continua sem instalação; o âmbito não inclui
 reconciliação global de sessões externas nem execução de objetivos. Ver o
-[checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+[checkpoint](PETS-VALIDATION.md#evidencia-local).
 
 ## 16. Aceitação, migração e entrega
 
@@ -3638,7 +3638,7 @@ de rollback. O restauro não copia concessões como se fossem novas, não repete
 workers/efeitos, não reativa decisões já consumidas e não religa provas ligadas
 a inodes sem validação própria. Falha em qualquer etapa conserva os dados e a
 versão de origem. Nunca usar perfis reais na prova destrutiva de compatibilidade.
-Ver a [auditoria da fonte .30](archive/PETS-VALIDATION.md#evidencia-local).
+Ver a [auditoria da fonte .30](PETS-VALIDATION.md#evidencia-local).
 
 A fronteira escolhida para a primeira migração é
 `<config-antiga>/pets-config-v1` e `<dados-antigos>/pets-data-v1`. São pastas
@@ -3658,7 +3658,7 @@ quando ficam em sistemas de ficheiros diferentes. O arranque atual lê Settings
 antes de inicializar a instância única e constrói Chat antes de `setup`; integrar
 a migração só em `setup` não basta. A cópia/restauro de perfis novos exige um
 protocolo distinto para autoridade consumida e provas ligadas a inodes.
-Ver a [decisão e os bloqueios de ativação](archive/PETS-VALIDATION.md#evidencia-local).
+Ver a [decisão e os bloqueios de ativação](PETS-VALIDATION.md#evidencia-local).
 
 A cópia é preparada primeiro num workspace privado explícito, fora das duas
 origens. Contém apenas os dados admitidos, com nomes em bytes preservados,
@@ -3674,7 +3674,7 @@ de ficheiros não bastam para excluir aliases de bind mount. Recusar montagens
 intermédias e identidades que não permitem provar a separação; não criar nem
 alterar montagens. A publicação nas duas pastas de destino e a barreira de
 ativação continuam etapas distintas.
-Ver o [contrato da cópia privada](archive/PETS-VALIDATION.md#evidencia-local).
+Ver o [contrato da cópia privada](PETS-VALIDATION.md#evidencia-local).
 
 Antes da ativação, distinguir referências tipadas a pastas externas das que
 apontam para cópias geridas na inbox antiga: sessões guardam `cwd` e a política
@@ -3686,7 +3686,7 @@ de Flow/Notes são preservadas nos JSON; este incremento não promete preservar
 timestamps do sistema de ficheiros. Os limites de cópia podem recusar gravações
 longas de Notes, conservando a origem. Inventário real e política de limites
 adequada são gates de ativação, sem omitir ficheiros maiores.
-Ver a [auditoria das referências legadas](archive/PETS-VALIDATION.md#evidencia-local).
+Ver a [auditoria das referências legadas](PETS-VALIDATION.md#evidencia-local).
 
 ### 16.2 Posse nativa e admissão do perfil
 
@@ -3715,7 +3715,7 @@ Settings/Chat/Recap. A fonte privada liga esta barreira ao arranque como
 descrito em16.4; os testes isolados do componente não provam essa composição
 nem a entrega instalada. A aceitação usa buses privados,
 incluindo outro processo real, sem contactar a sessão D-Bus do utilizador.
-Ver o [contrato de posse nativa](archive/PETS-VALIDATION.md#evidencia-local).
+Ver o [contrato de posse nativa](PETS-VALIDATION.md#evidencia-local).
 
 ### 16.3 Publicação dos dois destinos e perfil mutável
 
@@ -3748,7 +3748,7 @@ excluído não redefine o snapshot. A retoma de cópias parciais, meias pastas e
 dados divergentes/desconhecidos permanecem conservados e recusados. A ligação
 privada ao arranque segue16.4. Aceitação nativa, revisão dos escritores e
 entrega continuam por concluir; estas provas não migram o perfil real.
-Ver o [contrato da publicação](archive/PETS-VALIDATION.md#evidencia-local).
+Ver o [contrato da publicação](PETS-VALIDATION.md#evidencia-local).
 
 ### 16.4 Arranque e caminhos efetivamente ligados ao perfil
 
@@ -3781,7 +3781,7 @@ Esta ligação existe na fonte privada; aceitação GUI/OS, recuperação parcia
 limites/perfil real, preservação em normalização e backup/rollback continuam
 gates de instalação. Nenhum teste de sessão D-Bus privada prova o arranque
 visual na sessão do utilizador.
-Ver o [contrato de bootstrap](archive/PETS-VALIDATION.md#evidencia-local).
+Ver o [contrato de bootstrap](PETS-VALIDATION.md#evidencia-local).
 
 ### 16.5 Retoma de uma importação interrompida
 
@@ -3850,7 +3850,7 @@ Após a correção, a app privada manteve 200 consultas bem-sucedidas durante
 intactos. A suite de dados conservou a recusa de substituições, links, perda de
 posse e mudanças de modo, bem como a inspeção estrita das fontes. Não repara
 automaticamente perfis anteriormente inválidos nem fecha a migração/entrega.
-[Provas e falhas conservadas](archive/PETS-VALIDATION.md#continuidade-local830).
+[Provas e falhas conservadas](PETS-VALIDATION.md#continuidade-local830).
 
 ### 16.7 Histórico de donos indisponíveis
 
@@ -3928,23 +3928,23 @@ divergiam da base Git correspondiam à fonte .31 congelada, já sucedida pelos
 incrementos verificados. A composição final coincide nas 698 fontes e nos
 347 inputs nativos/713 inputs web com a última validação. Não houve alteração
 de código que justificasse repetir os mesmos testes; a igualdade dos inputs
-fica registada na [prova de integração](archive/PETS-VALIDATION.md#evidencia-local).
+fica registada na [prova de integração](PETS-VALIDATION.md#evidencia-local).
 
 Isto comprova adoção das fontes neste checkout, não instalação nem aceitação
 da app em execução. A .30 continua instalada. O motor integral, permissões
 nativas por adaptador, voz, dados e restantes critérios do roadmap permanecem
-abertos no âmbito descrito no [estado corrente](archive/PETS-IMPLEMENTATION-STATUS.md).
+abertos no âmbito descrito no [estado corrente](PETS-IMPLEMENTATION-STATUS.md).
 
 ## 17. Execução do plano
 
 A fila ativa, os critérios específicos e a rastreabilidade estão em
-[PETS-ROADMAP.md](archive/PETS-ROADMAP.md). A unidade inicial dos pets é o registo comum de
+[PETS-ROADMAP.md](PETS-ROADMAP.md). A unidade inicial dos pets é o registo comum de
 identidade/capacidades e a sua ligação às sessões e decisões. Depois seguem o
 motor durável, ferramentas verificáveis, memória/fontes e rotinas autónomas.
 As falhas de preservação já identificadas continuam como bloqueadores de
 ativação da composição que as contenha.
 
-A avaliação [AI-LOCAL-REUSE.md](AI-LOCAL-REUSE.md) fornece candidatos para estados
+A avaliação [AI-LOCAL-REUSE.md](../AI-LOCAL-REUSE.md) fornece candidatos para estados
 de execução, política, contexto e recursos. Reutilizar peças isoladas depois de
 comparar contratos e limitações; o sistema antigo continua descontinuado.
 
@@ -3954,13 +3954,13 @@ com IDs estáveis do roadmap, evitando transformar a arquitetura num diário de 
 
 ## 18. System Guardian e clarificações de 25/10
 
-O [contrato completo do Guardian](SYSTEM-GUARDIAN-ARCHITECTURE.md) acrescenta GUA-01..06 sem eliminar os 43 requisitos. Reserva `agent_system_guardian` como especialista da fábrica comum, com binding inicial de inferência Ollama explicitamente configurado para esse dono; nenhuma ativação, modelo, endpoint ou grant é herdado do coordenador. Inventário e verificações determinísticas não exigem modelo residente.
+O [contrato completo do Guardian](../SYSTEM-GUARDIAN-ARCHITECTURE.md) acrescenta GUA-01..06 sem eliminar os 43 requisitos. Reserva `agent_system_guardian` como especialista da fábrica comum, com binding inicial de inferência Ollama explicitamente configurado para esse dono; nenhuma ativação, modelo, endpoint ou grant é herdado do coordenador. Inventário e verificações determinísticas não exigem modelo residente.
 
 O runtime é infraestrutura determinística partilhada e mantém autoridade, dados, ferramentas, recursos, mensagens e recuperação. Papéis não concedem privilégios. A mesh permite comunicação direta pelo broker comum e não requer ligações all-to-all físicas, outro scheduler ou microserviços. A ausência do coordenador preserva trabalhos independentes; a ausência do backend comum tem limites de disponibilidade e recuperação explícitos.
 
 O Guardian cobre inventário/evidência, vulnerabilidades, saúde/desempenho, integração com os gestores reais do sysworkspace, remediação governada e proatividade/cooperacão. Começa por observação/recomendação e inclui o percurso completo de remediação autorizada. Não há shell/root geral, autoaprovação ou alteração de política pelo modelo. Respeitar exclusões Coucou/Mochi e outras fronteiras de projetos. Fixtures de VPN/Tailscale/firewall, dock Thunderbolt e consumo de serviço não autorizam mutações na estação.
 
-Isolamento lógico num processo partilhado não é sandbox para plugins/código não fiáveis. A contenção efetiva precede a sua execução; helpers privilegiados, se necessários, são mínimos/tipados e mantêm autorização nativa. Findings/conteúdo externo são dados não fiáveis, sem promover texto a autoridade. Os [49 requisitos auditados](PETS-REQUIREMENTS-AUDIT-2026-10-25.md) conservam prova, limites e próximo critério por ID.
+Isolamento lógico num processo partilhado não é sandbox para plugins/código não fiáveis. A contenção efetiva precede a sua execução; helpers privilegiados, se necessários, são mínimos/tipados e mantêm autorização nativa. Findings/conteúdo externo são dados não fiáveis, sem promover texto a autoridade. Os [49 requisitos auditados](../PETS-REQUIREMENTS-AUDIT-2026-10-25.md) conservam prova, limites e próximo critério por ID.
 
 Fechar R43 antes de deslocar o foco para mesh ou especializações. Depois seguem autonomia/preservação, cooperação, memória/fontes/rotinas, Sistema/voz e Guardian conforme as dependências reais. Não anunciar um catálogo, API privada ou testes como produto completo e entregue.
 
@@ -3968,7 +3968,7 @@ Fechar R43 antes de deslocar o foco para mesh ou especializações. Depois segue
 
 Uma continuação conserva o GoalId, dono, intenção, critérios, contexto e revisões de memória originais. Exige encerramento autenticado do dono anterior e nova revisão/decisão do objetivo; o orçamento é adicional ao consumo histórico, sem o renovar. Os percursos146/147 verificam esta composição em privado, incluindo planeamento de duas rondas com aprovações próprias de receita. Não demonstram autonomia limitada dos CLI ou entrega instalada.
 
-A importação de um perfil .30 é exclusivamente legada. Deve recusar `native_memory_context`/`nativeMemoryContext` em qualquer conversa ativa/arquivada sob um marcador antigo e qualquer catálogo de configuração `pet-runtime-*`, incluindo resultados, planeamento, decisões de passos e donos físicos. Uma cópia parcial desses dados não é migração/restauro do perfil atual. O restauro coerente é a próxima dependência: preserva dados, histórico de autoridade/consumo e efeitos incertos, mas não copia posse viva, locks ou provas de inode como autoridade nova. [Estado e provas](archive/PETS-VALIDATION.md#retoma-memoria-importacao-r43f4).
+A importação de um perfil .30 é exclusivamente legada. Deve recusar `native_memory_context`/`nativeMemoryContext` em qualquer conversa ativa/arquivada sob um marcador antigo e qualquer catálogo de configuração `pet-runtime-*`, incluindo resultados, planeamento, decisões de passos e donos físicos. Uma cópia parcial desses dados não é migração/restauro do perfil atual. O restauro coerente é a próxima dependência: preserva dados, histórico de autoridade/consumo e efeitos incertos, mas não copia posse viva, locks ou provas de inode como autoridade nova. [Estado e provas](PETS-VALIDATION.md#retoma-memoria-importacao-r43f4).
 
 ### Backup do perfil atual e restauro — decisão R43F5
 
@@ -4051,37 +4051,37 @@ Origin5/Goal44, seleção5/Context7/Goal45 e R43 preview/grant6/admission21 inte
 
 ### R9C2H1 — arranque finito pedido integrado1151 (2026-11-04T15:51:28.798761+00:00)
 
-Escolha inicial assinada executionStart/Goal46, fila comum com até8 avanços independentes, dono/destino/modelo/prazo originais e Stop sem libertação fictícia do worker. Corrigidos Bridge, confirmação sob Busy, observação limitada do IO e resolução finita após reinício. Entrega direta/recursiva mantém consentimento próprio e zero inferência. Native663 privado passou: ambos protocolos sintéticos, espera/cancelamento, vista fechada, hash real, reinício após recuperação governada do titular antigo, leitor anterior e backup/restauro histórico. Nenhum claim antigo foi saltado ou repetido; nenhuma aceitação humana/instalada/hardware é afirmada. Fontes/provas/limites: [verificação](../.build/pet-goal-execution-next-r1/REQUESTED-EXECUTION-R9C2H1-FINAL-VERIFICATION-F1.json). Instalação32 preservada;43+6 integrais abertos.
+Escolha inicial assinada executionStart/Goal46, fila comum com até8 avanços independentes, dono/destino/modelo/prazo originais e Stop sem libertação fictícia do worker. Corrigidos Bridge, confirmação sob Busy, observação limitada do IO e resolução finita após reinício. Entrega direta/recursiva mantém consentimento próprio e zero inferência. Native663 privado passou: ambos protocolos sintéticos, espera/cancelamento, vista fechada, hash real, reinício após recuperação governada do titular antigo, leitor anterior e backup/restauro histórico. Nenhum claim antigo foi saltado ou repetido; nenhuma aceitação humana/instalada/hardware é afirmada. Fontes/provas/limites: [verificação](../../.build/pet-goal-execution-next-r1/REQUESTED-EXECUTION-R9C2H1-FINAL-VERIFICATION-F1.json). Instalação32 preservada;43+6 integrais abertos.
 
 
 ### R9C2H2 — planos nativos revistos integrados1156 (2026-11-04T16:34:11.217358+00:00)
 
-O Driver comum executa planos peer exatos com escolha inicial assinada e consentimento DATA boundedNativePeerPlan separado. Goal47 vincula argumentos, destinatários/configuração, fontes/revisões e prazo; nenhum destinatário recebe execução ou uso de modelos por delegação. Mesmos orçamento, recursos, recibos, retoma e fecho, com pedido estável distinto por passo. Fixtures exercem identidades, financiamento, recursão, ACK e carry; Native665 privado comprova revisão funcional, progresso independente, espera/reinício após recuperação governada, leitor anterior e backup/restauro histórico, sem chamadas a modelos. [Fontes, provas e limites](../.build/pet-goal-execution-next-r1/NATIVE-PEER-PLAN-R9C2H2-FINAL-VERIFICATION-F1.json). H2 não fecha planeamento/cooperação/autonomia integral nem aceitação instalada;43+6 permanecem abertos e mochi32 preservada.
+O Driver comum executa planos peer exatos com escolha inicial assinada e consentimento DATA boundedNativePeerPlan separado. Goal47 vincula argumentos, destinatários/configuração, fontes/revisões e prazo; nenhum destinatário recebe execução ou uso de modelos por delegação. Mesmos orçamento, recursos, recibos, retoma e fecho, com pedido estável distinto por passo. Fixtures exercem identidades, financiamento, recursão, ACK e carry; Native665 privado comprova revisão funcional, progresso independente, espera/reinício após recuperação governada, leitor anterior e backup/restauro histórico, sem chamadas a modelos. [Fontes, provas e limites](../../.build/pet-goal-execution-next-r1/NATIVE-PEER-PLAN-R9C2H2-FINAL-VERIFICATION-F1.json). H2 não fecha planeamento/cooperação/autonomia integral nem aceitação instalada;43+6 permanecem abertos e mochi32 preservada.
 
 
 ### R9C2H3A — revisão de sequência peer integrada1159 (2026-11-04T17:22:30.520238+00:00)
 
-Arranque manual explícito de planos nativos pode usar uma decisão exata para todos os passos pendentes no broker comum. Origem transitória goalPeerPlan, lease/dono e envelopes originais vinculados; sem novo formato persistente, inferência, execução do destinatário ou promoção automática de admissões antigas. Source/Decision, Driver, recibos e fecho são reutilizados. A confirmação final dos recibos trata Busy conhecido com a prova imutável original, sem reenvio. Native673 privado passou alvo/replay, recusa/Stop e progresso independente; leitor H2 preserva compatibilidade. [Provas, fontes e limites](../.build/pet-goal-execution-next-r1/PEER-SEQUENCE-R9C2H3A-FINAL-VERIFICATION-F1.json). Instalação32 e49 requisitos integrais continuam separados.
+Arranque manual explícito de planos nativos pode usar uma decisão exata para todos os passos pendentes no broker comum. Origem transitória goalPeerPlan, lease/dono e envelopes originais vinculados; sem novo formato persistente, inferência, execução do destinatário ou promoção automática de admissões antigas. Source/Decision, Driver, recibos e fecho são reutilizados. A confirmação final dos recibos trata Busy conhecido com a prova imutável original, sem reenvio. Native673 privado passou alvo/replay, recusa/Stop e progresso independente; leitor H2 preserva compatibilidade. [Provas, fontes e limites](../../.build/pet-goal-execution-next-r1/PEER-SEQUENCE-R9C2H3A-FINAL-VERIFICATION-F1.json). Instalação32 e49 requisitos integrais continuam separados.
 
 
 ### R9C2H3B1 — planeamento de correspondência integrado1162 (2026-11-04T18:04:49.035404+00:00)
 
-O catálogo explícito peerCorrespondenceV1 liga uma proposta local de IA à publicação assinada e à revisão nativa exata dos dados/destinatários, usando Driver, orçamento, recibos e cedência/retoma de recursos comuns. Goal48/Grant36 e Report3 distinguem recibo local de conclusão do destinatário: critérios livres continuam por verificar. O percurso funcional foi validado em Tauri privado com Ollama/LM Studio sintéticos; não constitui aceitação humana/instalada. Até existir proveniência/revogação nos envelopes e R43 no destinatário, memória/contexto recebido/histórico selecionados são recusados antes da inferência. Delegação gerada, rondas adicionais e backup/restauro do novo formato continuam pendentes. [Fontes, provas e limites](../.build/pet-goal-execution-next-r1/PLANNED-PEER-R9C2H3B1-FINAL-VERIFICATION-F1.json). Instalada32 preservada;43+6 critérios integrais abertos.
+O catálogo explícito peerCorrespondenceV1 liga uma proposta local de IA à publicação assinada e à revisão nativa exata dos dados/destinatários, usando Driver, orçamento, recibos e cedência/retoma de recursos comuns. Goal48/Grant36 e Report3 distinguem recibo local de conclusão do destinatário: critérios livres continuam por verificar. O percurso funcional foi validado em Tauri privado com Ollama/LM Studio sintéticos; não constitui aceitação humana/instalada. Até existir proveniência/revogação nos envelopes e R43 no destinatário, memória/contexto recebido/histórico selecionados são recusados antes da inferência. Delegação gerada, rondas adicionais e backup/restauro do novo formato continuam pendentes. [Fontes, provas e limites](../../.build/pet-goal-execution-next-r1/PLANNED-PEER-R9C2H3B1-FINAL-VERIFICATION-F1.json). Instalada32 preservada;43+6 critérios integrais abertos.
 
 
 ### R9C2H3B2 — memória em correspondência integrada1166 (2026-11-04T19:05:46.675334+00:00)
 
-Catálogo explícito com memória própria selecionada, proveniência/revogações no recibo comum e decisão nativa distinta sobre o texto/destino. O destinatário prepara objetivo/contexto e consente uma resposta local finita com orçamento próprio; não recebe memória bruta, consentimento ou saldo do remetente. Reutiliza R43, Driver, Store, Authority e Dependencies. Native697 e restauro699 passaram com providers sintéticos; não é entrega instalada/humana. [Composição, testes e limites](../.build/pet-goal-execution-next-r1/PEER-MEMORY-R9C2H3B2-FINAL-VERIFICATION-F1.json). Contexto transitivo, delegação gerada e restantes critérios integrais continuam abertos.
+Catálogo explícito com memória própria selecionada, proveniência/revogações no recibo comum e decisão nativa distinta sobre o texto/destino. O destinatário prepara objetivo/contexto e consente uma resposta local finita com orçamento próprio; não recebe memória bruta, consentimento ou saldo do remetente. Reutiliza R43, Driver, Store, Authority e Dependencies. Native697 e restauro699 passaram com providers sintéticos; não é entrega instalada/humana. [Composição, testes e limites](../../.build/pet-goal-execution-next-r1/PEER-MEMORY-R9C2H3B2-FINAL-VERIFICATION-F1.json). Contexto transitivo, delegação gerada e restantes critérios integrais continuam abertos.
 
 
 ### H3C — delegação proposta integrada1167 (2026-11-04T19:29:13.085603+00:00)
 
-O catálogo peerDelegationV1 junta uma ronda própria de IA às reservas dos filhos no mesmo orçamento/Grant. Verifica o saldo de todo o plano antes do primeiro envio e volta a validá-lo no escritor comum. O destinatário conserva admissão e R43 próprios. Native703 comprovou cancelamento/reconciliação de um ramo enquanto o irmão aguardava inferência, sem alterar a autorização desse irmão; restauro705 conservou apenas autoridade histórica. [Fontes, testes e limites](../.build/pet-goal-execution-next-r1/HYBRID-PLANNED-DELEGATION-H3C-FINAL-VERIFICATION-F1.json). Contexto selecionado/transitivo, colaboração iterativa e aceitação integral continuam abertos. Instalação32 preservada.
+O catálogo peerDelegationV1 junta uma ronda própria de IA às reservas dos filhos no mesmo orçamento/Grant. Verifica o saldo de todo o plano antes do primeiro envio e volta a validá-lo no escritor comum. O destinatário conserva admissão e R43 próprios. Native703 comprovou cancelamento/reconciliação de um ramo enquanto o irmão aguardava inferência, sem alterar a autorização desse irmão; restauro705 conservou apenas autoridade histórica. [Fontes, testes e limites](../../.build/pet-goal-execution-next-r1/HYBRID-PLANNED-DELEGATION-H3C-FINAL-VERIFICATION-F1.json). Contexto selecionado/transitivo, colaboração iterativa e aceitação integral continuam abertos. Instalação32 preservada.
 
 
 ### H3D1 — evidência correlacionada integrada1170 (2026-11-04T19:53:31.264169+00:00)
 
-Consulta nativa funcional dos filhos exatos de cada reserva, com revisões/hashes e recibos de modelo verificados pela reconciliação comum. Não copia respostas/memória nem concede execução ou uso por modelos; recibo disponível não verifica critérios. Native707 passou sem inferência ou escritas de runtime. [Fontes, testes e limites](../.build/pet-goal-execution-next-r1/PEER-FEEDBACK-H3D1-FINAL-VERIFICATION-F1.json). É base para H3D2; iteração autónoma continua por implementar. Instalação32 e49 critérios integrais preservados.
+Consulta nativa funcional dos filhos exatos de cada reserva, com revisões/hashes e recibos de modelo verificados pela reconciliação comum. Não copia respostas/memória nem concede execução ou uso por modelos; recibo disponível não verifica critérios. Native707 passou sem inferência ou escritas de runtime. [Fontes, testes e limites](../../.build/pet-goal-execution-next-r1/PEER-FEEDBACK-H3D1-FINAL-VERIFICATION-F1.json). É base para H3D2; iteração autónoma continua por implementar. Instalação32 e49 critérios integrais preservados.
 
 H3D2 A6 privado: `PreparedCall` conserva a admissão da conversa e o hash da revisão exata do objetivo junto do corpo real imutável (`PreparedRuntimeRequest`). O executor de produção prepara este valor antes de criar o worker; a mesma instância passa ao escritor, que mantém hash/reserva antes do efeito. A troca de dono/revisão ou Stop impede consumir a preparação. Isto prepara a revisão de dados, sem a conceder: o catálogo atual continua uma ronda e a decisão DATA/journal iterativos continuam pendentes. Prova/limites: `.build/pet-goal-execution-next-r1/peer-iteration-h3d2-a6/PARTIAL-CHECKPOINT.json`.
 
@@ -4092,24 +4092,24 @@ H3D2 B2A3 privado liga o Consent nativo ao Request/Round assinado antes de reser
 H3D2 B3A2 privado valida a alteração própria do Goal por reconstrução exata com os outputs/referências assinados e ACKs do journal; só essa prova nativa permite preservar fontes antigas sob a nova revisão. Novas reservas próprias não entram retroativamente num corpo anterior. PeerRoundPublished conserva a validação pós-publicação sem conceder outro envio/modelo; a via genérica exige Approved para DATA nova. ACK exato já presente é reconciliável, corrupção e prazo monotónico revogam sem reativação. A iteração e o Driver ainda estão pendentes; provas atuais de primeira ronda e novo ramo próprio não fecham a aceitação de resultados antigos não vazios noutra ronda. `.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3a2/PARTIAL-CHECKPOINT.json`.
 
 
-H3D2 B3B4 privado usa o mesmo Driver, scheduler, grant e orçamento. A espera interna cede o recurso com prova nativa e fixa o pai/política, sem fixar um snapshot que deva mudar quando os filhos avançam; não pode originar uma aprovação humana. Waiting autenticado e dentro dos prazos preserva as reservas dos filhos, sem autorizar IO do pai. Observações peer nativas ficam no Round (journal3/Grant40); novidade semântica ignora identidades/timestamps/ACK e valores já vistos. A segunda reserva exige DATA própria e correspondente à observação, com corpo real antes do hash. PeerDelegationIterationV1/política3–4/Goal52 são candidatos privados; admissão pública Unsupported. O ciclo positivo prova metadados não vazios e segundo output blocked, não novas entregas derivadas ou história multi-ronda. A linhagem/revogação e recuperação desses caminhos são a próxima dependência. [fontes, comandos, falhas e limites B3B4](../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3b4/PARTIAL-CHECKPOINT.json).
+H3D2 B3B4 privado usa o mesmo Driver, scheduler, grant e orçamento. A espera interna cede o recurso com prova nativa e fixa o pai/política, sem fixar um snapshot que deva mudar quando os filhos avançam; não pode originar uma aprovação humana. Waiting autenticado e dentro dos prazos preserva as reservas dos filhos, sem autorizar IO do pai. Observações peer nativas ficam no Round (journal3/Grant40); novidade semântica ignora identidades/timestamps/ACK e valores já vistos. A segunda reserva exige DATA própria e correspondente à observação, com corpo real antes do hash. PeerDelegationIterationV1/política3–4/Goal52 são candidatos privados; admissão pública Unsupported. O ciclo positivo prova metadados não vazios e segundo output blocked, não novas entregas derivadas ou história multi-ronda. A linhagem/revogação e recuperação desses caminhos são a próxima dependência. [fontes, comandos, falhas e limites B3B4](../../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3b4/PARTIAL-CHECKPOINT.json).
 
-H3D2 B3C9 privado implementa a linhagem da segunda mensagem: dependências exatas do Approved ficam no Round/journal4/Grant41, Published2/Envelope11 refere o consentimento/plano efetivamente usados, e a transação original revalida fontes antes da publicação. O snapshot atómico de fonte não readquire um catálogo já adquirido e não concede autoridade; os hashes nativos continuam obrigatórios. Validar metadados durante Prepared/Acquired não exige que o recurso já esteja Held; a verificação completa continua na admissão/efeito. O Driver retém scope/Batch/decisão/envelope em Busy. O destinatário usa o R43/F2 próprio; dados recebidos não transferem consentimento. Fecho próprio preserva a proveniência já entregue, cancelamento/fonte alterada bloqueiam novos usos. Derivação para delegações, história multi-ronda, crash/leitor/restauro/UI e integração continuam pendentes; política pública Unsupported. [fontes, comandos, falhas e limites B3C9](../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3c9/PARTIAL-CHECKPOINT.json).
+H3D2 B3C9 privado implementa a linhagem da segunda mensagem: dependências exatas do Approved ficam no Round/journal4/Grant41, Published2/Envelope11 refere o consentimento/plano efetivamente usados, e a transação original revalida fontes antes da publicação. O snapshot atómico de fonte não readquire um catálogo já adquirido e não concede autoridade; os hashes nativos continuam obrigatórios. Validar metadados durante Prepared/Acquired não exige que o recurso já esteja Held; a verificação completa continua na admissão/efeito. O Driver retém scope/Batch/decisão/envelope em Busy. O destinatário usa o R43/F2 próprio; dados recebidos não transferem consentimento. Fecho próprio preserva a proveniência já entregue, cancelamento/fonte alterada bloqueiam novos usos. Derivação para delegações, história multi-ronda, crash/leitor/restauro/UI e integração continuam pendentes; política pública Unsupported. [fontes, comandos, falhas e limites B3C9](../../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3c9/PARTIAL-CHECKPOINT.json).
 
-H3D2 B3D4 privado implementa a segunda delegação derivada pelo ledger/Driver existentes: Published2/Envelope12/Grant42 autenticam a linhagem e a reserva; origem7/Goal53 no destinatário exige F2/admissão23 próprios (seleção7/contexto9/GoalGrant8), mantendo Funding1 e o mesmo saldo. A validação de reserva aceita o formato durante a transição interna antes da normalização canónica, sem aceitar Grant persistido de versão errada. O pai cede o recurso até o segundo ramo produzir evidência e não renova autoridade nem consome modelo para esperar. Um destinatário determinístico usa admissão11/revisão própria sem carregar modelo ou obter acesso a Sistema. Limite conhecido antes do envio termina Limited e drena o dono, preservando encargos/reservas. História3+, continuação/recursão do novo destinatário, crash, UI/leitores/restauro/composição e integração ficam pendentes; política pública Unsupported. [fontes, comandos, falhas e limites B3D4](../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3d4/PARTIAL-CHECKPOINT.json).
-
-
-H3D2 B3E4 privado seleciona histórico próprio canónico do journal/recibos, com prefixo ordenado limitado, hashes exatos e dependências DATA anteriores revalidadas. O corpo real substitui o histórico transitório antes do F2/hash/reserva; não seleciona saídas futuras da própria ronda. Dependency2/journal5/Grant43 distinguem esse vínculo. O mesmo Driver continua dentro do max_rounds e saldo aprovados; nova inferência exige F2 próprio e nova sequência mantém revisão de efeitos própria. Feedback não baixa o formato do journal. Saldo/limites ou ausência de novidade encerram Limited antes de nova decisão/modelo, drenando o dono e preservando encargos. Três rondas foram comprovadas nos dois protocolos locais sintéticos; perda de scope nativo continua RecoveryRequired. UI/crash/leitores/restauro/composição e integração estão pendentes, política pública fechada. [fontes, comandos, falhas e limites B3E4](../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3e4/PARTIAL-CHECKPOINT.json).
+H3D2 B3D4 privado implementa a segunda delegação derivada pelo ledger/Driver existentes: Published2/Envelope12/Grant42 autenticam a linhagem e a reserva; origem7/Goal53 no destinatário exige F2/admissão23 próprios (seleção7/contexto9/GoalGrant8), mantendo Funding1 e o mesmo saldo. A validação de reserva aceita o formato durante a transição interna antes da normalização canónica, sem aceitar Grant persistido de versão errada. O pai cede o recurso até o segundo ramo produzir evidência e não renova autoridade nem consome modelo para esperar. Um destinatário determinístico usa admissão11/revisão própria sem carregar modelo ou obter acesso a Sistema. Limite conhecido antes do envio termina Limited e drena o dono, preservando encargos/reservas. História3+, continuação/recursão do novo destinatário, crash, UI/leitores/restauro/composição e integração ficam pendentes; política pública Unsupported. [fontes, comandos, falhas e limites B3D4](../../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3d4/PARTIAL-CHECKPOINT.json).
 
 
-H3D2 B3F4 privado distingue a evidência de publicação reconciliada do Approved de modelo. Sobre o mesmo Owned vivo, o Driver confirma presença/conteúdo/ACK pelo PlanGate/Store originais; sem Approved nunca publica plano ainda ausente ou repete inferência. Prova opaca fixa Goal, sessão/lease/decisão, saída/recibo e fontes/histórico atuais. Prazo DATA conserva a projeção sobre o relógio monotónico do Owned original, sem reinício de tempo. Uma nova revisão exata cobre apenas efeitos pendentes e mostra os recibos canónicos já observados; staging incompatível impede nova decisão e só a aprovação original pode reconciliar esse envelope. Fonte alterada retira a captura mesmo após restauro dos bytes. Estado não apresenta evidência recuperada como aprovação de modelo retida. Perda do próprio Owned/processo, UI/crash/leitores/restauro/composição e integração ficam pendentes; catálogo público fechado. [fontes, comandos, falhas e limites B3F4](../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3f4/PARTIAL-CHECKPOINT.json).
+H3D2 B3E4 privado seleciona histórico próprio canónico do journal/recibos, com prefixo ordenado limitado, hashes exatos e dependências DATA anteriores revalidadas. O corpo real substitui o histórico transitório antes do F2/hash/reserva; não seleciona saídas futuras da própria ronda. Dependency2/journal5/Grant43 distinguem esse vínculo. O mesmo Driver continua dentro do max_rounds e saldo aprovados; nova inferência exige F2 próprio e nova sequência mantém revisão de efeitos própria. Feedback não baixa o formato do journal. Saldo/limites ou ausência de novidade encerram Limited antes de nova decisão/modelo, drenando o dono e preservando encargos. Três rondas foram comprovadas nos dois protocolos locais sintéticos; perda de scope nativo continua RecoveryRequired. UI/crash/leitores/restauro/composição e integração estão pendentes, política pública fechada. [fontes, comandos, falhas e limites B3E4](../../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3e4/PARTIAL-CHECKPOINT.json).
+
+
+H3D2 B3F4 privado distingue a evidência de publicação reconciliada do Approved de modelo. Sobre o mesmo Owned vivo, o Driver confirma presença/conteúdo/ACK pelo PlanGate/Store originais; sem Approved nunca publica plano ainda ausente ou repete inferência. Prova opaca fixa Goal, sessão/lease/decisão, saída/recibo e fontes/histórico atuais. Prazo DATA conserva a projeção sobre o relógio monotónico do Owned original, sem reinício de tempo. Uma nova revisão exata cobre apenas efeitos pendentes e mostra os recibos canónicos já observados; staging incompatível impede nova decisão e só a aprovação original pode reconciliar esse envelope. Fonte alterada retira a captura mesmo após restauro dos bytes. Estado não apresenta evidência recuperada como aprovação de modelo retida. Perda do próprio Owned/processo, UI/crash/leitores/restauro/composição e integração ficam pendentes; catálogo público fechado. [fontes, comandos, falhas e limites B3F4](../../.build/pet-goal-execution-next-r1/peer-iteration-h3d2-b3f4/PARTIAL-CHECKPOINT.json).
 
 
 H3D2 B3G — contrato privado em implementação: fecho do processo perdido reutiliza ausência nativa e recuperação comuns; revisão mostra saldo incluindo reservas dos filhos. Um fecho assinado sem Pause/Cancel preserva somente os filhos já vinculados à admissão exata e aos limites originais; Pending não autoriza nova admissão. Linhagem verifica bindings de cada aresta, sem outro scheduler/ledger, e fecho não devolve saldo nem repete IO incerto. Retoma do planeamento do próprio pai, UI/restauro/leitor/integração ficam por fechar. `.build/pet-goal-execution-next-r1/H3D2-B3G-CONTRACT.md`.
 
 ## Coleções persistentes de calendários — contrato09/11/2026
 
-Evoluir o catálogo nativo existente para seleção explícita de várias fontes ICS pelo mesmo pet/CID, reutilizando CAS/consentimento e o percurso multicalendário já funcional. Formato1 conserva seleção única e bytes antigos; formato2 explícito suporta até32 fontes persistentes por dono e recusa downgrade. Limite total33 com anexos,8 consultas/128KiB partilhados por turno; nomes/UIDs iguais não fundem fontes. Gestão funcional no chat revê dono/fontes/âmbito antes de guardar e revoga só a associação escolhida. Não cria regras, sincronização de conta, escrita ou autoridade para objetivos/modelos adicionais. [Contrato e aceitação da unidade](../.build/pet-goal-execution-next-r1/persistent-calendar-collections/CONTRACT.json).
+Evoluir o catálogo nativo existente para seleção explícita de várias fontes ICS pelo mesmo pet/CID, reutilizando CAS/consentimento e o percurso multicalendário já funcional. Formato1 conserva seleção única e bytes antigos; formato2 explícito suporta até32 fontes persistentes por dono e recusa downgrade. Limite total33 com anexos,8 consultas/128KiB partilhados por turno; nomes/UIDs iguais não fundem fontes. Gestão funcional no chat revê dono/fontes/âmbito antes de guardar e revoga só a associação escolhida. Não cria regras, sincronização de conta, escrita ou autoridade para objetivos/modelos adicionais. [Contrato e aceitação da unidade](../../.build/pet-goal-execution-next-r1/persistent-calendar-collections/CONTRACT.json).
 
 ### Projetos e memória — contrato de continuação17/11/2026
 
@@ -4154,7 +4154,7 @@ A composição1339/SOURCE5 passou seleção/revisão manual→HTTP sintético→
 retirada/reinício. O painel existente recolhe-se só ao confirmar; seleção fica
 preservada e cancelar conserva a expansão. Sessões CLI/proveniência2 e revogação
 ativa foram testadas com fixtures; backup/restauro nativo e objetivos ficam
-pendentes. [Provas e limites](../.build/project-memory-context-20261117/VERIFIED.json).
+pendentes. [Provas e limites](../../.build/project-memory-context-20261117/VERIFIED.json).
 
 ### Projeto no objetivo limitado — contrato17/11/2026
 
@@ -4179,7 +4179,7 @@ Driver com vista fechada→HTTP nativo sintético→resposta, retirada em IO, co
 legado e reinício sem reenvio. Preview12 é só revisão; grant de dados1 continua
 boundedGoalContext sob o hash completo de Selection2. Box é transparente no JSON.
 A tentativa revogada conserva resultado desconhecido/cobrança conservadora; não
-se afirma conclusão dos critérios. [Provas e limites](../.build/project-goal-memory-20261117/VERIFIED.json).
+se afirma conclusão dos critérios. [Provas e limites](../../.build/project-goal-memory-20261117/VERIFIED.json).
 
 ### Preservação dos dados de projeto — prova17/11/2026
 
@@ -4190,7 +4190,7 @@ conserva dados e assinaturas; a contabilidade histórica não afirma continuidad
 completa nem saldo novo. Preferências recuperadas têm revisão de dados própria,
 com as seis componentes suspensas; a conversa histórica continua sem execução
 mesmo depois dessa revisão. Uma nova conversa é uma escolha explícita distinta.
-[Provas, falhas do observador e limites](archive/PETS-PROJECT-RECOVERY-2026-11-17.md).
+[Provas, falhas do observador e limites](PETS-PROJECT-RECOVERY-2026-11-17.md).
 
 ### Consulta de progresso de projeto — 17/11/2026
 
@@ -4200,10 +4200,10 @@ Result sob consulta explícita, sem outro índice, ledger ou scheduler. Os quatr
 leitores permitem a janela pet-chat apenas para o pet mostrado; mutação/admissão/
 execução mantêm as janelas anteriores. Resposta não é conclusão, revisão atual
 não substitui o contexto e histórico não prova contabilidade/autoridade atuais.
-[Implementação, percurso nativo atual e limites](archive/PETS-PROJECT-PROGRESS-2026-11-17.md).
+[Implementação, percurso nativo atual e limites](PETS-PROJECT-PROGRESS-2026-11-17.md).
 
 
 ### Rotina de projeto com revisões fixadas —17/11/2026
 
 A camada de domínio Ollama compõe memória de projeto e recorrência. O consentimento próprio repete apenas o projeto/CID/notas revistos; mudança de dados ou destino bloqueia novo uso até edição/revisão/sucessão. Usa a reserva/captura/Driver comuns, sem outro ledger ou worker. Os nomes legados calendarRead/calendarReadId mantêm-se, com domínio e hash de política próprios. A rotina atual não observa automaticamente todos os objetivos do projeto.
-[Fontes, provas e limitações](archive/PETS-PROJECT-RULE-2026-11-17.md).
+[Fontes, provas e limitações](PETS-PROJECT-RULE-2026-11-17.md).
