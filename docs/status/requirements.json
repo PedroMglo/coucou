@@ -450,8 +450,8 @@
    "titulo": "Cobertura/rotação dos ledgers e captura de consumo nativo",
    "estado": "parcial",
    "estado_original": "parcial integrado",
-   "lacuna": "Cobertura/rotação por conta/thread/provider e reinícios não integralmente aceite.",
-   "proximo_criterio": "Não somar snapshots como deltas, não perder antes do ACK nem autenticar por consulta.",
+   "lacuna": "O ledger ativo é limitado e roda para arquivos numerados retidos sem limite global, com índice e recuperação de rename interrompido; snapshots substituem-se por sequência, a captura reenvia até ao ACK e a consulta nativa é só de metadados (testes integrados no crate). A captura cobre o percurso Ollama; cobertura por conta/thread/provider e reinícios da app instalada não foram aceites.",
+   "proximo_criterio": "Aceitação instalada: captura de consumo por provider/conta/thread além do Ollama e reinício da app sem perda nem duplicação.",
    "issue": 52
   },
   {
