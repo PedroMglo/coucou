@@ -204,7 +204,13 @@ impl<W:Write> Write for Limited<W>{
     use super::*;
     use serde_json::json;
     #[test]fn retains_public_dialogue_and_session_but_never_native_tool_blocks(){
+<<<<<<< HEAD
         let c=public(SavedConversation{messages:vec![json!({"role":"user","content":"Cria o projeto"}),json!({"role":"assistant","content":[{"type":"thinking","text":"private"}]}),json!({"role":"tool","content":"secret arguments"}),json!({"role":"assistant","content":"Concluído"})],session:Some(crate::chat::CliSession{id:"owned".into(),cwd:"/tmp/project".into(),full_access:false,codex_account:None}),..Default::default()});
+||||||| eec7a571
+        let c=public(SavedConversation{messages:vec![json!({"role":"user","content":"Cria o projeto"}),json!({"role":"assistant","content":[{"type":"thinking","text":"private"}]}),json!({"role":"tool","content":"secret arguments"}),json!({"role":"assistant","content":"Concluído"})],session:Some(crate::chat::CliSession{id:"owned".into(),cwd:"/tmp/project".into(),full_access:false}),..Default::default()});
+=======
+        let c=public(SavedConversation{messages:vec![json!({"role":"user","content":"Cria o projeto"}),json!({"role":"assistant","content":[{"type":"thinking","text":"private"}]}),json!({"role":"tool","content":"secret arguments"}),json!({"role":"assistant","content":"Concluído"})],session:Some(crate::chat::CliSession{id:"owned".into(),cwd:crate::native_test_path!("/tmp/project").into(),full_access:false}),..Default::default()});
+>>>>>>> 5fce3d31d7af17a7270ab9f48bedf2537b6345ca
         assert_eq!(c.messages.len(),2);assert_eq!(c.session.unwrap().id,"owned");
         assert!(!serde_json::to_string(&c.messages).unwrap().contains("private"));
     }
