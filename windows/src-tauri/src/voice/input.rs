@@ -1,8 +1,25 @@
 //! Immutable inputs for one admitted audio occurrence, never a permission.
 //! Capture before waiting for audio; later UI changes cannot retarget it.
 use std::{path::PathBuf, sync::atomic::{AtomicBool, Ordering}};
+use std::time::Duration;
 use tauri::AppHandle;
 use crate::{pet_config::Configuration, settings::Settings, speech::{self, audio, Transcript}};
+
+pub(super) const CAPTURE_SOURCE_RECHECK: Duration = Duration::from_millis(250);
+
+fn check_capture_source_with(
+    stop: &AtomicBool,
+    current: impl FnOnce() -> Result<(), String>,
+) -> Result<(), String> {
+    if stop.load(Ordering::Acquire) {
+        return Err("A captura de voz foi interrompida.".into());
+    }
+    if let Err(error) = current() {
+        stop.store(true, Ordering::Release);
+        return Err(error);
+    }
+    Ok(())
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) enum Recognizer {
@@ -125,6 +142,10 @@ impl Input {
             let origin=self.roster_origin.lock().map_err(|_|"A origem do turno de voz está indisponível.")?.clone().unwrap_or_else(||self.origin.clone());
             crate::settings::optional::check_origin(crate::settings::optional::Operation::Voice,&origin)?;
             Ok(())
+    }
+
+    pub(super) fn check_capture_source(&self, stop: &AtomicBool) -> Result<(), String> {
+        check_capture_source_with(stop, || self.source_current())
     }
 
     /// Advance only as part of our own bounded roster write, under the existing

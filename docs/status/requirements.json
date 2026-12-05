@@ -483,8 +483,8 @@
    "titulo": "Composição, adoção das fontes e migração/rollback",
    "estado": "parcial",
    "estado_original": "incremento C6C3 integrado1003 e entregue32; aceitação integral do requisito pendente",
-   "lacuna": "A admissão da fala por resposta/superfície/worker já foi entregue e passou o nativo284 com helper sintético. Permanecem alvo físico da captura, contexto antes do áudio, ativação de Voz após restauro, lifecycle/integrações restantes e aceitação real aplicável ao requisito.",
-   "proximo_criterio": "C6C4: identidade/revogação do recurso e contexto/ASR antes da captura; depois revisão e ativação governada de Voz após restauro e restantes componentes. Áudio real e aceitação operacional não são substituídos por fixtures.",
+   "lacuna": "O contexto, a seleção do motor ASR e a identidade do endpoint são capturados antes da gravação; as rotas manual e contínua agora revalidam a origem e a seleção durante a captação, cancelando antes de transcrever quando revogadas. Permanecem ativação governada de Voz após restauro, lifecycle/integrações restantes e aceitação real aplicável.",
+   "proximo_criterio": "Rever e ativar Voz governadamente após restauro, completar lifecycle/integrações restantes e aceitar com áudio/hardware reais. Testes sintéticos não substituem aceitação operacional.",
    "issue": 55
   },
   {
@@ -494,8 +494,8 @@
    "titulo": "Entrega e aceitação integrada por capacidades",
    "estado": "parcial",
    "estado_original": "incremento C6C3 integrado1003 e entregue32; aceitação integral do requisito pendente",
-   "lacuna": "A admissão da fala por resposta/superfície/worker já foi entregue e passou o nativo284 com helper sintético. Permanecem alvo físico da captura, contexto antes do áudio, ativação de Voz após restauro, lifecycle/integrações restantes e aceitação real aplicável ao requisito.",
-   "proximo_criterio": "C6C4: identidade/revogação do recurso e contexto/ASR antes da captura; depois revisão e ativação governada de Voz após restauro e restantes componentes. Áudio real e aceitação operacional não são substituídos por fixtures.",
+   "lacuna": "O contexto, a seleção do motor ASR e a identidade do endpoint são capturados antes da gravação; as rotas manual e contínua agora revalidam a origem e a seleção durante a captação, cancelando antes de transcrever quando revogadas. Permanecem ativação governada de Voz após restauro, lifecycle/integrações restantes e aceitação real aplicável.",
+   "proximo_criterio": "Rever e ativar Voz governadamente após restauro, completar lifecycle/integrações restantes e aceitar com áudio/hardware reais. Testes sintéticos não substituem aceitação operacional.",
    "issue": 56
   },
   {

@@ -80,8 +80,18 @@ fn run(app: &AppHandle, stop: &Arc<AtomicBool>, finish: &AtomicBool, input: &sup
     let mut meter = audio::BandMeter::default();
     let mut samples = Vec::new();
     let started = Instant::now();
+    let mut source_check_at = Instant::now();
     while !stop.load(Ordering::Relaxed) && !finish.load(Ordering::Relaxed) && started.elapsed() < Duration::from_secs(20) {
         if pill::dictating(app) || crate::notes::is_recording(app) { stop.store(true, Ordering::Relaxed); break; }
+        if Instant::now() >= source_check_at {
+            if let Err(error) = input.check_capture_source(stop) {
+                capture.stop();
+                crate::log::line("voice: capture source revoked");
+                pill::announce(app, "mic", "#FFB84D", error, None, 7);
+                break;
+            }
+            source_check_at = Instant::now() + super::input::CAPTURE_SOURCE_RECHECK;
+        }
         match rx.recv_timeout(Duration::from_millis(50)) {
             Ok(chunk) => {
                 let count = chunk.len().min((speech::SAMPLE_RATE as usize * 20).saturating_sub(samples.len()));
