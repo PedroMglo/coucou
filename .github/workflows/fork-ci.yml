@@ -44,4 +44,17 @@ jobs:
       - run: cargo +1.94.0 test --locked -p pets-core -p pets-adapters -p coucou-voice
       - run: cargo +1.94.0 clippy --locked -p pets-core -p pets-adapters --all-targets -- -D warnings
       # Existing source is intentionally not reformatted by this extraction.
-      - run: rustfmt +1.94.0 --check --edition 2021 crates/pets-core/src/provider.rs crates/pets-adapters/src/lib.rs
+      - run: rustfmt +1.94.0 --check --edition 2021 crates/pets-core/src/provider.rs crates/pets-core/src/system_access.rs crates/pets-adapters/src/lib.rs
+
+  cedar-spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: windows/spikes/cedar-policy
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.94.0 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.94.0 test --locked
+      - run: cargo +1.94.0 clippy --locked --all-targets -- -D warnings
+      - run: cargo +1.94.0 fmt --check

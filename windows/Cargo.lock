@@ -3576,6 +3576,10 @@ dependencies = [
 [[package]]
 name = "pets-core"
 version = "0.5.1-mochi.53"
+dependencies = [
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "phf"

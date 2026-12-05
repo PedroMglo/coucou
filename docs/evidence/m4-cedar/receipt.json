@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "issue": 77,
+  "relatedIssues": [
+    28,
+    78,
+    109
+  ],
+  "baseRevision": "4de1a1dd1e3ff26ca36d431851671aae45fcab2d",
+  "platform": "Debian 13 x86_64",
+  "toolchain": "rustc 1.94.0",
+  "buildProtocol": "storage_governance.builds.run; project SDK reused, separate identity target, offline/locked",
+  "productionAdopted": false,
+  "nativeSystemMatcher": "shared with the host through pets-core::system_access; original wire schema preserved",
+  "systemScope": {
+    "grantShapes": 5,
+    "cases": 1890,
+    "mismatches": 0,
+    "identitiesAndResources": "synthetic"
+  },
+  "validation": {
+    "pureCratesPassed": 33,
+    "pureCratesFailed": 0,
+    "pureCratesIgnored": 1,
+    "cedarTestsPassed": 5,
+    "cedarTestsFailed": 0,
+    "clippyDenyWarnings": true,
+    "rustfmt": true
+  },
+  "cost": {
+    "standaloneResolvedPackages": 163,
+    "productionCedarPackages": 0,
+    "developmentBinaryBytes": 14372816,
+    "measurement": "result.json, prebuilt request, unoptimized development build; not production performance"
+  },
+  "idleProbe": {
+    "elapsedSeconds": 1,
+    "cpuTicks": 0,
+    "clockTicksPerSecond": 100,
+    "threads": 1,
+    "scope": "one retained policy after an authorization call; not the desktop app"
+  },
+  "previousWindowsCI": {
+    "runId": 47577880084,
+    "hostAppTestsPassed": 1713,
+    "transportTestsPassed": 10,
+    "failure": "existing common FsStore test wrongly required durable=true on a platform without parent-directory sync",
+    "correction": "retain real writes/reads and Unix sync assertion; permit an honest non-durable receipt in the common port contract",
+    "currentSourceValidatedByThatRun": false
+  },
+  "decision": "Defer production adoption: translator and native structural checks remain, no module can be removed, no product benefit demonstrated; complete goal-admission parity remains pending.",
+  "limits": [
+    "Not a comparison of complete admission.rs, signed authority, budgets, leases, native origins or installed behavior.",
+    "No Fedora/native System capture tests or RPM acceptance run in this environment.",
+    "The idle sample is one second at 100 Hz with one process; it does not certify desktop idle CPU."
+  ],
+  "installedAcceptance": false,
+  "issueClosed": false,
+  "milestoneClosed": false
+}

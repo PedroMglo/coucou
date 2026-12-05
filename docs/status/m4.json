@@ -79,7 +79,7 @@
       "title": "[ARC-02] Rever contratos quando código/decisão revelar incompatibilidade",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "ADR-0007 regista a fronteira de transporte; o formato dos dados persistentes não mudou.",
+      "decision": "ADR-0007 e ADR-0008 ligam as fronteiras de transporte e de dados de política ao código e às provas; o formato persistido Policy1 foi preservado.",
       "nextStep": "Validar a integração do port no host com o SDK nativo e ligar a decisão à prova."
     },
     {
@@ -209,7 +209,7 @@
         77,
         82
       ],
-      "decision": "Conteúdo de ferramentas e frames continua a ser dado; o port não concede autoridade.",
+      "decision": "Tipos/matching Policy1 extraídos sem alteração do formato; o host conserva origem nativa, captura, revogação e fence. Spike Cedar separado, sem autorizar efeitos.",
       "nextStep": "Provar revogação, scopes e aprovações nativas com a composição atual."
     },
     {
@@ -296,10 +296,10 @@
     {
       "issue": 77,
       "title": "[Spike S2] Cedar para avaliar 5 grants reais da admissão",
-      "state": "pending",
+      "state": "in_progress",
       "dependsOn": [],
-      "decision": "A autoridade atual é preservada; não foi acrescentada uma segunda política de produção.",
-      "nextStep": "Comparar Cedar com cinco grants reais, revogação e delegação antes de uma ADR de adoção."
+      "decision": "Cedar 4.14.0 isolado: 1 890 comparações de cinco concessões reais do contrato de Sistema, sem divergências. Avaliador nativo partilhado em pets-core; Cedar não adotado em produção (ADR-0008).",
+      "nextStep": "Rever o resultado limitado a Sistema e provar paridade dos restantes ramos da admissão de objetivos no ambiente nativo antes de eventual adoção."
     },
     {
       "issue": 78,
@@ -376,7 +376,7 @@
       "title": "Port de provider para os adaptadores de chat (base de pets-adapters)",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "Port com fake, cancelamento, consumo e erros tipados; transporte real extraído para pets-adapters. 29 testes puros passam, 1 ignorado; testes completos da app não executados.",
+      "decision": "Port com fake, cancelamento, consumo e erros tipados; transporte real extraído para pets-adapters com prova própria. A aceitação completa do host Fedora permanece pendente.",
       "nextStep": "Validar o host Tauri com os testes locais/runtime e confirmar a candidata instalada."
     }
   ]

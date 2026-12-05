@@ -1,0 +1,20 @@
+{
+  "resolvedPackages": 163,
+  "cedarPackages": [
+    "cedar-policy@4.14.0",
+    "cedar-policy-core@4.14.0",
+    "cedar-policy-formatter@4.14.0"
+  ],
+  "cedarEnabledFeatures": {
+    "cedar-policy@4.14.0": [],
+    "cedar-policy-core@4.14.0": [
+      "datetime",
+      "decimal",
+      "default",
+      "ipaddr"
+    ],
+    "cedar-policy-formatter@4.14.0": [],
+    "coucou-cedar-spike@0.1.0": []
+  },
+  "rootAppLockContainsCedar": false
+}
