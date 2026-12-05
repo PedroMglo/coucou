@@ -41,3 +41,19 @@ A mechanical move is therefore not feasible.
   children keep their own handles.
 - `with_clock` is thread-local: tests that cross threads must install the clock
   on each thread.
+
+## Addendum — SCC measurement (supersedes the "smallest cut" idea)
+Sub-module graph of `pet_runtime` (`super::`/`crate::pet_runtime::` references,
+script kept out of tree): the closure from `model`, `plans`, `leases`,
+`messages`, `store`, `runtime_owner` or `recovery` is **identical**: 86
+sub-modules, ~10.5k lines, reaching 29 host modules (`assistant_memory`, `chat`,
+`pet_config`, `pet_memory`, `pet_calendar`, `settings`, `spotify`, ...). The
+kernel is one strongly connected component; there is no small cut to extract.
+
+Decision: stop treating a crate move as the goal. Instead
+1. keep `pets-core` as the home of ports and genuinely new, dependency-free code;
+2. new kernel code must depend on ports, not on host modules (reviewed via
+   AGENTS.md rule);
+3. break the cycle incrementally by replacing host calls inside the SCC with
+   ports (`Clock` done; `Store`/`ProcessRunner` call sites next), re-measuring the
+   closure after each step; extraction is reconsidered once it drops sharply.
