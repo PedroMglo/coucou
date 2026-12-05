@@ -477,6 +477,12 @@ fn run_inner(
     };
     let (text, acted) = match provider {
         "codex" => {
+            let expected_account = match turn.session.as_ref() {
+                Some(saved) => Some(saved.codex_account.as_deref().ok_or(
+                    "A conta original desta sessão Codex não está confirmada. O histórico foi preservado. Escolhe Nova conversa para usar a conta atual.",
+                )?),
+                None => None,
+            };
             let mut tools: Vec<Value> = tools.iter().filter(|t| t.get("input_schema").is_some()).map(|t| json!({
                 "type": "function", "name": t["name"], "description": t["description"], "inputSchema": t["input_schema"]
             })).collect();
@@ -497,7 +503,7 @@ fn run_inner(
             let documents_current=documents.callback_guard();
             client.observe(move |event| { if documents_current()&&observer_current() {if let Some((phase,text)) = crate::pet_activity::codex_progress(event) { observer.update(phase,&text); }} });
             context_current()?;chat.check_new_effect()?;
-            let reply = client.answer_native_tools(
+            let reply = client.answer_bound_native_tools(
                 crate::codex_chat::rpc::TurnOptions {
                     model,
                     system: &system,
@@ -509,6 +515,7 @@ fn run_inner(
                     effort: if selection.effort.is_empty() {voice.then_some("low")} else {Some(&selection.effort)},
                     name:Some(&thread_name),
                 },
+                expected_account,
                 |name, args,native| {
                     if let Err(error)=chat.check_new_effect(){return(error,false);}
                     if !native.current(){return ("O pedido nativo terminou; nenhuma nova operação foi iniciada.".into(),false);}
@@ -528,15 +535,13 @@ fn run_inner(
                     if context_current().is_err() { return None; }
                     activity.update("working", ""); answer
                 },
-                |id| {chat.remember_session(&turn, id, &cwd_text, settings.cli_full_access);let _=app.emit("assistant-tasks-changed",());},
+                |id, account| {
+                    chat.remember_codex_session(&turn, id, &cwd_text, settings.cli_full_access, account)?;
+                    let _ = app.emit("assistant-tasks-changed", ());
+                    Ok(())
+                },
                 |text| { if context_current().is_ok() {activity.update("message", text.rsplit("\n\n").next().unwrap_or(&text));chat.publish_delta(app,&turn,&text); on_delta(text);} },
             )?;
-            chat.remember_session(
-                &turn,
-                &reply.session_id,
-                &cwd_text,
-                settings.cli_full_access,
-            );
             (reply.text, reply.acted)
         }
         "antigravity" => {

@@ -241,13 +241,20 @@ fn build(d:&mut Descriptor,p:&Pet,configured:bool,healthy:bool,busy:bool,catalog
         caps.push(c);
     }
     // Passive projection never opens inventory sources or selects inference.
-    {
+    for id in ["system.inventory.observe", crate::pet_host_packages::OPERATION]{
+        let rpm=id==crate::pet_host_packages::OPERATION;
         let supported=cfg!(target_os="linux")&&d.kind!=Kind::Observer&&!crate::pet_config::retired(&d.pet_id);
-        let mut c=if supported{base("system.inventory.observe")}else{Capability::unsupported("system.inventory.observe")};
-        c.callers=vec![Caller::NativeUser,Caller::TaskRuntime];c.decision=Decision::ScopedGrant;c.model_binding=None;c.limits.max_items=Some(2);c.limits.max_bytes=Some(8192);
-        c.limitations.extend(["nativeUserRequiresVisibleAddressedPet","ownInventoryObserveHostComponentsGrant","fixedDistributionAndRunningKernelOnly","observedDataNotSysworkspaceManagedOrDesiredState","nativeTaskRequiresOriginalFiniteInventorySystemAdmission","originalSignedInventoryReceiptNoVerifierResample","noProviderModelMemoryDelegationImplicitStartOrMutation","sourceIoOnlyOnExplicitAuthorizedRequest"]);
+        let mut c=if supported{base(id)}else{Capability::unsupported(id)};
+        c.callers=vec![Caller::NativeUser,Caller::TaskRuntime];c.decision=Decision::ScopedGrant;c.model_binding=None;c.limits.max_items=Some(if rpm{1}else{2});c.limits.max_bytes=Some(8192);
+        if rpm{c.limitations.extend(["ownExactRpmPackageObserveGrant","finiteTaskOneExactName","unavailableDoesNotProveAbsence"]);}else{c.limitations.extend(["ownInventoryObserveHostComponentsGrant","fixedDistributionAndRunningKernelOnly"]);}
+        c.limitations.extend(["nativeUserRequiresVisibleAddressedPet","observedDataNotSysworkspaceManagedOrDesiredState","nativeTaskRequiresOriginalFiniteInventorySystemAdmission","originalSignedInventoryReceiptNoVerifierResample","noProviderModelMemoryDelegationImplicitStartOrMutation","sourceIoOnlyOnExplicitAuthorizedRequest"]);
         if supported{
-            let granted=p.system_access.as_ref().is_some_and(|policy|policy.permits_inventory());
+            let granted=p.system_access.as_ref().is_some_and(|policy|if rpm{
+                policy.grants.iter().any(|grant|match &grant.resource{
+                    crate::pet_config::system_access::Resource::RpmPackage{name}=>policy.permits_inventory_resource(Some(name)),
+                    _=>false,
+                })
+            }else{policy.permits_inventory()});
             let state=if !configured{(Availability::Unknown,Reason::NotConfigured)}else if !healthy{(Availability::Unavailable,Reason::LibraryUnavailable)}else if d.lifecycle==Lifecycle::Inactive{(Availability::Unavailable,Reason::InactivePet)}else if !granted{(Availability::Unavailable,Reason::PermissionDenied)}else{(Availability::Unknown,Reason::TargetRequired)};
             c.availability=state.0;c.reason=Some(state.1);
         }else if d.lifecycle==Lifecycle::Retired{c.reason=Some(Reason::RetiredPet);}else if !cfg!(target_os="linux"){c.reason=Some(Reason::UnsupportedPlatform);}

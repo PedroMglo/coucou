@@ -22,7 +22,7 @@ impl Scope {
         (match(self.schema_version,&self.generated_plan){(1,None)|(3,None)|(4,None)|(5,None)=>true,(2,Some(r))=>r.valid()&&r.published_at<=self.approved_at&&r.plan_id==self.plan_id&&r.decision_id==self.decision_id&&r.source.lease_id==self.lease_id&&r.source.controller_id==self.controller_id&&r.proposal_hash==self.proposal_hash,_=>false})&&model::token(&self.grant_id)&&model::key(&self.request_id)&&model::goal_id(&self.goal_id)
             &&model::key(&self.pet_id)&&model::key(&self.provider)&&model::token(&self.decision_id)
             &&model::token(&self.lease_id)&&model::token(&self.controller_id)&&model::key(&self.plan_id)&&model::key(&self.step_id)
-            &&self.version==1&&match(&self.resource,self.schema_version){(Binding::Spotify(_),1|2)=>self.operation_id=="spotify.control",(Binding::Inventory(b),5)=>b.pet_id==self.pet_id&&self.operation_id=="system.inventory.observe",(Binding::Health(b),5)=>b.pet_id==self.pet_id&&matches!(self.operation_id.as_str(),"system.health.observe"|"system.health.baseline"),(Binding::Sound(b),3|4)=>b.pet_id==self.pet_id&&matches!(self.operation_id.as_str(),"system.sound.volume"|"system.sound.mute"),_=>false}
+            &&self.version==1&&match(&self.resource,self.schema_version){(Binding::Spotify(_),1|2)=>self.operation_id=="spotify.control",(Binding::Inventory(b),5)=>b.pet_id==self.pet_id&&self.operation_id==b.operation_id(),(Binding::Health(b),5)=>b.pet_id==self.pet_id&&matches!(self.operation_id.as_str(),"system.health.observe"|"system.health.baseline"),(Binding::Sound(b),3|4)=>b.pet_id==self.pet_id&&matches!(self.operation_id.as_str(),"system.sound.volume"|"system.sound.mute"),_=>false}
             &&[&self.main_spec_hash,&self.context_hash,&self.proposal_hash,&self.policy_revision,&self.arguments_hash].iter().all(|s|super::authority::decode(s).is_some())
             &&self.resource.valid()
             &&self.approved_at>0&&self.approved_at<self.deadline_at&&self.deadline_at<=8_640_000_000_000_000
@@ -41,7 +41,7 @@ impl Scope {
         let Some(plan)=goal.plans.iter().find(|p|p.id==self.plan_id)else{return false;};
         if !goal.tasks.iter().any(|t|t.id==plan.task_id&&t.plan_id.as_ref()==Some(&plan.id)&&t.state==WorkState::Proposed){return false;}
         let Some(step)=plan.steps.iter().find(|s|s.id==self.step_id&&s.state==WorkState::Proposed)else{return false;};
-        step.operation.as_ref().is_some_and(|op|op.operation_id==self.operation_id&&op.version==self.version&&model::fingerprint(&op.arguments).ok().as_ref()==Some(&self.arguments_hash))
+        step.operation.as_ref().is_some_and(|op|op.operation_id==self.operation_id&&op.version==self.version&&model::fingerprint(&op.arguments).ok().as_ref()==Some(&self.arguments_hash)&&self.resource.inventory().is_none_or(|b|b.matches_operation(&op.operation_id,op.version,&op.arguments)))
     }
 }
 pub(super) fn slot(decision:&str,plan:&str,step:&str)->model::Result<String>{

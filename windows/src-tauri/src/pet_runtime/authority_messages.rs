@@ -77,7 +77,7 @@ impl Authority{
  }
  pub(in crate::pet_runtime)fn message_inbox_funding_view(&self,pet:&str,after:Option<&str>,limit:usize,now:u64,include_historical:bool,include_reply_sources:bool,include_funding_sources:bool)->Result<crate::pet_runtime::messages::Inbox>{
   use crate::pet_runtime::messages::{Inbox,InboxItem};
-  if crate::pet_config::blueprint(pet).is_none()||!(1..=32).contains(&limit)||after.is_some_and(|s|!model::token(s))||now==0||now>8_640_000_000_000_000{return Err(Failure::Invalid);}
+  if !Inbox::valid_query(pet,after,limit)||now==0||now>8_640_000_000_000_000{return Err(Failure::Invalid);}
   let _lock=self.lock_shared()?;let mut names=self.dir.names().map_err(|_|Failure::Unavailable)?;names.sort();let mut items=vec![];let mut unavailable=0;let mut pending_artifacts=0;let mut next=None;let mut scanned=0;
   for name in &names{
    if matches!(name.as_str(),".key.json"|".protocol.json"|".catalog.lock"){continue;}
@@ -97,6 +97,6 @@ impl Authority{
    if items.len()>=limit{break;}
   }
   let has_more=next.as_ref().is_some_and(|last|names.iter().any(|n|n.strip_suffix(".json").is_some_and(|id|model::token(id)&&id>last.as_str()&&(include_historical||!self.historical_file(n)))));
-  let mut after_names=self.dir.names().map_err(|_|Failure::Unavailable)?;after_names.sort();if after_names!=names{return Err(Failure::Changed);}self.fence()?;Ok(Inbox{schema_version:if include_reply_sources&&items.iter().any(|i|matches!(i.receipt.envelope().schema_version,10|11)){8}else if items.iter().any(|i|i.result_source.is_some()&&i.receipt.envelope().schema_version==9){7}else if items.iter().any(|i|i.funding_source.is_some()&&i.receipt.envelope().schema_version==7){6}else if items.iter().any(|i|i.result_source.is_some()){5}else if include_funding_sources{4}else if include_reply_sources{3}else if include_historical{2}else{1},pet_id:pet.into(),items,unavailable,pending_artifacts,scan_complete:after.is_none()&&!has_more&&unavailable==0&&pending_artifacts==0,has_more,next_grant:has_more.then_some(next).flatten(),execution_authorized:false})
+  let mut after_names=self.dir.names().map_err(|_|Failure::Unavailable)?;after_names.sort();if after_names!=names{return Err(Failure::Changed);}self.fence()?;Ok(Inbox{schema_version:if include_reply_sources&&items.iter().any(|i|matches!(i.receipt.envelope().schema_version,10|11)){8}else if items.iter().any(|i|i.result_source.is_some()&&i.receipt.envelope().schema_version==9){7}else if items.iter().any(|i|i.funding_source.is_some()&&i.receipt.envelope().schema_version==7){6}else if items.iter().any(|i|i.result_source.is_some()){5}else{Inbox::base_schema(include_historical,include_reply_sources,include_funding_sources)},pet_id:pet.into(),items,unavailable,pending_artifacts,scan_complete:after.is_none()&&!has_more&&unavailable==0&&pending_artifacts==0,has_more,next_grant:has_more.then_some(next).flatten(),execution_authorized:false})
  }
 }

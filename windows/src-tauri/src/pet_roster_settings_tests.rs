@@ -49,8 +49,23 @@ fn apply(s:&Mutex<Settings>,r:Request)->Roster {apply_with(s,r,|_|Ok(()),|_|{}).
  let mut expected=before;expected.main_pill="agent_antigravity".into();expected.active_integrations.retain(|id|id!="agent_antigravity");
  assert_eq!(apply(&current,Request::SetMain{id:"agent_antigravity".into()}),Roster::from(&expected));assert_eq!(encode(&current.lock().unwrap()),encode(&expected));
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn selecting_ollama_as_main_preserves_inference_preferences() {
+    let before = initial();
+    let current = Mutex::new(before.clone());
+    let mut expected = before;
+    expected.main_pill = "ai_ollama".into();
+    expected.active_integrations.retain(|id| id != "ai_ollama");
+    let result = apply(&current, Request::SetMain { id: "ai_ollama".into() });
+    assert_eq!(result, Roster::from(&expected));
+    assert_eq!(encode(&current.lock().unwrap()), encode(&expected));
+}
+
 #[test]fn retired_unknown_os_unsupported_and_ineligible_main_requests_cannot_write_or_publish(){
- let mut requests=vec![active("integration_github",true),active("unknown",true),active("integration_music",true),active("agent_codex",false),Request::SetMain{id:"ai_ollama".into()}];
+ let mut requests=vec![active("integration_github",true),active("unknown",true),active("integration_music",true),active("agent_codex",false),Request::SetMain{id:"integration_n8n".into()},Request::SetMain{id:"agent_gemini".into()}];
+ if !cfg!(target_os="linux"){requests.push(Request::SetMain{id:"ai_ollama".into()});}
  if !cfg!(target_os="windows"){requests.push(active("agent_claude-desktop",true));}
  for request in requests{let before=initial();let current=Mutex::new(before.clone());let writes=Cell::new(0);let events=Cell::new(0);
   assert!(apply_with(&current,request,|_|{writes.set(writes.get()+1);Ok(())},|_|events.set(events.get()+1)).is_err());assert_eq!(writes.get(),0);assert_eq!(events.get(),0);assert_eq!(encode(&current.lock().unwrap()),encode(&before));

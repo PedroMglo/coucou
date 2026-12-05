@@ -8,18 +8,22 @@ fn config(pet:&str)->crate::pet_config::Configuration{
 fn save(f:&Fixture,c:&crate::pet_config::Configuration){super::native_system_admission_tests::save(f,c)}
 fn evidence(g:&Record,c:&crate::pet_config::Configuration)->super::admission::Evidence{super::native_system_admission_tests::evidence(g,c,crate::assistant_memory::now())}
 fn draft(f:&Fixture,pet:&str)->Record{draft_kind(f,pet,"system.inventory.observe",vec!["Inventário limitado com origem e cobertura completas.".into()])}
-fn draft_kind(f:&Fixture,pet:&str,operation:&str,criteria:Vec<String>)->Record{
+fn draft_kind(f:&Fixture,pet:&str,operation:&str,criteria:Vec<String>)->Record{draft_operation(f,pet,operation,json!({}),criteria)}
+fn draft_operation(f:&Fixture,pet:&str,operation:&str,arguments:Value,criteria:Vec<String>)->Record{
  let b=crate::pet_config::blueprint(pet).unwrap();let provider=b.routing.task_provider.as_deref().or(b.routing.chat.as_deref()).unwrap_or(pet);
  let at=crate::assistant_memory::now();let g=f.store().create(Spec{received_from:None,restored_from:None,request_id:"inventory-goal".into(),owner:Owner{pet_id:pet.into(),provider:provider.into(),adapter:b.runtime.adapter.map(|a|a.key()).unwrap_or(provider).into(),model_hint:None},context:Context::Unbound,intent:"Consultar apenas distribuição e kernel autorizados, sem concluir estado desejado ou segurança.".into(),criteria},at).unwrap().record;
  let(binding,guard)=super::context::prepare(&f.path.join("contexts"),&g,&crate::chat::Chat::persistent(f.path.join("preparation.json")),PreparationMode::Dedicated,"inventory-context").unwrap();drop(guard);
  let g=f.store().mutate(&g.id,&g.spec.owner.pet_id,&g.revision,"inventory-context".into(),Action::BindContext{binding},crate::assistant_memory::now()).unwrap().record;
  let g=f.store().mutate(&g.id,&g.spec.owner.pet_id,&g.revision,"inventory-task".into(),Action::ProposeTask{description:"Identificação de dois componentes".into()},crate::assistant_memory::now()).unwrap().record;
- f.store().mutate(&g.id,&g.spec.owner.pet_id,&g.revision,"inventory-plan".into(),Action::ProposePlan{task_id:g.tasks[0].id.clone(),steps:vec![StepInput{description:"Consultar distribuição e kernel".into(),postcondition:"Origem e cobertura completas, sem diagnóstico.".into(),operation:Some(super::plans::OperationProposal{operation_id:operation.into(),version:1,arguments:json!({})})}]},crate::assistant_memory::now()).unwrap().record
+ f.store().mutate(&g.id,&g.spec.owner.pet_id,&g.revision,"inventory-plan".into(),Action::ProposePlan{task_id:g.tasks[0].id.clone(),steps:vec![StepInput{description:"Consultar distribuição e kernel".into(),postcondition:"Origem e cobertura completas, sem diagnóstico.".into(),operation:Some(super::plans::OperationProposal{operation_id:operation.into(),version:1,arguments})}]},crate::assistant_memory::now()).unwrap().record
 }
 fn target(f:&Fixture,pet:&str)->Target{Target::inventory_fixture(&f.path.join("system.json"),pet).unwrap()}
 fn review(f:&Fixture,g:&Record,c:&crate::pet_config::Configuration,predicate:criteria::Predicate)->super::admission::Result<Review>{
+ review_with_target(f,g,c,predicate,target(f,&g.spec.owner.pet_id))
+}
+fn review_with_target(f:&Fixture,g:&Record,c:&crate::pet_config::Configuration,predicate:criteria::Predicate,target:Target)->super::admission::Result<Review>{
  let now=crate::assistant_memory::now();let path=f.path.join("system.json");let observe=Arc::new(move||serde_json::from_slice(&fs::read(&path).map_err(|_|Error::StorageUnavailable)?).map_err(|_|Error::InvalidInput));
- Review::prepare_system(g,evidence(g,c),Budget{deadline_at:now+60_000,max_model_calls:0,max_tool_calls:1,max_output_bytes:32768,max_tokens:None,max_cost_micros:None,payment:Payment::RuntimeOnly},target(f,&g.spec.owner.pet_id),observe,&[criteria::Input{criterion_index:0,predicate}],"inventory-admission".into(),nonce().unwrap(),now)
+ Review::prepare_system(g,evidence(g,c),Budget{deadline_at:now+60_000,max_model_calls:0,max_tool_calls:1,max_output_bytes:32768,max_tokens:None,max_cost_micros:None,payment:Payment::RuntimeOnly},target,observe,&[criteria::Input{criterion_index:0,predicate}],"inventory-admission".into(),nonce().unwrap(),now)
 }
 #[test]fn inventory_runtime_original_queue_recipe_and_signed_receipt_work_for_all_declared_owner_routes(){
  for pet in ["agent_system_guardian","ai_ollama","agent_codex","agent_antigravity","agent_copilot","ai_lmstudio","ai_openai","integration_spotify"]{
@@ -46,10 +50,10 @@ fn review(f:&Fixture,g:&Record,c:&crate::pet_config::Configuration,predicate:cri
 }
 #[test]fn inventory_runtime_original_intent_and_live_scope_precede_component_io(){
  for revoke in [false,true]{let f=Fixture::new();let c=config("agent_system_guardian");save(&f,&c);let t=target(&f,"agent_system_guardian");let live=std::cell::Cell::new(true);let called=std::cell::Cell::new(0);
-  let result=t.apply(&PhysicalAction::Inventory,std::time::Instant::now()+std::time::Duration::from_secs(2),||live.get(),||{called.set(called.get()+1);if revoke{let mut changed=c.clone();changed.pets.get_mut("agent_system_guardian").unwrap().system_access.as_mut().unwrap().revision="b".repeat(32);save(&f,&changed);}else{live.set(false);}Ok(())});
+  let result=t.apply(&PhysicalAction::Inventory(None),std::time::Instant::now()+std::time::Duration::from_secs(2),||live.get(),||{called.set(called.get()+1);if revoke{let mut changed=c.clone();changed.pets.get_mut("agent_system_guardian").unwrap().system_access.as_mut().unwrap().revision="b".repeat(32);save(&f,&changed);}else{live.set(false);}Ok(())});
   assert_eq!(called.get(),1);assert!(!result.effect_verified&&!result.scope_current&&result.after.is_none());assert_eq!(result.delivery,super::physical_target::Delivery::NotDispatched);
  }
- let f=Fixture::new();let c=config("agent_system_guardian");save(&f,&c);let t=target(&f,"agent_system_guardian");let result=t.apply(&PhysicalAction::Inventory,std::time::Instant::now()+std::time::Duration::from_secs(2),||true,||Err(super::physical_target::Failure::Unavailable));assert!(result.after.is_none()&&!result.effect_verified);
+ let f=Fixture::new();let c=config("agent_system_guardian");save(&f,&c);let t=target(&f,"agent_system_guardian");let result=t.apply(&PhysicalAction::Inventory(None),std::time::Instant::now()+std::time::Duration::from_secs(2),||true,||Err(super::physical_target::Failure::Unavailable));assert!(result.after.is_none()&&!result.effect_verified);
 }
 
 #[test]fn inventory_runtime_preserves_legacy_health_multiple_criteria_and_omits_new_policy_field(){
@@ -58,6 +62,53 @@ fn review(f:&Fixture,g:&Record,c:&crate::pet_config::Configuration,predicate:cri
  let r=Review::prepare_system(&g,evidence(&g,&c),Budget{deadline_at:now+60_000,max_model_calls:0,max_tool_calls:1,max_output_bytes:32768,max_tokens:None,max_cost_micros:None,payment:Payment::RuntimeOnly},Target::health_fixture(&f.path.join("system.json"),"agent_system_guardian").unwrap(),observe,&[criteria::Input{criterion_index:0,predicate:criteria::Predicate::SystemHealthObserved},criteria::Input{criterion_index:1,predicate:criteria::Predicate::SystemHealthObserved}],"legacy-health-admission".into(),nonce().unwrap(),now).unwrap();
  let p=r.proposal();assert_eq!(p.native_system_plan.as_ref().unwrap().schema_version,2);assert_eq!(p.native_verification.as_ref().unwrap().criteria_count,2);assert!(serde_json::to_value(&p.native_system_plan).unwrap().get("inventory").is_none());
  let a=Authority::ensure(&f.path.join("authority")).unwrap();let approved=r.approve(&g,evidence(&g,&c),crate::assistant_memory::now()).unwrap();let cert=a.certify(&approved,&g,crate::assistant_memory::now()).unwrap();let stored=f.store().enqueue_certified(&cert,crate::assistant_memory::now()).unwrap().record;assert_eq!(stored.schema_version,63);a.verify_goal_origin(&stored).unwrap();
+}
+
+#[test]
+fn inventory_runtime_rpm_review_and_dispatch_reject_substitution_and_revocation() {
+    use crate::pet_host_packages::OPERATION;
+    let f = Fixture::new();
+    let pet = "agent_system_guardian";
+    let name = "coucou-qa-fixture";
+    let other = "coucou-qa-other";
+    let mut c = config(pet);
+    c.pets.get_mut(pet).unwrap().system_access.as_mut().unwrap().grants = [name, other].iter()
+        .map(|name| serde_json::from_value(json!({"subplugin":"inventory","operation":"observe",
+            "resource":{"kind":"rpmPackage","name":name}})).unwrap()).collect();
+    save(&f, &c);
+    let file = f.path.join("system.json");
+    assert!(Target::inventory_fixture(&file, pet).is_err());
+    assert!(Target::rpm_fixture(&file, "ai_ollama", name).is_err());
+    assert!(Target::rpm_fixture(&file, pet, "coucou-qa-unlisted").is_err());
+    let target = Target::rpm_fixture(&file, pet, name).unwrap();
+    let g = draft_operation(&f, pet, OPERATION, json!({"name":name}), vec![format!("Observar exatamente {name}.")]);
+    let predicate = |name: &str| criteria::Predicate::SystemRpmPackageObserved { name: name.into() };
+    for wrong in [criteria::Predicate::SystemHostInventoryObserved, predicate(other)] {
+        assert!(review_with_target(&f, &g, &c, wrong, target.clone()).is_err());
+    }
+    assert!(review_with_target(&f, &g, &c, predicate(name), Target::rpm_fixture(&file, pet, other).unwrap()).is_err());
+    let review = review_with_target(&f, &g, &c, predicate(name), target.clone()).unwrap();
+    let policy = review.proposal().native_system_plan.unwrap();
+    assert_eq!(policy.inventory.as_ref().unwrap().rpm_package.as_deref(), Some(name));
+    let mut substituted = policy;
+    substituted.steps[0].operation.arguments = json!({"name":other});
+    assert!(!substituted.valid());
+    assert!(crate::pet_operations::validate_arguments(OPERATION, &json!({"name":name})).is_err());
+    assert!(!target.permits(&PhysicalAction::Inventory(None)));
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(4);
+    let mismatched = target.apply(&PhysicalAction::Inventory(Some(other.into())), deadline, || true,
+        || panic!("A mismatched target must not reserve or dispatch"));
+    assert!(mismatched.after.is_none() && !mismatched.effect_verified);
+    let result = target.apply(&PhysicalAction::Inventory(Some(name.into())), deadline, || true, || {
+        let mut revoked = c.clone();
+        revoked.pets.get_mut(pet).unwrap().system_access.as_mut().unwrap().enabled = false;
+        save(&f, &revoked);
+        Ok(())
+    });
+    assert_eq!(result.delivery, super::physical_target::Delivery::NotDispatched);
+    assert_eq!(target.collector_calls(), 0);
+    save(&f, &c);
+    assert!(review.approve(&g, evidence(&g, &c), crate::assistant_memory::now()).is_err());
 }
 
 #[path="system_requested_execution_tests.rs"]mod requested_execution_tests;

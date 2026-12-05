@@ -244,7 +244,7 @@ mod target_tests {
             let id=crate::assistant_memory::new_id();
             chat.fixture_restore_saved(provider,crate::chat::SavedConversation{
                 id:id.clone(),messages:vec![json!({"role":"user","content":format!("synthetic {label} question")}),json!({"role":"assistant","content":format!("synthetic {label} answer")})],
-                session:Some(crate::chat::CliSession{id:native.into(),cwd:"/fixture/work".into(),full_access:false}),..Default::default()
+                session:Some(crate::chat::CliSession{id:native.into(),cwd:"/fixture/work".into(),full_access:false,codex_account:None}),..Default::default()
             });
             return id;
         }

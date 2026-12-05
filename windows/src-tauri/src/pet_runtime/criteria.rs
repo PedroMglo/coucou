@@ -4,19 +4,26 @@ use serde::{Serialize,Deserialize};
 #[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[serde(rename_all="camelCase")]
 pub enum Playback{Playing,Paused,Stopped}
 #[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[serde(tag="kind",rename_all="camelCase",deny_unknown_fields)]
-pub enum Predicate{SpotifyPlayback{status:Playback},SpotifyVolume{percent:u8},SystemSoundVolume{percent:u8},SystemSoundMute{muted:bool},SystemHealthObserved,SystemHealthBaselineMeasured,SystemHostInventoryObserved,PetMessagesPersisted}
+pub enum Predicate{SpotifyPlayback{status:Playback},SpotifyVolume{percent:u8},SystemSoundVolume{percent:u8},SystemSoundMute{muted:bool},SystemHealthObserved,SystemHealthBaselineMeasured,SystemHostInventoryObserved,SystemRpmPackageObserved{name:String},PetMessagesPersisted}
 impl Predicate{
-    fn valid(&self)->bool{!matches!(self,Self::SpotifyVolume{percent}|Self::SystemSoundVolume{percent}if *percent>100)}
+    fn valid(&self)->bool{match self{
+        Self::SpotifyVolume{percent}|Self::SystemSoundVolume{percent}=>*percent<=100,
+        Self::SystemRpmPackageObserved{name}=>crate::pet_config::system_access::rpm_package_name(name),
+        _=>true,
+    }}
     #[cfg(target_os="linux")]pub(super)fn matches(&self,s:&crate::spotify::goal::Snapshot)->bool{match self{
         Self::SpotifyPlayback{status}=>s.playback_status==match status{Playback::Playing=>"Playing",Playback::Paused=>"Paused",Playback::Stopped=>"Stopped"},
         Self::SpotifyVolume{percent}=>(s.volume-f64::from(*percent)/100.0).abs()<=0.000001,
-        Self::SystemHostInventoryObserved|Self::SystemHealthObserved|Self::SystemHealthBaselineMeasured|Self::PetMessagesPersisted|Self::SystemSoundVolume{..}|Self::SystemSoundMute{..}=>false,
+        Self::SystemHostInventoryObserved|Self::SystemRpmPackageObserved{..}|Self::SystemHealthObserved|Self::SystemHealthBaselineMeasured|Self::PetMessagesPersisted|Self::SystemSoundVolume{..}|Self::SystemSoundMute{..}=>false,
     }}
 }
 #[cfg(target_os="linux")]impl Predicate{
  pub(super)fn target_status(&self,s:&super::physical_target::Snapshot)->Status{
   let matched=match s{
    super::physical_target::Snapshot::Inventory(s)=>if matches!(self,Self::SystemHostInventoryObserved)&&s.complete(){Some(true)}else{None},
+   super::physical_target::Snapshot::Rpm(s)=>match self{
+    Self::SystemRpmPackageObserved{name} if s.observes(name)&&s.complete()=>Some(true),_=>None,
+   },
    super::physical_target::Snapshot::HealthBaseline(s)=>if matches!(self,Self::SystemHealthBaselineMeasured)&&s.measured(){Some(true)}else{None},
    super::physical_target::Snapshot::Health(s)=>if matches!(self,Self::SystemHealthObserved)&&s.complete(){Some(true)}else{None},
    super::physical_target::Snapshot::Spotify(s)=>if matches!(self,Self::SpotifyPlayback{..}|Self::SpotifyVolume{..}){Some(self.matches(s))}else{None},
@@ -35,7 +42,7 @@ impl Binding{
     pub(super)fn valid(&self)->bool{
         let mut seen=std::collections::BTreeSet::new();matches!(self.schema_version,1|2|3|4|5|6|7)&&self.max_observations==1&&super::authority::decode(&self.spec_hash).is_some()
             &&(1..=32).contains(&self.criteria_count)&&(self.schema_version==3||!self.conditions.is_empty())&&self.conditions.len()<=self.criteria_count as usize
-            &&self.conditions.iter().all(|c|c.criterion_index<self.criteria_count&&seen.insert(c.criterion_index)&&super::authority::decode(&c.criterion_hash).is_some()&&c.predicate.valid()&&match self.schema_version{1=>matches!(c.predicate,Predicate::SpotifyPlayback{..}|Predicate::SpotifyVolume{..}),2|3=>matches!(c.predicate,Predicate::PetMessagesPersisted),4|5=>matches!(c.predicate,Predicate::SystemSoundVolume{..}|Predicate::SystemSoundMute{..}),6|7=>matches!(c.predicate,Predicate::SystemHostInventoryObserved|Predicate::SystemHealthObserved|Predicate::SystemHealthBaselineMeasured),_=>false})
+            &&self.conditions.iter().all(|c|c.criterion_index<self.criteria_count&&seen.insert(c.criterion_index)&&super::authority::decode(&c.criterion_hash).is_some()&&c.predicate.valid()&&match self.schema_version{1=>matches!(c.predicate,Predicate::SpotifyPlayback{..}|Predicate::SpotifyVolume{..}),2|3=>matches!(c.predicate,Predicate::PetMessagesPersisted),4|5=>matches!(c.predicate,Predicate::SystemSoundVolume{..}|Predicate::SystemSoundMute{..}),6|7=>matches!(c.predicate,Predicate::SystemHostInventoryObserved|Predicate::SystemRpmPackageObserved{..}|Predicate::SystemHealthObserved|Predicate::SystemHealthBaselineMeasured),_=>false})
     }
     pub(super)fn peer_for(g:&model::Record)->model::Result<Self>{
         let conditions=g.spec.criteria.iter().enumerate().filter(|(_,s)|s.as_str()==NATIVE_MESSAGE_CRITERION).map(|(i,s)|Ok(Condition{criterion_index:i as u32,criterion_hash:model::fingerprint(s)?,predicate:Predicate::PetMessagesPersisted})).collect::<model::Result<Vec<_>>>()?;
@@ -50,7 +57,7 @@ impl Binding{
     pub(super)fn system_for(g:&model::Record,input:&[Input])->model::Result<Self>{let mut b=Self::bind(g,input)?;if !matches!(b.schema_version,4|6)||b.conditions.len()!=g.spec.criteria.len(){return Err(model::Error::InvalidInput);}b.schema_version=if b.schema_version==6{7}else{5};if !b.matches(g){return Err(model::Error::InvalidInput);}Ok(b)}
     pub(super)fn bind(g:&model::Record,input:&[Input])->model::Result<Self>{
         let conditions=input.iter().map(|c|Ok(Condition{criterion_index:c.criterion_index,criterion_hash:model::fingerprint(g.spec.criteria.get(c.criterion_index as usize).ok_or(model::Error::InvalidInput)?)?,predicate:c.predicate.clone()})).collect::<model::Result<Vec<_>>>()?;
-        let b=Self{schema_version:if input.iter().any(|c|matches!(c.predicate,Predicate::SystemHostInventoryObserved|Predicate::SystemHealthObserved|Predicate::SystemHealthBaselineMeasured)){6}else if input.iter().any(|c|matches!(c.predicate,Predicate::SystemSoundVolume{..}|Predicate::SystemSoundMute{..})){4}else{1},spec_hash:model::fingerprint(&g.spec)?,criteria_count:g.spec.criteria.len()as u32,max_observations:1,conditions};if !b.matches(g){return Err(model::Error::InvalidInput);}Ok(b)
+        let b=Self{schema_version:if input.iter().any(|c|matches!(c.predicate,Predicate::SystemHostInventoryObserved|Predicate::SystemRpmPackageObserved{..}|Predicate::SystemHealthObserved|Predicate::SystemHealthBaselineMeasured)){6}else if input.iter().any(|c|matches!(c.predicate,Predicate::SystemSoundVolume{..}|Predicate::SystemSoundMute{..})){4}else{1},spec_hash:model::fingerprint(&g.spec)?,criteria_count:g.spec.criteria.len()as u32,max_observations:1,conditions};if !b.matches(g){return Err(model::Error::InvalidInput);}Ok(b)
     }
 }
 #[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[serde(rename_all="camelCase",deny_unknown_fields)]

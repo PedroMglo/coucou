@@ -147,7 +147,7 @@ impl Owned{
         let binding=ready.scope.verification.as_ref().ok_or(blocked())?;
         if !binding.matches(goal){return Err(blocked());}let expected=&ready.scope.steps.first().ok_or(blocked())?.resource;
         let current=worker.in_flight_current(crate::assistant_memory::now())&&resource.current()&&ready.target.binding()==expected;
-        let original_artifact=ready.scope.steps.len()==1&&matches!(ready.scope.steps[0].operation_id.as_str(),"system.health.baseline"|"system.inventory.observe");
+        let original_artifact=ready.scope.steps.len()==1&&(ready.scope.steps[0].operation_id=="system.health.baseline"||ready.scope.steps[0].resource.inventory().is_some());
         let snapshot=if current&&original_artifact{
             // This predicate verifies the original measured artifact, not a new
             // measurement performed by the verifier outside its tool budget.
@@ -155,7 +155,7 @@ impl Owned{
             if !ready.target.identity_current(&||worker.in_flight_current(crate::assistant_memory::now())&&resource.current()){None}else{
                 authority.read_step_assessment(&self.live.spec,&self.live.proof,&step.plan_id,&step.step_id).map_err(|_|blocked())?.and_then(|a|{
                     if a.record.scope!=*step||a.record.phase!=crate::pet_runtime::steps::Phase::Finished{return None;}
-                    a.record.result.filter(|r|r.observation.effect_verified&&r.observation.scope_current).and_then(|r|r.observation.after).filter(|s|matches!(s,super::super::physical_target::Snapshot::HealthBaseline(_)|super::super::physical_target::Snapshot::Inventory(_))&&s.matches_resource(expected))
+                    a.record.result.filter(|r|r.observation.effect_verified&&r.observation.scope_current).and_then(|r|r.observation.after).filter(|s|matches!(s,super::super::physical_target::Snapshot::HealthBaseline(_)|super::super::physical_target::Snapshot::Inventory(_)|super::super::physical_target::Snapshot::Rpm(_))&&s.matches_resource(expected))
                 })
             }
         }else if current{ready.target.read_with(&||worker.in_flight_current(crate::assistant_memory::now())&&resource.current()).ok()}else{None};

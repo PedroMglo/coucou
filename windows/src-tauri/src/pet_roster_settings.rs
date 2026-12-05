@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use std::{collections::HashSet, io, sync::Mutex};
 
 const MAX_DECLARED: usize = 6;
-const MAIN_PETS: &[&str] = &["integration_claude", "agent_cursor", "agent_antigravity", "agent_codex"];
+const WORKSPACE_PETS: &[&str] = &["integration_claude", "agent_cursor", "agent_antigravity", "agent_codex"];
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(tag = "action", rename_all = "camelCase", deny_unknown_fields)]
@@ -39,12 +39,21 @@ fn offered(id: &str, windows: bool) -> bool {
         && (windows || id != "agent_claude-desktop")
         && (!windows || id != "agent_system_guardian")
 }
+
+fn can_be_main(id: &str) -> bool {
+    WORKSPACE_PETS.contains(&id)
+        || cfg!(target_os = "linux")
+            && crate::pet_config::blueprint(id).is_some_and(|pet| {
+                pet.runtime.kind == crate::pet_config::RuntimeKind::Llm && pet.routing.chat.is_some()
+            })
+}
+
 fn change(settings: &mut Settings, request: Request) -> io::Result<()> {
     let id = match &request { Request::SetMain { id } | Request::SetActive { id, .. } => Some(id), _=>None };
     if id.is_some_and(|id|!offered(id, cfg!(target_os = "windows"))) { return Err(invalid("Este pet não está disponível nesta versão.")); }
     match request {
         Request::SetMain { id } => {
-            if !MAIN_PETS.contains(&id.as_str()) { return Err(invalid("Este pet não pode ser o pet principal.")); }
+            if !can_be_main(&id) { return Err(invalid("Este pet não pode ser o pet principal.")); }
             settings.active_integrations.retain(|active| active != &id);
             settings.main_pill = id;
         }

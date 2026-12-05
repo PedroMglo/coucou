@@ -24,10 +24,33 @@ pub struct Snapshot{
 }
 const LIMITATIONS:&[&str]=&["twoComponentsOnlyDistributionAndRunningKernel","sequentialReadNotAtomic","notPackageVersionOrVulnerabilityProof","noServicesProcessesLogsNetworkPersonalDataOrMutation","noSysworkspaceManagedOrDesiredStateClaim","noModelMemoryTaskOrDelegationPublication","duplicateSelectedReleaseKeysOrUnsupportedSymlinkRejected","blockedSyscallCannotBePreemptedPublicationStillBounded"];
 #[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[serde(rename_all="camelCase")]
-pub(crate)enum Kind{SystemHostInventory}
+pub(crate)enum Kind{SystemHostInventory,SystemRpmInventory}
 #[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[serde(rename_all="camelCase",deny_unknown_fields)]
-pub(crate)struct Binding{pub schema_version:u32,pub kind:Kind,pub pet_id:String,pub grant_revision:String,pub host:Host}
-impl Binding{pub(crate)fn valid(&self)->bool{self.schema_version==1&&crate::pet_config::blueprint(&self.pet_id).is_some()&&crate::pet_inference::revision_key(&self.grant_revision)&&self.host.valid()}}
+pub(crate)struct Binding{
+ pub schema_version:u32,pub kind:Kind,pub pet_id:String,pub grant_revision:String,pub host:Host,
+ #[serde(default,skip_serializing_if="Option::is_none")]
+ pub rpm_package:Option<String>,
+}
+impl Binding{
+ pub(crate)fn valid(&self)->bool{
+  self.schema_version==1&&crate::pet_config::blueprint(&self.pet_id).is_some()&&crate::pet_inference::revision_key(&self.grant_revision)&&self.host.valid()
+   &&match (&self.kind,self.rpm_package.as_deref()){
+    (Kind::SystemHostInventory,None)=>true,
+    (Kind::SystemRpmInventory,Some(name))=>system_access::rpm_package_name(name),
+    _=>false,
+   }
+ }
+ pub(crate)fn operation_id(&self)->&'static str{match self.kind{
+  Kind::SystemHostInventory=>"system.inventory.observe",Kind::SystemRpmInventory=>crate::pet_host_packages::OPERATION,
+ }}
+ pub(crate)fn matches_operation(&self,id:&str,version:u32,args:&serde_json::Value)->bool{
+  if id!=self.operation_id(){return false;}
+  match self.rpm_package.as_deref(){
+   Some(name)=>crate::pet_host_packages::operation_name(id,version,args)==Some(name),
+   None=>validate(id,version,args),
+  }
+ }
+}
 fn digest_valid(s:&str)->bool{s.len()==64&&s.bytes().all(|b|matches!(b,b'0'..=b'9'|b'a'..=b'f'))}
 impl<T> Observation<T>{
  fn valid(&self,source:Source,paths:&[&str],value:impl FnOnce(&T)->bool)->bool{
@@ -37,9 +60,9 @@ impl<T> Observation<T>{
 impl Snapshot{
  pub(crate)fn observed_at(&self)->u64{self.observed_at}
  pub(crate)fn started_at(&self)->u64{self.sample_started_at}
- pub(crate)fn matches(&self,b:&Binding)->bool{self.pet_id==b.pet_id&&self.grant_revision==b.grant_revision&&self.host==b.host}
+ pub(crate)fn matches(&self,b:&Binding)->bool{self.kind==b.kind&&b.rpm_package.is_none()&&self.pet_id==b.pet_id&&self.grant_revision==b.grant_revision&&self.host==b.host}
  pub(crate)fn valid(&self)->bool{
-  self.schema_version==1&&self.host.valid()&&crate::pet_config::blueprint(&self.pet_id).is_some()&&crate::pet_inference::revision_key(&self.grant_revision)&&self.sample_started_at>0&&self.sample_started_at<=self.observed_at&&self.observed_at<=8_640_000_000_000_000&&self.sample_duration_ms<2000&&self.max_source_bytes==8451&&self.max_result_bytes==RESULT_LIMIT&&!self.inference_used&&self.distribution_management=="externalObserved"&&self.kernel_management=="dynamicObserved"&&self.desired_state=="unknownNotCompared"&&self.trust=="untrustedObservedData"&&self.limitations.iter().map(String::as_str).eq(LIMITATIONS.iter().copied())
+  self.schema_version==1&&self.kind==Kind::SystemHostInventory&&self.host.valid()&&crate::pet_config::blueprint(&self.pet_id).is_some()&&crate::pet_inference::revision_key(&self.grant_revision)&&self.sample_started_at>0&&self.sample_started_at<=self.observed_at&&self.observed_at<=8_640_000_000_000_000&&self.sample_duration_ms<2000&&self.max_source_bytes==8451&&self.max_result_bytes==RESULT_LIMIT&&!self.inference_used&&self.distribution_management=="externalObserved"&&self.kernel_management=="dynamicObserved"&&self.desired_state=="unknownNotCompared"&&self.trust=="untrustedObservedData"&&self.limitations.iter().map(String::as_str).eq(LIMITATIONS.iter().copied())
    &&self.distribution.valid(Source::Distribution,&["/etc/os-release","/usr/lib/os-release"],|d|printable(&d.id,256)&&d.id.bytes().all(|b|matches!(b,b'a'..=b'z'|b'0'..=b'9'|b'_'|b'-'|b'.'))&&d.version_id.as_ref().is_none_or(|s|printable(s,256)&&s.bytes().all(|b|matches!(b,b'a'..=b'z'|b'A'..=b'Z'|b'0'..=b'9'|b'_'|b'-'|b'.')))&&d.pretty_name.as_ref().is_none_or(|s|printable(s,256)))
    &&self.kernel_type.valid(Source::KernelType,&["/proc/sys/kernel/ostype"],|s|kernel(s.as_bytes()).is_ok_and(|v|v==*s))&&self.kernel_release.valid(Source::KernelRelease,&["/proc/sys/kernel/osrelease"],|s|kernel(s.as_bytes()).is_ok_and(|v|v==*s))&&serde_json::to_vec(self).is_ok_and(|v|v.len()<=RESULT_LIMIT)
  }
@@ -49,7 +72,7 @@ pub(crate)fn validate(id:&str,version:u32,args:&serde_json::Value)->bool{id=="sy
 #[cfg(target_os="linux")]
 pub(crate)fn sample(binding:&Binding,current:&dyn Fn()->bool)->Result<Snapshot,String>{
  let started=Instant::now();let check=||started.elapsed()<WINDOW&&current()&&Host::capture().is_ok_and(|h|h==binding.host);
- if !binding.valid()||!check(){return Err("O anfitrião ou a concessão de Inventário mudou.".into());}
+ if !binding.valid()||binding.rpm_package.is_some()||!check(){return Err("O anfitrião ou a concessão de Inventário mudou.".into());}
  let result=collect(&binding.pet_id,&binding.grant_revision,&binding.host,&check,read_source)?;
  if !result.matches(binding)||!check(){return Err("O inventário perdeu a origem antes da publicação.".into());}Ok(result)
 }
@@ -135,7 +158,7 @@ pub async fn pet_host_inventory(window:tauri::WebviewWindow,app:tauri::AppHandle
   let frame=std::sync::Arc::new(crate::settings::review::capture_window(&window).await.map_err(|_|"A gestão nativa terminou.")?);
   let scope=std::sync::Arc::new(Captured::capture_inventory(&pet_id)?);let host=Host::capture()?;let revision=scope.revision().to_owned();
   let started=Instant::now();let(f,s,w,a,pet,original)=(frame.clone(),scope.clone(),window.clone(),app.clone(),pet_id.clone(),host.clone());
-  let binding=Binding{schema_version:1,kind:Kind::SystemHostInventory,pet_id:pet.clone(),grant_revision:revision,host:original};
+  let binding=Binding{schema_version:1,kind:Kind::SystemHostInventory,pet_id:pet.clone(),grant_revision:revision,host:original,rpm_package:None};
   let snapshot=tauri::async_runtime::spawn_blocking(move||sample(&binding,&||started.elapsed()<WINDOW&&f.current()&&system_access::addressed(&w,&a,&pet).is_ok()&&s.check().is_ok())).await.map_err(|_|"O inventário terminou sem confirmação.")??;
   if started.elapsed()>=WINDOW||!frame.current()||system_access::addressed(&window,&app,&pet_id).is_err()||scope.check().is_err()||!Host::capture().is_ok_and(|h|h==host){return Err("O inventário perdeu a origem ou autorização antes da publicação.".into());}Ok(snapshot)
  }
@@ -158,7 +181,7 @@ pub async fn pet_host_inventory(window:tauri::WebviewWindow,app:tauri::AppHandle
   for (field,value)in [("desiredState",serde_json::json!("managed")),("trust",serde_json::json!("authority")),("inferenceUsed",serde_json::json!(true)),("maxSourceBytes",serde_json::json!(999999))]{let mut changed=original.clone();changed[field]=value;let changed:Snapshot=serde_json::from_value(changed).unwrap();assert!(!changed.valid());}
   let mut changed=original.clone();changed["distribution"]["path"]=serde_json::json!("/etc/shadow");assert!(!serde_json::from_value::<Snapshot>(changed).unwrap().valid());
   let mut changed=original.clone();changed["kernelRelease"]["available"]=serde_json::json!(false);changed["kernelRelease"]["value"]=serde_json::Value::Null;changed["kernelRelease"]["error"]=serde_json::json!("unavailable");let changed:Snapshot=serde_json::from_value(changed).unwrap();assert!(changed.valid()&&!changed.complete());
-  let binding=Binding{schema_version:1,kind:Kind::SystemHostInventory,pet_id:"ai_ollama".into(),grant_revision:"a".repeat(32),host:host()};assert!(!snapshot.matches(&binding));let mut changed=original.clone();changed["unreviewed"]=serde_json::json!(true);assert!(serde_json::from_value::<Snapshot>(changed).is_err());
+  let binding=Binding{schema_version:1,kind:Kind::SystemHostInventory,pet_id:"ai_ollama".into(),grant_revision:"a".repeat(32),host:host(),rpm_package:None};assert!(!snapshot.matches(&binding));let mut changed=original.clone();changed["unreviewed"]=serde_json::json!(true);assert!(serde_json::from_value::<Snapshot>(changed).is_err());
  }
  #[test]fn host_inventory_revocation_during_io_discards_all_publication(){
   let live=std::cell::Cell::new(true);let reads=std::cell::Cell::new(0);

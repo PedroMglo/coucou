@@ -1,7 +1,7 @@
 //! One authenticated chain and explicitly approved finite allocations, all in
 //! the existing Authority catalogue. No latest-timestamp routing or new ledger.
 use super::*;
-use crate::pet_runtime::rules::{RuleGrant,RulePhase,RuleReservation,RuleAuthorityStatus,RuleLineageObservation,RuleRevisionMode,RuleExecutionBounds,RuleAllocationObservation};
+use crate::pet_runtime::rules::{RuleGrant,RulePhase,RuleReservation,RuleAuthorityStatus,RuleLineageObservation,RuleRevisionMode,RuleExecutionBounds,RuleAllocationObservation,ScheduleSelection};
 pub(super)struct RuleFamily{
  pub(super)chain:Vec<RuleGrant>,pub(super)pending:Vec<(String,RuleGrant)>,
  pub(super)pending_successor:Option<RuleGrant>,pub(super)historical:bool,
@@ -46,14 +46,18 @@ impl RuleFamily{
   if self.historical||self.pending_successor.is_some(){return Err(Failure::RecoveryRequired);}let head=self.head()?;if head.decision_id!=g.decision_id||head.policy!=g.policy||head.approved_at!=g.approved_at||head.succession!=g.succession||head.revision_authority!=g.revision_authority{return Err(Failure::Revoked);}
   if self.pending.iter().any(|(_,p)|!allow_head_pending||p.decision_id!=g.decision_id){return Err(Failure::RecoveryRequired);}Ok(())
  }
- pub(super)fn status(&self,current:bool,now:u64)->Result<RuleAuthorityStatus>{
-  let head=self.head()?;let allocation=self.allocation()?;let prior=self.prior();let mut s=RuleAuthorityStatus::of_at(head,current,self.historical,now);
+ pub(super)fn status(&self,now:u64)->Result<RuleAuthorityStatus>{
+  let head=self.head()?;let allocation=self.allocation()?;let prior=self.prior();let mut s=RuleAuthorityStatus::of_at(head,false,self.historical,now);
   s.committed_occurrences=self.chain.iter().map(|g|g.reservations.len()).sum();s.committed_model_calls=self.chain.iter().flat_map(|g|&g.reservations).map(|r|r.model_calls).sum();s.committed_output_bytes=self.chain.iter().flat_map(|g|&g.reservations).map(|r|r.output_bytes).sum();
   let remaining=allocation.policy.rule.definition.limits.max_occurrences-self.used()as u16;s.remaining_occurrences=(!self.historical).then_some(remaining);
   let reference=head.revision_authority.as_ref().map(|r|(&r.root_decision_id,&r.predecessor_decision_id,r.generation)).or_else(||head.succession.as_ref().map(|r|(&r.root_decision_id,&r.predecessor_decision_id,r.generation)));
   if let Some((root,predecessor,generation))=reference{s.lineage=Some(RuleLineageObservation{root_decision_id:root.clone(),predecessor_decision_id:predecessor.clone(),generation,original_approved_at:self.chain[0].approved_at,inherited_occurrences:prior.len(),inherited_output_bytes:prior.iter().map(|r|r.output_bytes).sum(),allocation:self.chain.iter().any(|g|g.revision_authority.is_some()).then_some(RuleAllocationObservation{root_decision_id:allocation.decision_id.clone(),approved_at:allocation.approved_at,valid_until:allocation.policy.valid_until,max_occurrences:allocation.policy.rule.definition.limits.max_occurrences,committed_occurrences:self.used(),remaining_occurrences:remaining,cumulative_committed_occurrences:s.committed_occurrences,cumulative_committed_output_bytes:s.committed_output_bytes,future_after:self.future_after()})});}
   if self.chain.iter().any(|g|now<g.updated_at)&&!matches!(s.phase,"revoked"|"restoredSnapshotOnly"){s.phase="authorityTimeUncertain";s.dispatch_available=false;}
-  s.pending_artifacts=self.pending.len();if !self.pending.is_empty(){s.remaining_occurrences=None;s.dispatch_available=false;if !matches!(s.phase,"revoked"|"restoredSnapshotOnly"){s.phase="reconciliationRequired";}}Ok(s)
+  s.pending_artifacts=self.pending.len();if !self.pending.is_empty(){s.remaining_occurrences=None;s.dispatch_available=false;if !matches!(s.phase,"revoked"|"restoredSnapshotOnly"){s.phase="reconciliationRequired";}}
+  if s.phase=="configurationChanged" {
+   if let Ok(ScheduleSelection::Decision(decision))=head.schedule_selection(&prior,self.future_after(),now){s.schedule_decision=Some(decision);}
+  }
+  Ok(s)
  }
 }
 impl Authority{

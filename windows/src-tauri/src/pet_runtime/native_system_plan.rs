@@ -18,13 +18,18 @@ impl Policy{
   matches!((&self.output,&self.health,&self.inventory,self.schema_version),(Some(_),None,None,1)|(None,Some(_),None,2)|(None,None,Some(_),3))&&model::goal_id(&self.goal_id)&&self.owner.valid()&&model::token(&self.source_revision)&&self.source_sequence>0&&[&self.spec_hash,&self.context_hash,&self.proposal_hash].iter().all(|h|hash(h))&&self.prepared_at>0&&self.prepared_at<self.expires_at&&self.expires_at<=8_640_000_000_000_000
    &&self.output.as_ref().is_none_or(|o|o.pet_id==self.owner.pet_id&&crate::pet_inference::revision_key(&o.grant_revision)&&crate::pet_config::system_access::output_key(&o.output_key)&&o.incarnation.valid())
    &&self.health.as_ref().is_none_or(|h|h.valid()&&h.pet_id==self.owner.pet_id&&self.steps.len()==1)&&self.inventory.as_ref().is_none_or(|i|i.valid()&&i.pet_id==self.owner.pet_id&&self.steps.len()==1)&&(1..=64).contains(&self.steps.len())
-   &&self.steps.iter().enumerate().all(|(i,s)|model::key(&s.cause.task_id)&&model::key(&s.cause.plan_id)&&model::key(&s.cause.step_id)&&s.cause.task_id==self.steps[0].cause.task_id&&s.cause.plan_id==self.steps[0].cause.plan_id&&!self.steps[..i].iter().any(|p|p.cause.step_id==s.cause.step_id)&&match &self.output{Some(o)=>action(s).is_ok_and(|a|a.key()==o.output_key),None=>if self.inventory.is_some(){crate::pet_host_inventory::validate(&s.operation.operation_id,s.operation.version,&s.operation.arguments)}else{crate::pet_health::task::validate(&s.operation.operation_id,s.operation.version,&s.operation.arguments)}})&&serde_json::to_vec(self).is_ok_and(|v|v.len()<=64*1024)
+   &&self.steps.iter().enumerate().all(|(i,s)|model::key(&s.cause.task_id)&&model::key(&s.cause.plan_id)&&model::key(&s.cause.step_id)&&s.cause.task_id==self.steps[0].cause.task_id&&s.cause.plan_id==self.steps[0].cause.plan_id&&!self.steps[..i].iter().any(|p|p.cause.step_id==s.cause.step_id)&&match &self.output{Some(o)=>action(s).is_ok_and(|a|a.key()==o.output_key),None=>if let Some(i)=&self.inventory{i.matches_operation(&s.operation.operation_id,s.operation.version,&s.operation.arguments)}else{crate::pet_health::task::validate(&s.operation.operation_id,s.operation.version,&s.operation.arguments)}})&&serde_json::to_vec(self).is_ok_and(|v|v.len()<=64*1024)
  }
  fn criteria_match(&self,s:&AdmissionSpec)->bool{
   use super::criteria::Predicate;
-  // Preserve already-issued Health contracts; the new Inventory path has one exact predicate.
-  let expected=self.inventory.as_ref().map(|_|Predicate::SystemHostInventoryObserved);
-  expected.is_none_or(|p|s.native_verification.as_ref().is_some_and(|v|v.schema_version==7&&v.criteria_count==1&&v.conditions.len()==1&&v.conditions[0].predicate==p))
+  if let Some(inventory)=&self.inventory{
+   let expected=match &inventory.rpm_package{
+    Some(name)=>Predicate::SystemRpmPackageObserved{name:name.clone()},
+    None=>Predicate::SystemHostInventoryObserved,
+   };
+   return s.native_verification.as_ref().is_some_and(|v|v.schema_version==7&&v.criteria_count==1&&v.conditions.len()==1&&v.conditions[0].predicate==expected);
+  }
+  s.native_verification.as_ref().is_none_or(|v|v.conditions.iter().all(|c|!matches!(c.predicate,Predicate::SystemRpmPackageObserved{..})))
  }
  pub(super)fn for_spec(&self,s:&AdmissionSpec)->bool{
   matches!((self.schema_version,s.schema_version),(1,27)|(2|3,28))&&self.valid()&&self.criteria_match(s)&&self.goal_id==s.goal_id&&self.owner==s.owner&&self.source_revision==s.source_revision&&self.source_sequence==s.source_sequence&&self.spec_hash==s.intent_hash&&self.context_hash==s.context_hash&&s.proposal_hash.as_ref()==Some(&self.proposal_hash)&&self.prepared_at<=s.approved_at&&s.approved_at<self.expires_at&&self.expires_at==s.budget.deadline_at&&self.steps.len()<=s.budget.max_tool_calls as usize&&s.budget.payment==Payment::RuntimeOnly&&s.budget.max_model_calls==0
@@ -37,7 +42,7 @@ impl Policy{
   use crate::pet_config::system_access::Operation;
   c.pets.get(&self.owner.pet_id).and_then(|p|p.system_access.as_ref()).is_some_and(|p|match (&self.output,&self.health){
    (Some(o),None)=>p.revision==o.grant_revision&&p.permits(Operation::Observe,Some(&o.output_key))&&self.steps.iter().all(|s|action(s).is_ok_and(|a|p.permits(a.operation(),Some(a.key())))),
-   (None,Some(h))=>p.revision==h.grant_revision&&p.permits_health(),(None,None)=>self.inventory.as_ref().is_some_and(|i|p.revision==i.grant_revision&&p.permits_inventory()),_=>false})
+   (None,Some(h))=>p.revision==h.grant_revision&&p.permits_health(),(None,None)=>self.inventory.as_ref().is_some_and(|i|p.revision==i.grant_revision&&p.permits_inventory_resource(i.rpm_package.as_deref())),_=>false})
  }
  #[cfg(target_os="linux")]pub(super)fn binding_matches(&self,b:&super::physical_target::Binding)->bool{match(&self.output,&self.health){
   (Some(o),None)=>b.sound().is_some_and(|b|b.pet_id==o.pet_id&&b.grant_revision==o.grant_revision&&b.output_key==o.output_key),

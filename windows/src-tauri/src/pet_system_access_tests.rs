@@ -74,3 +74,23 @@ fn grants(resource:Resource)->Vec<Grant>{[Operation::Observe,Operation::Volume,O
  for grant in [Grant{subplugin:Subplugin::Inventory,operation:Operation::Volume,resource:Resource::HostComponents{}},Grant{subplugin:Subplugin::Health,operation:Operation::Observe,resource:Resource::HostComponents{}},Grant{subplugin:Subplugin::Inventory,operation:Operation::Observe,resource:Resource::HostHealth{}}]{assert!(set_at(&f.file,&Change{pet_id:"ai_ollama".into(),expected_revision:d.revision.clone(),grants:vec![grant]},||true).is_err());assert_eq!(std::fs::read(&f.file).unwrap(),before);}
  f.set("ai_ollama",vec![Grant{subplugin:Subplugin::Inventory,operation:Operation::Observe,resource:Resource::HostComponents{}}]);let mut c=f.doc().config;c.pets.get_mut("ai_ollama").unwrap().system_access.as_mut().unwrap().enabled=false;write(&f.file,&c).unwrap();assert!(Captured::fixture_inventory(&f.file,"ai_ollama").is_err());
 }
+#[test]
+fn rpm_package_grants_do_not_inherit_from_host_components_or_other_pets() {
+    let f = Fixture::new();
+    let component = Grant { subplugin: Subplugin::Inventory, operation: Operation::Observe,
+        resource: Resource::HostComponents{} };
+    let package = Grant { subplugin: Subplugin::Inventory, operation: Operation::Observe,
+        resource: Resource::RpmPackage { name: "fixture-rpm".into() } };
+    f.set("agent_system_guardian", vec![package.clone()]);
+    f.set("ai_ollama", vec![component]);
+    let config = f.doc().config;
+    let capture = |pet, name| Captured::from_config_for(&config, pet, Subplugin::Inventory, Operation::Observe, name);
+    assert!(capture("agent_system_guardian", Some("fixture-rpm")).is_ok());
+    assert!(capture("agent_system_guardian", Some("fixture-rpm.i686")).is_err());
+    assert!(capture("agent_system_guardian", None).is_err());
+    assert!(capture("ai_ollama", None).is_ok());
+    assert!(capture("ai_ollama", Some("fixture-rpm")).is_err());
+    let mut invalid = package;
+    invalid.operation = Operation::Mute;
+    assert!(!grants_valid(&[invalid]));
+}

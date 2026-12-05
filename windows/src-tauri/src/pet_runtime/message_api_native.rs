@@ -1,9 +1,9 @@
 //! Retain the original native Frame/Reviewed/Approved across uncertain IO.
 //! No global cache lock is held while accessing storage, config or workers.
 use super::{model,PrepareInput,ConfirmInput,ReadInput,MessageInboxInput};
-use crate::pet_runtime::{Repository,model::{Error,Record},authority::Authority,store::{Store,nonce},messages::{self,Target,Input,Receipt},lease_controller::{Owned,message_controller::{Review,Approved,Proposal}}};
+use crate::pet_runtime::{Repository,model::{Error,Record},authority::{Authority,Failure},store::{Dir,Store,nonce},messages::{self,Target,Input,Receipt},lease_controller::{Owned,message_controller::{Review,Approved,Proposal}}};
 use serde::Serialize;
-use std::{collections::BTreeMap,sync::{Arc,Mutex,OnceLock}};
+use std::{collections::BTreeMap,path::Path,sync::{Arc,Mutex,OnceLock}};
 #[derive(Clone)]pub(in crate::pet_runtime)struct Origin{pub window:String,pub frame:crate::settings::review::Frame}
 impl Origin{pub(in crate::pet_runtime)fn same(&self,other:&Self)->bool{self.window==other.window&&self.frame.same(&other.frame)&&self.frame.current()&&other.frame.current()}}
 #[derive(Clone,PartialEq,Eq)]pub(in crate::pet_runtime)struct Selection{pet:String,goal:String,lease:String,revision:String,plan:String,step:String,request:String}
@@ -88,6 +88,82 @@ pub(super)fn result(input:ReadInput)->model::Result<Option<Receipt>>{
  let Some(receipt)=a.message_at(&row.spec,proof,&input.plan_id,&input.step_id).map_err(crate::pet_runtime::authority::Failure::control_error)?else{return Ok(None);};
  a.message_ack(&row.spec,proof,&receipt.scope).map_err(crate::pet_runtime::authority::Failure::control_error)
 }
-pub(super)fn inbox(input:MessageInboxInput)->model::Result<messages::Inbox>{authority()?.message_inbox_funding_view(&input.pet_id,input.after.as_deref(),input.limit,crate::assistant_memory::now(),input.include_historical,input.include_reply_sources,input.include_funding_sources).map_err(crate::pet_runtime::authority::Failure::control_error)}
+pub(super) fn inbox(input: MessageInboxInput) -> model::Result<messages::Inbox> {
+    inbox_at(&crate::pet_runtime::admission_review::authority_root(), input)
+}
+
+fn inbox_at(path: &Path, input: MessageInboxInput) -> model::Result<messages::Inbox> {
+    use messages::Inbox;
+    let MessageInboxInput {
+        pet_id, after, limit, include_historical, include_reply_sources, include_funding_sources,
+    } = input;
+    if !Inbox::valid_query(&pet_id, after.as_deref(), limit) {
+        return Err(Error::InvalidInput);
+    }
+    match Authority::existing(path) {
+        Ok(authority) => authority.message_inbox_funding_view(
+            &pet_id, after.as_deref(), limit, crate::assistant_memory::now(),
+            include_historical, include_reply_sources, include_funding_sources,
+        ).map_err(Failure::control_error),
+        Err(Failure::Missing) if runtime_not_started(path)? => Ok(Inbox {
+            schema_version: Inbox::base_schema(include_historical, include_reply_sources, include_funding_sources),
+            pet_id, items: Vec::new(), unavailable: 0, pending_artifacts: 0,
+            scan_complete: after.is_none(), has_more: false, next_grant: None,
+            execution_authorized: false,
+        }),
+        Err(_) => Err(Error::StorageUnavailable),
+    }
+}
+
+fn runtime_not_started(authority_path: &Path) -> model::Result<bool> {
+    // An initialized or partially published runtime with missing authority is
+    // an unavailable inbox. An empty profile has no runtime entries to read.
+    let parent = authority_path.parent().ok_or(Error::StorageUnavailable)?;
+    let directory = Dir::open(parent, false)?.ok_or(Error::StorageUnavailable)?;
+    let names = directory.names()?;
+    directory.check()?;
+    Ok(!names.iter().any(|name| {
+        name.starts_with("pet-runtime-")
+            || name.starts_with(".coucou-runtime-setup-")
+            || name.starts_with(".coucou-consent-setup-")
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::pet_runtime::admission_tests::Fixture;
+
+    fn query() -> MessageInboxInput {
+        MessageInboxInput {
+            pet_id: "agent_antigravity".into(), after: None, limit: 16,
+            include_historical: true, include_reply_sources: true, include_funding_sources: true,
+        }
+    }
+
+    #[test]
+    fn pristine_inbox_is_empty_without_initializing_authority() {
+        let fixture = Fixture::new();
+        let authority = fixture.path.join("pet-runtime-consent-v1");
+        let inbox = inbox_at(&authority, query()).unwrap();
+        assert_eq!(inbox.schema_version, 4);
+        assert!(inbox.items.is_empty() && inbox.scan_complete);
+        assert!(!inbox.execution_authorized && !inbox.has_more && inbox.next_grant.is_none());
+        assert_eq!(std::fs::read_dir(&fixture.path).unwrap().count(), 0);
+        assert!(matches!(inbox_at(&authority, MessageInboxInput { limit: 0, ..query() }), Err(Error::InvalidInput)));
+        assert!(matches!(inbox_at(&authority, MessageInboxInput { pet_id: "unknown".into(), ..query() }), Err(Error::InvalidInput)));
+    }
+
+    #[test]
+    fn missing_authority_with_runtime_entries_stays_unavailable() {
+        for entry in ["pet-runtime-consent-v1", "pet-runtime-v1", ".coucou-consent-setup-pending", ".coucou-runtime-setup-pending"] {
+            let fixture = Fixture::new();
+            let authority = fixture.path.join("pet-runtime-consent-v1");
+            std::fs::create_dir(fixture.path.join(entry)).unwrap();
+            assert!(matches!(inbox_at(&authority, query()), Err(Error::StorageUnavailable)));
+            assert_eq!(std::fs::read_dir(&fixture.path).unwrap().count(), 1);
+        }
+    }
+}
 
 pub(in crate::pet_runtime)fn forget_retired(message:&str){if let Ok(mut c)=reviews().lock(){c.pending.retain(|_,p|{if p.proposal.envelope.message_id!=message{return true;}let Ok(mut n)=p.native.try_lock()else{return true;};*n=Native::Ended;false});}}

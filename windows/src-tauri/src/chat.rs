@@ -124,7 +124,13 @@ struct Conversation {
 }
 
 #[derive(Clone, Serialize, Deserialize)]
-pub struct CliSession { pub id: String, pub cwd: String, pub full_access: bool }
+pub struct CliSession {
+    pub id: String,
+    pub cwd: String,
+    pub full_access: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub codex_account: Option<String>,
+}
 #[derive(Clone, Serialize, Deserialize, Default)]
 pub struct SavedConversation {
     #[serde(default)] pub id:String,
@@ -1140,18 +1146,50 @@ impl Chat {
         #[cfg(target_os="linux")]if self.restored_history.as_ref().is_some_and(|h|h.historical_native_session(&turn.provider,id)){turn.cancel.store(true,Ordering::Release);return;}
 
         #[cfg(target_os="linux")]if self.native_memory.is_some(){
-            if let Err(error)=self.remember_memory_session(turn,id,cwd,full_access){turn.cancel.store(true,Ordering::Release);if let Ok(mut all)=self.inner.lock(){if let Some(c)=all.pets.get_mut(&turn.provider).filter(|c|c.epoch==turn.epoch){c.save_error=Some(error);}}}return;
+            if let Err(error)=self.remember_memory_session(turn,id,cwd,full_access,None){turn.cancel.store(true,Ordering::Release);if let Ok(mut all)=self.inner.lock(){if let Some(c)=all.pets.get_mut(&turn.provider).filter(|c|c.epoch==turn.epoch){c.save_error=Some(error);}}}return;
         }
         let mut all=self.inner.lock().unwrap();
         if let Some(c)=all.pets.get_mut(&turn.provider).filter(|c|c.epoch==turn.epoch && !turn.cancel.load(Ordering::Relaxed)) {
-            c.session=Some(CliSession{id:id.into(),cwd:cwd.into(),full_access});c.session_epoch=Some(turn.epoch);
+            c.session=Some(CliSession{id:id.into(),cwd:cwd.into(),full_access,codex_account:None});c.session_epoch=Some(turn.epoch);
             if let Some(task)=c.tasks.last_mut(){task.session_id=Some(id.into());}
             self.persist(&all);
         }
     }
 
+    pub(crate) fn remember_codex_session(
+        &self, turn: &Turn, id: &str, cwd: &str, full_access: bool, account: Option<&str>,
+    ) -> Result<(), String> {
+        #[cfg(target_os = "linux")]
+        if self.restored_history.as_ref().is_some_and(|history| history.historical_native_session(&turn.provider, id)) {
+            return Err("Esta sessão nativa pertence ao histórico restaurado.".into());
+        }
+        #[cfg(target_os = "linux")]
+        if self.native_memory.is_some() {
+            return self.remember_memory_session(turn, id, cwd, full_access, account);
+        }
+        if !self.is_current(turn) {
+            return Err(crate::net::CANCELLED.into());
+        }
+        let mut all = self.inner.lock().map_err(|_| "A biblioteca de conversas está indisponível.")?;
+        let mut next = all.clone();
+        let conversation = next.pets.get_mut(&turn.provider)
+            .filter(|c| c.epoch == turn.epoch && !turn.cancel.load(Ordering::Acquire)
+                && c.active.as_ref().is_some_and(|flag| Arc::ptr_eq(flag, &turn.cancel)))
+            .ok_or("O turno nativo já terminou.")?;
+        conversation.session = Some(CliSession {
+            id: id.into(), cwd: cwd.into(), full_access, codex_account: account.map(str::to_owned),
+        });
+        conversation.session_epoch = Some(turn.epoch);
+        if let Some(task) = conversation.tasks.last_mut() {
+            task.session_id = Some(id.into());
+        }
+        self.persist_checked(&next)?;
+        *all = next;
+        Ok(())
+    }
+
     #[cfg(target_os="linux")]
-    fn remember_memory_session(&self,turn:&Turn,id:&str,cwd:&str,full_access:bool)->Result<(),String>{
+    fn remember_memory_session(&self,turn:&Turn,id:&str,cwd:&str,full_access:bool,account:Option<&str>)->Result<(),String>{
         let binding=self.native_memory.as_ref().ok_or("Falta a proveniência nativa.")?;
         if !self.is_current(turn){return Err(crate::net::CANCELLED.into());}
         let metadata=binding.adopted_metadata(id).map_err(|_|"O agente confirmou outra sessão nativa; o contexto anterior foi preservado.")?;
@@ -1159,7 +1197,7 @@ impl Chat {
         let before=binding.metadata().map_err(|_|"A proveniência nativa está indisponível.")?;
         let mut all=self.inner.lock().unwrap();let mut next=all.clone();let c=next.pets.get_mut(&turn.provider).filter(|c|c.epoch==turn.epoch&&!turn.cancel.load(Ordering::Acquire)&&c.active.as_ref().is_some_and(|f|Arc::ptr_eq(f,&turn.cancel))).ok_or("O turno nativo já terminou.")?;
         if c.native_memory_context.as_ref()!=Some(&before){return Err("A proveniência nativa mudou antes de guardar a sessão.".into());}
-        c.session=Some(CliSession{id:id.into(),cwd:cwd.into(),full_access});c.session_epoch=Some(turn.epoch);c.native_memory_context=Some(metadata);if let Some(task)=c.tasks.last_mut(){task.session_id=Some(id.into());}
+        c.session=Some(CliSession{id:id.into(),cwd:cwd.into(),full_access,codex_account:account.map(str::to_owned)});c.session_epoch=Some(turn.epoch);c.native_memory_context=Some(metadata);if let Some(task)=c.tasks.last_mut(){task.session_id=Some(id.into());}
         self.persist_checked(&next)?;*all=next;binding.mark_adopted(id).map_err(|_|"Não foi possível confirmar a associação nativa.".into())
     }
 

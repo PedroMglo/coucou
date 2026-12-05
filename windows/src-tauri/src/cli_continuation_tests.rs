@@ -1,7 +1,7 @@
 //! Shared CLI continuation intent. No provider executable, account or model IO.
 use super::*;
 use crate::chat::CliSession;
-fn session(full_access:bool)->CliSession{CliSession{id:"original-native-session".into(),cwd:"/private/original".into(),full_access}}
+fn session(full_access:bool)->CliSession{CliSession{id:"original-native-session".into(),cwd:"/private/original".into(),full_access,codex_account:None}}
 #[test]fn exact_native_sessions_and_explicit_new_conversations_keep_all_declared_cli_owners(){
  for(owner,provider)in[("codex","codex"),("copilot","copilot"),("antigravity","antigravity"),("gemini-cli","antigravity"),("claude-cli","antigravity")]{
   for full in[false,true]{let saved=session(full);assert_eq!(managed_session(provider,owner,Some(&saved),"/private/original",full).unwrap(),Some("original-native-session"));assert_eq!(managed_session(provider,owner,None,"/private/original",full).unwrap(),None);}

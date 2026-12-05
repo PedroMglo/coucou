@@ -51,6 +51,13 @@ pub struct TurnOptions<'a> {
     pub name: Option<&'a str>,
 }
 
+#[derive(Clone, Copy)]
+enum AccountCheck<'a> {
+    Managed(Option<&'a str>),
+    #[cfg(test)]
+    Unbound,
+}
+
 pub struct Reply {
     pub text: String,
     pub acted: bool,
@@ -334,10 +341,34 @@ impl Client {
         Ok(())
     }
 
-    pub fn require_account(&mut self) -> Result<(), String> {
+    fn chatgpt_account(&mut self) -> Result<Value, String> {
         let result = self.request("account/read", json!({ "refreshToken": false }))?;
-        if result["account"]["type"] != "chatgpt" {
-            return Err(SIGN_IN.into());
+        let account = result.get("account").filter(|account| account["type"] == "chatgpt");
+        account.cloned().ok_or_else(|| SIGN_IN.into())
+    }
+
+    pub fn require_account(&mut self) -> Result<(), String> {
+        self.chatgpt_account().map(|_| ())
+    }
+
+    fn account_fingerprint(&mut self) -> Result<Option<String>, String> {
+        // The App Server provides an optional email, not an organisation ID.
+        let account = self.chatgpt_account()?;
+        let Some(email) = account["email"].as_str().filter(|email| {
+            !email.is_empty() && email.len() <= 320
+                && !email.chars().any(|character| character.is_whitespace() || character.is_control())
+        }) else {
+            return Ok(None);
+        };
+        let mut digest = ring::digest::Context::new(&ring::digest::SHA256);
+        digest.update(b"coucou/codex/account-email/v1\0");
+        digest.update(email.as_bytes());
+        Ok(Some(digest.finish().as_ref().iter().map(|byte| format!("{byte:02x}")).collect()))
+    }
+
+    fn check_account(&mut self, expected: Option<&str>) -> Result<(), String> {
+        if self.account_fingerprint()?.as_deref() != expected {
+            return Err("A conta atual do Codex já não corresponde à conta confirmada. Volta à conta original ou escolhe Nova conversa.".into());
         }
         Ok(())
     }
@@ -379,16 +410,34 @@ impl Client {
     pub fn answer_native(&mut self,options:TurnOptions<'_>,mut on_tool:impl FnMut(&str,&Value)->(String,bool),on_request:impl FnMut(&str,&Value,Option<&native_requests::Ticket>)->Option<Value>,on_session:impl FnMut(&str),on_delta:impl FnMut(String))->Result<Reply,String>{
         self.answer_native_tools(options,|name,args,_|on_tool(name,args),on_request,on_session,on_delta)
     }
+    #[cfg(test)]
     pub(crate) fn answer_native_tools(
         &mut self,
         options: TurnOptions<'_>,
         on_tool: impl FnMut(&str, &Value,&crate::pet_native_invocation::Fence) -> (String, bool),
         on_request: impl FnMut(&str, &Value,Option<&native_requests::Ticket>) -> Option<Value>,
-        on_session: impl FnMut(&str),
+        mut on_session: impl FnMut(&str),
         on_delta: impl FnMut(String),
     ) -> Result<Reply, String> {
         let span = timing::Span::new(self.timing.as_ref(), Stage::Answer);
-        let result = self.answer_inner(options, on_tool, on_request, on_session, on_delta);
+        let result = self.answer_inner(options, AccountCheck::Unbound, on_tool, on_request,
+            |id, _| { on_session(id); Ok(()) }, on_delta);
+        span.finish(&result);
+        result
+    }
+
+    pub(crate) fn answer_bound_native_tools(
+        &mut self,
+        options: TurnOptions<'_>,
+        expected_account: Option<&str>,
+        on_tool: impl FnMut(&str, &Value,&crate::pet_native_invocation::Fence) -> (String, bool),
+        on_request: impl FnMut(&str, &Value,Option<&native_requests::Ticket>) -> Option<Value>,
+        on_session: impl FnMut(&str, Option<&str>) -> Result<(), String>,
+        on_delta: impl FnMut(String),
+    ) -> Result<Reply, String> {
+        let span = timing::Span::new(self.timing.as_ref(), Stage::Answer);
+        let result = self.answer_inner(options, AccountCheck::Managed(expected_account),
+            on_tool, on_request, on_session, on_delta);
         span.finish(&result);
         result
     }
@@ -396,12 +445,24 @@ impl Client {
     fn answer_inner(
         &mut self,
         options: TurnOptions<'_>,
+        account: AccountCheck<'_>,
         mut on_tool: impl FnMut(&str, &Value,&crate::pet_native_invocation::Fence) -> (String, bool),
         mut on_request: impl FnMut(&str, &Value,Option<&native_requests::Ticket>) -> Option<Value>,
-        mut on_session: impl FnMut(&str),
+        mut on_session: impl FnMut(&str, Option<&str>) -> Result<(), String>,
         mut on_delta: impl FnMut(String),
     ) -> Result<Reply, String> {
-        self.require_account()?;
+        let fingerprint = match account {
+            AccountCheck::Managed(Some(expected)) => {
+                self.check_account(Some(expected))?;
+                Some(expected.to_string())
+            }
+            AccountCheck::Managed(None) => self.account_fingerprint()?,
+            #[cfg(test)]
+            AccountCheck::Unbound => {
+                self.require_account()?;
+                None
+            }
+        };
         let TurnOptions {
             model,
             system,
@@ -449,7 +510,12 @@ impl Client {
             .ok_or("Codex did not create a conversation.")?
             .to_string();
         if session_id.is_some_and(|expected|expected!=thread_id){return Err("Codex resumed a different native thread; the requested session was not replaced.".into());}
-        on_session(&thread_id);
+        if matches!(account, AccountCheck::Managed(_)) {
+            // The native profile may have changed while resolving the thread.
+            // Recheck before delivering any conversation content to it.
+            self.check_account(fingerprint.as_deref())?;
+        }
+        on_session(&thread_id, fingerprint.as_deref())?;
         if let Some(name)=name {
             let existing=thread["thread"].get("name");
             if session_id.is_none() || existing.is_some_and(|v|v.is_null() || v.as_str().is_some_and(|n|n.starts_with("Mochi ·"))) {
@@ -813,7 +879,10 @@ def send(message):
 for line in sys.stdin:
     m=json.loads(line); method=m.get('method'); p=m.get('params',{}); result={}
     if method=='initialized': continue
-    if method=='account/read': result={'account':{'type':'apiKey' if pathlib.Path('api-key').exists() else 'chatgpt'}}
+    if method=='account/read':
+        email=pathlib.Path('account-email')
+        result={'account':{'type':'apiKey' if pathlib.Path('api-key').exists() else 'chatgpt',
+                           'email':email.read_text() if email.exists() else None}}
     if method=='thread/name/set':pathlib.Path('name.json').write_text(json.dumps(p))
     if method in ('thread/start','thread/resume'):
         pathlib.Path('request.json').write_text(json.dumps(p))
@@ -821,6 +890,8 @@ for line in sys.stdin:
         result={'thread':{'id':'owned-thread'}}
         if method=='thread/resume':
             result['thread'].update({'name':'Original native terminal session'})
+        if pathlib.Path('change-account-on-bind').exists():
+            pathlib.Path('account-email').write_text('other@example.invalid')
     if method=='turn/start':
         pathlib.Path('turn.json').write_text(json.dumps(p))
         send({'method':'item/agentMessage/delta','params':{'threadId':'owned-thread','turnId':'turn-1','itemId':'a','delta':'partial'}})
@@ -835,6 +906,40 @@ for line in sys.stdin:
         send({'method':'turn/completed','params':{'threadId':'owned-thread','turn':{'id':'turn-1','status':'completed'}}})
 "#).unwrap();
         (dir, exe)
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn a_managed_account_change_stops_before_the_prompt_or_session_write() {
+        for changed_before_resume in [true, false] {
+            let (cwd, exe) = mock();
+            let email = cwd.join("account-email");
+            std::fs::write(&email, "initial@example.invalid").unwrap();
+            let mut client = Client::start(&exe, &cwd, Duration::from_secs(5), true).unwrap();
+            let original = client.account_fingerprint().unwrap().unwrap();
+            if changed_before_resume {
+                std::fs::write(&email, "other@example.invalid").unwrap();
+            } else {
+                std::fs::write(cwd.join("change-account-on-bind"), "").unwrap();
+            }
+            let result = client.answer_bound_native_tools(
+                TurnOptions {
+                    model: "account-model", system: "", history: &[], query: "private",
+                    tools: &[], session_id: Some("owned-thread"), full_access: false,
+                    effort: None, name: None,
+                },
+                Some(&original),
+                |_, _, _| panic!("no tool"),
+                |_, _, _| panic!("no approval"),
+                |_, _| panic!("the session binding must stay unchanged"),
+                |_| panic!("no response"),
+            );
+            assert!(matches!(result, Err(message) if message.contains("conta atual")));
+            assert_eq!(cwd.join("request-method.txt").exists(), !changed_before_resume);
+            assert!(!cwd.join("turn.json").exists());
+            drop(client);
+            std::fs::remove_dir_all(cwd).unwrap();
+        }
     }
 
     #[test]

@@ -121,6 +121,11 @@ mod occurrence_model;
 pub(crate)use occurrence_model::{OccurrenceReference,RuleAdmission};
 mod dispatch_model;
 pub(crate)use dispatch_model::{DispatchPolicy,ReadinessProbe,AutomaticObservation,ProbeRecovery,RecoveryOutcome};
+use dispatch_model::RuleScheduleDecision;
+#[cfg(target_os="linux")]
+pub(in crate::pet_runtime) use dispatch_model::ScheduleSelection;
+#[cfg(all(test,target_os="linux"))]
+pub(in crate::pet_runtime) use dispatch_model::RuleScheduleDecisionKind;
 mod authority_model;
 pub(super)use authority_model::*;
 mod intent_retirement_model;

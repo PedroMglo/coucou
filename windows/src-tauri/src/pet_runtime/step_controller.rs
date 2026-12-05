@@ -22,7 +22,7 @@ fn action(step:&model::Step)->model::Result<Action>{Action::parse(step.operation
 fn permission(goal:&Record,config:&crate::pet_config::Configuration)->bool{
  goal.plans.iter().flat_map(|p|&p.steps).filter_map(|s|s.operation.as_ref().and_then(|op|Action::parse(op).ok())).all(|action|match action{
   Action::Spotify(_)=>config.permissions(&goal.spec.owner.pet_id).is_ok_and(|p|p.music),
-  Action::Inventory=>config.pets.get(&goal.spec.owner.pet_id).and_then(|p|p.system_access.as_ref()).is_some_and(|p|p.permits_inventory()),
+  Action::Inventory(name)=>config.pets.get(&goal.spec.owner.pet_id).and_then(|p|p.system_access.as_ref()).is_some_and(|p|p.permits_inventory_resource(name.as_deref())),
   Action::Health|Action::HealthBaseline=>config.pets.get(&goal.spec.owner.pet_id).and_then(|p|p.system_access.as_ref()).is_some_and(|p|p.permits_health()),
   Action::Sound(a)=>config.pets.get(&goal.spec.owner.pet_id).and_then(|p|p.system_access.as_ref()).is_some_and(|p|p.permits(crate::pet_config::system_access::Operation::Observe,Some(a.key()))&&p.permits(a.operation(),Some(a.key()))),
  })
@@ -67,13 +67,13 @@ impl Owned{
     fn prepare_step_review(&self,goal:&Record,plan:&str,step:&str,target:Target,config:&crate::pet_config::Configuration,now:u64,predecessors:bool)->model::Result<Review>{
         self.step_goal(goal,config,now)?;let(_,s)=selected(goal,plan,step)?;let action=action(s)?;
         if self.live.spec.native_system_plan.as_ref().is_some_and(|p|!p.target_matches(&target)){return Err(error());}
-        if !target.permits(&action)||matches!(action,Action::Sound(_)|Action::Health|Action::HealthBaseline|Action::Inventory)&&self.live.spec.planning(){return Err(model::Error::UnsupportedPlatform);}
+        if !target.permits(&action)||matches!(action,Action::Sound(_)|Action::Health|Action::HealthBaseline|Action::Inventory(_))&&self.live.spec.planning(){return Err(model::Error::UnsupportedPlatform);}
         let authority=Authority::existing(&self.live.authority_path).map_err(|_|error())?;if predecessors{self.predecessors(goal,plan,step,&authority)?;}
         if authority.read_step(&self.live.spec,&self.live.proof,plan,step).map_err(|_|error())?.is_some(){return Err(error());}
         if self.live.spec.budget.max_tool_calls==0{return Err(model::Error::LimitReached);}
         let output=authority.output_remaining(&self.live.spec,&self.live.proof,&self.live.lease,now).map_err(|_|error())?.min(steps::MAX_OUTPUT);
         if output<2048{return Err(model::Error::LimitReached);}
-        let worker=self.readiness_worker(now)?;if matches!(action,Action::HealthBaseline|Action::Inventory){if !target.identity_current(&||worker.in_flight_current(crate::assistant_memory::now())){return Err(error());}}else{target.read_with(&||worker.in_flight_current(crate::assistant_memory::now())).map_err(|_|error())?;}
+        let worker=self.readiness_worker(now)?;if matches!(action,Action::HealthBaseline|Action::Inventory(_)){if !target.identity_current(&||worker.in_flight_current(crate::assistant_memory::now())){return Err(error());}}else{target.read_with(&||worker.in_flight_current(crate::assistant_memory::now())).map_err(|_|error())?;}
         let op=s.operation.as_ref().ok_or(error())?;let grant_id=nonce()?;
         let generated_plan=if self.live.spec.planning(){Some(goal.generated_plans.iter().find(|r|r.decision_id==self.live.spec.decision_id&&r.plan_id==plan).ok_or(error())?.clone())}else{None};
         let proposal_hash=if generated_plan.is_some(){crate::pet_runtime::plans::fingerprint(goal)?}else{self.live.spec.proposal_hash.clone().ok_or(error())?};
@@ -147,7 +147,7 @@ impl Review{
         if now<self.proposal.prepared_at||now>=self.proposal.expires_at||goal.revision!=self.proposal.goal_revision{return Err(error());}
         owner.step_goal(goal,config,now)?;
         if !self.proposal.scope.belongs(&owner.live.spec,&owner.live.lease)||!self.proposal.scope.matches(goal)||self.target.binding()!=&self.proposal.scope.resource||!self.target.permits(&self.action){return Err(error());}
-        let worker=owner.readiness_worker(now)?;if matches!(self.action,Action::HealthBaseline|Action::Inventory){if !self.target.identity_current(&||worker.in_flight_current(crate::assistant_memory::now())){return Err(error());}}else{self.target.read_with(&||worker.in_flight_current(crate::assistant_memory::now())).map_err(|_|error())?;}
+        let worker=owner.readiness_worker(now)?;if matches!(self.action,Action::HealthBaseline|Action::Inventory(_)){if !self.target.identity_current(&||worker.in_flight_current(crate::assistant_memory::now())){return Err(error());}}else{self.target.read_with(&||worker.in_flight_current(crate::assistant_memory::now())).map_err(|_|error())?;}
         self.proposal.scope.approved_at=now;
         let ready=Ready{scope:self.proposal.scope.clone(),target:self.target,action:self.action};
         Ok((steps::Approved::from_native_review(self.proposal.scope),ready))

@@ -13,11 +13,16 @@ pub enum Subplugin{Sound,Health,Inventory}
 pub enum Operation{Observe,Volume,Mute}
 #[derive(Clone,Debug,PartialEq,Eq,PartialOrd,Ord,Serialize,Deserialize)]
 #[serde(tag="kind",rename_all="camelCase",deny_unknown_fields)]
-pub enum Resource{AudioOutputs{},AudioOutput{key:String},HostHealth{},HostComponents{}}
+pub enum Resource{AudioOutputs{},AudioOutput{key:String},HostHealth{},HostComponents{},RpmPackage{name:String}}
 pub(crate)fn output_key(key:&str)->bool{key.strip_prefix("audio-").is_some_and(|s|s.len()==16&&s.bytes().all(|b|b.is_ascii_digit()||matches!(b,b'a'..=b'f')))}
+pub(crate) const MAX_RPM_PACKAGES: usize = 8;
+pub(crate) fn rpm_package_name(name: &str) -> bool {
+    name.len() <= 96 && name.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
+        && name.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'+' | b'-'))
+}
 impl Resource{
- fn valid(&self)->bool{match self{Self::AudioOutputs{}|Self::HostHealth{}|Self::HostComponents{}=>true,Self::AudioOutput{key}=>output_key(key)}}
- fn contains(&self,key:&str)->bool{output_key(key)&&match self{Self::AudioOutputs{}=>true,Self::AudioOutput{key:expected}=>key==expected,Self::HostHealth{}|Self::HostComponents{}=>false}}
+ fn valid(&self)->bool{match self{Self::AudioOutputs{}|Self::HostHealth{}|Self::HostComponents{}=>true,Self::AudioOutput{key}=>output_key(key),Self::RpmPackage{name}=>rpm_package_name(name)}}
+ fn contains(&self,key:&str)->bool{output_key(key)&&match self{Self::AudioOutputs{}=>true,Self::AudioOutput{key:expected}=>key==expected,_=>false}}
 }
 #[derive(Clone,Debug,PartialEq,Eq,PartialOrd,Ord,Serialize,Deserialize)]
 #[serde(rename_all="camelCase",deny_unknown_fields)]
@@ -26,13 +31,23 @@ pub struct Grant{pub subplugin:Subplugin,pub operation:Operation,pub resource:Re
 #[serde(rename_all="camelCase",deny_unknown_fields)]
 pub struct Policy{pub schema_version:u32,pub enabled:bool,pub revision:String,pub grants:Vec<Grant>}
 fn grants_valid(grants:&[Grant])->bool{
- let mut unique=std::collections::BTreeSet::new();grants.len()<=32&&grants.iter().all(|g|
+ let mut unique=std::collections::BTreeSet::new();grants.len()<=32&&grants.iter().filter(|g|matches!(g.resource,Resource::RpmPackage{..})).count()<=MAX_RPM_PACKAGES&&grants.iter().all(|g|
   g.resource.valid()&&unique.insert(g)&&
-  match (&g.subplugin,&g.resource,g.operation){(Subplugin::Sound,Resource::AudioOutputs{}|Resource::AudioOutput{..},_)=>true,(Subplugin::Health,Resource::HostHealth{},Operation::Observe)|(Subplugin::Inventory,Resource::HostComponents{},Operation::Observe)=>true,_=>false}&&
+  match (&g.subplugin,&g.resource,g.operation){(Subplugin::Sound,Resource::AudioOutputs{}|Resource::AudioOutput{..},_)=>true,(Subplugin::Health,Resource::HostHealth{},Operation::Observe)|(Subplugin::Inventory,Resource::HostComponents{}|Resource::RpmPackage{..},Operation::Observe)=>true,_=>false}&&
   (g.operation==Operation::Observe||grants.iter().any(|r|r.subplugin==g.subplugin&&r.operation==Operation::Observe&&r.resource==g.resource)))
 }
 impl Policy{
- pub(crate)fn permits_inventory(&self)->bool{self.enabled&&self.valid()&&self.grants.iter().any(|g|g.subplugin==Subplugin::Inventory&&g.operation==Operation::Observe&&matches!(g.resource,Resource::HostComponents{}))}
+ pub(crate)fn permits_inventory(&self)->bool{self.permits_inventory_resource(None)}
+ pub(crate)fn permits_inventory_resource(&self, package: Option<&str>) -> bool {
+    self.enabled && self.valid() && self.grants.iter().any(|grant| {
+        grant.subplugin == Subplugin::Inventory && grant.operation == Operation::Observe
+            && match (&grant.resource, package) {
+                (Resource::HostComponents{}, None) => true,
+                (Resource::RpmPackage{name}, Some(package)) => name == package,
+                _ => false,
+            }
+    })
+ }
  pub(crate)fn permits_health(&self)->bool{self.enabled&&self.valid()&&self.grants.iter().any(|g|g.subplugin==Subplugin::Health&&g.operation==Operation::Observe&&matches!(g.resource,Resource::HostHealth{}))}
  pub(super)fn valid(&self)->bool{self.schema_version==1&&crate::pet_inference::revision_key(&self.revision)&&grants_valid(&self.grants)}
  pub(crate)fn permits(&self,op:Operation,key:Option<&str>)->bool{self.enabled&&self.valid()&&self.grants.iter().any(|g|g.subplugin==Subplugin::Sound&&g.operation==op&&key.is_none_or(|key|g.resource.contains(key)))}
@@ -78,11 +93,23 @@ impl Captured{
  fn from_config(config:&Configuration,pet_id:&str,operation:Operation,key:Option<&str>)->Result<Self,String>{Self::from_config_for(config,pet_id,Subplugin::Sound,operation,key)}
  fn from_config_for(config:&Configuration,pet_id:&str,subplugin:Subplugin,operation:Operation,key:Option<&str>)->Result<Self,String>{
   require_active(pet_id)?;if blueprint(pet_id).is_none_or(|b|b.runtime.kind==RuntimeKind::Observer){return Err("Este pet ainda não tem um contrato operacional de Sistema.".into());}let policy=config.pets.get(pet_id).and_then(|p|p.system_access.clone()).ok_or("Este pet não tem concessão própria para esta operação de Sistema.")?;
-  if config.version!=2||match subplugin{Subplugin::Sound=>!policy.permits(operation,key)||operation!=Operation::Observe&&key.is_none(),Subplugin::Health=>!policy.permits_health()||operation!=Operation::Observe||key.is_some(),Subplugin::Inventory=>!policy.permits_inventory()||operation!=Operation::Observe||key.is_some()}{return Err("A concessão não inclui esta operação e recurso de Sistema.".into());}
+  if config.version!=2||match subplugin{Subplugin::Sound=>!policy.permits(operation,key)||operation!=Operation::Observe&&key.is_none(),Subplugin::Health=>!policy.permits_health()||operation!=Operation::Observe||key.is_some(),Subplugin::Inventory=>!policy.permits_inventory_resource(key)||operation!=Operation::Observe}{return Err("A concessão não inclui esta operação e recurso de Sistema.".into());}
   Ok(Self{pet_id:pet_id.into(),subplugin,policy,operation,key:key.map(str::to_owned),retired:std::sync::Arc::new(AtomicBool::new(false)),#[cfg(test)]file:None})
  }
  pub(crate)fn capture_inventory(pet_id:&str)->Result<Self,String>{Self::capture_inventory_reviewed(&read_existing()?,pet_id)}
- pub(crate)fn capture_inventory_reviewed(config:&Configuration,pet_id:&str)->Result<Self,String>{let c=Self::from_config_for(config,pet_id,Subplugin::Inventory,Operation::Observe,None)?;c.check()?;Ok(c)}
+ pub(crate)fn capture_inventory_reviewed(config:&Configuration,pet_id:&str)->Result<Self,String>{Self::capture_inventory_resource(config,pet_id,None)}
+ pub(crate)fn capture_inventory_resource(config:&Configuration,pet_id:&str,package:Option<&str>)->Result<Self,String>{let c=Self::from_config_for(config,pet_id,Subplugin::Inventory,Operation::Observe,package)?;c.check()?;Ok(c)}
+ #[cfg(target_os="linux")]
+ pub(crate) fn capture_rpm_packages(pet_id: &str, revision: &str, names: &[String]) -> Result<Self, String> {
+    let capture = Self::from_config_for(&read_existing()?, pet_id, Subplugin::Inventory, Operation::Observe,
+        names.first().map(String::as_str))?;
+    if capture.revision() != revision || names.is_empty()
+        || !names.iter().all(|name| capture.policy.permits_inventory_resource(Some(name))) {
+        return Err("A concessão revista não inclui todos os pacotes escolhidos.".into());
+    }
+    capture.check()?;
+    Ok(capture)
+ }
  pub(crate)fn capture_health(pet_id:&str)->Result<Self,String>{Self::capture_health_reviewed(&read_existing()?,pet_id)}
  pub(crate)fn capture_health_reviewed(config:&Configuration,pet_id:&str)->Result<Self,String>{let c=Self::from_config_for(config,pet_id,Subplugin::Health,Operation::Observe,None)?;c.check()?;Ok(c)}
  pub(crate)fn capture(pet_id:&str,operation:Operation,key:Option<&str>)->Result<Self,String>{Self::from_config(&read_existing()?,pet_id,operation,key)}
@@ -104,10 +131,11 @@ impl Captured{
   if self.retired.load(Ordering::Acquire){return Err(denied());}
   #[cfg(test)]let config=if let Some(file)=&self.file{read_existing_at(file)}else{read_existing()};
   #[cfg(not(test))]let config=read_existing();
-  let valid=config.is_ok_and(|c|c.pets.get(&self.pet_id).and_then(|p|p.system_access.as_ref())==Some(&self.policy)&&match self.subplugin{Subplugin::Sound=>self.policy.permits(self.operation,self.key.as_deref()),Subplugin::Health=>self.policy.permits_health(),Subplugin::Inventory=>self.policy.permits_inventory()});
+  let valid=config.is_ok_and(|c|c.pets.get(&self.pet_id).and_then(|p|p.system_access.as_ref())==Some(&self.policy)&&match self.subplugin{Subplugin::Sound=>self.policy.permits(self.operation,self.key.as_deref()),Subplugin::Health=>self.policy.permits_health(),Subplugin::Inventory=>self.policy.permits_inventory_resource(self.key.as_deref())});
   if !valid{self.retired.store(true,Ordering::Release);return Err(denied());}Ok(())
  }
- #[cfg(test)]pub(crate)fn fixture_inventory(file:&Path,pet_id:&str)->Result<Self,String>{let mut c=Self::from_config_for(&read_existing_at(file)?,pet_id,Subplugin::Inventory,Operation::Observe,None)?;c.file=Some(file.into());Ok(c)}
+ #[cfg(test)]pub(crate)fn fixture_inventory(file:&Path,pet_id:&str)->Result<Self,String>{Self::fixture_inventory_resource(file,pet_id,None)}
+ #[cfg(test)]pub(crate)fn fixture_inventory_resource(file:&Path,pet_id:&str,package:Option<&str>)->Result<Self,String>{let mut c=Self::from_config_for(&read_existing_at(file)?,pet_id,Subplugin::Inventory,Operation::Observe,package)?;c.file=Some(file.into());Ok(c)}
  #[cfg(test)]pub(crate)fn fixture_health(file:&Path,pet_id:&str)->Result<Self,String>{let mut c=Self::from_config_for(&read_existing_at(file)?,pet_id,Subplugin::Health,Operation::Observe,None)?;c.file=Some(file.into());Ok(c)}
  #[cfg(test)]pub(crate)fn fixture(file:&Path,pet_id:&str,operation:Operation,key:Option<&str>)->Result<Self,String>{let mut capture=Self::from_config(&read_existing_at(file)?,pet_id,operation,key)?;capture.file=Some(file.into());Ok(capture)}
 }

@@ -204,12 +204,12 @@ impl<W:Write> Write for Limited<W>{
     use super::*;
     use serde_json::json;
     #[test]fn retains_public_dialogue_and_session_but_never_native_tool_blocks(){
-        let c=public(SavedConversation{messages:vec![json!({"role":"user","content":"Cria o projeto"}),json!({"role":"assistant","content":[{"type":"thinking","text":"private"}]}),json!({"role":"tool","content":"secret arguments"}),json!({"role":"assistant","content":"Concluído"})],session:Some(crate::chat::CliSession{id:"owned".into(),cwd:"/tmp/project".into(),full_access:false}),..Default::default()});
+        let c=public(SavedConversation{messages:vec![json!({"role":"user","content":"Cria o projeto"}),json!({"role":"assistant","content":[{"type":"thinking","text":"private"}]}),json!({"role":"tool","content":"secret arguments"}),json!({"role":"assistant","content":"Concluído"})],session:Some(crate::chat::CliSession{id:"owned".into(),cwd:"/tmp/project".into(),full_access:false,codex_account:None}),..Default::default()});
         assert_eq!(c.messages.len(),2);assert_eq!(c.session.unwrap().id,"owned");
         assert!(!serde_json::to_string(&c.messages).unwrap().contains("private"));
     }
     #[test]fn keeps_the_public_archive_separate_from_context_and_rejects_invalid_session_paths(){
-        let c=public(SavedConversation{messages:(0..200).map(|i|json!({"role":if i%2==0{"user"}else{"assistant"},"content":"a".repeat(15000)})).collect(),session:Some(crate::chat::CliSession{id:"id".into(),cwd:"relative".into(),full_access:true}),..Default::default()});
+        let c=public(SavedConversation{messages:(0..200).map(|i|json!({"role":if i%2==0{"user"}else{"assistant"},"content":"a".repeat(15000)})).collect(),session:Some(crate::chat::CliSession{id:"id".into(),cwd:"relative".into(),full_access:true,codex_account:None}),..Default::default()});
         assert_eq!(c.messages.len(),200);assert_eq!(c.messages[0]["content"].as_str().unwrap().len(),15000);assert!(c.session.is_none());
         let selected=context(&c.messages);assert!(!selected.is_empty());assert!(selected.len()<=MAX_CONTEXT_MESSAGES);assert!(serde_json::to_vec(&selected).unwrap().len()<=MAX_CONTEXT_BYTES);
     }

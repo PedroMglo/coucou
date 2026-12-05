@@ -139,6 +139,17 @@ pub struct InboxItem{#[serde(skip_serializing_if="Option::is_none")]pub result_s
 pub struct HistoricalSource{pub schema_version:u32,pub history_hash:String,pub source_profile_fingerprint:String,pub source_file_hash:String,pub snapshot_only:bool,pub post_snapshot_state_unknown:bool,pub execution_authorized:bool}
 #[derive(Serialize)]#[serde(rename_all="camelCase")]
 pub struct Inbox{pub schema_version:u32,pub pet_id:String,pub items:Vec<InboxItem>,pub unavailable:usize,pub pending_artifacts:usize,pub scan_complete:bool,pub has_more:bool,pub next_grant:Option<String>,pub execution_authorized:bool}
+impl Inbox {
+    pub(super) fn valid_query(pet: &str, after: Option<&str>, limit: usize) -> bool {
+        crate::pet_config::blueprint(pet).is_some()
+            && (1..=32).contains(&limit)
+            && after.is_none_or(model::token)
+    }
+
+    pub(super) fn base_schema(historical: bool, replies: bool, funding: bool) -> u32 {
+        if funding { 4 } else if replies { 3 } else if historical { 2 } else { 1 }
+    }
+}
 
 #[path="message_input.rs"]mod input;
 pub(crate)use input::ReplyArguments;

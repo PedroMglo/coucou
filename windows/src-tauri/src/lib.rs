@@ -34,6 +34,7 @@ mod pet_roster_settings;
 mod pet_audio;
 mod pet_health;
 mod pet_host_inventory;
+mod pet_host_packages;
 mod local_tasks;
 mod agent_hooks;
 mod agents;
@@ -654,7 +655,7 @@ async fn chat_send(
     selected_model:Option<String>,
     document_sequence:Option<u64>,
     memory_decision:Option<pet_memory::context_model::Decision>,
-) -> Result<ChatReply, String> {
+) -> Result<ChatReply, tauri::ipc::InvokeError> {
     settings::effect_allowed()?;
     let provider=provider.unwrap_or_else(||shared.settings.lock().unwrap().chat_provider.clone());
     let provider=if provider.is_empty(){"anthropic".to_string()}else{provider};
@@ -662,7 +663,15 @@ async fn chat_send(
     if !crate::pet_config::service(&provider) && !["anthropic","openai","google","openrouter","codex","copilot","antigravity","gemini-cli","claude-cli","ollama","lmstudio","custom"].contains(&provider.as_str()) { return Err("Unknown chat provider".into()); }
     // Admission precedes the effective model snapshot. A model ACK that wins
     // the race is visible here; an admitted turn prevents a later selection.
-    let _conversation=chat.reserve_conversation(&provider,conversation_id.as_deref())?;
+    let _conversation=chat.reserve_conversation(&provider,conversation_id.as_deref()).map_err(|message| {
+        if message == chat::BUSY_ERROR {
+            return tauri::ipc::InvokeError::from(serde_json::json!({
+                "code": "chatAdmissionBusy",
+                "message": "O recurso do modelo está ocupado. Tenta enviar novamente quando estiver livre."
+            }));
+        }
+        message.into()
+    })?;
     let mut settings=shared.settings.lock().unwrap().clone();settings.chat_provider=provider;
     if matches!(&context,Some(ChatContext::File{..}))&&document_sequence.is_none(){return Err("Volta a entregar este documento à conversa antes de o enviar.".into());}
     #[cfg(target_os="linux")]let memory_context_hash=if memory_decision.is_some(){Some(pet_memory::context::request_context_hash(context.as_ref(),document_sequence).map_err(|_|"O contexto do pedido mudou ou excede o limite da revisão de memória.")?)}else{None};
@@ -673,7 +682,7 @@ async fn chat_send(
     #[cfg(target_os="linux")]let memory=memory_decision.map(|decision|pet_memory::manual::accept(window.label(),&chat,&settings,&query,memory_context_hash.as_deref().ok_or("Falta a revisão do contexto deste pedido.")?,decision)).transpose()?;
     #[cfg(target_os="linux")]let channel=match memory{Some(memory)=>chat.with_selected_memory(memory),None=>chat.inner().clone()};
     #[cfg(not(target_os="linux"))]let channel={let _=window;if memory_decision.is_some(){return Err("O contexto de memória ainda não está disponível nesta plataforma.".into());}chat.inner().clone()};
-    chat::send(&app, &channel, &settings, query, context).await
+    Ok(chat::send(&app, &channel, &settings, query, context).await?)
 }
 
 /// The models a provider offers, for the picker in the chat view. Only asked
@@ -967,6 +976,7 @@ pub fn run() {
         .manage(shortcuts::Registry::default())
         .invoke_handler(tauri::generate_handler![
             boot,
+            startup_requests::dispatch_primary_shortcut,
             save_settings,
             settings_io_status,
             settings::review::settings_review_prepare,
@@ -1157,6 +1167,7 @@ pub fn run() {
             pet_health::pet_health_snapshot,
             pet_health::pet_health_baseline,
             pet_host_inventory::pet_host_inventory,
+            pet_host_packages::pet_host_rpm_packages,
             pet_audio::pet_sound_control,
             pet_sources::pet_source_configuration,
             pet_sources::pet_source_configuration_save,
@@ -1434,7 +1445,6 @@ pub fn run() {
                 show_hub(&handle, None);
             }
             startup_requests::ready(&handle);
-            if let Some(action)=shortcuts::from_args(&arguments){shortcuts::dispatch(&handle,action);}
             Ok(())
         })
         .build(context)

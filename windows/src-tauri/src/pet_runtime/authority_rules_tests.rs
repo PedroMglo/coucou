@@ -84,9 +84,32 @@ fn automatic_fixture()->(F,RuleGrant){let mut f=F::new();f.policy.schema_version
  let(f,g)=automatic_fixture();let mut a=f.authority();a.issue_rule(&g,g.approved_at,||true).unwrap();let r=a.reserve_rule_occurrence(&g.decision_id,&g.policy.hash().unwrap(),0,f.at(0),||true).unwrap();a.fault=Fault::BeforeGrantPublish;assert!(a.begin_rule_probe(&g.decision_id,&r.occurrence_id,f.at(0),||true).is_err());a.fault=Fault::None;assert!(a.rule_grant(&g.decision_id).is_err());let before=fs::read_dir(f.root()).unwrap().count();assert!(a.begin_rule_probe(&g.decision_id,&r.occurrence_id,f.at(0)+60001,||true).is_err());assert_eq!(fs::read_dir(f.root()).unwrap().count(),before);assert_eq!(a.rule_status(&f.policy.rule,true).unwrap().pending_artifacts,1);
 }
 #[test]fn rule_scheduled_due_selection_obeys_missed_policy_without_avalanche_or_promoting_a_manual_grant(){
- use crate::pet_runtime::{store::Store,rules::scheduled};
- let(f,mut g)=automatic_fixture();let store=Store::ensure(&f.path.join("goals")).unwrap();assert_eq!(scheduled::due(&g,&[],0,&store,f.at(0)-1).unwrap(),None);assert_eq!(scheduled::due(&g,&[],0,&store,f.at(2)+1).unwrap(),Some(2));assert_eq!(scheduled::due(&g,&[],0,&store,f.at(2)+400000).unwrap(),None);
- g.policy.rule.definition.missed=Missed::Coalesce;assert_eq!(scheduled::due(&g,&[],0,&store,f.at(2)+400000).unwrap(),Some(2));g.policy.rule.definition.missed=Missed::Decision;assert!(scheduled::due(&g,&[],0,&store,f.at(2)+1).is_err());g.policy.rule.definition.missed=Missed::Skip;g.policy.schedule.slots[0].resolution=crate::pet_calendar::schedule::Resolution::DecisionGap;g.policy.schedule.slots[0].at=None;assert!(scheduled::due(&g,&[],0,&store,f.at(2)+1).is_err());let manual=F::new().candidate();assert_eq!(scheduled::due(&manual,&[],0,&store,f.at(2)+1).unwrap(),None);
+ use crate::pet_calendar::schedule::Resolution;
+ use crate::pet_runtime::{store::Store,rules::{scheduled,RuleScheduleDecisionKind,ScheduleSelection}};
+ let(f,mut g)=automatic_fixture();let store=Store::ensure(&f.path.join("goals")).unwrap();
+ assert!(matches!(scheduled::due(&g,&[],0,&store,f.at(0)-1).unwrap(),ScheduleSelection::Idle));
+ assert!(matches!(scheduled::due(&g,&[],0,&store,f.at(2)+1).unwrap(),ScheduleSelection::Occurrence(2,None)));
+ assert!(matches!(scheduled::due(&g,&[],0,&store,f.at(2)+400000).unwrap(),ScheduleSelection::Idle));
+ g.policy.rule.definition.missed=Missed::Coalesce;
+ assert!(matches!(scheduled::due(&g,&[],0,&store,f.at(2)+400000).unwrap(),ScheduleSelection::Occurrence(2,None)));
+ g.policy.rule.definition.missed=Missed::Decision;
+ let ScheduleSelection::Decision(late)=scheduled::due(&g,&[],0,&store,f.at(2)+1).unwrap() else {panic!("expected late occurrence")};
+ assert_eq!(late.kind,RuleScheduleDecisionKind::Late);
+ assert_eq!(late.slot_index,1);
+ assert_eq!(late.deadline_at,Some(f.at(1)+900000));
+ assert!(matches!(scheduled::due(&g,&[],f.at(1),&store,f.at(2)+1).unwrap(),ScheduleSelection::Occurrence(2,None)));
+ assert!(matches!(scheduled::due(&g,&[],f.at(1),&store,f.at(2)+400000).unwrap(),ScheduleSelection::Decision(_)));
+ g.policy.rule.definition.missed=Missed::Skip;
+ g.policy.schedule.slots[0].at=None;
+ for (resolution,kind) in [(Resolution::DecisionGap,RuleScheduleDecisionKind::MissingLocalTime),(Resolution::DecisionOverlap,RuleScheduleDecisionKind::RepeatedLocalTime)] {
+  g.policy.schedule.slots[0].resolution=resolution;
+  let ScheduleSelection::Decision(civil)=scheduled::due(&g,&[],0,&store,f.at(2)+1).unwrap() else {panic!("expected local time decision")};
+  assert_eq!(civil.kind,kind);
+  assert_eq!(civil.slot_index,0);
+  assert_eq!(civil.deadline_at,None);
+ }
+ let manual=F::new().candidate();
+ assert!(matches!(scheduled::due(&manual,&[],0,&store,f.at(2)+1).unwrap(),ScheduleSelection::Idle));
 }
 
 #[test]fn rule_authority_temporal_status_uses_original_expiry_and_authenticated_clock_without_renewal(){
@@ -97,6 +120,31 @@ fn automatic_fixture()->(F,RuleGrant){let mut f=F::new();f.policy.schema_version
  assert_eq!(RuleAuthorityStatus::of_at(&g,false,false,end).phase,"expired");assert_eq!(RuleAuthorityStatus::of_at(&g,false,false,start).phase,"configurationChanged");let s=RuleAuthorityStatus::of_at(&g,true,true,end);assert_eq!(s.phase,"restoredSnapshotOnly");assert!(!s.dispatch_available&&s.snapshot_only);
  let mut revoked=g.clone();revoked.phase=RulePhase::Revoked;revoked.revoked_at=Some(start);assert_eq!(RuleAuthorityStatus::of_at(&revoked,true,false,end).phase,"revoked");assert!(!RuleAuthorityStatus::of_at(&revoked,true,false,start).dispatch_available);
  let a=f.authority();a.issue_rule(&g,g.approved_at,||true).unwrap();let before=f.bytes(&g);let native=a.rule_status(&g.policy.rule,true).unwrap();assert!(native.observed_at>0);if native.observed_at>=end{assert_eq!(native.phase,"expired");assert!(!native.dispatch_available);}else if native.observed_at<start{assert_eq!(native.phase,"authorityTimeUncertain");assert!(!native.dispatch_available);}assert_eq!(f.bytes(&g),before);
+}
+
+#[test]fn rule_scheduled_status_reports_a_signed_late_slot_without_spending_authority(){
+ let (f,mut grant)=automatic_fixture();
+ grant.policy.rule.definition.missed=Missed::Decision;
+ let a=f.authority();
+ a.issue_rule(&grant,grant.approved_at,||true).unwrap();
+ let before=f.bytes(&grant);
+ let family=a.rule_family_unlocked("ai_ollama",&grant.policy.rule.id).unwrap().unwrap();
+ let now=f.at(0)+301000;
+ let mut status=family.status(now).unwrap();
+ status.refresh_configuration(true);
+ assert_eq!(status.phase,"scheduleDecisionRequired");
+ assert!(!status.dispatch_available&&!status.execution_available);
+ assert_eq!(status.committed_occurrences,0);
+ assert_eq!(status.remaining_occurrences,Some(2));
+ assert_eq!(serde_json::to_value(&status.schedule_decision).unwrap(),json!({"kind":"late","slotIndex":0,"deadlineAt":f.at(0)+900000}));
+ let mut changed=family.status(now).unwrap();
+ changed.refresh_configuration(false);
+ assert_eq!(changed.phase,"configurationChanged");
+ assert!(changed.schedule_decision.is_none());
+ let elapsed=family.status(grant.policy.valid_until).unwrap();
+ assert_eq!(elapsed.phase,"expired");
+ assert!(elapsed.schedule_decision.is_none());
+ assert_eq!(f.bytes(&grant),before);
 }
 
 /// Explicit offline producer for one expired signed test rule, only in a marked

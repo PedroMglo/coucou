@@ -1,6 +1,6 @@
 //! Rule records share Authority/key/catalogue lock/atomic writer with goal grants.
 use super::*;
-use crate::pet_runtime::rules::{RuleGrant,RuleEnvelope,RulePhase,RuleReservation,RuleAuthorityStatus,Rule,Missed};
+use crate::pet_runtime::rules::{RuleGrant,RuleEnvelope,RulePhase,RuleReservation,RuleAuthorityStatus,RulePolicy,Rule,Missed};
 fn message(body:&RuleGrant)->Result<Vec<u8>>{let mut m=if body.schema_version==12{b"coucou-native-rule-recurrence-grant-v12\0".to_vec()}else if body.schema_version==11{b"coucou-native-rule-recurrence-grant-v11\0".to_vec()}else if body.schema_version==10{b"coucou-native-rule-recurrence-grant-v10\0".to_vec()}else if body.schema_version==9{b"coucou-native-rule-recurrence-grant-v9\0".to_vec()}else if body.schema_version==7{b"coucou-native-rule-recurrence-grant-v7\0".to_vec()}else if body.schema_version==6{b"coucou-native-rule-recurrence-grant-v6\0".to_vec()}else if body.schema_version==5{b"coucou-native-rule-recurrence-grant-v5\0".to_vec()}else if body.schema_version==4{b"coucou-native-rule-recurrence-grant-v4\0".to_vec()}else if body.schema_version==3{b"coucou-native-rule-recurrence-grant-v3\0".to_vec()}else if body.schema_version==2{b"coucou-native-rule-recurrence-grant-v2\0".to_vec()}else{b"coucou-native-rule-recurrence-grant-v1\0".to_vec()};m.extend(serde_json::to_vec(body).map_err(|_|Failure::Invalid)?);Ok(m)}
 impl Authority{
  /// Commit the existing occurrence partition, then durably record its one
@@ -104,9 +104,19 @@ impl Authority{
   Ok(candidate.clone())
  }
  pub(in crate::pet_runtime)fn rule_status(&self,rule:&Rule,current:bool)->Result<RuleAuthorityStatus>{
-  let _lock=self.lock_shared()?;let Some(family)=self.rule_family_unlocked(&rule.owner.pet_id,&rule.id)?else{return Ok(RuleAuthorityStatus::missing(rule));};
-  if family.chain.is_empty(){let mut status=RuleAuthorityStatus::missing(rule);status.pending_artifacts=family.pending.len();status.remaining_occurrences=None;status.phase="reconciliationRequired";return Ok(status);}
-  family.status(current&&family.head()?.policy.rule==*rule,crate::assistant_memory::now())
+  self.rule_status_with(rule,|_|current)
+ }
+ pub(in crate::pet_runtime)fn rule_status_with(&self,rule:&Rule,current:impl FnOnce(&RulePolicy)->bool)->Result<RuleAuthorityStatus>{
+  let mut status={
+   let _lock=self.lock_shared()?;let Some(family)=self.rule_family_unlocked(&rule.owner.pet_id,&rule.id)?else{return Ok(RuleAuthorityStatus::missing(rule));};
+   if family.chain.is_empty(){let mut status=RuleAuthorityStatus::missing(rule);status.pending_artifacts=family.pending.len();status.remaining_occurrences=None;status.phase="reconciliationRequired";return Ok(status);}
+   family.status(crate::assistant_memory::now())?
+  };
+  if status.phase=="configurationChanged" {
+   let valid=status.policy.as_ref().is_some_and(|policy|policy.rule==*rule&&current(policy));
+   status.refresh_configuration(valid);
+  }
+  Ok(status)
  }
  pub(in crate::pet_runtime)fn rule_decision_for(&self,pet:&str,rule:&str)->Result<Option<String>>{
   let _lock=self.lock_shared()?;match self.rule_family_unlocked(pet,rule)?{None=>Ok(None),Some(f)=>f.selected_decision()}
@@ -147,7 +157,7 @@ impl Authority{
   match policy.rule.definition.missed{
    Missed::Coalesce=>if policy.schedule.slots.iter().enumerate().filter_map(|(i,s)|s.at.filter(|a|*a<=now).map(|_|i)).last()!=Some(index){return Err(Failure::NotDue);},
    Missed::Skip=>if now.saturating_sub(at)>grace{return Err(Failure::NotDue);},
-   Missed::Decision=>if policy.schedule.slots.iter().enumerate().any(|(i,s)|s.at.is_some_and(|a|a<=now&&now-a>grace)&&policy.occurrence_id(i).is_some_and(|id|!body.reservations.iter().chain(&prior).any(|r|r.occurrence_id==id))){return Err(Failure::NotDue);},
+   Missed::Decision=>if body.latest_unreserved_late_slot(&prior,future_after,now).is_some(){return Err(Failure::NotDue);},
   }
   let allocation=RuleReservation{notification:None,calendar_read:None,readiness:vec![],admission:None,occurrence_id:id,slot_index:index.try_into().map_err(|_|Failure::Invalid)?,at,deadline_at:deadline,reserved_at:now,model_calls:1,tool_calls:0,output_bytes:limit.occurrence_output_bytes};body.reservations.push(allocation.clone());body.updated_at=now;body.revision=nonce().map_err(|_|Failure::Unavailable)?;self.publish_rule(&body,false,||if current(){Ok(())}else{Err(Failure::Changed)})?;Ok(allocation)
  }

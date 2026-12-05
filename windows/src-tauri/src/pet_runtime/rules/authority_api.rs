@@ -89,7 +89,15 @@ pub async fn pet_runtime_rule_authority_status(app:tauri::AppHandle,window:tauri
  check(&window)?;
  #[cfg(not(target_os="linux"))]{let _=(app,input);Err("ruleUnsupportedPlatform".into())}
  #[cfg(target_os="linux")]{tauri::async_runtime::spawn_blocking(move||{let rule=read_rule_at(&path(),&input.pet_id,&input.rule_id,input.revision).map_err(error)?;match Authority::existing(&super::super::admission_review::authority_root()){
-  Err(Failure::Missing)=>Ok(RuleAuthorityStatus::missing(&rule)),Err(e)=>Err(format!("ruleAuthority:{e:?}")),Ok(a)=>{let mut status=a.rule_status(&rule,false).map_err(|e|format!("ruleAuthority:{e:?}"))?;if !status.snapshot_only&&status.pending_artifacts==0&&!matches!(status.phase,"revoked"|"expired"|"authorityTimeUncertain"){if let Some(policy)=&status.policy{let valid=current(&app,policy);status.refresh_configuration(valid);}status.automatic_status=super::scheduled::observation(&rule.id);}Ok(status)}
+  Err(Failure::Missing)=>Ok(RuleAuthorityStatus::missing(&rule)),
+  Err(e)=>Err(format!("ruleAuthority:{e:?}")),
+  Ok(a)=>{
+   let mut status=a.rule_status_with(&rule,|policy|current(&app,policy)).map_err(|e|format!("ruleAuthority:{e:?}"))?;
+   if !status.snapshot_only&&status.pending_artifacts==0&&!matches!(status.phase,"revoked"|"expired"|"authorityTimeUncertain"){
+    status.automatic_status=super::scheduled::observation(&rule.id).filter(|note|note.phase!="awaitingScheduleDecision"||status.schedule_decision.is_some());
+   }
+   Ok(status)
+  }
  }}).await.map_err(|_|"ruleAuthorityUnavailable".to_string())?}
 }
 #[tauri::command]
@@ -111,7 +119,7 @@ pub(super)fn before_edit(old:&Rule)->Result<(),&'static str>{
  }
 }
 
-#[cfg(target_os="linux")]fn no_authority(rule:&str)->RuleAuthorityStatus{RuleAuthorityStatus{lineage:None,observed_at:crate::assistant_memory::now(),automatic_status:None,schema_version:1,rule_id:rule.into(),decision_id:None,phase:"notAuthorized",policy:None,committed_occurrences:0,remaining_occurrences:None,committed_model_calls:0,committed_output_bytes:0,allocations:vec![],pending_artifacts:0,snapshot_only:false,execution_available:false,dispatch_available:false}}
+#[cfg(target_os="linux")]fn no_authority(rule:&str)->RuleAuthorityStatus{RuleAuthorityStatus{lineage:None,observed_at:crate::assistant_memory::now(),automatic_status:None,schedule_decision:None,schema_version:1,rule_id:rule.into(),decision_id:None,phase:"notAuthorized",policy:None,committed_occurrences:0,remaining_occurrences:None,committed_model_calls:0,committed_output_bytes:0,allocations:vec![],pending_artifacts:0,snapshot_only:false,execution_available:false,dispatch_available:false}}
 
 
 /// A long-lived consent binds configured identity/engine, not transient ready,

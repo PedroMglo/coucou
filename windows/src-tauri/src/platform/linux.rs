@@ -705,18 +705,18 @@ pub fn ctrl_alt_types(_vk: u16, _shift: bool) -> Option<String> {
 
 /// Which of the three applies. Must run on the GTK main thread.
 pub fn desktop_mode() -> super::DesktopMode {
-    use gtk::glib::prelude::ObjectExt;
-    let wayland = gtk::gdk::Display::default()
-        .map(|d| d.type_().name().contains("Wayland"))
-        .unwrap_or(false);
     let layer = layer_shell_wanted() && unsafe { layer::gtk_layer_is_supported() } != 0;
     if layer {
         super::DesktopMode::Layer
-    } else if !wayland {
+    } else if !wayland_display() {
         super::DesktopMode::Window
     } else {
         super::DesktopMode::Off
     }
+}
+
+fn wayland_display() -> bool {
+    gtk::gdk::Display::default().is_some_and(|display| display.type_().name().contains("Wayland"))
 }
 
 /// The input shape last asked for the desktop Mochi, re-applied on every map.
@@ -1221,27 +1221,18 @@ pub fn prepare_pet_control(win:&WebviewWindow)->bool {
 static PET_CHAT_NORMAL:AtomicBool=AtomicBool::new(false);
 pub fn pet_chat_normal_window()->bool { PET_CHAT_NORMAL.load(Ordering::Relaxed) }
 pub fn place_pet_chat(x:f64,y:f64,width:f64,height:f64){chat_window::place(x,y,width,height);}
-pub fn prepare_pet_chat(win:&WebviewWindow)->bool {
- let normal=chat_window::supported();PET_CHAT_NORMAL.store(normal,Ordering::Relaxed);
- if normal{chat_window::prepare(win)}else{prepare_pet_popup(win,c"coucou-pet-chat")}
-}
-fn prepare_pet_popup(win:&WebviewWindow,namespace:&std::ffi::CStr)->bool {
- let Ok(gw)=win.gtk_window() else{return false};
- gw.set_accept_focus(true);
- gw.set_focus_on_map(false);
- if desktop_mode()==super::DesktopMode::Layer{
-  if gw.is_realized(){return false;}
-  gw.set_titlebar(None::<&gtk::Widget>);let ptr=gtk_window_ptr(&gw);
-  unsafe{layer::gtk_layer_init_for_window(ptr);layer::gtk_layer_set_namespace(ptr,namespace.as_ptr());layer::gtk_layer_set_layer(ptr,layer::LAYER_OVERLAY);layer::gtk_layer_set_anchor(ptr,layer::EDGE_TOP,1);layer::gtk_layer_set_anchor(ptr,layer::EDGE_LEFT,1);layer::gtk_layer_set_exclusive_zone(ptr,-1);layer::gtk_layer_set_keyboard_mode(ptr,layer::KEYBOARD_ON_DEMAND);}
-  // WebKitGTK needs the same initial remap as the island and habitat. Without
-  // it the DOM is accessible but the first layer buffer can remain invisible.
-  let remapped=std::cell::Cell::new(false);
-  gw.connect_map_event(move|w,_|{
-   if !remapped.replace(true){let w=w.clone();gtk::glib::idle_add_local_once(move||{if w.is_visible(){w.hide();w.show_all();}});}
-   gtk::glib::Propagation::Proceed
-  });
- }else{gw.set_type_hint(gtk::gdk::WindowTypeHint::Utility);gw.set_keep_above(true);}
- true
+pub fn prepare_pet_chat(win: &WebviewWindow) -> bool {
+    let normal = wayland_display() || chat_window::supported();
+    PET_CHAT_NORMAL.store(normal, Ordering::Relaxed);
+    if normal {
+        return chat_window::prepare(win);
+    }
+    let Ok(window) = win.gtk_window() else { return false };
+    window.set_accept_focus(true);
+    window.set_focus_on_map(false);
+    window.set_type_hint(gtk::gdk::WindowTypeHint::Utility);
+    window.set_keep_above(true);
+    true
 }
 pub fn place_pet_panel(app:&tauri::AppHandle,win:&WebviewWindow,x:f64,y:f64){
  if desktop_mode()==super::DesktopMode::Layer{if let Some(island)=crate::island::window(app){layer_display(&island,win);}set_layer_margins(win,x,y);}

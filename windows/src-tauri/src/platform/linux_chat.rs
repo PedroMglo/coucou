@@ -75,6 +75,7 @@ fn wake() {
 }
 
 pub(super) fn place(x: f64, y: f64, width: f64, height: f64) {
+    if !supported() { return; }
     if ![x, y, width, height].iter().all(|v| v.is_finite() && v.abs() <= 32768.0) || width < 320.0 || height < 280.0 { return; }
     *POSITION.lock().unwrap() = Some((x.round() as i32, y.round() as i32, width.round() as i32, height.round() as i32));
     wake();
@@ -89,7 +90,10 @@ pub(super) fn prepare(win: &WebviewWindow) -> bool {
     gw.set_resizable(false);
     gw.set_type_hint(gtk::gdk::WindowTypeHint::Utility);
     gw.set_keep_above(true);
-    gw.connect_map_event(|_, _| { wake(); gtk::glib::Propagation::Proceed });
+    gw.connect_map_event(|_, _| {
+        if supported() { wake(); }
+        gtk::glib::Propagation::Proceed
+    });
     true
 }
 

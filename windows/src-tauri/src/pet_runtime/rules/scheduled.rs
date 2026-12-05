@@ -14,27 +14,17 @@ fn note(id:&str,phase:&str,error:Option<Error>){if let Ok(mut s)=scan().lock(){i
 static ACTIVE:AtomicBool=AtomicBool::new(false);
 struct Running;impl Drop for Running{fn drop(&mut self){ACTIVE.store(false,Ordering::Release);}}
 
-/// No avalanche: select one latest due civil slot. Decision slots and missed
-/// decision policies block later work instead of silently skipping them.
-pub(crate)fn due(g:&RuleGrant,prior:&[RuleReservation],future_after:u64,store:&Store,now:u64)->model::Result<Option<usize>>{
- if g.phase!=RulePhase::Active||g.policy.dispatch.is_none()||now<g.updated_at||now>=g.policy.valid_until{return Ok(None);}
- let Some(index)=g.policy.schedule.slots.iter().enumerate().filter(|(_,s)|s.at.is_some_and(|at|at<=now)).map(|(i,_)|i).last()else{return Ok(None);};
- if g.policy.schedule.slots[..=index].iter().any(|s|matches!(s.resolution,crate::pet_calendar::schedule::Resolution::DecisionGap|crate::pet_calendar::schedule::Resolution::DecisionOverlap)){return Err(Error::Conflict);}
- let at=g.policy.schedule.slots[index].at.ok_or(Error::Conflict)?;let id=g.policy.occurrence_id(index).ok_or(Error::Conflict)?;
- if at<=future_after||prior.iter().any(|r|r.occurrence_id==id){return Ok(None);}
- if let Some(r)=g.reservations.iter().find(|r|r.occurrence_id==id){
-  if now>=r.deadline_at{return Ok(None);}if r.calendar_read.as_ref().is_some_and(|read|!matches!(&read.outcome,Some(CalendarReadOutcome::Captured{..}))){return Err(Error::Conflict);}if r.readiness.iter().any(|p|p.finished_at.is_none()){return Err(Error::Conflict);}
-  if let Some(saved)=&r.admission{let goal=store.read(&saved.goal_id,&g.policy.rule.owner.pet_id)?;return Ok(goal.admissions.is_empty().then_some(index));}
-  return Ok(Some(index));
+pub(in crate::pet_runtime) fn due<'a>(g:&'a RuleGrant,prior:&[RuleReservation],future_after:u64,store:&Store,now:u64)->model::Result<ScheduleSelection<'a>>{
+ let selection=g.schedule_selection(prior,future_after,now)?;
+ if let ScheduleSelection::Occurrence(_,Some(r))=&selection {
+  if r.calendar_read.as_ref().is_some_and(|read|!matches!(&read.outcome,Some(CalendarReadOutcome::Captured{..})))
+   ||r.readiness.iter().any(|p|p.finished_at.is_none()) {return Err(Error::Conflict);}
+  if let Some(saved)=&r.admission {
+   let goal=store.read(&saved.goal_id,&g.policy.rule.owner.pet_id)?;
+   if !goal.admissions.is_empty(){return Ok(ScheduleSelection::Idle);}
+  }
  }
- if g.reservations.len()+prior.len()>=usize::from(g.policy.rule.definition.limits.max_occurrences)||now>=at.saturating_add(u64::from(g.policy.rule.definition.limits.occurrence_timeout_seconds)*1000){return Ok(None);}
- let grace=u64::from(g.policy.rule.definition.grace_seconds)*1000;
- match g.policy.rule.definition.missed{
-  Missed::Skip if now.saturating_sub(at)>grace=>return Ok(None),
-  Missed::Decision if g.policy.schedule.slots.iter().enumerate().any(|(i,s)|s.at.is_some_and(|at|at<=now&&now-at>grace)&&g.policy.occurrence_id(i).is_some_and(|id|!g.reservations.iter().chain(prior).any(|r|r.occurrence_id==id)))=>return Err(Error::Conflict),
-  _=>{},
- }
- Ok(Some(index))
+ Ok(selection)
 }
 fn policy_current(app:&AppHandle,p:&RulePolicy)->bool{crate::pet_data::bootstrap::write_allowed().is_ok()&&authority_api::current(app,p)}
 fn evidence(app:&AppHandle,g:&Record,hold:Option<&Hold>)->model::Result<Evidence>{super::super::admission_review::evidence(app,g,crate::assistant_memory::now(),hold)?.map_err(|_|Error::Conflict)}
@@ -108,7 +98,12 @@ pub(in crate::pet_runtime)fn tick(app:AppHandle,root:PathBuf,authority:PathBuf){
    if parent.phase==RulePhase::Active&&parent.policy.notification.is_some(){let owner=app.clone();let notice_root=root.clone();let notice_authority=authority.clone();let g=parent.clone();let _=tauri::async_runtime::spawn_blocking(move||super::notification::deliver(&owner,&notice_root,&notice_authority,&g)).await;}
    if parent.policy.dispatch.is_none(){continue;}
    let Ok(bounds)=a.rule_execution_bounds(&decision)else{note(&rule.id,"lineageReconciliationRequired",Some(Error::Conflict));continue;};
-   let index=match due(&parent,&bounds.prior,bounds.future_after,&store,crate::assistant_memory::now()){Ok(Some(i))=>i,Ok(None)=>{note(&rule.id,"noEligibleOccurrence",None);continue;},Err(e)=>{note(&rule.id,"decisionOrRecoveryRequired",Some(e));continue;}};
+   let index=match due(&parent,&bounds.prior,bounds.future_after,&store,crate::assistant_memory::now()){
+    Ok(ScheduleSelection::Occurrence(index,_))=>index,
+    Ok(ScheduleSelection::Idle)=>{note(&rule.id,"noEligibleOccurrence",None);continue;},
+    Ok(ScheduleSelection::Decision(_))=>{note(&rule.id,"awaitingScheduleDecision",None);continue;},
+    Err(e)=>{note(&rule.id,"reconciliationRequired",Some(e));continue;},
+   };
    if prepared>=2{break;}prepared+=1;note(&rule.id,"preparing",None);
    match prepare(&app,&root,&authority,parent,index).await{Ok(())=>note(&rule.id,"admitted",None),Err(e)=>note(&rule.id,"blocked",Some(e))}
   }

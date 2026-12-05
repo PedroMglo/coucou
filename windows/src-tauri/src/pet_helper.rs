@@ -4,13 +4,14 @@ use std::{io::{Read,Write}, os::{fd::AsRawFd, unix::process::CommandExt}, proces
     sync::{Arc,OnceLock,atomic::{AtomicBool,Ordering}}, time::{Duration,Instant}};
 use crate::{pet_process_group::OwnedChild,pet_resources::{Coordinator,Hold}};
 
-#[derive(Clone,Copy)] pub(crate) enum Lane { AudioEffect, AudioRead, DmsEffect, DmsRead, DmsRelease, SpeechOutput, ClipboardRead, ClipboardWrite }
+#[derive(Clone,Copy)] pub(crate) enum Lane { AudioEffect, AudioRead, DmsEffect, DmsRead, DmsRelease, SpeechOutput, ClipboardRead, ClipboardWrite, InventoryRead }
 impl Lane {
     fn slots(self) -> (&'static str,usize) { match self {
         Self::AudioEffect=>("system_audio_effect",1), Self::AudioRead=>("system_audio_read",16),
         Self::DmsEffect=>("system_dms_effect",1), Self::DmsRead=>("system_dms_read",2),
         Self::DmsRelease=>("system_dms_release",1), Self::SpeechOutput=>("voice_native_output",1), Self::ClipboardRead=>("voice_clipboard_read",1),
         Self::ClipboardWrite=>("voice_clipboard_write",1),
+        Self::InventoryRead=>("system_inventory_read",1),
     }}
 }
 #[path="pet_helper_resident.rs"]mod resident;

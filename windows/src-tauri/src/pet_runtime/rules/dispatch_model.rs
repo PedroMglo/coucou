@@ -19,6 +19,115 @@ impl ReadinessProbe{
 #[derive(Clone,Serialize)]#[serde(rename_all="camelCase")]
 pub struct AutomaticObservation{pub observed_at:u64,pub phase:String,pub reason:Option<String>}
 
+#[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize)]
+#[serde(rename_all="camelCase")]
+pub enum RuleScheduleDecisionKind {
+    Late,
+    MissingLocalTime,
+    RepeatedLocalTime,
+}
+
+/// A read-only explanation of why automatic scheduling is waiting.
+#[derive(Clone,Debug,PartialEq,Eq,Serialize)]
+#[serde(rename_all="camelCase")]
+pub struct RuleScheduleDecision {
+    pub kind: RuleScheduleDecisionKind,
+    pub slot_index: usize,
+    pub deadline_at: Option<u64>,
+}
+
+#[cfg(target_os="linux")]
+pub(in crate::pet_runtime) enum ScheduleSelection<'a> {
+    Idle,
+    Decision(RuleScheduleDecision),
+    Occurrence(usize, Option<&'a RuleReservation>),
+}
+
+#[cfg(target_os="linux")]
+impl RuleGrant {
+    /// Select one due slot from the signed policy and the current allocation.
+    /// Both the scheduler and status reader use this same read-only decision.
+    pub(in crate::pet_runtime) fn schedule_selection(
+        &self,
+        prior: &[RuleReservation],
+        future_after: u64,
+        now: u64,
+    ) -> model::Result<ScheduleSelection<'_>> {
+        use crate::pet_calendar::schedule::Resolution;
+
+        let policy = &self.policy;
+        if self.phase != RulePhase::Active || policy.dispatch.is_none()
+            || now < self.updated_at || now >= policy.valid_until
+        {
+            return Ok(ScheduleSelection::Idle);
+        }
+        let slots = &policy.schedule.slots;
+        let Some(index) = slots.iter().rposition(|slot| slot.at.is_some_and(|at| at <= now)) else {
+            return Ok(ScheduleSelection::Idle);
+        };
+        if let Some((slot_index, kind)) = slots[..=index].iter().enumerate().find_map(|(i, slot)| {
+            match slot.resolution {
+                Resolution::DecisionGap => Some((i, RuleScheduleDecisionKind::MissingLocalTime)),
+                Resolution::DecisionOverlap => Some((i, RuleScheduleDecisionKind::RepeatedLocalTime)),
+                _ => None,
+            }
+        }) {
+            return Ok(ScheduleSelection::Decision(RuleScheduleDecision{kind,slot_index,deadline_at:None}));
+        }
+
+        let at = slots[index].at.ok_or(model::Error::Conflict)?;
+        let id = policy.occurrence_id(index).ok_or(model::Error::Conflict)?;
+        if at <= future_after || prior.iter().any(|r| r.occurrence_id == id) {
+            return Ok(ScheduleSelection::Idle);
+        }
+        if let Some(reservation) = self.reservations.iter().find(|r| r.occurrence_id == id) {
+            return Ok(if now < reservation.deadline_at {
+                ScheduleSelection::Occurrence(index, Some(reservation))
+            } else {
+                ScheduleSelection::Idle
+            });
+        }
+
+        let definition = &policy.rule.definition;
+        let timeout = u64::from(definition.limits.occurrence_timeout_seconds) * 1000;
+        if self.reservations.len() + prior.len() >= usize::from(definition.limits.max_occurrences)
+            || now >= at.saturating_add(timeout)
+        {
+            return Ok(ScheduleSelection::Idle);
+        }
+        let grace = u64::from(definition.grace_seconds) * 1000;
+        if definition.missed == Missed::Skip && now - at > grace {
+            return Ok(ScheduleSelection::Idle);
+        }
+        if definition.missed == Missed::Decision {
+            if let Some((slot_index, at)) = self.latest_unreserved_late_slot(prior, future_after, now) {
+                return Ok(ScheduleSelection::Decision(RuleScheduleDecision {
+                    kind: RuleScheduleDecisionKind::Late,
+                    slot_index,
+                    deadline_at: Some(at.saturating_add(timeout).min(policy.valid_until)),
+                }));
+            }
+        }
+        Ok(ScheduleSelection::Occurrence(index, None))
+    }
+
+    /// A revision only governs slots after its authenticated boundary.
+    pub(in crate::pet_runtime) fn latest_unreserved_late_slot(
+        &self,
+        prior: &[RuleReservation],
+        future_after: u64,
+        now: u64,
+    ) -> Option<(usize, u64)> {
+        let policy = &self.policy;
+        let grace = u64::from(policy.rule.definition.grace_seconds) * 1000;
+        policy.schedule.slots.iter().enumerate().rev().find_map(|(index, slot)| {
+            let at = slot.at.filter(|at| *at > future_after && *at <= now && now - *at > grace)?;
+            let id = policy.occurrence_id(index)?;
+            (!self.reservations.iter().chain(prior).any(|r| r.occurrence_id == id)).then_some((index, at))
+        })
+    }
+}
+
 #[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]#[serde(rename_all="camelCase",deny_unknown_fields)]
 pub(crate)struct ProbeRecovery{pub schema_version:u32,pub source_hash:String,pub native_decision_id:String,pub reconciled_at:u64,pub outcome:RecoveryOutcome}
 #[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize)]#[serde(rename_all="camelCase")]
