@@ -44,6 +44,7 @@ mod pet_autostart;
 mod pet_autostart_settings;
 mod pet_center_settings;
 mod pet_roster_settings;
+mod pet_settings_commands;
 mod pet_audio;
 mod pet_health;
 mod pet_host_inventory;
@@ -54,6 +55,7 @@ mod agents;
 mod agy_approvals;
 mod agy_rules;
 mod chat;
+mod chat_commands;
 mod claude;
 mod codex_chat;
 mod cli_chat;
@@ -251,76 +253,6 @@ fn save_settings(app: AppHandle, shared: State<Shared>, settings: Settings) -> R
     // Keep the other window in step (island ⇄ settings window).
     voice::sync(&app);
     Ok(())
-}
-
-#[tauri::command]
-fn settings_io_status(window:tauri::WebviewWindow)->Result<settings::IoStatus,String>{
-    if ![HUB_LABEL,island::WINDOW_LABEL,"settings",companions::LABEL,pet_chat::LABEL,pet_control::LABEL,pet_panel::LABEL].contains(&window.label()){
-        return Err("Abre a gestão ou a conversa do pet para consultar este estado.".into());
-    }
-    Ok(settings::effect_status())
-}
-
-#[tauri::command]
-async fn pet_autostart_settings_patch(app:AppHandle,window:tauri::WebviewWindow,patch:pet_autostart_settings::Patch)->Result<pet_autostart_settings::Receipt,String>{
-    pet_center_settings::authorize_window(window.label(),HUB_LABEL).map_err(|_|"Esta janela não pode alterar o arranque automático.".to_string())?;
-    #[cfg(target_os="linux")]{let _=(app,patch);Err("Revê e aprova o plano de registo de autostart antes de alterar o recurso nativo.".into())}
-    #[cfg(not(target_os="linux"))]{
-    tauri::async_runtime::spawn_blocking(move||{
-        settings::optional::check(settings::optional::Operation::Autostart)?;
-        let shared=app.state::<Shared>();
-        pet_autostart_settings::controller().apply_with(&shared.settings,patch,||pet_autostart::admit().map_err(|e|std::io::Error::new(std::io::ErrorKind::PermissionDenied,e)),settings::save,|s|{let _=app.emit("settings-changed",s);},|enabled|pet_autostart::set(&app,enabled))
-            .map_err(|e|if e.kind()==std::io::ErrorKind::WouldBlock{"O registo de arranque está ocupado. Consulta o estado antes de voltar a pedir.".into()}else{e.to_string()})
-    }).await.map_err(|_|"Não foi possível confirmar a operação de arranque.".to_string())?
-    }
-}
-
-#[tauri::command]
-async fn pet_roster_settings_patch(
-    app: AppHandle, window: tauri::WebviewWindow, request: pet_roster_settings::Request,
-) -> Result<pet_roster_settings::Roster, String> {
-    pet_roster_settings::authorize_window(window.label(), island::WINDOW_LABEL, HUB_LABEL)
-        .map_err(|_| "Esta janela não pode alterar os pets ativos.".to_string())?;
-    tauri::async_runtime::spawn_blocking(move || {
-        let shared = app.try_state::<Shared>().ok_or("As preferências ainda não estão disponíveis.")?;
-        let roster_changed=matches!(&request,pet_roster_settings::Request::SetMain{..}|pet_roster_settings::Request::SetActive{..});
-        pet_roster_settings::apply_with(&shared.settings, request, settings::save, |fresh| {
-            let _ = app.emit("settings-changed", fresh);
-            if roster_changed{
-                integrations::settings_saved(&app, &fresh.active_integrations);
-                spotify::sync(&app, &fresh.active_integrations);
-            }
-        }).map_err(|err| {
-            if err.kind() == std::io::ErrorKind::InvalidInput { return err.to_string(); }
-            log::line(format!("could not save pet roster: {err}"));
-            settings::save_error("Não foi possível confirmar os pets ativos", &err)
-        })
-    }).await.map_err(|_| "Não foi possível concluir a atualização dos pets ativos.".to_string())?
-}
-
-/// Confirm the requested flags after successful save. Existing settings events
-/// reconcile native pet surfaces asynchronously in the island renderer.
-#[tauri::command]
-async fn pet_center_settings_patch(
-    app: AppHandle,
-    window: tauri::WebviewWindow,
-    request: pet_center_settings::Patch,
-) -> Result<pet_center_settings::Flags, String> {
-    pet_center_settings::authorize_window(window.label(), HUB_LABEL)
-        .map_err(|_| "Esta janela não pode alterar estas preferências.".to_string())?;
-    tauri::async_runtime::spawn_blocking(move || {
-        let shared = app.try_state::<Shared>()
-            .ok_or_else(|| "As preferências ainda não estão disponíveis.".to_string())?;
-        pet_center_settings::apply_with(
-            &shared.settings,
-            request,
-            settings::save,
-            |fresh| { pet_native_binding::settings_committed(&app,fresh.pet_system_center);let _ = app.emit("settings-changed", fresh); },
-        ).inspect(|_|pet_native_binding::publish_current(&app)).map_err(|err| {
-            log::line(format!("could not save pet-center settings: {err}"));
-            settings::save_error("Não foi possível confirmar estas preferências", &err)
-        })
-    }).await.map_err(|_| "Não foi possível concluir a atualização destas preferências.".to_string())?
 }
 
 /// The island reports the system's languages at launch, for "System" in
@@ -809,32 +741,6 @@ async fn chat_reset(app:AppHandle,chat: State<'_,Chat>, provider: Option<String>
     }).await.map_err(|_|"Não foi possível criar a conversa.".to_string())?
 }
 
-#[tauri::command]
-async fn chat_cancel(chat: State<'_,Chat>, provider: Option<String>,conversation_id:Option<String>,turn:Option<u64>)->Result<bool,String> {
-    let chat=chat.inner().clone();tauri::async_runtime::spawn_blocking(move||{
-    if let Some(provider)=provider {chat.cancel_conversation(&provider,conversation_id.as_deref(),turn)} else {chat.cancel();true}
-    }).await.map_err(|_|"Não foi possível confirmar a interrupção.".to_string())
-}
-
-#[tauri::command]
-async fn chat_history(chat: State<'_,Chat>, provider:String)->Result<Vec<serde_json::Value>,String> {let chat=chat.inner().clone();tauri::async_runtime::spawn_blocking(move||chat.history(&provider)).await.map_err(|_|"Não foi possível consultar o histórico.".to_string())}
-
-#[tauri::command]
-async fn chat_conversation(chat:State<'_,Chat>,provider:String)->Result<chat::ConversationView,String> {let chat=chat.inner().clone();tauri::async_runtime::spawn_blocking(move||chat.conversation(&provider)).await.map_err(|_|"Não foi possível consultar a conversa.".to_string())?}
-
-#[tauri::command]
-async fn chat_read_conversation(chat:State<'_,Chat>,provider:String,id:String)->Result<chat::ConversationView,String> {let chat=chat.inner().clone();tauri::async_runtime::spawn_blocking(move||chat.read_conversation(&provider,&id)).await.map_err(|_|"Não foi possível consultar a conversa.".to_string())?}
-
-#[tauri::command]
-async fn chat_conversations(chat:State<'_,Chat>,provider:String,query:Option<String>)->Result<Vec<chat::ConversationSummary>,String> {let chat=chat.inner().clone();tauri::async_runtime::spawn_blocking(move||chat.conversations(&provider,query.as_deref().unwrap_or(""))).await.map_err(|_|"Não foi possível consultar as conversas.".to_string())?}
-
-#[tauri::command]
-async fn chat_restore_conversation(app:AppHandle,chat:State<'_,Chat>,provider:String,id:String)->Result<chat::ConversationView,String> {
-    let chat=chat.inner().clone();tauri::async_runtime::spawn_blocking(move||{
-    let view=chat.restore_conversation(&provider,&id)?;pet_documents::invalidate(&app,Some(&provider));let _=app.emit("assistant-history-changed",provider);Ok(view)
-    }).await.map_err(|_|"Não foi possível retomar a conversa.".to_string())?
-}
-
 /// Copies a dropped file into the inbox and reports its name back.
 #[tauri::command]
 async fn ingest_file(app:AppHandle,window:tauri::WebviewWindow,path: String,provider:Option<String>,conversation_id:Option<String>,drop_id:Option<String>) -> Result<pet_documents::Attachment, String> {
@@ -1172,17 +1078,17 @@ pub fn run() {
             mail::mail_plan_start,
             mail::mail_plan_cancel,
             save_settings,
-            settings_io_status,
+            pet_settings_commands::settings_io_status,
             settings::review::settings_review_prepare,
             settings::review::settings_review_apply,
             settings::review::settings_review_cancel,
-            pet_autostart_settings_patch,
+            pet_settings_commands::pet_autostart_settings_patch,
             pet_autostart_settings::native::pet_autostart_review_prepare,
             pet_autostart_settings::native::pet_autostart_review_apply,
             pet_autostart_settings::native::pet_autostart_review_cancel,
             pet_autostart_settings::native::pet_autostart_review_status,
-            pet_center_settings_patch,
-            pet_roster_settings_patch,
+            pet_settings_commands::pet_center_settings_patch,
+            pet_settings_commands::pet_roster_settings_patch,
             pet_model::pet_model_select,
             pet_usage::pet_usage,
             account_usage::pet_account_usage,
@@ -1237,12 +1143,12 @@ pub fn run() {
             local_connect,
             local_set_key,
             chat_reset,
-            chat_cancel,
-            chat_history,
-            chat_conversation,
-            chat_read_conversation,
-            chat_conversations,
-            chat_restore_conversation,
+            chat_commands::chat_cancel,
+            chat_commands::chat_history,
+            chat_commands::chat_conversation,
+            chat_commands::chat_read_conversation,
+            chat_commands::chat_conversations,
+            chat_commands::chat_restore_conversation,
             conversation_purge::chat_purge_review,
             conversation_purge::chat_purge_commit,
             conversation_purge::chat_purge_cancel,
