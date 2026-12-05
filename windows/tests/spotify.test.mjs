@@ -5,7 +5,7 @@
 
 import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
-import { emit, sent } from "./tauri.mjs";
+import { emit, internals, sent } from "./tauri.mjs";
 import { installFakeDom } from "./fakedom.mjs";
 import {
   IDLE_SPOTIFY, SPOTIFY_ID, Spotify, currentArtwork, desktopDances, formatTime, isAd, islandDances,
@@ -281,9 +281,9 @@ test("the playing card: title, artist · album, times, and the controls", async 
     { action: "next", value: null },
     { action: "playPause", value: null },
   ]);
-  // The page shows the clicks at once.
-  assert.equal(Spotify.state.shuffle, false);
-  assert.equal(Spotify.state.repeat, true);
+  // A request does not confirm a new player state.
+  assert.equal(Spotify.state.shuffle, true);
+  assert.equal(Spotify.state.repeat, false);
   assert.equal(Spotify.state.playing, false, "a click is not confirmation from the player");
   await new Promise(setImmediate);
   emit("spotify",playing());
@@ -292,6 +292,35 @@ test("the playing card: title, artist · album, times, and the controls", async 
   Spotify.state = playing({ track: track({ id: "spotify:ad:9", title: "x", artist: "", album: "" }) });
   card.sync();
   assert.ok(card.el.textContent.includes("Advertisement"));
+});
+
+test("returning the volume slider to the in-flight value discards an intermediate value", async () => {
+  Spotify.state = playing({ playing: false, volume: 20 });
+  const card = buildSpotifyCard();
+  card.sync();
+  const slider = card.el.querySelector("np-volume").querySelector("np-bar");
+  slider.getBoundingClientRect = () => ({ left: 0, width: 100 });
+  const originalInvoke = internals.invoke;
+  const writes = [];
+  let acknowledge;
+  const firstWrite = new Promise(resolve => { acknowledge = resolve; });
+  internals.invoke = (command, args) => {
+    if (command !== "spotify_control" || args.action !== "volume") return originalInvoke(command, args);
+    writes.push(args.value);
+    return writes.length === 1 ? firstWrite : Promise.resolve(true);
+  };
+  try {
+    slider.fire("pointerdown", { button: 0, pointerId: 1, clientX: 60 });
+    slider.fire("pointermove", { pointerId: 1, clientX: 35 });
+    slider.fire("pointerup", { pointerId: 1, clientX: 60 });
+    assert.deepEqual(writes, [60], "one write is in flight");
+    acknowledge(true);
+    await new Promise(resolve => setTimeout(resolve, 160));
+    assert.deepEqual(writes, [60], "the last gesture should cancel the queued 35 percent");
+  } finally {
+    acknowledge(true);
+    internals.invoke = originalInvoke;
+  }
 });
 
 test("the pill shows play/pause and next on hover, only with a track", async () => {

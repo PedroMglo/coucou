@@ -25,7 +25,7 @@ Orientation docs (read in this order):
 - `git status` and `git worktree list`. **Never touch another session's
   uncommitted changes.** `../coucou-codex` has pending work from other sessions.
 - Work in a dedicated worktree/branch per task; one task, one small PR.
-- Read `STORAGE.md` (on `coucou-codex`) before creating SDKs, targets, worktrees or
+- Read `STORAGE.md` before creating SDKs, targets, worktrees or
   big outputs. `.build/` is not disposable; never delete by age; never set a global
   `CARGO_TARGET_DIR`; Rust builds go through the `storage-governance build-run`
   protocol described there.

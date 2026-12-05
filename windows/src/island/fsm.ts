@@ -29,6 +29,10 @@ export class IslandStateMachine {
   greetHoverCollapseDelay = 10;
   /** An alert waiting for an answer stays open, even when the mouse leaves. */
   pinned = false;
+  /** Keyboard editing holds a card independently of a permission or user pin. */
+  private keyboardEditing=false;
+  get editing(){return this.keyboardEditing;}
+  set editing(value:boolean){this.keyboardEditing=value;if(value)this.clear('homeCollapse');}
   /**
    * Hovering opens the island all the way instead of peeking (Settings →
    * General → Open on hover, off by default), as IslandStateMachine.openOnHover.
@@ -36,6 +40,8 @@ export class IslandStateMachine {
   openOnHover = false;
   /** Grace period after the pointer leaves a hover-opened island, seconds. */
   hoverCloseDelay = 0.6;
+  /** How long the pointer rests on the compact island before Open on hover opens it, seconds. */
+  hoverOpenDelay = 0.5;
   /** Open because of a hover, until the user clicks inside it. */
   get openedByHover(): boolean {
     return this.byHover;
@@ -53,6 +59,7 @@ export class IslandStateMachine {
   private petitHide: number | null = null;
   private homeCollapse: number | null = null;
   private greetCollapse: number | null = null;
+  private hoverOpen: number | null = null;
 
   // ── Inputs ──────────────────────────────────────────────────────────────────
 
@@ -62,19 +69,18 @@ export class IslandStateMachine {
   }
 
   mouseEntered() {
-    if (this.openOnHover && (this.state === "hidden" || this.state === "petit") && !this.pinned) {
-      this.cancelTimers();
-      this.byHover = true;
-      this.transition("home");
-      return;
-    }
     switch (this.state) {
       case "hidden":
+        // The closed island only peeks: a PC has no notch, so the pointer
+        // lands on it far more often than on a Mac's, on its way elsewhere.
         this.cancelTimers();
         this.transition("petit");
+        if (this.openOnHover && !this.pinned) this.scheduleHoverOpen();
         break;
       case "petit":
         this.clear("petitHide");
+        // Open on hover: once the pointer rests on the compact island.
+        if (this.openOnHover && !this.pinned) this.scheduleHoverOpen();
         break;
       case "home":
         this.clear("homeCollapse");
@@ -86,6 +92,7 @@ export class IslandStateMachine {
   }
 
   mouseLeft() {
+    this.clear("hoverOpen");
     switch (this.state) {
       case "hidden":
         break;
@@ -160,7 +167,7 @@ export class IslandStateMachine {
     this.clear("petitHide");
     // A card folded away while it waits for an answer keeps the compact island
     // on screen, so it can be reopened (isHeldOpen on macOS).
-    if (this.pinned) return;
+    if (this.pinned || this.editing) return;
     this.petitHide = window.setTimeout(() => {
       this.petitHide = null;
       if (this.state === "petit" && !this.pinned) this.transition("hidden");
@@ -176,11 +183,22 @@ export class IslandStateMachine {
       this.homeCollapse = null;
       this.homeCollapseDueAt = null;
       // An alert pinned while the countdown ran keeps the island open.
-      if (this.state === "home" && !this.pinned) {
+      if (this.state === "home" && !this.pinned && !this.editing) {
         this.byHover = false;
         this.transition("petit");
       }
     }, ms);
+  }
+
+  private scheduleHoverOpen() {
+    this.clear("hoverOpen");
+    this.hoverOpen = window.setTimeout(() => {
+      this.hoverOpen = null;
+      if (this.state !== "petit" || this.pinned || !this.openOnHover) return;
+      this.cancelTimers();
+      this.byHover = true;
+      this.transition("home");
+    }, this.hoverOpenDelay * 1000);
   }
 
   private scheduleGreetCollapse(delay: number) {
@@ -191,7 +209,7 @@ export class IslandStateMachine {
     }, delay * 1000);
   }
 
-  private clear(which: "petitHide" | "homeCollapse" | "greetCollapse") {
+  private clear(which: "petitHide" | "homeCollapse" | "greetCollapse" | "hoverOpen") {
     const id = this[which];
     if (id != null) window.clearTimeout(id);
     this[which] = null;
@@ -199,6 +217,7 @@ export class IslandStateMachine {
   }
 
   cancelTimers() {
+    this.clear("hoverOpen");
     this.clear("petitHide");
     this.clear("homeCollapse");
     this.clear("greetCollapse");

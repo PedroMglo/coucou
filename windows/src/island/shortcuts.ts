@@ -1,4 +1,5 @@
 import { providerForPill } from "../core/providers";
+import { petBlueprint } from "../core/pet-factory";
 // Keyboard shortcuts → island. Port of IslandWindowController.handleHotKey and
 // handleIslandKey from the macOS app.
 //
@@ -13,6 +14,9 @@ import type { BotEmoteName, IslandViewName } from "../core/layout";
 import { cyclePill, islandKeyAction, navigate, pillByNumber, type IslandKeyAction } from "../core/shortcuts";
 import { Sound } from "../core/sound";
 import { State } from "../core/state";
+import {resetDialogue} from "../core/chat-dialogue";
+import {requestDestinations} from "../core/request-destinations";
+import {presentRequest} from "./request-routing";
 
 const CLAUDE_DESKTOP_ID = "agent_claude-desktop";
 
@@ -51,6 +55,11 @@ function focusPill(host: ShortcutHost, id: string | null, open: boolean) {
 export function runGlobalShortcut(host: ShortcutHost, action: string, resume: () => void) {
   switch (action) {
     case "toggleIsland":
+      if (State.petCardsOnly) {
+        resume();
+        void Bridge.petPanelOpen(360,50,undefined,'home',true);
+        break;
+      }
       if (State.mode === "expanded") {
         host.collapse();
       } else {
@@ -61,21 +70,36 @@ export function runGlobalShortcut(host: ShortcutHost, action: string, resume: ()
       }
       break;
 
-    case "openChat":
+    case "openChat": {
       resume();
-      {
-        const provider = providerForPill(State.focusTask?.id);
-        if (provider) {
-          State.settings = { ...State.settings, chatProvider: provider };
-          void Bridge.saveSettings(State.settings);
+      const pet = State.focusId;
+      const provider = providerForPill((State.petCardsOnly ? pet : State.focusTask?.id) ?? undefined);
+      if (State.petCardsOnly) {
+        if (pet && provider && petBlueprint(pet)?.features.inference) {
+          // Explicit keyboard opens use a regular conversation window so the
+          // compositor can give it focus without an exclusive shell layer.
+          void Bridge.petChatOpen(pet).catch(error => {
+            if (State.focusId !== pet) return;
+            State.chatFeedback.set(provider, String(error).replace(/^Error:\s*/, ""));
+            host.alert("prompt");
+          });
+        } else {
+          host.alert("overview");
         }
+        break;
+      }
+      if (provider) {
+        State.settings = { ...State.settings, chatProvider: provider };
+        void Bridge.saveSettings(State.settings).catch(Bridge.reportSettingsError);
       }
       host.alert("prompt");
       break;
+    }
 
     case "goToAlert": {
       const asking = State.tasks.find((t) => t.state === "question");
       const pending = State.pendingApproval;
+      const destination = State.petCardsOnly ? requestDestinations.first() : null;
       if (pending) {
         // The one card every agent's request uses: its own pill to the front,
         // its card (permission or question) up. Nothing is answered from here.
@@ -83,6 +107,9 @@ export function runGlobalShortcut(host: ShortcutHost, action: string, resume: ()
         State.setFocus(pending.pillId);
         host.alert(pending.questions ? "question" : "approval");
         host.takeKeyboard();
+      } else if (destination) {
+        resume();
+        void presentRequest(destination);
       } else if (asking) {
         resume();
         State.setFocus(asking.id);
@@ -121,7 +148,7 @@ export function runGlobalShortcut(host: ShortcutHost, action: string, resume: ()
       const on = !State.settings.soundEnabled;
       State.settings.soundEnabled = on;
       Sound.setEnabled(on);
-      void Bridge.saveSettings(State.settings);
+      void Bridge.saveSettings(State.settings).catch(Bridge.reportSettingsError);
       if (on) Sound.play("tick");
       host.emote(on ? "happy" : "annoyed");
       State.notify();
@@ -136,7 +163,7 @@ export function runGlobalShortcut(host: ShortcutHost, action: string, resume: ()
         Sound.play("error");
         break;
       }
-      if (!State.mochiOnDesktop) resume();
+      if (!State.petCardsOnly && !State.mochiOnDesktop) resume();
       host.flyOutOrHome();
       break;
 
@@ -170,16 +197,13 @@ export function runIslandKey(host: ShortcutHost, action: IslandKeyAction) {
     case "diff":
       host.viewCommand("toggleDiff");
       break;
-    case "newChat":
-      // Not while an answer is on its way: it would land in the new chat.
-      if (State.stateOverride === "thinking") return;
-      State.chatHistory = [];
-      State.droppedFile = null;
-      State.promptContext = null;
-      void Bridge.chatReset(State.chatProvider);
-      Sound.play("blip");
-      host.setView("prompt");
+    case "newChat": {
+      const provider=State.chatProvider;
+      void resetDialogue(provider).then(ok=>{
+        if(ok && State.chatProvider===provider){Sound.play("blip");host.setView("prompt");}
+      });
       break;
+    }
     case "settings":
       void Bridge.openSettingsWindow();
       break;
@@ -197,10 +221,10 @@ function inTextField(target: EventTarget | null): boolean {
 }
 
 export function registerShortcutHandlers(host: ShortcutHost, resume: () => void) {
-  void onEvent<string>("shortcut", (action) => runGlobalShortcut(host, action, resume));
+  const shortcut = onEvent<string>("shortcut", (action) => runGlobalShortcut(host, action, resume));
   // The wardrobe shortcut comes as its own event (shortcuts.rs): it opens the
   // wardrobe (mochi/wardrobe.ts, views/wardrobe.ts), or closes it again.
-  void onEvent<null>("open-wardrobe", () => {
+  const wardrobe = onEvent<null>("open-wardrobe", () => {
     resume();
     host.wardrobeAnywhere();
   });
@@ -218,4 +242,5 @@ export function registerShortcutHandlers(host: ShortcutHost, resume: () => void)
     },
     true,
   );
+  return Promise.all([shortcut, wardrobe]);
 }

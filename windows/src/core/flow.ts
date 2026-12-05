@@ -2,6 +2,7 @@
 // the pill see them (src-tauri/src/flow, speech, notes).
 
 import { invoke } from "@tauri-apps/api/core";
+import { flowWrite } from './flow-write';
 
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -20,14 +21,30 @@ async function callOrThrow<T>(cmd: string, args?: Record<string, unknown>): Prom
   return invoke<T>(cmd, args);
 }
 
-export type FlowKey = "right_ctrl" | "right_alt" | "right_shift" | "left_ctrl_super";
-export type Edge = "bottom" | "left" | "right";
+export type FlowKey =
+  | "right_ctrl" | "right_alt" | "right_shift" | "left_ctrl_super" | "left_ctrl" | "left_alt" | "left_shift"
+  /** A shortcut of one's own: the keys in `keyCombo`. */
+  | "custom";
+
+/** A key as the pages write it: a FlowKey, "custom:AltLeft+ShiftLeft+KeyF" for
+ *  a shortcut of one's own, "wayland" where the desktop holds it, "" unknown. */
+export type FlowKeyId = FlowKey | `custom:${string}` | "wayland" | "";
+
+/** The key of `prefs` as the pages write it. */
+export function flowKeyId(prefs: { key: FlowKey; keyCombo?: string[] }): FlowKeyId {
+  return prefs.key === "custom" ? `custom:${(prefs.keyCombo ?? []).join("+")}` : prefs.key;
+}
+export type Edge = "bottom" | "bottom-left" | "bottom-right" | "left" | "right";
 export type Style = "verbatim" | "natural" | "polished";
 
 export interface FlowPrefs {
   enabled: boolean;
   key: FlowKey;
+  /** The keys of a shortcut of one's own (KeyboardEvent.code names), when `key` is "custom". */
+  keyCombo: string[];
   edge: Edge;
+  /** Hide the pill until a dictation, a call or a message needs it. */
+  hidePill: boolean;
   mic: string;
   keepDays: number;
   cleanup: boolean;
@@ -38,6 +55,10 @@ export interface FlowPrefs {
   voice: boolean;
   voiceOutput: VoiceOutput;
   voiceGender: "female" | "male";
+  /** The other apps go quiet while Coucou listens to you (Windows). */
+  muteOthers: boolean;
+  /** One short press of the key starts hands-free dictation, instead of two. */
+  oneTapHandsFree: boolean;
 }
 
 export type ModelState =
@@ -54,14 +75,18 @@ export interface ModelsStatus {
 export interface FlowStatus {
   prefs: FlowPrefs;
   models: ModelsStatus;
+  recognition?:{engine:'whisper'|'parakeet';ready:boolean;whisperAvailable:boolean};
   /** "ok", or why the key can't be watched ("wayland", "no-display"). */
   keys: string;
   hasClaudeKey: boolean;
   voiceProviderReady: boolean;
+  hotwordCapture?: "inactive" | "starting" | "listening" | "recovering";
   mics: { name: string; default: boolean }[];
   platform: "windows" | "linux";
   autostarted: boolean;
   userName?: string | null;
+  /** Missing on older backends; no clipboard read or model resolution. */
+  lastTextAvailable?: boolean;
 }
 
 export interface FlowEntry {
@@ -139,6 +164,7 @@ export interface Note {
   end?: number | null;
   app?: string | null;
   status: "recording" | "processing" | "ready" | "failed";
+  microphoneOnly?: boolean;
   speakers: Speaker[];
   lines: NoteLine[];
   summary?: string | null;
@@ -167,7 +193,7 @@ export interface PillState {
   phase: "idle" | "listening" | "thinking" | "locked" | "copied" | "failed" | "pastedAgain";
   edge: Edge;
   /** "wayland" where the desktop holds the shortcut. */
-  key: FlowKey | "wayland" | "";
+  key: FlowKeyId;
   noteStartedAt: number | null;
   announcement: Announcement | null;
   enabled: boolean;
@@ -185,19 +211,22 @@ export type VoiceOutput = "system" | "elevenlabs" | "local" | "edge" | "off";
 
 export const FlowBridge = {
   status: () => call<FlowStatus>("flow_status"),
-  setPrefs: (prefs: FlowPrefs) => call<void>("flow_set_prefs", { prefs }),
+  /** The Coucou window is on screen (shown, not minimised); `hub-visible` tells when it changes. */
+  hubShown: () => call<boolean>("hub_shown"),
+  setPrefs: (prefs: FlowPrefs) => flowWrite("flow_set_prefs", "Preferências", { prefs }),
   history: () => call<FlowEntry[]>("flow_history"),
-  deleteEntry: (id: string) => call<void>("flow_delete", { id }),
-  clear: (everything: boolean) => call<void>("flow_clear", { everything }),
+  deleteEntry: (id: string) => callOrThrow<void>("flow_delete", { id }),
+  clear: (everything: boolean) => callOrThrow<void>("flow_clear", { everything }),
   stats: () => call<FlowStats>("flow_stats"),
   words: () => call<{ words: string[]; replacements: Replacement[] }>("flow_words"),
-  setWords: (words: { words: string[]; replacements: Replacement[] }) => call<void>("flow_set_words", { words }),
+  setWords: (words: { words: string[]; replacements: Replacement[] }) => callOrThrow<void>("flow_set_words", { words }),
   snippets: () => call<Snippet[]>("flow_snippets"),
-  setSnippets: (snippets: Snippet[]) => call<void>("flow_set_snippets", { snippets }),
+  setSnippets: (snippets: Snippet[]) => callOrThrow<void>("flow_set_snippets", { snippets }),
   styles: () => call<AppStyle[]>("flow_styles"),
-  setStyles: (styles: AppStyle[]) => call<void>("flow_set_styles", { styles }),
+  setStyles: (styles: AppStyle[]) => callOrThrow<void>("flow_set_styles", { styles }),
   runningApps: () => call<{ id: string; name: string }[]>("flow_running_apps"),
   copy: (text: string) => call<boolean>("flow_copy", { text }),
+  copyLast: () => call<boolean>("flow_copy_last"),
   pasteAgain: () => call<void>("flow_paste_again"),
   download: () => call<void>("flow_models_download"),
   removeModels: () => call<void>("flow_models_remove"),
@@ -209,10 +238,10 @@ export const FlowBridge = {
   renameSpeaker: (id: string, speaker: string, name: string) => call<void>("notes_rename_speaker", { id, speaker, name }),
   toggleTodo: (id: string, todo: string) => call<void>("notes_toggle_todo", { id, todo }),
   deleteNote: (id: string) => call<void>("notes_delete", { id }),
-  summarize: (id: string) => call<void>("notes_summarize", { id }),
+  summarize: (id: string) => callOrThrow<void>("notes_summarize", { id }),
   retryNote: (id: string) => call<void>("notes_retry", { id }),
   markdown: (id: string) => call<string>("notes_markdown", { id }),
-  exportNote: (id: string) => callOrThrow<string>("notes_export", { id }),
+  exportNote: (id: string) => callOrThrow<string | null>("notes_export", { id }),
 
   pillState: () => call<PillState>("pill_state"),
   pillHot: (rects: [number, number, number, number][]) => call<void>("pill_hot", { rects }),
@@ -221,7 +250,7 @@ export const FlowBridge = {
   /** The pill has said what « OK Coucou » answered. */
   voiceDone: (id: number, played?: boolean) => call<void>("voice_done", { id, text: null, played: played ?? null }),
   /** speech-dispatcher or espeak-ng, where the webview has no voice. */
-  sayNative: (text: string, lang: string | null) => call<boolean>("voice_say_native", { text, lang }),
+  sayNative: (id: number) => call<boolean>("voice_say_native", { id }),
 };
 
 /** One colour per person in a call: you first, then the others. */

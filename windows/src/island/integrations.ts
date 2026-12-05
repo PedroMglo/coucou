@@ -1,3 +1,4 @@
+import {petRetired} from "../core/pet-factory";
 // Integration events → island state. Port of the `handle…` methods in the Swift
 // pollers: a genuinely new item flips the pill to finished/error, badges it when
 // the pill isn't focused, plays a sound, and clears itself after 60 s.
@@ -14,8 +15,9 @@ const GITHUB = "integration_github";
 const clearTimers = new Map<string, number>();
 
 export function registerIntegrationHandlers(island: Island) {
-  void onEvent<IntegrationUpdate>("integration", (update) => handle(island, update));
+  void onEvent<IntegrationUpdate>("integration", (update) => handleIntegrationUpdate(island, update));
   void onEvent<GitHubEvent[]>("github-alerts", handleGitHubAlerts);
+  void onEvent<string>("secrets-changed", () => void refreshConfigured());
   void refreshConfigured();
   State.subscribe(refreshGitHubWhenShown);
 }
@@ -27,6 +29,7 @@ export function registerIntegrationHandlers(island: Island) {
  * is focused, as on macOS.
  */
 export function handleGitHubAlerts(events: GitHubEvent[]) {
+  if(petRetired(GITHUB))return;
   if (State.paused) return;
   const alert = gitHubAlert(events);
   if (!alert) return;
@@ -41,6 +44,7 @@ let gitHubShown = false;
 
 /** The GitHub card just came on screen (focused, island opened): refresh it if stale. */
 function refreshGitHubWhenShown() {
+  if(petRetired(GITHUB))return;
   const shown = State.mode === "expanded" && State.focusTask?.id === GITHUB;
   if (shown && !gitHubShown) void Bridge.githubRefresh("pulse");
   gitHubShown = shown;
@@ -57,7 +61,7 @@ export async function refreshConfigured() {
     let configured: boolean;
     switch (def.connect.kind) {
       case "key":
-        configured = (await Bridge.secretPresent(def.connect.key)) ?? false;
+        configured = (await Bridge.keyReady(def.connect.key)) ?? false;
         break;
       case "hooks":
         // Without an answer from Rust (a plain browser), the Claude Code pill
@@ -90,7 +94,8 @@ export async function refreshHookPills() {
   State.notify();
 }
 
-function handle(island: Island, update: IntegrationUpdate) {
+export function handleIntegrationUpdate(island: Pick<Island, "reveal">, update: IntegrationUpdate) {
+  if(petRetired(update.id))return;
   if (State.paused) return;
 
   const previous = State.integrations[update.id];
@@ -98,7 +103,8 @@ function handle(island: Island, update: IntegrationUpdate) {
     data: update.error ? (previous?.data ?? {}) : update.data,
     error: update.error,
     loaded: update.error ? (previous?.loaded ?? false) : true,
-    configured: previous?.configured ?? true,
+    configured: update.error ? previous?.configured ?? true : true,
+    activity: update.event ?? (update.id !== "integration_n8n" || (typeof update.data.id === "string" && update.data.id === previous?.data.id) ? previous?.activity ?? null : null),
   };
 
   const event = update.event;
@@ -122,8 +128,14 @@ function handle(island: Island, update: IntegrationUpdate) {
         update.id,
         window.setTimeout(() => {
           clearTimers.delete(update.id);
+          const info = State.integrations[update.id];
+          const cleared = info?.activity === event;
+          if (cleared) info.activity = null;
           const t = State.tasks.find((x) => x.id === update.id);
-          if (!t || (t.state !== "finished" && t.state !== "error")) return;
+          if (!t || (t.state !== "finished" && t.state !== "error")) {
+            if (cleared) State.notify();
+            return;
+          }
           t.state = "idle";
           t.steps = [];
           t.stepIndex = 0;

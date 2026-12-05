@@ -7,12 +7,23 @@ import assert from "node:assert/strict";
 import { calls, emit, sent } from "./tauri.mjs";
 import { registerHookHandlers } from "../src/island/hooks.ts";
 import { DEFAULT_SETTINGS, State } from "../src/core/state.ts";
+import {PetSessions} from '../src/core/pet-sessions.ts';
 
 const CLAUDE = "integration_claude";
 
 /** What the handler asked the island to do, in order. */
 let asked;
 const island = {
+  // Routing tests supply an already-rendered host. The presentation handshake,
+  // delayed native receipts and stale identities have their own real tests.
+  presentApproval: context=>{
+    assert.equal(context.requestId,State.pendingApproval.requestId);
+    assert.equal(context.sessionId,State.pendingApproval.sessionId);
+    assert.equal(context.petId,State.pendingApproval.pillId);
+    asked.push(`alert:${context.view}`);State.pendingApproval.presentationReady=true;
+    calls.push(['approval_presented',{requestId:context.requestId,sessionId:context.sessionId,petId:context.petId}]);
+    return Promise.resolve(true);
+  },
   alert: (view) => asked.push(`alert:${view}`),
   setView: (view) => asked.push(`setView:${view}`),
   reveal: () => asked.push("reveal"),
@@ -24,6 +35,31 @@ registerHookHandlers(island);
 const hook = (payload) => emit("hook", payload);
 const task = (id = CLAUDE) => State.tasks.find((t) => t.id === id);
 const seconds = (n) => mock.timers.tick(n * 1000);
+const presented=()=>sent('approval_presented').map(({requestId})=>({requestId}));
+
+test('two Codex terminals keep their own messages, folders and approvals through interleaved events',()=>{
+ State.settings.companionMode=true;
+ const event=(session,name,extra={})=>hook({coucou_agent:'codex',session_id:session,cwd:`/projects/${session}`,hook_event_name:name,...extra});
+ event('a','UserPromptSubmit',{prompt:'Construir a base de dados'});
+ event('b','UserPromptSubmit',{prompt:'Rever a interface'});
+ event('a','PermissionRequest',{request_id:'approval-a',tool_name:'Bash',tool_input:{command:'createdb example'}});
+ const origin={...State.pendingApproval};
+ event('b','Stop',{last_assistant_message:'A interface está revista.'});
+ assert.deepEqual(State.pendingApproval,origin);assert.equal(task('agent_codex').sessionId,'a');assert.equal(task('agent_codex').state,'approval');
+ assert.equal(State.petSessions.list('agent_codex').find(s=>s.sessionId==='b').finalLine,'A interface está revista.');
+ assert.equal(State.pendingApproval.cwd,'/projects/a');assert.equal(State.pendingApproval.sessionTitle,'Construir a base de dados');
+ seconds(6);assert.equal(task('agent_codex').state,'approval');
+ event('b','SessionEnd');assert.equal(State.pendingApproval.requestId,'approval-a');
+ event('a','Stop');assert.equal(State.pendingApproval,null);
+});
+
+test('a second terminal decision returns to that terminal without replacing the first card',()=>{
+ for(const id of ['first','second'])hook({coucou_agent:'copilot',session_id:id,cwd:`/tmp/${id}`,hook_event_name:'PermissionRequest',request_id:`r-${id}`,tool_name:'Write'});
+ assert.equal(State.pendingApproval.sessionId,'first');
+ assert.deepEqual(sent('approval_decline'),[{requestId:'r-second'}]);
+ const second=State.petSessions.list('agent_copilot').find(s=>s.sessionId==='second');
+ assert.equal(second.state,'approval');assert.equal(second.decisionInTerminal,true);
+});
 
 beforeEach(() => {
   mock.timers.enable({ apis: ["setTimeout"] });
@@ -36,6 +72,7 @@ beforeEach(() => {
   State.paused = false;
   State.isPinned = false;
   State.pendingApproval = null;
+  State.petSessions=new PetSessions();
   State.settings = { ...DEFAULT_SETTINGS };
   State.loadIntegrationTasks();
 });
@@ -55,7 +92,7 @@ test("a paused island hands a permission request straight back to the terminal",
   State.paused = true;
   hook({ hook_event_name: "PermissionRequest", request_id: "r1", tool_name: "Bash" });
   assert.deepEqual(sent("approval_decline"), [{ requestId: "r1" }]);
-  assert.deepEqual(sent("approval_ack"), []);
+  assert.deepEqual(presented(), []);
   assert.equal(State.pendingApproval, null);
   assert.equal(task().state, "idle");
 });
@@ -265,17 +302,17 @@ test("an undeclared companion also retains a known open session without making t
 });
 
 test("an agent's permission request is declined, never shown as Claude Code's", () => {
-  for (const agent of ["gemini", "antigravity", "cursor", "opencode", "amp", "hermes", "my-tool"]) {
+  for (const agent of ["gemini", "antigravity", "cursor", "amp", "hermes", "my-tool"]) {
     calls.length = 0;
     hook({ hook_event_name: "PermissionRequest", request_id: "r1", coucou_agent: agent, tool_name: "Bash" });
     assert.deepEqual(sent("approval_decline"), [{ requestId: "r1" }], agent);
-    assert.deepEqual(sent("approval_ack"), [], agent);
+    assert.deepEqual(presented(), [], agent);
     assert.equal(State.pendingApproval, null, agent);
   }
 });
 
-test("Codex, Copilot CLI and Muse Code get the card on their own pill", () => {
-  for (const agent of ["codex", "copilot", "muse"]) {
+test("the agents supported by the relay get a card on their own pill", () => {
+  for (const agent of ["codex", "copilot", "muse", "opencode"]) {
     State.pendingApproval = null;
     State.focusId = CLAUDE;
     calls.length = 0;
@@ -287,8 +324,10 @@ test("Codex, Copilot CLI and Muse Code get the card on their own pill", () => {
     const id = `agent_${agent}`;
     assert.deepEqual(State.pendingApproval, {
       requestId: `r-${agent}`, sessionId: "s1", pillId: id, tool: "Bash", command: "Bash · npm publish",
+      backend:agent,cwd:'',owned:false,sessionTitle:'',
+      presentationReady:true,
     });
-    assert.deepEqual(sent("approval_ack"), [{ requestId: `r-${agent}` }]);
+    assert.deepEqual(presented(), [{ requestId: `r-${agent}` }]);
     assert.deepEqual(sent("approval_decline"), []);
     // The same card as Claude Code's: it comes up and its pill comes to the
     // front, even from behind Claude Code's pill (unified with Mac #120).
@@ -376,9 +415,11 @@ test("a Claude Desktop session gets the Claude Desktop pill, in its colour (Mac 
   assert.equal(desktop.color, "#D97757");
   assert.equal(desktop.sessionId, "d1");
   assert.equal(task().state, "idle");
-  // Its permission requests are answered in the app, as on macOS.
-  hook({ hook_event_name: "PermissionRequest", request_id: "r1", coucou_agent: "claude-desktop", tool_name: "Bash" });
-  assert.deepEqual(sent("approval_decline"), [{ requestId: "r1" }]);
+  // The reconciled relay supports a human decision for this exact session.
+  hook({ hook_event_name: "PermissionRequest", request_id: "r1", session_id: "d1", coucou_agent: "claude-desktop", tool_name: "Bash" });
+  assert.deepEqual(sent("approval_decline"), []);
+  assert.deepEqual(presented(), [{ requestId: "r1" }]);
+  assert.equal(State.pendingApproval?.pillId, "agent_claude-desktop");
 });
 
 // ── Main tool and Cursor ──────────────────────────────────────────────────────
@@ -432,11 +473,13 @@ test("a permission request puts the card up, says exactly what it authorises, an
   assert.deepEqual(State.pendingApproval, {
     requestId: "r1",
     sessionId: "s1",
+    backend:'claude',cwd:'C:\\Users\\me\\proj',owned:false,sessionTitle:'',
     pillId: CLAUDE,
     tool: "Write",
     command: "Write · C:\\Users\\me\\proj\\.env",
+    presentationReady:true,
   });
-  assert.deepEqual(sent("approval_ack"), [{ requestId: "r1" }]);
+  assert.deepEqual(presented(), [{ requestId: "r1" }]);
   assert.deepEqual(sent("approval_decline"), []);
   assert.equal(task().state, "approval");
   assert.equal(task().name, "proj");
@@ -462,7 +505,7 @@ test("a request behind another pill comes to the front, and that pill comes back
   ask("r1");
   assert.deepEqual(asked, ["alert:approval"]);
   assert.equal(State.focusId, CLAUDE);
-  assert.deepEqual(sent("approval_ack"), [{ requestId: "r1" }]);
+  assert.deepEqual(presented(), [{ requestId: "r1" }]);
   State.endApproval();
   assert.equal(State.focusId, "integration_n8n");
   assert.equal(State.isPinned, false);
@@ -480,9 +523,9 @@ test("the pill you were on comes back after a withdrawn card too", () => {
 test("a pill picked while the card was up keeps the front after the answer", () => {
   State.setFocus("integration_n8n");
   ask("r1");
-  State.setFocus("integration_github");
+  State.setFocus("integration_vercel");
   State.endApproval();
-  assert.equal(State.focusId, "integration_github");
+  assert.equal(State.focusId, "integration_vercel");
 });
 
 test("the card shows when the island is already open, and is what it reopens on", () => {
@@ -530,14 +573,14 @@ test("a second request never replaces the card: it goes back to the terminal", (
   assert.equal(State.pendingApproval.requestId, "r1");
   assert.equal(State.pendingApproval.tool, "Write");
   assert.deepEqual(sent("approval_decline"), [{ requestId: "r2" }]);
-  assert.deepEqual(sent("approval_ack"), [{ requestId: "r1" }]);
+  assert.deepEqual(presented(), [{ requestId: "r1" }]);
 });
 
 test("the same request arriving twice is acknowledged again, not declined", () => {
   ask("r1");
   ask("r1");
   assert.deepEqual(sent("approval_decline"), []);
-  assert.deepEqual(sent("approval_ack"), [{ requestId: "r1" }, { requestId: "r1" }]);
+  assert.deepEqual(presented(), [{ requestId: "r1" }, { requestId: "r1" }]);
 });
 
 test("an unanswered card is withdrawn after 110 s", () => {
@@ -549,7 +592,8 @@ test("an unanswered card is withdrawn after 110 s", () => {
   seconds(1);
   assert.equal(State.pendingApproval, null);
   assert.equal(State.isPinned, false);
-  assert.equal(task().state, "working");
+  assert.equal(task().state, "approval");
+  assert.equal(task().decisionInTerminal,true);
   assert.equal(task().pillBadge, null);
   assert.deepEqual(asked, ["dropPin", "setView:overview"]);
 });
@@ -729,7 +773,7 @@ test("companion permission requests open the original decision card owned by tha
  assert.equal(State.pendingApproval.pillId,"agent_codex");
  assert.ok(asked.includes("alert:approval"));
  assert.deepEqual(sent("approval_decision"),[]);
- assert.deepEqual(sent("approval_ack"),[{requestId:"pet-permission"}]);
+ assert.deepEqual(presented(),[{requestId:"pet-permission"}]);
 });
 test("a completed companion speaks its result without stealing focus or opening a status card", () => {
  State.settings={...DEFAULT_SETTINGS,companionMode:true,mainPill:"agent_codex",activeIntegrations:["ai_ollama"]};
@@ -738,4 +782,62 @@ test("a completed companion speaks its result without stealing focus or opening 
  assert.equal(State.focusId,"ai_ollama");
  assert.equal(task("agent_codex").finalLine,"The requested change is ready.");
  assert.ok(!asked.includes("alert:finished"));
+});
+
+test("app-owned Gravity session hooks follow the logical pet while unrelated sessions keep Gravity identity",()=>{
+ hook({hook_event_name:"UserPromptSubmit",coucou_agent:"antigravity",coucou_pet_provider:"gemini-cli",session_id:"owned-gemini",cwd:"/tmp/project",prompt:"build"});
+ assert.equal(State.tasks.find(t=>t.id==="agent_gemini").sessionId,"owned-gemini");
+ assert.equal(State.tasks.find(t=>t.id==="agent_gemini").sessionOwned,true);
+ assert.equal(State.tasks.find(t=>t.id==="agent_gemini").sessionBackend,"antigravity");
+ hook({hook_event_name:"UserPromptSubmit",coucou_agent:"antigravity",session_id:"external-gravity",cwd:"/tmp/other",prompt:"other"});
+ assert.equal(State.tasks.find(t=>t.id==="agent_antigravity").sessionId,"external-gravity");
+ assert.equal(State.tasks.find(t=>t.id==="agent_gemini").sessionId,"owned-gemini");
+});
+
+test("only a trusted owned Gravity gate opens the existing decision card for the logical pet",()=>{
+ const request={hook_event_name:"PermissionRequest",request_id:"owned-gravity-gate",session_id:"owned-gemini",coucou_agent:"antigravity",coucou_pet_provider:"gemini-cli",coucou_assistant_gate:true,tool_name:"Bash",tool_input:{command:"pwd"}};
+ hook(request);assert.equal(State.pendingApproval.pillId,"agent_gemini");assert.equal(State.pendingApproval.command,"Bash · pwd");assert.equal(State.focusId,"agent_gemini");
+ assert.deepEqual(presented(),[{requestId:"owned-gravity-gate"}]);assert.deepEqual(sent("approval_decide"),[]);
+ State.endApproval();calls.length=0;hook({...request,coucou_assistant_gate:false,request_id:"not-a-gate"});
+ assert.deepEqual(sent("approval_decline"),[{requestId:"not-a-gate"}]);assert.equal(State.pendingApproval,null);
+});
+
+test('terminal handoff removes only the exact answerable hook card and preserves its waiting session',()=>{
+ State.settings.companionMode=true;
+ hook({coucou_agent:'codex',session_id:'handoff-session',cwd:'/fixture',hook_event_name:'PermissionRequest',request_id:'handoff-request',tool_name:'Write'});
+ const before=sent('approval_decline').length;
+ emit('approval-handoff',{requestId:'handoff-request',sessionId:'wrong-session',agent:'codex',provider:null,reason:'timeout'});
+ assert.equal(State.pendingApproval.requestId,'handoff-request');
+ emit('approval-handoff',{requestId:'handoff-request',sessionId:'handoff-session',agent:'codex',provider:null,reason:'timeout'});
+ assert.equal(State.pendingApproval,null);const session=State.petSessions.list('agent_codex').find(s=>s.sessionId==='handoff-session');
+ assert.equal(session.state,'approval');assert.equal(session.decisionInTerminal,true);
+ assert.equal(sent('approval_decline').length,before);assert.deepEqual(sent('approval_decision'),[]);
+});
+test('a late terminal handoff cannot close a newer request from the same session',()=>{
+ const payload={coucou_agent:'codex',session_id:'same-session',cwd:'/fixture',hook_event_name:'PermissionRequest',tool_name:'Write'};
+ hook({...payload,request_id:'new-request'});
+ emit('approval-handoff',{requestId:'old-request',sessionId:'same-session',agent:'codex',provider:null,reason:'timeout'});
+ assert.equal(State.pendingApproval.requestId,'new-request');assert.notEqual(State.petSessions.list('agent_codex')[0].decisionInTerminal,true);
+});
+
+
+test('withdrawn native hook removes only its card without changing the current session activity',()=>{
+ const payload={hook_event_name:'PermissionRequest',coucou_agent:'antigravity',coucou_pet_provider:'gemini-cli',coucou_assistant_gate:true,request_id:'native-hook',session_id:'native-session',tool_name:'Bash',tool_input:{command:'synthetic'}};
+ hook(payload);assert.equal(State.pendingApproval.requestId,'native-hook');
+ const session=State.petSessions.list('agent_gemini').find(s=>s.sessionId==='native-session');session.state='working';delete session.decisionInTerminal;
+ emit('approval-handoff',{requestId:'native-hook',sessionId:'native-session',reason:'native-source-ended'});
+ assert.equal(State.pendingApproval,null);assert.equal(session.state,'working');assert.notEqual(session.decisionInTerminal,true);assert.deepEqual(sent('approval_decision'),[]);
+});
+test('late withdrawn Gravity hook cannot close a later review from the same native session',()=>{
+ const payload={hook_event_name:'PermissionRequest',coucou_agent:'antigravity',coucou_pet_provider:'gemini-cli',coucou_assistant_gate:true,session_id:'native-session',tool_name:'Bash',tool_input:{command:'synthetic'}};
+ hook({...payload,request_id:'new-native-hook'});
+ emit('approval-handoff',{requestId:'old-native-hook',sessionId:'native-session',reason:'native-source-ended'});
+ assert.equal(State.pendingApproval.requestId,'new-native-hook');assert.notEqual(State.petSessions.list('agent_gemini')[0].decisionInTerminal,true);
+});
+
+for(const backend of ['codex','copilot','antigravity',''])test(`terminal-only ${backend||'claude'} observation cannot interrupt the open editor or reserve a card`,()=>{
+ State.mode='expanded';State.view='prompt';State.focusId='ai_ollama';
+ hook({coucou_agent:backend,session_id:'independent',hook_event_name:'PermissionRequest',coucou_decision_in_terminal:true,tool_name:'Bash',tool_input:{command:'synthetic-only'}});
+ assert.equal(State.pendingApproval,null);assert.equal(State.focusId,'ai_ollama');assert.equal(State.view,'prompt');assert.deepEqual(asked,[]);assert.deepEqual(presented(),[]);assert.deepEqual(sent('approval_decision'),[]);
+ const pet=backend?'agent_'+backend:CLAUDE;const session=State.petSessions.list(pet).find(s=>s.sessionId==='independent');assert.equal(session.state,'approval');assert.equal(session.decisionInTerminal,true);
 });

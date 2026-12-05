@@ -267,7 +267,7 @@ impl Agent {
     /// Whether the island can answer this agent's permission requests. Must
     /// match `takes_decisions` in the relay (hook/src/reply.rs).
     fn approvals(self) -> bool {
-        matches!(self, Agent::Codex | Agent::Copilot | Agent::Muse)
+        matches!(self, Agent::Codex | Agent::Copilot | Agent::Muse | Agent::OpenCode)
     }
 }
 
@@ -349,9 +349,39 @@ pub fn preview(id: &str, install: bool) -> Result<Plan, String> {
     config_file::preview(&agent.edits(&platform::home_dir(), &Relay::current(), install))
 }
 
+/// Explicit operator maintenance, before the UI starts. Reuses the same strict
+/// reader, fingerprint, mandatory backup and atomic writer as Settings. The
+/// preview exposes only Coucou's generated group, never other hook contents.
+pub fn gravity_config_cli()->bool {
+    let args:Vec<_>=std::env::args().collect();
+    let Some(index)=args.iter().position(|a|a=="--gravity-hook-config") else{return false};
+    let result=(||->Result<Value,String>{
+        if !cfg!(target_os="linux") {return Err("This hook bridge is available on Linux.".into());}
+        let mode=args.get(index+1).map(String::as_str).unwrap_or("");
+        if !["plan","apply","legacy-plan","legacy-apply"].contains(&mode) {return Err("Choose plan, apply, legacy-plan or legacy-apply.".into());}
+        let agent=Agent::Antigravity;let home=platform::home_dir();let relay=Relay::current();
+        if !agent.installed(&home) {return Err("Install Antigravity hooks in Settings before updating them.".into());}
+        let mut block=antigravity_block(&relay);
+        if mode.starts_with("legacy-") {
+            block["PreToolUse"][0]["hooks"][0]=json!({"type":"command","command":relay.command(Shell::Cmd,"--agent antigravity PreToolUse"),"timeout":10});
+        }
+        let replacement=block.clone();let path=agent.files(&home).remove(0);
+        let edits=vec![FileEdit{path,edit:config_file::json_edit("Antigravity hooks".into(),move|root|antigravity_install(root,&block).map(Some))}];
+        let plan=config_file::preview(&edits)?;
+        if mode.ends_with("apply") {
+            let expected=args.get(index+2).ok_or("Supply the fingerprint from plan.")?;
+            let backups=config_file::apply(&edits,expected)?;
+            Ok(json!({"applied":true,"backups":backups}))
+        } else {Ok(json!({"path":plan.path,"fingerprint":plan.fingerprint,"replacement":replacement}))}
+    })();
+    match result {Ok(value)=>println!("{value}"),Err(error)=>{eprintln!("{error}");std::process::exit(1);}}
+    true
+}
+
 /// Only ever called from an explicit click. Returns the backups taken, one per line.
 pub fn apply(id: &str, install: bool, fingerprint: &str) -> Result<String, String> {
     let agent = find(id)?;
+    crate::settings::optional::check(crate::settings::optional::Operation::Hooks)?;
     apply_in(agent, &platform::home_dir(), &Relay::current(), install, fingerprint)
 }
 
@@ -517,18 +547,31 @@ fn gemini_install(root: &Value, commands: &[(String, String, u64)]) -> Result<Va
 // Hooks are named groups at the top level; Coucou's is `coucou`. Tool events
 // take matcher groups, lifecycle events take handlers directly; timeouts are
 // in seconds. Merge and removal come from #298 (kobaltgit). The relay answers
-// PreToolUse with "{}" — no decision — never with an allow: Antigravity's own
-// permission rules stay in charge.
+// a pre-tool request through the Linux helper for app-owned sessions. On
+// Windows, the island may request an explicit decision when enabled; all
+// other requests keep the relay's ask behavior.
 
 const ANTIGRAVITY_TOOL_EVENTS: &[&str] = &["PreToolUse", "PostToolUse"];
 const ANTIGRAVITY_LIFECYCLE_EVENTS: &[&str] = &["PreInvocation", "PostInvocation", "Stop"];
 
 fn antigravity_block(relay: &Relay) -> Value {
     let handler = |event: &str| {
+        let mut command=relay.command(Shell::Cmd, &format!("--agent antigravity {event}"));
+        let mut timeout = if relay.windows && event == "PreToolUse" {
+            crate::agy_approvals::HOOK_TIMEOUT
+        } else {
+            10
+        };
+        if cfg!(target_os="linux") && !relay.windows && event=="PreToolUse" {
+            if let Ok(exe)=std::env::current_exe() {
+                command=format!("{} --gravity-pre-tool --relay {} --agent antigravity PreToolUse",sh_quote(&exe.to_string_lossy()),sh_quote(&relay.exe));
+                timeout=115;
+            }
+        }
         json!({
             "type": "command",
-            "command": relay.command(Shell::Cmd, &format!("--agent antigravity {event}")),
-            "timeout": 10,
+            "command": command,
+            "timeout": timeout,
         })
     };
     let mut block = Map::new();
@@ -612,7 +655,7 @@ const CODEX_EVENTS: &[(&str, u64)] = &[
     ("SessionEnd", 3),
 ];
 
-const CODEX_WAITING: &str = "Waiting for your answer in the island (Coucou)";
+const CODEX_WAITING: &str = "A tentar apresentar o pedido no Coucou…";
 
 fn codex_install(root: &Value, command: &str) -> Result<Value, String> {
     let events = CODEX_EVENTS.iter().map(|(event, timeout)| {
@@ -757,8 +800,10 @@ fn plugin_edit(path: PathBuf, content: String, install: bool) -> FileEdit<'stati
 }
 
 const OPENCODE_PLUGIN: &str = r#"// Coucou plugin for OpenCode — generated by Coucou.
-// Forwards OpenCode's events to Coucou's relay (coucou-hook), fire-and-forget:
-// OpenCode never waits on it, and nothing happens when Coucou is closed.
+// Session and tool events go to Coucou's relay (coucou-hook), fire-and-forget:
+// OpenCode never waits on them, and nothing happens when Coucou is closed.
+// Permission requests are the exception: `permission.ask` waits for the island's
+// Allow / Deny click and falls back to OpenCode's own prompt when there is none.
 import { spawn } from 'node:child_process';
 
 const HOOK = {HOOK};
@@ -767,6 +812,10 @@ const EVENT_MAP = {
   'session.idle': 'Stop',
   'session.error': 'StopFailure',
   'session.deleted': 'SessionEnd',
+  // OpenCode 2 names a turn's start and end instead (#717).
+  'session.execution.started': 'UserPromptSubmit',
+  'session.execution.succeeded': 'Stop',
+  'session.execution.failed': 'StopFailure',
 };
 
 function forward(hook_event_name, payload) {
@@ -781,6 +830,56 @@ function forward(hook_event_name, payload) {
     p.stdin.end(JSON.stringify({ hook_event_name, ...payload }) + '\n');
     p.unref();
   } catch {}
+}
+
+const DECISION_TIMEOUT_MS = 115_000; // the relay gives the island 110 s; the guard only keeps the hook from outliving it
+
+function parseDecision(out) {
+  try {
+    const reply = JSON.parse(out);
+    const behavior = reply?.hookSpecificOutput?.decision?.behavior;
+    if (behavior === 'allow' || behavior === 'deny') return behavior;
+  } catch {}
+  return null;
+}
+
+function permissionReply(permission, projectDir) {
+  return new Promise((resolve) => {
+    let p;
+    try {
+      p = spawn(HOOK, ['--agent', 'opencode'], {
+        stdio: ['pipe', 'pipe', 'ignore'],
+        windowsHide: true,
+      });
+    } catch {
+      resolve('ask');
+      return;
+    }
+    let out = '';
+    let settled = false;
+    const done = (status) => {
+      if (settled) return;
+      settled = true;
+      resolve(status);
+    };
+    p.on('error', () => done('ask'));
+    p.stdout.on('data', (chunk) => {
+      out += chunk.toString();
+      if (out.includes('\n')) done(parseDecision(out) ?? 'ask');
+    });
+    p.stdout.on('end', () => done(parseDecision(out) ?? 'ask'));
+    p.on('exit', () => done(parseDecision(out) ?? 'ask'));
+    setTimeout(() => done('ask'), DECISION_TIMEOUT_MS);
+    p.stdin.on('error', () => {});
+    p.stdin.end(JSON.stringify({
+      hook_event_name: 'PermissionRequest',
+      session_id: permission?.sessionID || '',
+      cwd: projectDir || '',
+      tool_name: typeof permission?.type === 'string' ? permission.type : '',
+      tool_input: permission?.metadata ?? null,
+      permission: permission?.pattern ?? null,
+    }) + '\n');
+  });
 }
 
 export const CoucouPlugin = async ({ directory } = {}) => ({
@@ -808,12 +907,15 @@ export const CoucouPlugin = async ({ directory } = {}) => ({
       tool_name: typeof input?.tool === 'string' ? input.tool : '',
     });
   },
+  'permission.ask': async (input, output) => {
+    output.status = await permissionReply(input, directory);
+  },
 });
 
 export default {
   id: 'coucou',
   setup: async (ctx = {}) => {
-    const dir = ctx.directory || '';
+    const dir = ctx.directory || ctx.location?.directory || '';
     if (ctx.tool?.hook) {
       try {
         ctx.tool.hook('execute.before', async (input, output) => {
@@ -841,7 +943,7 @@ export default {
             if (!hook_event_name) continue;
             const props = event?.properties || {};
             forward(hook_event_name, {
-              session_id: props.sessionID || props.info?.id || event?.sessionID || '',
+              session_id: props.sessionID || props.info?.id || event?.data?.sessionID || event?.sessionID || '',
               cwd: dir,
             });
           }
@@ -1110,7 +1212,18 @@ mod tests {
             assert_eq!(ours[event][0]["matcher"], "*");
             let cmd = ours[event][0]["hooks"][0]["command"].as_str().unwrap();
             assert!(cmd.ends_with(&format!("--agent antigravity {event}")), "{cmd}");
+            if cfg!(target_os="linux") && *event=="PreToolUse" {assert!(cmd.contains("--gravity-pre-tool --relay"));assert_eq!(ours[event][0]["hooks"][0]["timeout"],115);assert!(!cmd.contains("dangerously-skip-permissions"));}
         }
+        // round_trip uses the Unix relay; only Linux layers the scoped approval wrapper over it.
+        let pre_tool_timeout = if cfg!(target_os = "linux") { 115 } else { 10 };
+        assert_eq!(antigravity_block(&windows(WIN))["PreToolUse"][0]["hooks"][0]["timeout"],
+            crate::agy_approvals::HOOK_TIMEOUT);
+        assert_eq!(ours["PreToolUse"][0]["hooks"][0]["timeout"], pre_tool_timeout);
+        assert_eq!(ours["PostToolUse"][0]["hooks"][0]["timeout"], 10);
+        // And Settings reads it back as hooks that can wait.
+        let file = Agent::Antigravity.files(&home)[0].clone();
+        std::fs::write(&file, installed.to_string()).unwrap();
+        assert_eq!(crate::agy_approvals::pre_tool_timeout(&home), Some(pre_tool_timeout));
         for event in ANTIGRAVITY_LIFECYCLE_EVENTS {
             assert_eq!(ours[event][0]["timeout"], 10);
             assert!(ours[event][0]["command"].as_str().unwrap().contains(MARKER));
@@ -1168,6 +1281,12 @@ mod tests {
             assert_eq!(ours["timeout"], *timeout, "{event}");
             assert!(ours["command"].as_str().unwrap().ends_with("--agent codex"), "{event}");
             assert_eq!(ours.get("statusMessage").is_some(), *event == "PermissionRequest");
+            if *event=="PermissionRequest" {
+                assert_eq!(ours["statusMessage"],CODEX_WAITING);
+                assert!(CODEX_WAITING.contains("A tentar apresentar"));
+                assert!(!CODEX_WAITING.contains("à espera"));
+                assert!(!CODEX_WAITING.contains("Waiting for your answer in the island"));
+            }
         }
         assert_eq!(installed["hooks"]["PreToolUse"][0]["matcher"], "Bash");
         assert_eq!(removed.unwrap(), serde_json::from_str::<Value>(existing).unwrap());
@@ -1234,9 +1353,9 @@ mod tests {
     }
 
     #[test]
-    fn only_codex_copilot_and_muse_take_approvals() {
+    fn only_codex_copilot_muse_and_opencode_take_approvals() {
         let with: Vec<&str> = Agent::ALL.iter().filter(|a| a.approvals()).map(|a| a.id()).collect();
-        assert_eq!(with, ["codex", "copilot", "muse"]);
+        assert_eq!(with, ["codex", "copilot", "muse", "opencode"]);
     }
 
     #[test]
@@ -1264,6 +1383,25 @@ mod tests {
             }
             let _ = std::fs::remove_dir_all(home);
         }
+    }
+
+    #[test]
+    fn the_opencode_plugin_maps_opencode_2_turns() {
+        // OpenCode 2 never sends session.idle: a turn ends with
+        // session.execution.succeeded, its session id in `data` (#717).
+        let home = scratch("plugin-opencode-2");
+        let relay = linux();
+        let plan = config_file::preview(&Agent::OpenCode.edits(&home, &relay, true)).unwrap();
+        apply_in(Agent::OpenCode, &home, &relay, true, &plan.fingerprint).unwrap();
+        let main = std::fs::read_to_string(&Agent::OpenCode.files(&home)[0]).unwrap();
+        assert!(main.contains("'session.execution.started': 'UserPromptSubmit'"));
+        assert!(main.contains("'session.execution.succeeded': 'Stop'"));
+        assert!(main.contains("'session.execution.failed': 'StopFailure'"));
+        assert!(main.contains("event?.data?.sessionID"));
+        assert!(main.contains("ctx.location?.directory"));
+        // OpenCode 1 keeps its own names.
+        assert!(main.contains("'session.idle': 'Stop'"));
+        let _ = std::fs::remove_dir_all(home);
     }
 
     #[test]

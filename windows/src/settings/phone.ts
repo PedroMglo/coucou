@@ -6,15 +6,24 @@ import { modelId, modelsOf, toggleModel, usableProviders } from "../core/phone-c
 import { PROVIDERS, type ProviderDef } from "../core/providers";
 import type { Settings } from "../core/state";
 import { h } from "../views/dom";
+import { PendingWrite } from "../core/pending-write";
 import { t } from "../i18n/i18n";
+import { petRetired } from "../core/pet-factory";
 
 type Toggle = (on: boolean, onChange: (v: boolean) => void) => HTMLElement;
 
 /**
- * The relay block ("Away from home Wi-Fi") is hidden until a relay is ready to use: the code and its tests stay, and
- * turning this on shows it again. Nothing else changes.
+ * The relay block ("Away from home Wi-Fi") is hidden until a relay is ready to use: the code and its tests stay.
+ * Testers who start Coucou with COUCOU_RELAY_SETTINGS=1 see it (docs/RELAY_DEPLOY.md), and so does anyone whose relay
+ * is already on. Nothing else changes.
  */
-const SHOW_RELAY_SETTINGS = false;
+function relaySlot(makeToggle: Toggle, refreshPairing: () => void): HTMLElement {
+  const slot = h("div", {});
+  void Bridge.phoneRelayStatus().then((status) => {
+    if (status?.shown) slot.replaceWith(relayBlock(makeToggle, refreshPairing));
+  });
+  return slot;
+}
 
 export function phoneSection(on: boolean, makeToggle: Toggle, settings: Settings): HTMLElement {
   const detail = h("div", {});
@@ -64,11 +73,12 @@ export function phoneSection(on: boolean, makeToggle: Toggle, settings: Settings
       h("div", { class: "hint", text: t("The phone connects to {address}", { address }) }),
       h("div", { class: "hint", text: t("If Windows asks about the firewall, allow Coucou on private networks. The phone and this computer must be on the same Wi-Fi.") }),
       h("div", { class: "hint", text: t("Your phone finds this computer again by itself when the network changes. It is announced on your local network only while this switch is on. Some hotspots and guest networks block this.") }),
-      ...(SHOW_RELAY_SETTINGS ? [relayBlock(makeToggle, () => void refreshPairing())] : []),
+      relaySlot(makeToggle, () => void refreshPairing()),
       detailsBlock(makeToggle),
       answersBlock(makeToggle),
       diffsBlock(makeToggle),
       usageBlock(makeToggle),
+      recapBlock(makeToggle),
       servicesBlock(),
       chatBlock(makeToggle, settings),
     );
@@ -137,7 +147,7 @@ function relayBlock(makeToggle: Toggle, changed: () => void): HTMLElement {
   const state = h("div", { class: "hint" });
   const address = h("input", { type: "text", placeholder: "wss://", style: "width:100%", autocomplete: "off", spellcheck: "false" }) as HTMLInputElement;
   const access = h("input", { type: "password", style: "width:100%", autocomplete: "off", spellcheck: "false" }) as HTMLInputElement;
-  let current: PhoneRelayStatus = { enabled: false, url: "", hasAccess: false, state: "off" };
+  let current: PhoneRelayStatus = { enabled: false, url: "", hasAccess: false, state: "off", shown: true };
 
   const show = (status: PhoneRelayStatus | null) => {
     if (!status) return;
@@ -280,36 +290,38 @@ const PHONE_SERVICES: [string, string][] = [
  * connection and sends a phone only the services ticked here.
  */
 function servicesBlock(): HTMLElement {
-  const note = h("div", { class: "hint" });
-  let ticked: string[] = [];
-  const boxes = PHONE_SERVICES.map(([id, name]) => {
-    const box = h("input", { type: "checkbox" }) as HTMLInputElement;
+  const note = h("div", { class: "hint", role: "status" });
+  const retry = h("button", { text: t("Retry"), hidden: true }) as HTMLButtonElement;
+  let ticked: string[] = [], ready = false;
+  const writer = new PendingWrite<string[]>(value => Bridge.phoneServicesSet(value), state => {
+    note.textContent = state.error || (state.pending ? t("Saving…") : "");
+    retry.hidden = !state.retryable;
+  });
+  const boxes = PHONE_SERVICES.filter(([id]) => !petRetired(id)).map(([id, name]) => {
+    const box = h("input", { type: "checkbox", disabled: true }) as HTMLInputElement;
     box.addEventListener("change", () => {
-      void (async () => {
-        note.textContent = "";
-        const next = box.checked ? [...new Set([...ticked, id])] : ticked.filter((x) => x !== id);
-        try {
-          ticked = (await Bridge.phoneServicesSet(next)).services;
-        } catch (err) {
-          box.checked = ticked.includes(id);
-          note.textContent = String(err);
-        }
-      })();
+      if (!ready) return;
+      ticked = box.checked ? [...new Set([...ticked, id])] : ticked.filter(x => x !== id);
+      void writer.write(ticked);
     });
     return { id, box, row: h("div", { class: "row" }, h("label", {}, box, h("span", { text: ` ${name}` }))) };
   });
-  void Bridge.phoneServicesStatus().then((status) => {
-    if (!status) return;
-    ticked = status.services;
-    for (const b of boxes) b.box.checked = ticked.includes(b.id);
-  });
+  async function load() {
+    retry.hidden = true; note.textContent = t("Loading…");
+    try {
+      const status = await Bridge.phoneServicesStatus();
+      if (!status) throw Error(t("Could not load phone services."));
+      ticked = status.services; ready = true; note.textContent = "";
+      for (const b of boxes) { b.box.checked = ticked.includes(b.id); b.box.disabled = false; }
+    } catch (error) { note.textContent = String(error).replace(/^Error:\s*/, ""); retry.hidden = false; }
+  }
+  retry.addEventListener("click", () => { if (ready) void writer.retry(); else void load(); });
+  void load();
   return h(
-    "div",
-    {},
+    "div", {},
     h("div", { class: "row" }, h("label", { text: t("Show these services on the phone") })),
     h("div", { class: "hint", text: t("Each tick lets your paired phone see that service's card: a headline and up to three short lines, read-only. Nothing is shown until you tick it. No addresses, subjects, links or keys are ever sent.") }),
-    ...boxes.map((b) => b.row),
-    note,
+    ...boxes.map(b => b.row), note, retry,
   );
 }
 
@@ -341,6 +353,39 @@ function usageBlock(makeToggle: Toggle): HTMLElement {
     {},
     h("div", { class: "row" }, h("label", { text: t("Show my plan usage on the phone") }), switchEl),
     h("div", { class: "hint", text: t("The phone shows how much of your Claude and Codex plans is used and when they reset: the same percentages as the pills here, nothing else.") }),
+    note,
+  );
+}
+
+/**
+ * Last week's recap on the phone: off until the user turns it on. Only counts (minutes, sessions, files, lines, commands, permissions) and the
+ * name of the busiest agent; the project's folder name only reaches a phone that also shows session details. Rust re-reads this switch for every
+ * connection.
+ */
+function recapBlock(makeToggle: Toggle): HTMLElement {
+  const note = h("div", { class: "hint" });
+  const switchEl = makeToggle(false, (next) => {
+    void (async () => {
+      note.textContent = "";
+      try {
+        await Bridge.phoneRecapSetEnabled(next);
+      } catch (err) {
+        switchEl.classList.remove("on");
+        switchEl.setAttribute("aria-pressed", "false");
+        note.textContent = String(err);
+      }
+    })();
+  });
+  void Bridge.phoneRecapStatus().then((status) => {
+    if (!status) return;
+    switchEl.classList.toggle("on", status.enabled);
+    switchEl.setAttribute("aria-pressed", String(status.enabled));
+  });
+  return h(
+    "div",
+    {},
+    h("div", { class: "row" }, h("label", { text: t("Show my weekly recap on the phone") }), switchEl),
+    h("div", { class: "hint", text: t("The phone shows last week's recap: time coding, sessions, files, lines, commands, permissions and the agent you used most. Counts only. The project's name is added only if you also show session details.") }),
     note,
   );
 }
@@ -427,7 +472,7 @@ function chatBlock(makeToggle: Toggle, settings: Settings): HTMLElement {
     body.replaceChildren();
     if (!status.enabled) return;
     const hasKey: Record<string, boolean> = {};
-    for (const p of usableProvidersCandidates()) hasKey[p.id] = (await Bridge.secretPresent(p.key!)) ?? false;
+    for (const p of usableProvidersCandidates()) hasKey[p.id] = (await Bridge.keyReady(p.key!)) ?? false;
     const providers = usableProviders(settings, hasKey);
     body.append(h("div", { class: "hint", text: t("Models the phone may use") }));
     if (providers.length === 0) body.append(h("div", { class: "hint", text: t("No provider is ready: add an API key or connect a local model first.") }));
@@ -489,17 +534,25 @@ function pairingRows(pairing: PhoneLinkPairing, again: () => void): HTMLElement[
   const qr = h("div", { class: "qr" });
   qr.innerHTML = pairing.qrSvg;
 
-  const link = h("input", { type: "text", readonly: "true", value: pairing.link, style: "width:100%" }) as HTMLInputElement;
+  const link = h("input", { type: "text", readonly: "true", value: pairing.link, "aria-label": t("Pairing link"), style: "width:100%" }) as HTMLInputElement;
   link.addEventListener("focus", () => link.select());
-
-  const copy = h("button", { text: t("Copy link") });
+  const copy = h("button", { text: t("Copy link") }) as HTMLButtonElement;
   const copied = copyLinkHint();
+  const copyError = h("div", { class: "hint", role: "status", hidden: true });
   copy.addEventListener("click", () => {
-    void navigator.clipboard?.writeText(pairing.link).then(() => {
-      copied.hidden = false; // stays after the button text is restored
-      copy.textContent = t("Copied");
-      window.setTimeout(() => (copy.textContent = t("Copy link")), 1500);
-    });
+    void (async () => {
+      copy.disabled = true; copyError.hidden = true;
+      try {
+        if (!navigator.clipboard?.writeText) throw Error(t("Clipboard unavailable"));
+        await navigator.clipboard.writeText(pairing.link);
+        copied.hidden = false;
+        copy.textContent = t("Copied");
+        window.setTimeout(() => (copy.textContent = t("Copy link")), 1500);
+      } catch (error) {
+        copyError.textContent = t("Could not copy. Select the link and copy it manually. {error}", { error: String(error).replace(/^Error:\s*/, "") });
+        copyError.hidden = false; link.focus(); link.select();
+      } finally { copy.disabled = false; }
+    })();
   });
 
   const repair = h("button", { text: t("Pair again") });
@@ -510,6 +563,7 @@ function pairingRows(pairing: PhoneLinkPairing, again: () => void): HTMLElement[
     qr,
     h("div", { class: "row" }, link, copy),
     copied,
+    copyError,
     ...(pairing.relay ? [h("div", { class: "hint", text: t("This code also carries the access key and the end-to-end key for the relay {host}. Pair again makes a new key and a new room.", { host: pairing.relay }) })] : []),
     h("div", { class: "row" }, repair, h("span", { class: "hint", text: t("The phone that was paired is disconnected and needs the new code.") })),
   ];

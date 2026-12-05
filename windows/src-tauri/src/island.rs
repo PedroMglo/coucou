@@ -1,22 +1,25 @@
-// Island window: placement on the chosen display, the two window sizes
-// (full panel / invisible wake strip), click-through and the cursor poll.
-//
-// There is no notch on a PC, so the island is a black shape drawn at the top
-// centre of the main display inside a borderless, transparent, always-on-top
-// window that never takes focus.
+// Explicit pet cards on Linux: a mapped controller with no passive input area.
+// The central island lives in pet-control; this window hosts only selected
+// chats, documents and native decisions. Other targets retain upstream geometry.
 
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Condvar, Mutex};
+#[cfg(target_os="linux")]
+use std::sync::atomic::AtomicU64;
+use std::sync::{Condvar, Mutex};
+#[cfg(not(target_os="linux"))]use std::sync::Arc;
 use std::time::Duration;
 
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, Monitor, PhysicalPosition, PhysicalSize, WebviewWindow};
 
-use crate::platform::{self, cursor_physical, left_button_down};
+use crate::platform::{self,cursor_physical};
+#[cfg(not(target_os="linux"))]use crate::platform::left_button_down;
 
 /// Logical size of the full window — the largest island view, like the macOS panel.
 pub const PANEL_W: f64 = 720.0;
 pub const PANEL_H: f64 = 320.0;
+// Linux pet cards have their own canvas; the retired singleton keeps its size.
+#[cfg(target_os="linux")]const PET_CARD_H: f64 = 560.0;
 /// Logical size of the invisible strip that wakes the island when it is hidden.
 pub const STRIP_W: f64 = 240.0;
 pub const STRIP_H: f64 = 6.0;
@@ -24,6 +27,54 @@ pub const STRIP_H: f64 = 6.0;
 static LOCAL_ORIGIN: Mutex<(f64, f64)> = Mutex::new((0.0, 0.0));
 
 pub fn local_origin() -> (f64, f64) { *LOCAL_ORIGIN.lock().unwrap() }
+
+// Presentation ordering only, never request/operation authority. A newer
+// geometry attempt invalidates queued resize work even if no monitor remains.
+#[cfg(target_os="linux")]
+type GeometryScreen=(i32,i32,u32,u32,u64);
+#[cfg(target_os="linux")]
+static GEOMETRY_REVISION:AtomicU64=AtomicU64::new(0);
+#[cfg(target_os="linux")]
+#[derive(Clone,Copy)]
+pub(crate) struct GeometryStamp {revision:u64,screen:GeometryScreen}
+#[cfg(target_os="linux")]
+fn next_geometry_revision(sequence:&AtomicU64)->Option<u64>{
+    // MAX is a permanent invalidation tombstone, never a reusable ticket.
+    let mut old=sequence.load(Ordering::Acquire);
+    loop{
+        let next=old.checked_add(1)?;
+        match sequence.compare_exchange_weak(old,next,Ordering::AcqRel,Ordering::Acquire){
+            Ok(_)=>return (next!=u64::MAX).then_some(next),
+            Err(current)=>old=current,
+        }
+    }
+}
+#[cfg(target_os="linux")]
+impl GeometryStamp {
+    fn matches(&self,revision:u64,screen:Option<GeometryScreen>)->bool{
+        self.revision!=u64::MAX&&self.revision==revision&&screen==Some(self.screen)
+    }
+    pub(crate) fn current(&self,app:&AppHandle)->bool{
+        let screen=current_screen_key(app);
+        self.matches(GEOMETRY_REVISION.load(Ordering::Acquire),screen)
+    }
+}
+#[cfg(target_os="linux")]
+pub(crate) fn native_logical_size(width:f64,height:f64)->Option<(i32,i32)>{
+    [width,height].iter().all(|v|v.is_finite()&&*v>0.0&&*v<=f64::from(i32::MAX))
+        .then(||(width.round().max(1.0)as i32,height.round().max(1.0)as i32))
+}
+
+fn system_popup_top(system_center:bool,native_height:Option<f64>)->f64{
+    if !system_center{return 0.0;}
+    native_height.filter(|height|height.is_finite()&&(24.0..=80.0).contains(height)).unwrap_or(44.0)+4.0
+}
+
+fn card_size(display:(f64,f64))->(f64,f64){
+    #[cfg(target_os="linux")]let height=PET_CARD_H;
+    #[cfg(not(target_os="linux"))]let height=PANEL_H;
+    (PANEL_W.min((display.0-16.0).max(1.0)),height.min((display.1-112.0).max(1.0)))
+}
 
 /// A popup close to the companion, fully inside the display and clear of
 /// its top/bottom controls. Positions are logical pixels on that display.
@@ -34,6 +85,19 @@ fn companion_origin(point: (f64, f64), display: (f64, f64), size: (f64, f64)) ->
 }
 
 pub const WINDOW_LABEL: &str = "island";
+
+/// Around the window, how far the cursor is still worth telling the page
+/// about (Mochi's eyes follow it), in logical px. Past it the page hears once
+/// that the cursor left, then nothing until it comes back: a cursor working in
+/// another app costs neither messages nor island frames.
+const NEAR_ZONE: f64 = 420.0;
+/// The poll's period while the cursor is far from the island, in ms.
+const FAR_PERIOD_MS: u64 = 50;
+
+/// Whether a cursor at window-logical (x, y) is near a window of `size`.
+fn is_near(x: f64, y: f64, size: (f64, f64)) -> bool {
+    x >= -NEAR_ZONE && x <= size.0 + NEAR_ZONE && y >= -NEAR_ZONE && y <= size.1 + NEAR_ZONE
+}
 
 /// Margin around the island that still counts as "on the island", in logical px.
 /// Wider than the macOS 6 pt because a click must never be swallowed.
@@ -70,6 +134,9 @@ pub struct PollGate {
     active: Mutex<bool>,
     cv: Condvar,
     pub collapsed: AtomicBool,
+    /// The window's logical size while collapsed: the closed island the page
+    /// draws, or the wake strip.
+    pub collapsed_size: Mutex<(f64, f64)>,
     pub rect: Mutex<IslandRect>,
     /// Mirrors the window flag so we only call into the OS when it changes.
     ignoring: AtomicBool,
@@ -81,6 +148,7 @@ impl PollGate {
             active: Mutex::new(false),
             cv: Condvar::new(),
             collapsed: AtomicBool::new(true),
+            collapsed_size: Mutex::new((STRIP_W, STRIP_H)),
             rect: Mutex::new(IslandRect::default()),
             ignoring: AtomicBool::new(false),
         }
@@ -106,6 +174,16 @@ impl PollGate {
         while !*guard {
             guard = self.cv.wait(guard).unwrap();
         }
+    }
+
+    /// Waits until the gate opens or `timeout` passes; true when it is open.
+    pub(crate) fn wait_active_for(&self, timeout: Duration) -> bool {
+        let guard = self.active.lock().unwrap();
+        if *guard {
+            return true;
+        }
+        let (guard, _) = self.cv.wait_timeout(guard, timeout).unwrap();
+        *guard
     }
 
     pub(crate) fn is_active(&self) -> bool {
@@ -335,11 +413,39 @@ mod zoom_tests {
     }
 
     #[test]
+    fn only_a_cursor_near_the_island_is_followed() {
+        let size = (PANEL_W, PANEL_H);
+        assert!(is_near(360.0, 10.0, size));
+        assert!(is_near(-400.0, PANEL_H + 400.0, size));
+        assert!(!is_near(-500.0, 10.0, size));
+        assert!(!is_near(360.0, PANEL_H + 900.0, size));
+    }
+
+    #[test]
+    fn a_closed_island_stays_inside_the_panel() {
+        assert_eq!(clamp_collapsed((160.0, 26.0)), (160.0, 26.0));
+        assert_eq!(clamp_collapsed((5000.0, 900.0)), (PANEL_W, PANEL_H));
+        assert_eq!(clamp_collapsed((0.0, -3.0)), (1.0, 1.0));
+        assert_eq!(clamp_collapsed((f64::NAN, 26.0)), (PANEL_W, 26.0));
+    }
+
+    #[test]
     fn zoom_correction_handles_invalid_inputs() {
         assert_eq!(calculate_zoom_correction(1.0, 0.0, 1.0), None);
         assert_eq!(calculate_zoom_correction(1.0, 1.0, -1.0), None);
         assert_eq!(calculate_zoom_correction(1.0, f64::NAN, 1.0), None);
         assert_eq!(calculate_zoom_correction(1.0, 1.0, f64::INFINITY), None);
+    }
+
+    #[test]
+    fn a_top_taskbar_moves_the_island_down_and_nothing_else_does() {
+        // Taskbar at the bottom (or none): the work area starts at the top.
+        assert_eq!(top_inset_from(0, 0), 0);
+        // A 48 px taskbar at the top of a display placed at y = -1080.
+        assert_eq!(top_inset_from(-1080, -1032), 48);
+        // Nonsense from the system never pushes the island off the display.
+        assert_eq!(top_inset_from(0, -20), 0);
+        assert_eq!(top_inset_from(0, 900), 0);
     }
 }
 
@@ -362,8 +468,29 @@ pub fn screen_info(app: &AppHandle, pref: &str) -> ScreenInfo {
     }
 }
 
-/// Places and sizes the window. `collapsed` picks the wake strip instead of the panel.
-pub fn apply_geometry(app: &AppHandle, pref: &str, collapsed: bool) {
+/// Places and sizes the window: the full panel, or `collapsed` to the size the
+/// closed island needs (the wake strip when it shows nothing).
+/// Windows: how far a taskbar docked at the top of this display (or another
+/// app bar there) pushes the island down, read from the display's work area,
+/// so the island sits under it (#956). An auto-hidden taskbar takes no work
+/// area and moves nothing. Linux anchors the island to the screen edge: 0.
+fn top_inset(m: &tauri::Monitor) -> i32 {
+    if cfg!(windows) {
+        top_inset_from(m.position().y, m.work_area().position.y)
+    } else {
+        0
+    }
+}
+
+fn top_inset_from(monitor_y: i32, work_y: i32) -> i32 {
+    let inset = work_y - monitor_y;
+    if (0..200).contains(&inset) { inset } else { 0 }
+}
+
+pub fn apply_geometry(app: &AppHandle, pref: &str, collapsed: Option<(f64, f64)>) {
+
+    #[cfg(target_os="linux")]
+    let revision=next_geometry_revision(&GEOMETRY_REVISION);
     let Some(win) = window(app) else { return };
     let Some(m) = target_monitor(app, pref) else { return };
 
@@ -371,18 +498,28 @@ pub fn apply_geometry(app: &AppHandle, pref: &str, collapsed: bool) {
     let mp = *m.position();
     let ms = *m.size();
 
-    let (lw, lh) = if collapsed { (STRIP_W, STRIP_H) } else { (PANEL_W, PANEL_H) };
+    let display = (ms.width as f64 / scale, ms.height as f64 / scale);
+    #[cfg(target_os="linux")]
+    let (lw,lh)=card_size(display);
+    #[cfg(not(target_os="linux"))]
+    let (lw, lh) = collapsed.map(clamp_collapsed).unwrap_or((PANEL_W, PANEL_H));
+    #[cfg(target_os="linux")]let _=collapsed;
     let pw = (lw * scale).round().max(1.0) as u32;
     let ph = (lh * scale).round().max(1.0) as u32;
     let companion = app.try_state::<crate::Shared>()
         .is_some_and(|s| s.settings.lock().unwrap().companion_mode);
-    let display = (ms.width as f64 / scale, ms.height as f64 / scale);
     let origin = if companion {
         let point = crate::desktop::companion_center(app, &m)
             .unwrap_or((display.0 - 100.0, display.1 - 180.0));
-        companion_origin(point, display, (PANEL_W, PANEL_H))
+        #[cfg(target_os="linux")]let size=(lw,lh);
+        #[cfg(not(target_os="linux"))]let size=(lw,lh);
+        companion_origin(point, display, size)
     } else {
-        ((display.0 - lw) / 2.0, 0.0)
+        #[cfg(target_os="linux")]{
+        let screen=ScreenInfo{x:mp.x as f64/scale,y:mp.y as f64/scale,width:display.0,height:display.1,scale};
+        ((display.0 - lw) / 2.0, system_popup_top(true,crate::companions::native_bar_height(&screen)))
+        }
+        #[cfg(not(target_os="linux"))]{((display.0-lw)/2.0,top_inset(&m) as f64/scale)}
     };
     *LOCAL_ORIGIN.lock().unwrap() = origin;
     let x = mp.x + (origin.0 * scale).round() as i32;
@@ -400,7 +537,7 @@ pub fn apply_geometry(app: &AppHandle, pref: &str, collapsed: bool) {
     let (lx, ly) = logical_origin(&m);
     platform::pin_to_monitor(&win, lx, ly);
     #[cfg(target_os = "linux")]
-    platform::place_island(&win, companion.then_some(origin));
+    platform::place_island(&win, Some(origin));
     // Moving across displays can rescale the window: re-assert the physical size.
     let _ = win.set_size(PhysicalSize::new(pw, ph));
     let _ = win.set_always_on_top(true);
@@ -417,6 +554,21 @@ pub fn apply_geometry(app: &AppHandle, pref: &str, collapsed: bool) {
             let _ = win.set_position(PhysicalPosition::new(x, y));
         }
     }
+    // GtkFixed/WebKit can retain the old logical minimum after an output/scale
+    // change. Reset the actual view and its own GTK toplevel together, as the
+    // habitat already does. Never show/remap, focus, or replay a card here.
+    #[cfg(target_os="linux")]
+    if let Some(revision)=revision{
+        let stamp=GeometryStamp {revision,screen:(mp.x,mp.y,ms.width,ms.height,scale.to_bits())};
+        platform::resize_island_native_view(&win,lw,lh,stamp);
+    }
+}
+
+/// A closed island never grows past the panel, and never shrinks below one
+/// pixel (a zero-sized window can't be placed).
+pub fn clamp_collapsed((w, h): (f64, f64)) -> (f64, f64) {
+    let ok = |v: f64, max: f64| if v.is_finite() { v.clamp(1.0, max) } else { max };
+    (ok(w, PANEL_W), ok(h, PANEL_H))
 }
 
 /// Position, size and scale of the monitor the island lives on. Any change here
@@ -429,11 +581,29 @@ fn current_screen_key(app: &AppHandle) -> Option<(i32, i32, u32, u32, u64)> {
     let m = target_monitor(app, &pref)?;
     let p = m.position();
     let size = m.size();
-    Some((p.x, p.y, size.width, size.height, m.scale_factor().to_bits()))
+    Some((p.x, p.y + top_inset(&m), size.width, size.height, m.scale_factor().to_bits()))
+}
+
+/// Display changes belong to the controller, including while no card is open.
+/// This does not observe the pointer or wake a retired compact/hover surface.
+#[cfg(target_os="linux")]
+pub fn spawn_display_watch(app:AppHandle){
+    std::thread::spawn(move||{
+        let mut previous=current_screen_key(&app);
+        loop{
+            std::thread::sleep(Duration::from_secs(1));
+            let next=current_screen_key(&app);
+            if next.is_some()&&next!=previous{
+                previous=next;
+                let _=app.emit_to(WINDOW_LABEL,"screen-changed",());
+            }
+        }
+    });
 }
 
 /// Emits `cursor` (window-logical coordinates) at ~60 Hz while the island is
 /// visible. Parked on a condvar the rest of the time.
+#[cfg(not(target_os="linux"))]
 pub fn spawn_cursor_poll(app: AppHandle, gate: Arc<PollGate>) {
     std::thread::spawn(move || {
         let mut was_down = false;
@@ -445,11 +615,26 @@ pub fn spawn_cursor_poll(app: AppHandle, gate: Arc<PollGate>) {
         // find no cursor costs CPU for nothing.
         let (period, screen_every) = if platform::CURSOR_POLL { (16, 30) } else { (500, 1) };
         loop {
-            gate.wait_until_active();
+            // Parked. Folded on Windows, a glance at the cursor four times a
+            // second: on the closed island, it is told to wake up, whether or
+            // not the webview delivers the pointer to such a small window.
+            loop {
+                if gate.wait_active_for(Duration::from_millis(250)) {
+                    break;
+                }
+                if platform::CURSOR_POLL && gate.collapsed.load(Ordering::Relaxed) {
+                    wake_if_hovered(&app, &gate);
+                }
+            }
             let mut last = (f64::MIN, f64::MIN);
             let mut ticks: u32 = 0;
+            // The cursor was far at the last tick, and the page has been told.
+            let mut far = false;
             while gate.is_active() {
-                std::thread::sleep(Duration::from_millis(period));
+                std::thread::sleep(Duration::from_millis(if far { FAR_PERIOD_MS } else { period }));
+                if !gate.is_active() {
+                    break;
+                }
 
                 // Monitors get plugged in, unplugged, rearranged and rescaled, and
                 // an island pinned to coordinates that no longer exist is an island
@@ -517,14 +702,42 @@ pub fn spawn_cursor_poll(app: AppHandle, gate: Arc<PollGate>) {
 
                 let accept = on_island || dragging;
                 if gate.ignoring.load(Ordering::Relaxed) == accept {
+                    // Under the gate's lock, and only while it is open: a tick
+                    // still running as the island folds must not make the
+                    // closed island click-through after set_collapsed made it
+                    // take the mouse — nothing would ever wake it again.
+                    let active = gate.active.lock().unwrap();
+                    if !*active {
+                        break;
+                    }
                     gate.ignoring.store(!accept, Ordering::Relaxed);
-                    let _ = win.set_ignore_cursor_events(!accept);
+                    platform::set_click_through(&win, !accept);
                 }
 
+                // Far from the island: the page hears it once, then nothing.
+                let near = dragging || is_near(x, y, size);
+                if !near && far {
+                    continue;
+                }
+                far = !near;
                 let _ = win.emit("cursor", CursorPayload { x, y });
             }
         }
     });
+}
+
+/// The cursor is on the folded window: it takes the mouse, and the page hears
+/// `closed-hover` (it opens the compact island).
+fn wake_if_hovered(app: &AppHandle, gate: &PollGate) {
+    let Some(win) = window(app) else { return };
+    let (Ok(origin), Ok(size), Some((cx, cy))) = (win.outer_position(), win.inner_size(), cursor_physical()) else { return };
+    let x = cx - origin.x as f64;
+    let y = cy - origin.y as f64;
+    if x >= 0.0 && y >= 0.0 && x <= size.width as f64 && y <= size.height as f64 + 2.0 {
+        gate.ignoring.store(false, Ordering::Relaxed);
+        platform::set_click_through(&win, false);
+        let _ = win.emit("closed-hover", ());
+    }
 }
 
 /// Re-applies click-through after the window or the island changed shape.
@@ -540,12 +753,13 @@ pub fn refresh_click_through(app: &AppHandle, gate: &PollGate) {
     }
     let Some(win) = window(app) else { return };
     let region = if gate.collapsed.load(Ordering::Relaxed) {
-        // The wake strip itself, never "the whole window": if the window ever
-        // fails to shrink to the strip, the rest of it must not swallow clicks
-        // meant for whatever sits under the top of the screen.
-        let companion = app.try_state::<crate::Shared>()
-            .is_some_and(|s| s.settings.lock().unwrap().companion_mode);
-        Some((0.0, 0.0, if companion { 0.0 } else { STRIP_W }, STRIP_H))
+        #[cfg(target_os="linux")]
+        { Some((0.0, 0.0, 0.0, 0.0)) }
+        #[cfg(not(target_os="linux"))]
+        {
+            let (w, h) = clamp_collapsed(*gate.collapsed_size.lock().unwrap());
+            Some((0.0, 0.0, w, h))
+        }
     } else {
         let r = *gate.rect.lock().unwrap();
         if r.w <= 0.0 {
@@ -564,7 +778,7 @@ pub fn refresh_click_through(app: &AppHandle, gate: &PollGate) {
 
 pub fn set_ignore_cursor(app: &AppHandle, ignore: bool) {
     if let Some(win) = window(app) {
-        let _ = win.set_ignore_cursor_events(ignore);
+        platform::set_click_through(&win, ignore);
     }
 }
 
@@ -572,13 +786,77 @@ pub fn set_ignore_cursor(app: &AppHandle, ignore: bool) {
 mod companion_tests {
     use super::*;
     #[test]
+    fn explicit_system_only_popups_clear_the_control_island() {
+        assert_eq!(system_popup_top(true,Some(44.0)),48.0);
+        assert_eq!(system_popup_top(true,Some(60.0)),64.0);
+        assert_eq!(system_popup_top(true,None),48.0);
+        assert_eq!(system_popup_top(true,Some(f64::NAN)),48.0);
+        assert_eq!(system_popup_top(false,Some(44.0)),0.0);
+    }
+    #[cfg(target_os="linux")]
+    #[test]
+    fn pet_dashboard_fits_the_native_canvas_on_laptop_and_external_displays() {
+        for display in [(1440.0,900.0),(3440.0,1440.0)] {
+            let (width,height)=card_size(display);
+            assert!(width>=640.0 && height>=520.0+16.0);
+            assert!(height<=display.1-112.0);
+        }
+    }
+    #[test]
     fn popup_stays_inside_each_display_and_off_the_bars() {
-        for display in [(3440.0,1440.0),(1920.0,1080.0),(800.0,600.0)] {
+        for display in [(3440.0,1440.0),(1920.0,1080.0),(800.0,600.0),(360.0,500.0)] {
+            let size=card_size(display);
             for point in [(0.0,0.0),(display.0,display.1),(display.0/2.0,display.1/2.0)] {
-                let (x,y) = companion_origin(point,display,(PANEL_W,PANEL_H));
-                assert!(x >= 8.0 && x + PANEL_W <= display.0 - 8.0);
-                assert!(y >= 48.0 && y + PANEL_H <= display.1 - 64.0);
+                let (x,y) = companion_origin(point,display,size);
+                assert!(x >= 8.0 && x + size.0 <= display.0 - 8.0);
+                assert!(y >= 48.0 && y + size.1 <= display.1 - 64.0);
             }
+        }
+    }
+    #[cfg(target_os="linux")]
+    #[test]
+    fn queued_native_resize_requires_latest_geometry_and_current_screen(){
+        let sequence=AtomicU64::new(0);let screen=(0,0,2880,1800,2.0_f64.to_bits());
+        let old=GeometryStamp{revision:next_geometry_revision(&sequence).unwrap(),screen};
+        assert!(old.matches(sequence.load(Ordering::Acquire),Some(screen)));
+        let latest=GeometryStamp{revision:next_geometry_revision(&sequence).unwrap(),screen};
+        assert!(!old.matches(sequence.load(Ordering::Acquire),Some(screen)));
+        assert!(latest.matches(sequence.load(Ordering::Acquire),Some(screen)));
+        // A newer attempt with no monitor must still invalidate pending work.
+        next_geometry_revision(&sequence).unwrap();
+        assert!(!latest.matches(sequence.load(Ordering::Acquire),None));
+        assert!(!latest.matches(sequence.load(Ordering::Acquire),Some(screen)));
+    }
+    #[cfg(target_os="linux")]
+    #[test]
+    fn queued_native_resize_rejects_origin_size_scale_and_missing_output_changes(){
+        let screen=(0,0,2880,1800,2.0_f64.to_bits());let stamp=GeometryStamp{revision:7,screen};
+        for changed in [None,Some((1440,0,3440,1440,1.0_f64.to_bits())),
+            Some((1,0,2880,1800,2.0_f64.to_bits())),Some((0,1,2880,1800,2.0_f64.to_bits())),
+            Some((0,0,2881,1800,2.0_f64.to_bits())),Some((0,0,2880,1801,2.0_f64.to_bits())),
+            Some((0,0,2880,1800,1.0_f64.to_bits()))]{assert!(!stamp.matches(7,changed));}
+        assert!(stamp.matches(7,Some(screen)));
+    }
+    #[cfg(target_os="linux")]
+    #[test]
+    fn geometry_revision_exhaustion_permanently_invalidates_queued_resize(){
+        let sequence=AtomicU64::new(u64::MAX-2);let screen=(0,0,1,1,1.0_f64.to_bits());
+        let last=GeometryStamp{revision:next_geometry_revision(&sequence).unwrap(),screen};
+        assert!(last.matches(sequence.load(Ordering::Acquire),Some(screen)));
+        assert!(next_geometry_revision(&sequence).is_none());
+        assert!(!last.matches(sequence.load(Ordering::Acquire),Some(screen)));
+        assert!(next_geometry_revision(&sequence).is_none());
+        assert!(!GeometryStamp{revision:u64::MAX,screen}.matches(u64::MAX,Some(screen)));
+    }
+    #[cfg(target_os="linux")]
+    #[test]
+    fn native_resize_uses_bounded_logical_dimensions_across_scale_changes(){
+        for display in [(1440.,900.),(3440.,1440.)]{
+            let size=card_size(display);assert_eq!(native_logical_size(size.0,size.1),Some((720,560)));
+        }
+        assert_eq!(native_logical_size(0.5,1.5),Some((1,2)));
+        for bad in [0.,-1.,f64::NAN,f64::INFINITY,f64::from(i32::MAX)+1.]{
+            assert!(native_logical_size(bad,560.).is_none());assert!(native_logical_size(720.,bad).is_none());
         }
     }
 }

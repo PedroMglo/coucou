@@ -15,7 +15,7 @@ installFakeDom();
 
 // ── The catalog itself ────────────────────────────────────────────────────────
 
-test("the catalog holds the Mac's pills with the Claude Code label for Windows and Linux", () => {
+test("the catalog preserves original pills and adds the Linux System Guardian", () => {
   // Copied from NotchBuddy/Sources/CoucouKit/PillCatalog.swift: an ID is a
   // contract value, and a colour or subtitle that drifts is a visible bug.
   // Windows and Linux name the Claude Code integration after the agent.
@@ -36,6 +36,7 @@ test("the catalog holds the Mac's pills with the Claude Code label for Windows a
     ["ai_openai", "OpenAI", "#10A37F", "ai", "Chat"],
     ["ai_ollama", "Ollama", "#FACC15", "ai", "Chat"],
     ["ai_lmstudio", "LM Studio", "#A3E635", "ai", "Chat"],
+    ["agent_system_guardian", "System Guardian", "#38BDF8", "agent", "System health"],
     ["integration_resend", "Resend", "#22C55E", "service", "Integration"],
     ["integration_n8n", "n8n", "#F29B38", "service", "Integration"],
     ["integration_vercel", "Vercel", "#7C5CFF", "service", "Integration"],
@@ -45,14 +46,31 @@ test("the catalog holds the Mac's pills with the Claude Code label for Windows a
     ["integration_stripe", "Stripe", "#0570DE", "service", "Integration"],
     ["integration_music", "Apple Music", "#FA2D48", "service", "Integration"],
     ["integration_spotify", "Spotify", "#1DB954", "service", "Integration"],
+    ["integration_mail", "Mail", "#2F8CFF", "service", "Integration"],
+    ["integration_whatsapp", "WhatsApp", "#25D366", "service", "Integration"],
   ];
   assert.deepEqual(
-    PILL_CATALOG.map((p) => [p.id, p.name, p.color, p.category, p.subtitle]),
+    PILL_CATALOG.filter((p) => !["integration_gitlab", "integration_gitea"].includes(p.id))
+      .map((p) => [p.id, p.name, p.color, p.category, p.subtitle]),
     mac,
   );
   assert.deepEqual(PILL_CATEGORIES.map((c) => c.title), [
     "Where you code", "Agents", "AI for the chat", "Services",
   ]);
+});
+
+test("GitLab is a supported service integration", () => {
+  const def = pillDefinition("integration_gitlab");
+  assert.deepEqual([def.name, def.color, def.category, def.support], ["GitLab", "#FC6D26", "service", "yes"]);
+  assert.ok(!isComingSoon("integration_gitlab"));
+});
+
+test("Gitea is an available service pill", () => {
+  assert.deepEqual(
+    pillDefinition("integration_gitea"),
+    { id: "integration_gitea", name: "Gitea", color: "#609926", category: "service",
+      subtitle: "Integration", source: "n8n", support: "yes", connect: { kind: "key", key: "gitea-token" } },
+  );
 });
 
 test("the shipped pills keep their IDs, colours and sources with current display names", () => {
@@ -78,7 +96,7 @@ test("IDs are unique", () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test("this build leaves out what only macOS has, and Claude Desktop on Linux", () => {
+test("this build leaves out what only macOS has", () => {
   const windows = availablePills("windows").map((p) => p.id);
   const linux = availablePills("linux").map((p) => p.id);
   for (const id of ["integration_music"]) {
@@ -92,11 +110,16 @@ test("this build leaves out what only macOS has, and Claude Desktop on Linux", (
     assert.ok(linux.includes(id), id);
   }
   assert.ok(windows.includes("agent_claude-desktop"));
-  assert.ok(!linux.includes("agent_claude-desktop"));
+  assert.ok(linux.includes("agent_claude-desktop"));
+  // Mail is Outlook's, and Outlook is a Windows program.
+  assert.ok(windows.includes("integration_mail"));
+  assert.ok(!linux.includes("integration_mail"));
   // Spotify: MPRIS on Linux, the system media controls on Windows.
   assert.ok(linux.includes("integration_spotify"));
   assert.ok(windows.includes("integration_spotify"));
-  assert.deepEqual(linux, windows.filter((id) => id !== "agent_claude-desktop"));
+  assert.ok(linux.includes("agent_system_guardian"));
+  assert.ok(!windows.includes("agent_system_guardian"));
+  assert.deepEqual(linux.filter((id) => id !== "agent_system_guardian"), windows.filter((id) => id !== "integration_mail"));
 });
 
 test("Spotify: a service on both systems with nothing to set up", () => {
@@ -110,15 +133,15 @@ test("Spotify: a service on both systems with nothing to set up", () => {
   assert.ok(!mainPillChoices("windows").some((p) => p.id === "integration_spotify"));
 });
 
-test("Spotify can be declared on both systems; Claude Desktop only on Windows", () => {
+test("Spotify and Claude Desktop can be declared on both systems", () => {
   const d = { mainPill: "integration_claude", activeIntegrations: ["integration_spotify", "integration_n8n"] };
   assert.deepEqual(sanitizeDeclared(d, "linux").activeIntegrations, ["integration_spotify", "integration_n8n"]);
   assert.deepEqual(sanitizeDeclared(d, "windows").activeIntegrations, ["integration_spotify", "integration_n8n"]);
   const empty = { mainPill: "integration_claude", activeIntegrations: [] };
   assert.deepEqual(toggleDeclared(empty, "integration_spotify", "linux"), ["integration_spotify"]);
   assert.deepEqual(toggleDeclared(empty, "integration_spotify", "windows"), ["integration_spotify"]);
-  // Claude Desktop stays Windows only.
-  assert.equal(toggleDeclared(empty, "agent_claude-desktop", "linux"), null);
+  // Claude Desktop is available on both Linux and Windows.
+  assert.deepEqual(toggleDeclared(empty, "agent_claude-desktop", "linux"), ["agent_claude-desktop"]);
   assert.deepEqual(toggleDeclared(empty, "agent_claude-desktop", "windows"), ["agent_claude-desktop"]);
 });
 
@@ -132,10 +155,23 @@ test("no chat provider that works here says Coming soon", () => {
   assert.equal(pillDefinition("ai_google").connect.key, "google-api-key");
 });
 
-test("the main pill is a workspace tool that works here", () => {
-  assert.deepEqual(mainPillChoices("linux").map((p) => p.id), [
+test("Linux adds conversational pets to the workspace main pill choices", () => {
+  const workspace = [
     "integration_claude", "agent_cursor", "agent_antigravity", "agent_codex",
+  ];
+  assert.deepEqual(mainPillChoices("windows").map((p) => p.id), workspace);
+  assert.deepEqual(mainPillChoices("linux").map((p) => p.id), [
+    ...workspace, "agent_copilot", "ai_anthropic", "ai_google", "ai_openai",
+    "ai_ollama", "ai_lmstudio", "agent_system_guardian",
   ]);
+  const current = { mainPill: "ai_ollama", activeIntegrations: ["agent_codex", "ai_ollama"] };
+  assert.deepEqual(sanitizeDeclared(current, "linux"), {
+    mainPill: "ai_ollama", activeIntegrations: ["agent_codex"],
+  });
+  assert.deepEqual(chooseMainPill({ ...current, mainPill: "agent_codex" }, "ai_ollama", "linux"), {
+    mainPill: "ai_ollama", activeIntegrations: ["agent_codex"],
+  });
+  assert.equal(chooseMainPill(current, "ai_ollama", "windows"), null);
   assert.equal(DEFAULT_MAIN_PILL, "integration_claude");
 });
 
@@ -170,7 +206,7 @@ test("a declaration from an older or edited settings file is made usable", () =>
   // No mainPill at all: a settings.json from before this version.
   assert.deepEqual(
     sanitizeDeclared({ activeIntegrations: ["integration_github"] }, "windows"),
-    { mainPill: "integration_claude", activeIntegrations: ["integration_github"] },
+    { mainPill: "integration_claude", activeIntegrations: [] },
   );
   assert.equal(sanitizeDeclared({ mainPill: "agent_claude-desktop", activeIntegrations: [] }, "windows").mainPill,
     "integration_claude");
@@ -179,7 +215,7 @@ test("a declaration from an older or edited settings file is made usable", () =>
 test("up to six pills next to the main one, never the main one itself", () => {
   const d = {
     mainPill: "integration_claude",
-    activeIntegrations: ["integration_n8n", "integration_github", "integration_stripe"],
+    activeIntegrations: ["integration_n8n", "integration_notion", "integration_stripe"],
   };
   const four = toggleDeclared(d, "agent_gemini", "linux");
   assert.equal(four.length, 4);
@@ -190,9 +226,9 @@ test("up to six pills next to the main one, never the main one itself", () => {
   assert.equal(toggleDeclared({ ...d, activeIntegrations: six }, "ai_anthropic", "linux"), null);
   assert.equal(toggleDeclared(d, "integration_claude", "linux"), null);
   assert.equal(toggleDeclared(d, "integration_music", "linux"), null);
-  assert.equal(toggleDeclared(d, "agent_claude-desktop", "linux"), null);
+  assert.ok(toggleDeclared(d, "agent_claude-desktop", "linux").includes("agent_claude-desktop"));
   assert.ok(toggleDeclared(d, "agent_claude-desktop", "windows").includes("agent_claude-desktop"));
-  assert.deepEqual(toggleDeclared(d, "integration_github", "linux"), ["integration_n8n", "integration_stripe"]);
+  assert.deepEqual(toggleDeclared(d, "integration_notion", "linux"), ["integration_n8n", "integration_stripe"]);
   // Every chat provider can be declared now that the chat talks to it.
   assert.ok(toggleDeclared(d, "ai_google", "linux").includes("ai_google"));
   assert.ok(toggleDeclared(d, "ai_ollama", "linux").includes("ai_ollama"));
@@ -234,7 +270,7 @@ test("the main pill always loads, the declared ones join it, and focus starts on
   State.settings.mainPill = "agent_cursor";
   State.settings.activeIntegrations = ["integration_github", "agent_gemini"];
   State.loadIntegrationTasks();
-  assert.deepEqual(ids(), ["agent_cursor", "agent_gemini", "integration_github"]);
+  assert.deepEqual(ids(), ["agent_cursor", "agent_gemini"]);
   assert.equal(State.focusId, "agent_cursor");
   assert.equal(State.tasks[1].name, "Gemini CLI");
   assert.equal(State.tasks[1].color, "#8AB4F8");
@@ -244,7 +280,7 @@ test("an old settings file gets Claude Code as its main pill and keeps its integ
   State.settings = { ...DEFAULT_SETTINGS, mainPill: undefined };
   State.loadIntegrationTasks();
   assert.deepEqual(ids(), [
-    "integration_claude", "integration_resend", "integration_n8n", "integration_vercel", "integration_github",
+    "integration_claude", "integration_resend", "integration_n8n", "integration_vercel",
   ]);
   assert.equal(State.settings.mainPill, "integration_claude");
   assert.equal(State.tasks[0].name, "Claude Code");
@@ -299,11 +335,11 @@ test("a Claude Code session gets its pill even when it is not loaded", () => {
 test("toggling declares up to six pills and never the main one", () => {
   State.settings.activeIntegrations = [];
   State.loadIntegrationTasks();
-  for (const id of ["integration_n8n", "agent_gemini", "ai_anthropic", "integration_stripe", "integration_github", "integration_spotify", "ai_ollama"]) {
+  for (const id of ["integration_n8n", "agent_gemini", "ai_anthropic", "integration_stripe", "integration_notion", "integration_spotify", "ai_ollama"]) {
     State.toggleIntegration(id);
   }
   assert.deepEqual(State.settings.activeIntegrations, [
-    "integration_n8n", "agent_gemini", "ai_anthropic", "integration_stripe", "integration_github", "integration_spotify",
+    "integration_n8n", "agent_gemini", "ai_anthropic", "integration_stripe", "integration_notion", "integration_spotify",
   ]);
   State.toggleIntegration("integration_claude");
   assert.ok(ids().includes("integration_claude"));

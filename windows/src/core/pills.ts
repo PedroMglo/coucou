@@ -10,6 +10,7 @@
 
 import type { AgentSource } from "./state";
 import { N_ } from "../i18n/i18n";
+import { petBlueprint, petRetired } from "./pet-factory";
 
 export type PillCategory = "workspace" | "agent" | "ai" | "service";
 
@@ -96,10 +97,10 @@ export const PILL_CATALOG: readonly PillDefinition[] = [
   { id: "agent_hermes", name: "Hermes", color: "#C084FC", category: "agent",
     subtitle: N_("Agent"), source: "agent", support: "yes", connect: hooks },
   // Claude Code sessions run from the Claude desktop app: the relay tags them
-  // from CLAUDE_CODE_ENTRYPOINT, so there is nothing to install. The app has no
-  // Linux build.
+  // from CLAUDE_CODE_ENTRYPOINT, so there is nothing to install. The app has
+  // official builds for Windows and Linux (.deb).
   { id: "agent_claude-desktop", name: "Claude Desktop", color: "#D97757", category: "agent",
-    subtitle: N_("Agent"), source: "agent", support: "windows", connect: none },
+    subtitle: N_("Agent"), source: "agent", support: "yes", connect: none },
   // ── AI for the chat ────────────────────────────────────────────────────────
   { id: "ai_anthropic", name: "Anthropic", color: ACCENT.anthropic, category: "ai",
     subtitle: N_("Chat"), source: "n8n", support: "yes", connect: key("anthropic-api-key") },
@@ -113,6 +114,8 @@ export const PILL_CATALOG: readonly PillDefinition[] = [
     subtitle: N_("Chat"), source: "n8n", support: "yes", connect: server("ollamaUrl") },
   { id: "ai_lmstudio", name: "LM Studio", color: ACCENT.lmstudio, category: "ai",
     subtitle: N_("Chat"), source: "n8n", support: "yes", connect: server("lmstudioUrl") },
+  { id: "agent_system_guardian", name: "System Guardian", color: "#38BDF8", category: "agent",
+    subtitle: N_("System health"), source: "agent", support: "linux", connect: none },
   // ── Services ───────────────────────────────────────────────────────────────
   { id: "integration_resend", name: "Resend", color: "#22C55E", category: "service",
     subtitle: N_("Integration"), source: "n8n", support: "yes", connect: key("resend-api-key") },
@@ -122,6 +125,10 @@ export const PILL_CATALOG: readonly PillDefinition[] = [
     subtitle: N_("Integration"), source: "n8n", support: "yes", connect: key("vercel-token") },
   { id: "integration_github", name: "GitHub", color: "#F4505E", category: "service",
     subtitle: N_("Integration"), source: "n8n", support: "yes", connect: key("github-token") },
+  { id: "integration_gitlab", name: "GitLab", color: "#FC6D26", category: "service",
+    subtitle: N_("Integration"), source: "n8n", support: "yes", connect: key("gitlab-token") },
+  { id: "integration_gitea", name: "Gitea", color: "#609926", category: "service",
+    subtitle: N_("Integration"), source: "n8n", support: "yes", connect: key("gitea-token") },
   { id: "integration_notion", name: "Notion", color: "#8C8C8C", category: "service",
     subtitle: N_("Integration"), source: "n8n", support: "yes", connect: key("notion-api-key") },
   { id: "integration_calcom", name: "Cal.com", color: "#C9956A", category: "service",
@@ -133,6 +140,14 @@ export const PILL_CATALOG: readonly PillDefinition[] = [
   // Spotify through MPRIS on Linux and the system media controls on Windows
   // (src-tauri/src/spotify.rs).
   { id: "integration_spotify", name: "Spotify", color: "#1DB954", category: "service",
+    subtitle: N_("Integration"), source: "n8n", support: "yes", connect: none },
+  // Mail: classic Outlook on Windows, driven on this computer through its COM objects
+  // (src-tauri/src/mail). The new Outlook has none, and Linux has no Outlook.
+  { id: "integration_mail", name: "Mail", color: "#2F8CFF", category: "service",
+    subtitle: N_("Integration"), source: "n8n", support: "windows", connect: none },
+  // WhatsApp (experimental) through a gateway on this computer (src-tauri/src/whatsapp): set up,
+  // linked and turned on in Settings → Integrations → WhatsApp, off until then.
+  { id: "integration_whatsapp", name: "WhatsApp", color: "#25D366", category: "service",
     subtitle: N_("Integration"), source: "n8n", support: "yes", connect: none },
 ];
 
@@ -151,7 +166,7 @@ export function pillDefinition(id: string): PillDefinition | undefined {
 }
 
 function offeredOn(def: PillDefinition, os: HostOs): boolean {
-  return def.support === "yes" || def.support === "soon" || def.support === os;
+  return !petRetired(def.id)&&(def.support === "yes" || def.support === "soon" || def.support === os);
 }
 
 /** The pills this build offers, in catalog order. */
@@ -168,9 +183,16 @@ export function isHookPill(id: string): boolean {
   return pillDefinition(id)?.connect.kind === "hooks";
 }
 
-/** Workspace tools that can be the main pill. */
+/** Main pill choices include the conversational pet domain on Linux. */
 export function mainPillChoices(os: HostOs = HOST_OS): PillDefinition[] {
-  return availablePills(os).filter((p) => p.category === "workspace" && p.support !== "soon");
+  return availablePills(os).filter((pill) => {
+    if (pill.support === "soon") return false;
+    if (pill.category === "workspace") return true;
+    if (os !== "linux") return false;
+
+    const pet = petBlueprint(pill.id);
+    return pet?.runtime.kind === "llm" && pet.routing.chat !== null;
+  });
 }
 
 /** PillDefinition.sessionSubtitle — next to the name in a live session's card. */
