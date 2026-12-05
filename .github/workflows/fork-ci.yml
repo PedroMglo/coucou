@@ -1,0 +1,31 @@
+name: Fork CI (fast)
+
+# Light checks only (< 3 min). The heavy upstream workflows (Build, Linux,
+# Release, Windows, Android release) are disabled on this fork; see AGENTS.md.
+on:
+  pull_request:
+  push:
+    branches: [fork/main]
+  workflow_dispatch:
+
+concurrency:
+  group: fork-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
