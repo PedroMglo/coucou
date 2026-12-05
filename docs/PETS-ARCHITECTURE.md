@@ -7,7 +7,7 @@ próprias. UI legível, reinício e zero replay passaram no binário `bbac7a16�
 5 Rust/79 web/tipos. Registry2/Goal69/Admission32 conservados, sem novo ledger.
 Instalada44/RPM49 intactos; restauro nativo atual, uso prolongado, ações próprias,
 entrega instalada/humana e49 integrais continuam abertos.
-[Contrato, provas e limites](PETS-PROJECT-DECISION-2026-11-17.md).
+[Contrato, provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md).
 
 **17/11 — acompanhamento de objetivos de projeto validado na composição privada atual.**
 Source17/build5/native9 (`14036407…`): escolhas próprias de dados futuros,
@@ -16,7 +16,7 @@ sucessão6/revisão7, revogação da origem durante HTTP e reinício sem replay.
 71 Rust dirigidos,58 web/tipos; restauro novo em fixtures. Sem quota real,
 instalação ou aceitação humana. AUTO04 integral/pedido de decisão governado,
 uso prolongado e entrega instalada continuam abertos. Instalada44 e RPM49
-preservados. [Contrato, provas e limites](PETS-PROJECT-FOLLOWUP-2026-11-17.md).
+preservados. [Contrato, provas e limites](archive/PETS-PROJECT-FOLLOWUP-2026-11-17.md).
 
 **Candidata48 preparada16/11 — ainda não instalada.** O RPM normal atual passou
 n8n sem chat/modelos genéricos, conversa Codex sintética, calendários/reinício/
@@ -25,7 +25,7 @@ restaurada dos formatos6/7 e10 com execução recusada. Provas e falhas qualific
 no recibo; sem quota real no RPM, aceitação humana ou paridade global. Instalada44/
 Source35 e preferências preservadas;49 critérios intactos e abertos. A substituição
 requer autorização própria do artefacto e registo Coucou focado/assinado.
-[Âmbito, artefacto, provas e aplicação proposta](PETS-INSTALLED-DELIVERY-48.md).
+[Âmbito, artefacto, provas e aplicação proposta](archive/PETS-INSTALLED-DELIVERY-48.md).
 
 **16/11 — índice derivado no domínio; runtime e formatos reutilizados.**
 O índice global cronológico do domínio calendário conserva todos os eventos da
@@ -81,7 +81,7 @@ ferramenta; referências antigas a Codex e conversas antigas são dados preserva
 sem nova inferência. LLMs continuam a exigir adaptador/configuração explícitos.
 Esta regra altera intencionalmente as descrições históricas de assistentes
 Codex genéricos nos serviços abaixo. Ver [fábrica](PET-FACTORY.md#funcionalidades-por-domínio-13112026)
-e [estado/provas atuais](PETS-UPSTREAM-PARITY-2026-11-11.md).
+e [estado/provas atuais](archive/PETS-UPSTREAM-PARITY-2026-11-11.md).
 <!-- end-factory-domain-policy-20261113 -->
 
 <!-- publication-handoff-20261111 -->
@@ -803,7 +803,7 @@ humana para cada leitura já autorizada. O âmbito das ações continua explíci
 | [PETS-ROADMAP.md](PETS-ROADMAP.md) | Unidades de desenvolvimento, dependências, IDs e aceitação |
 | [PETS-IMPLEMENTATION-STATUS.md](PETS-IMPLEMENTATION-STATUS.md) | Código existente, lacunas, versões, provas e próxima execução |
 | [AI-LOCAL-REUSE.md](AI-LOCAL-REUSE.md) | Avaliação do projeto AI Local descontinuado e peças aproveitáveis |
-| [Arquivo anterior](PETS-ARCHITECTURE-HISTORY-2026-10-23.md) | Requisitos detalhados e evidência histórica preservados |
+| [Arquivo anterior](archive/PETS-ARCHITECTURE-HISTORY-2026-10-23.md) | Requisitos detalhados e evidência histórica preservados |
 | [COMPANIONS.md](COMPANIONS.md) | Contexto funcional e evolução da integração desktop |
 
 A prioridade deste documento prevalece sobre prioridades antigas. Requisitos
@@ -4190,7 +4190,7 @@ conserva dados e assinaturas; a contabilidade histórica não afirma continuidad
 completa nem saldo novo. Preferências recuperadas têm revisão de dados própria,
 com as seis componentes suspensas; a conversa histórica continua sem execução
 mesmo depois dessa revisão. Uma nova conversa é uma escolha explícita distinta.
-[Provas, falhas do observador e limites](PETS-PROJECT-RECOVERY-2026-11-17.md).
+[Provas, falhas do observador e limites](archive/PETS-PROJECT-RECOVERY-2026-11-17.md).
 
 ### Consulta de progresso de projeto — 17/11/2026
 
@@ -4200,10 +4200,10 @@ Result sob consulta explícita, sem outro índice, ledger ou scheduler. Os quatr
 leitores permitem a janela pet-chat apenas para o pet mostrado; mutação/admissão/
 execução mantêm as janelas anteriores. Resposta não é conclusão, revisão atual
 não substitui o contexto e histórico não prova contabilidade/autoridade atuais.
-[Implementação, percurso nativo atual e limites](PETS-PROJECT-PROGRESS-2026-11-17.md).
+[Implementação, percurso nativo atual e limites](archive/PETS-PROJECT-PROGRESS-2026-11-17.md).
 
 
 ### Rotina de projeto com revisões fixadas —17/11/2026
 
 A camada de domínio Ollama compõe memória de projeto e recorrência. O consentimento próprio repete apenas o projeto/CID/notas revistos; mudança de dados ou destino bloqueia novo uso até edição/revisão/sucessão. Usa a reserva/captura/Driver comuns, sem outro ledger ou worker. Os nomes legados calendarRead/calendarReadId mantêm-se, com domínio e hash de política próprios. A rotina atual não observa automaticamente todos os objetivos do projeto.
-[Fontes, provas e limitações](PETS-PROJECT-RULE-2026-11-17.md).
+[Fontes, provas e limitações](archive/PETS-PROJECT-RULE-2026-11-17.md).

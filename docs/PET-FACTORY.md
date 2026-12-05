@@ -195,7 +195,7 @@ sem transformar a opção do domínio em capacidade universal dos pets.
 Mudanças normais entram na próxima fotografia, não refrescam a atual. A resposta
 continua dependente dos dados originais que a produziram; não permite encaminhar
 texto revogado, executar sugestões ou verificar critérios por inferência.
-[Contrato, provas atuais e limites](PETS-PROJECT-FOLLOWUP-2026-11-17.md).
+[Contrato, provas atuais e limites](archive/PETS-PROJECT-FOLLOWUP-2026-11-17.md).
 
 
 ### Pedido de decisão como dados de projeto — domínio local,17/11
@@ -208,4 +208,4 @@ própria; não concede execução, conclusão, partilha ou inferência. Esta con
 uma capacidade universal à base dos pets, chat a serviços/n8n ou domínio de
 inferência a observadores. O runtime/persistência/CAS existentes são reutilizados.
 Outros motores mantêm os seus percursos anteriores; não há fallback de provider.
-[Provas e limites](PETS-PROJECT-DECISION-2026-11-17.md).
+[Provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md).

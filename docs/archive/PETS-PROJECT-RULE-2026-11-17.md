@@ -73,8 +73,8 @@ vista parcial após reinício. A revisão tem dados completos no DOM nativo; as
 capturas de revisão não mostram todo o conteúdo numa só região. Não se declara
 aceitação gráfica global, humana, instalada ou de hardware.
 
-[Recibo, fontes, delta, testes, tentativas e preservação](../.build/project-rule-20261117/VERIFIED.json).
-[Percurso nativo final](../.build/upstream-parity-20261111/project-rule5/RESULT.json).
+[Recibo, fontes, delta, testes, tentativas e preservação](../../.build/project-rule-20261117/VERIFIED.json).
+[Percurso nativo final](../../.build/upstream-parity-20261111/project-rule5/RESULT.json).
 
 Continuam dependências separadas: observação automática dos objetivos/resultados
 do projeto, proposta de decisões, notificações aplicáveis ao domínio, utilização

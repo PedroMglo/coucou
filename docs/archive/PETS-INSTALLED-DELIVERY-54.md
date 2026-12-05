@@ -9,7 +9,7 @@ projeto para ensaio. A nova proposta de instalação continua pendente.
 | RPM normal, 28 579 399 bytes | [Coucou-0.5.1-mochi.54-native-27a4d9ec8421108f.rpm](../.build/release-checkpoints/Coucou-0.5.1-mochi.54-native-27a4d9ec8421108f.rpm) |
 | SHA256 do RPM | `27a4d9ec8421108fcf2efea9172b4b2de9cff528ab75632c8ad1314fe19ea925` |
 | SHA256 do executável empacotado | `7c526f5dd57f4a955411e98e60625a0c96a1e2d8f7fb9ca86f2486c38e1e4fcf` |
-| Fontes e evidência | [1372 entradas exatas](../.build/pet-goal-execution-next-r1/release54-attachment-context-20261118/SOURCE-VERSION.json) · [Recibo de reconstrução da evidência da build](../.build/pet-goal-execution-next-r1/release54-attachment-context-20261118/RECOVERED-BUILD-ARTIFACT.json) |
+| Fontes e evidência | [1372 entradas exatas](../../.build/pet-goal-execution-next-r1/release54-attachment-context-20261118/SOURCE-VERSION.json) · [Recibo de reconstrução da evidência da build](../../.build/pet-goal-execution-next-r1/release54-attachment-context-20261118/RECOVERED-BUILD-ARTIFACT.json) |
 
 - Dois documentos sintéticos entraram por arrasto GTK no chat Ollama.
   A retirada de um documento deixou o outro na seleção. O segundo
@@ -40,4 +40,4 @@ passou após a correção. A sucessora privada abriu a segunda revisão na
 mesma vista e passou a sequência renovada 6/7, incluindo restauro.
 Essa correção posterior terá composição própria.
 
-[Recibos dos ensaios no executável empacotado](../.build/pet-goal-execution-next-r1/release54-attachment-context-20261118/VERIFIED.json)
+[Recibos dos ensaios no executável empacotado](../../.build/pet-goal-execution-next-r1/release54-attachment-context-20261118/VERIFIED.json)

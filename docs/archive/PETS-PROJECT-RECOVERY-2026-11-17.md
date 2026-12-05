@@ -40,10 +40,10 @@ apresenta esse histórico como contabilidade atual completa ou autorização viv
 
 ## Provas e limites
 
-[Recibo agregado e composição exata](../.build/project-recovery-20261117/VERIFIED.json),
-[22 recibos terminais de manutenção](../.build/project-recovery-20261117/MAINTENANCE-RECEIPTS.json),
-[execuções e falhas conservadas](../.build/project-recovery-20261117/RUNS.json),
-[preservação da instalação e fontes](../.build/project-recovery-20261117/PRESERVATION.json).
+[Recibo agregado e composição exata](../../.build/project-recovery-20261117/VERIFIED.json),
+[22 recibos terminais de manutenção](../../.build/project-recovery-20261117/MAINTENANCE-RECEIPTS.json),
+[execuções e falhas conservadas](../../.build/project-recovery-20261117/RUNS.json),
+[preservação da instalação e fontes](../../.build/project-recovery-20261117/PRESERVATION.json).
 Os caminhos privados não fazem parte da publicação Git.
 
 A execução11 guardou a resposta Codex, mas falhou depois por procurar o modelo

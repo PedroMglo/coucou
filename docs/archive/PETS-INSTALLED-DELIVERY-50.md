@@ -28,7 +28,7 @@ reativa `integration_github`, um provider retirado ou autoridade antiga.
 | RPM,28 570 232 bytes | [Coucou-0.5.1-mochi.50-native-02c61c17045ede02.rpm](../.build/release-checkpoints/Coucou-0.5.1-mochi.50-native-02c61c17045ede02.rpm) |
 | SHA256 do RPM | `02c61c17045ede02e236d4c1a18467f195ec6a11de26594ce0cff9460e1d9261` |
 | SHA256 do executável embalado | `046989dd20244535f36f106a670b2746489370881effbf685b02e524331dfbc9` |
-| Fontes exatas | [Manifesto1364](../.build/operational50-20261117/SOURCE1.json); arquivo com1364 entradas e o relay original adicional |
+| Fontes exatas | [Manifesto1364](../../.build/operational50-20261117/SOURCE1.json); arquivo com1364 entradas e o relay original adicional |
 | Arquivo de fontes | [Coucou-0.5.1-mochi.50-source-188f26220b914f8d.tar.gz](../.build/release-checkpoints/Coucou-0.5.1-mochi.50-source-188f26220b914f8d.tar.gz) |
 | SHA256 do arquivo | `292b9a7100bcedb6770bde622da8c3495f2fa45cbf13ba52c7abc489e56b1365` |
 
@@ -92,7 +92,7 @@ Este pacote não certifica paridade integral ou o objetivo concluído.
 
 As quatro fontes Coucou para sysworkspace foram preparadas **dentro do projeto**,
 com JSON/shell e aplicação do patch verificados, sem alterar os ficheiros ativos:
-[proposta e hashes](../.build/operational50-20261117/installed-proposal/REVIEW.json),
+[proposta e hashes](../../.build/operational50-20261117/installed-proposal/REVIEW.json),
 [diff](../.build/operational50-20261117/installed-proposal/sysworkspace50.diff).
 
 Antes de aplicar, concluir a verificação gráfica isolada na sessão desbloqueada,
@@ -109,10 +109,10 @@ serviços, rede, compositor ou políticas globais; sem quota de inferência real
 Se faltar uma precondição, conservar a instalação. Não restaurar dados
 automaticamente: preservar o executável44 não garante que leia dados novos.
 
-[Verificação agregada](../.build/operational50-20261117/VERIFIED.json),
-[provas e qualificações](../.build/operational50-20261117/QUALIFICATIONS.json),
-[preservação](../.build/operational50-20261117/PRESERVATION.json),
-[observação gráfica privada](../.build/operational50-20261117/VISUAL-REVIEW.json).
+[Verificação agregada](../../.build/operational50-20261117/VERIFIED.json),
+[provas e qualificações](../../.build/operational50-20261117/QUALIFICATIONS.json),
+[preservação](../../.build/operational50-20261117/PRESERVATION.json),
+[observação gráfica privada](../../.build/operational50-20261117/VISUAL-REVIEW.json).
 
 ## Complemento de validação do telefone
 
@@ -122,4 +122,4 @@ completo,14 POSTs sintéticos adicionais e zero quota de modelo real. Mantêm-se
 separados da única resposta sintética da unidade de rotina. As falhas antigas
 não foram reproduzidas, mas a causa exata não foi demonstrada. A proposta de
 instalação conserva os mesmos quatro ficheiros preparados/hashes e limites;
-não foi aplicada. [Comparação/recibos e qualificações](ANDROID_LINK.md#phone-chat-normal50).
+não foi aplicada. [Comparação/recibos e qualificações](../ANDROID_LINK.md#phone-chat-normal50).

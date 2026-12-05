@@ -6,7 +6,7 @@ anexo deixou apenas o segundo na seleção ativa. No turno seguinte, o
 RPM 53 voltou a incluir os bytes do primeiro através da mensagem anterior
 guardada em memória. O binário exato da versão 44 mostrou o mesmo efeito
 num perfil separado. A composição a propor para entrega tem de incluir
-a correção e passar de novo este percurso. [Recibo do RPM 53](../.build/attachment-turn-context-20261118/rpm53-private-1/RESULT.json).
+a correção e passar de novo este percurso. [Recibo do RPM 53](../../.build/attachment-turn-context-20261118/rpm53-private-1/RESULT.json).
 
 O RPM normal 0.5.1-mochi.53 passou a validação técnica dos percursos
 afetados. A preparação da entrega fica no projeto. A instalação
@@ -17,11 +17,11 @@ operacional continua a ser a 0.5.1-mochi.44.
 | RPM normal, 28 571 145 bytes | [Coucou-0.5.1-mochi.53-native-21dae4be20cbf50f.rpm](../.build/release-checkpoints/Coucou-0.5.1-mochi.53-native-21dae4be20cbf50f.rpm) |
 | SHA256 do RPM | `21dae4be20cbf50f6a64e4b4ef03959083a8e9bd0a35ebe99ff9037bf759dbc1` |
 | SHA256 do executável empacotado | `aa0bd6ee29e6f8f0685f2b1974f6ea900fa1957cf851c45e0057e452a1578048` |
-| Fontes compiladas | [Manifesto de 1370 entradas](../.build/operational53-20261118/SOURCE1.json) e o relay original adicional |
+| Fontes compiladas | [Manifesto de 1370 entradas](../../.build/operational53-20261118/SOURCE1.json) e o relay original adicional |
 | Arquivo de fontes | [Coucou-0.5.1-mochi.53-source-b37ed6e548e17879.tar.gz](../.build/release-checkpoints/Coucou-0.5.1-mochi.53-source-b37ed6e548e17879.tar.gz) |
 | SHA256 do arquivo de fontes | `0780999f15cd464f6f0964e73ce0013f55c725f4b387800cfadbf116b45f375c` |
-| Prova agregada | [Verificação do executável do RPM](../.build/operational53-20261118/VERIFIED.json) |
-| Alteração proposta do sysworkspace | [Patch revisto](../.build/operational53-20261118/installed-proposal/sysworkspace-coucou53.diff) e [recibo](../.build/operational53-20261118/installed-proposal/REVIEW.json) |
+| Prova agregada | [Verificação do executável do RPM](../../.build/operational53-20261118/VERIFIED.json) |
+| Alteração proposta do sysworkspace | [Patch revisto](../.build/operational53-20261118/installed-proposal/sysworkspace-coucou53.diff) e [recibo](../../.build/operational53-20261118/installed-proposal/REVIEW.json) |
 
 O 53 corrige a regressão confirmada no próprio RPM 52. Quando a
 configuração em segundo plano atualizava a barra, o centro já aberto

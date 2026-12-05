@@ -1,5 +1,5 @@
 > Arquivo histórico preservado em 23/10/2026. As prioridades e os requisitos ativos estão em
-> [PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md). As afirmações de estado abaixo pertencem
+> [PETS-ARCHITECTURE.md](../PETS-ARCHITECTURE.md). As afirmações de estado abaixo pertencem
 > às observações e versões que as acompanham. O corpo anterior foi conservado integralmente.
 
 # Arquitetura dos pets companheiros — Linux
@@ -19,7 +19,7 @@ já preparados conservam a sua revisão e o seu critério de aceitação.
 Por instrução posterior do utilizador, **não criar mais commits** em nenhum
 repositório; continuar as alterações por registar. A consulta do projeto AI Local
 descontinuado foi entretanto autorizada para avaliar reaproveitamento no backend.
-A [avaliação inicial](AI-LOCAL-REUSE.md) identifica contexto pessoal, pesquisa
+A [avaliação inicial](../AI-LOCAL-REUSE.md) identifica contexto pessoal, pesquisa
 documental e controlo de tarefas como candidatos, com limites concretos das
 fontes atuais. Não foi iniciada essa infraestrutura nem integrado PostgreSQL.
 
@@ -932,7 +932,7 @@ aprovações conservam os checks nativos de dono, sessão, pedido e prazo.
 
 Os nomes, aliases, permissões e perfis `fast`/`reasoning` já pertencem ao ficheiro
 editável `~/.config/coucou/pets.json`, com base revista em
-[`pets.default.json`](../windows/src-tauri/pets.default.json). O modo `auto` serve
+[`pets.default.json`](../../windows/src-tauri/pets.default.json). O modo `auto` serve
 voz e chat; o default revisto do Codex continua `gpt-6-luna` com esforço `low`
 no perfil rápido. A escolha efetiva ainda tem de respeitar os modelos disponíveis
 na conta e as seleções explícitas do utilizador. O plugin de email continua

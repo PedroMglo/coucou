@@ -5,7 +5,7 @@ os percursos de leitura Estilos, Dicionário e Snippets no Hyprland.
 O backup foi verificado por ambos os leitores e os 19 ficheiros
 observados conservaram o conteúdo e os modos. A assinatura do registo
 da estação continua em aberto após o hook ter passado.
-[Entrega e limites](PETS-INSTALLED-DELIVERY-107.md).
+[Entrega e limites](archive/PETS-INSTALLED-DELIVERY-107.md).
 
 No RPM privado .107, o Flow só revê o ditado quando há uma escolha
 explícita nos Estilos. A preferência antiga por Claude fica guardada para
@@ -22,7 +22,7 @@ poupança de memória da aplicação ficou entre 3,6 e 5,0 MiB. A memória do
 renderer do Hub e a latência tiveram resultados em sentidos diferentes
 nas duas sequências. A .108 fica como experiência privada. A .107 é a
 versão operacional.
-[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-tela-108-2411).
+[Comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-tela-108-2411).
 
 A preparação diária passou com o executável da .107, num perfil isolado.
 Depois da revisão da regra, alterámos um calendário de teste. A ocorrência
@@ -47,7 +47,7 @@ de PSS. Um ensaio adicional com quatro arranques atribuiu a maior parte
 da diferença ao renderer das definições. A diferença já existe em Ditado
 e cresce durante as mudanças entre páginas. A origem da memória retida
 e a sua relação com a sessão instalada continuam em aberto.
-[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-106-2311).
+[Comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-106-2311).
 
 A candidata privada .105 passou o percurso do Flow com escolha independente
 de serviço, endereço e modelo. A revisão fica desligada por omissão e ao
@@ -206,20 +206,20 @@ diffs, voz virtual e revisão/restauro 6/7. A .63 e a .68 leram
 ambos os arquivos de teste com o mesmo conteúdo restaurado.
 A .63 continua a ser o prefixo selecionado na estação.
 [Validação .68](PETS-VALIDATION.md#rpm68-paridade-2211) ·
-[Proposta de entrega](PETS-INSTALLED-DELIVERY-68.md).
+[Proposta de entrega](archive/PETS-INSTALLED-DELIVERY-68.md).
 
 No ensaio Flow em Sway privado, a .68 manteve latência e CPU
 próximos dos da .63. Em navegação, usou cerca de 61% menos CPU
 do que o oficial 0.5.0. A primeira abertura de Estilos atrasou
 o segundo callback nas três versões.
-[Fluidez e consumo](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-68-2211).
+[Fluidez e consumo](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-68-2211).
 
 O RPM .67 privado com a correção de apresentação voltou a mostrar
 pedidos de permissão e perguntas em Sway. As decisões sintéticas
 chegaram aos sockets de origem e a captura do cartão ativo mostrou
 o comando completo. O corte visual em Xvfb persiste e foi observado
 também no oficial 0.5.0. A instalação continua fora do âmbito deste
-ensaio. [Comparação e provas](PETS-UPSTREAM-PARITY-2026-11-11.md#resultado-observado).
+ensaio. [Comparação e provas](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#resultado-observado).
 
 O mesmo pacote passou a cópia de código, a abertura do ficheiro a
 partir do diff e o transporte Kotlin. A revisão e sucessão 6/7
@@ -235,7 +235,7 @@ prefixo correspondem ao RPM verificado. O sysworkspace ainda
 regista a .62 no commit assinado `0529954`. A .44 e a .62
 conservam os seus prefixos.
 [Estado observado](../.build/station-boot-bd97006a-issue1/OPERATIONAL-AFTER-BOOT.json) ·
-[Entrega .62](PETS-INSTALLED-DELIVERY-62.md).
+[Entrega .62](archive/PETS-INSTALLED-DELIVERY-62.md).
 
 **RPM .67 verificado em privado.** O próprio pacote passou a
 voz virtual, a pausa do n8n, a abertura do ficheiro pelo diff,
@@ -261,7 +261,7 @@ dicionário, snippets e notas de chamadas passaram com áudio virtual.
 A fábrica aplica as capacidades na camada de domínio. O n8n apresenta
 workflows e conserva o histórico anterior. O chat pertence aos domínios
 com um motor de inferência configurável.
-[Matriz de paridade e âmbito](PETS-UPSTREAM-PARITY-2026-11-11.md#resultado-observado).
+[Matriz de paridade e âmbito](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#resultado-observado).
 
 **Issue #1 corrigido e fechado.** Nas rondas privadas com um
 companion ocupado, a .64 reduziu em 57,5% a CPU mediana com o
@@ -309,13 +309,13 @@ sessão instalada foi observado durante cinco minutos. A comparação do
 mesmo percurso Flow confirmou medianas de latência próximas e menor
 CPU e PSS na .62. Foi eliminado o desenho das miniaturas escondidas
 numa composição de desenvolvimento posterior.
-[Consumo e fluidez](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-62-2111).
+[Consumo e fluidez](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-62-2111).
 
 **21/11 — títulos compostos do Notion validados em desenvolvimento.**
 O cartão mostra o título completo da página e da base de dados. Os
 destinos dos botões mantiveram-se exatos. Um telefone sintético recebeu
 os nomes completos por TLS. A alteração é posterior ao RPM 62.
-[Comparação e provas](PETS-UPSTREAM-PARITY-2026-11-11.md#notion-titulos-2111).
+[Comparação e provas](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#notion-titulos-2111).
 
 **21/11 — validação privada do RPM 62.**
 O pacote passou o foco X11 e Hyprland, o diff e o transporte Cal.com.
@@ -335,7 +335,7 @@ O pedido passou a ordenar as reservas por início. A janela distinguiu
 uma resposta inválida de uma agenda vazia. A projeção por TLS passou
 ordem, retirada do cartão após erro e recuperação com telefone
 sintético. O RPM 61 foi congelado antes desta correção.
-[Comparação e provas](PETS-UPSTREAM-PARITY-2026-11-11.md#calcom-agenda-2111).
+[Comparação e provas](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#calcom-agenda-2111).
 
 **21/11 — confirmada a associação com o relay de saída imediata.**
 O binário anterior falhou as três tentativas. O desenvolvimento
@@ -350,7 +350,7 @@ backend.
 O oficial e o desenvolvimento deixaram o texto no clipboard
 quando o portal ativo não disponibilizou RemoteDesktop. O
 desenvolvimento mostrou a instrução para colar manualmente.
-[Comparação e alcance](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-portal-hyprland-2111).
+[Comparação e alcance](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-portal-hyprland-2111).
 
 **21/11 — foco do terminal certo no Hyprland.**
 O oficial e o RPM 60 encaminharam a pasta para o editor no ensaio
@@ -358,7 +358,7 @@ com dois terminais Wayland reais.
 O desenvolvimento focou a janela identificada pelo relay, separou
 Codex e Copilot com o mesmo ID e passou o botão do chat flutuante.
 O RPM 61 repetiu essas verificações com o relay de saída imediata.
-[Comparação e prova nativa](PETS-UPSTREAM-PARITY-2026-11-11.md#relay-terminal-hyprland-2111).
+[Comparação e prova nativa](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#relay-terminal-hyprland-2111).
 
 **21/11 — correspondência, sucessão 6/7 e restauro verificados no RPM 60.**
 O pedido revisto chegou uma vez ao Codex, que o adotou como rascunho
@@ -372,7 +372,7 @@ O oficial e os RPM 59 e 60 receberam os hooks de um terminal real em
 Sway privado. Encaminharam a pasta certa para o editor e mantiveram
 o foco na outra janela. O fallback é comum aos três pacotes e o foco
 em Hyprland ainda precisa de ensaio.
-[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#relay-terminal-wayland-2111).
+[Comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#relay-terminal-wayland-2111).
 
 **21/11 — ensaio de reversão da correspondência.**
 O leitor de desenvolvimento restaurou o pedido e os objetivos em
@@ -388,7 +388,7 @@ revisão própria. Num binário de desenvolvimento privado, chegou um
 pedido ao pet Codex, que o adotou como rascunho. Reinício sem repetição
 e recusa após mudar a revisão do projeto passaram. A integração no
 RPM 60 repetiu estes percursos.
-[Contrato e provas](PETS-PROJECT-DECISION-2026-11-17.md#decisao-projeto-correspondencia-2111).
+[Contrato e provas](archive/PETS-PROJECT-DECISION-2026-11-17.md#decisao-projeto-correspondencia-2111).
 
 **21/11 — duas ocorrências da mesma regra verificadas no RPM 59.**
 O scheduler recuperou a ocorrência mais recente em atraso e executou
@@ -404,7 +404,7 @@ botão de colagem, com portal sintético em Sway privado. Passaram a
 recusa, o reinício e a preservação de uma cópia mais recente. A consulta
 ao portal GNOME num compositor separado confirmou a interface de teclado.
 Falta a aceitação com diálogo real. A instalação continua na 44.
-[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-portal-wayland-2111).
+[Comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-portal-wayland-2111).
 
 **21/11 — acompanhamento ativo e pausa verificados no RPM 59.**
 A rotina leu progresso guardado, pediu uma decisão e registou a escolha
@@ -428,7 +428,7 @@ corrigido preservou os valores e distinguiu saldo disponível, saldo
 pendente e saldo vazio. Passaram a janela nativa com HTTP privado e a
 entrega do cartão a um telefone sintético por TLS, incluindo a remoção
 perante erro e o regresso após recuperação. A correção é posterior ao RPM 59.
-[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#stripe-saldos-2111).
+[Comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#stripe-saldos-2111).
 
 **21/11 — falhas de leitura visíveis nos cartões de quatro serviços.**
 Vercel, Resend, Notion e Cal.com distinguem falha de ligação, resposta
@@ -436,7 +436,7 @@ inválida e lista vazia. A prova nativa em desenvolvimento passou erros
 HTTP e recuperação, com serviços apenas locais. O oficial e o RPM 58
 ficaram silenciosos quando a ligação foi recusada. O RPM 59 confirmou
 as falhas de ligação nas quatro origens.
-[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#servicos-resposta-2111).
+[Comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#servicos-resposta-2111).
 
 **21/11 — corrigida a mudança de instância n8n com IDs iguais.**
 O oficial e o RPM 58 podiam continuar a mostrar a execução da instância
@@ -444,7 +444,7 @@ anterior. A fonte distingue as ligações e recusa resultados atrasados
 quando a ligação deixou de estar selecionada. O RPM 59 confirmou a troca
 de instância com o mesmo ID, a resposta atrasada da instância anterior e
 o detalhe de erro.
-[Provas e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#n8n-instancia-2111).
+[Provas e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#n8n-instancia-2111).
 
 **20–21/11 — exportação, revisão 6/7 e reversão verificadas no RPM 58.**
 A janela exportou a nota completa e mostrou a falha de escrita.
@@ -467,21 +467,21 @@ O oficial e o RPM 57 copiaram as entradas certas do histórico. Sem
 portal, ambos deixaram o último ditado no clipboard. O 57 apresentou
 a orientação para colar manualmente na barra do Flow e junto aos pets.
 A colagem automática com portal autorizado continua em aberto.
-[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-copia-wayland-2011).
+[Comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-copia-wayland-2011).
 
 **20/11 — navegação Flow comparada entre o oficial e o RPM 57.**
 Passaram 36 transições por pacote entre dicionário, snippets e estilos
 em Sway privado. As medianas ficaram entre 30 e 31 ms. O 57 usou mais
 memória proporcional e menos CPU da aplicação nesta amostra curta.
 Falta medir o uso prolongado no Hyprland e no perfil operacional.
-[Protocolo e resultados](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-2011).
+[Protocolo e resultados](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-2011).
 
 **20/11 — foco da sessão preservado no percurso X11 comparado.**
 O relay original abriu a janela certa em cinco sessões no oficial 0.5.0
 e em cinco no RPM 57. Nos dois, quando o criador do socket já tinha
 terminado antes do evento, abriu apenas a pasta no editor de teste.
 O caso de um terminal real em Wayland continua pendente.
-[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#relay-terminal-2011).
+[Comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#relay-terminal-2011).
 
 **20/11 — exportação Markdown com título longo corrigida na fonte.**
 A nota conserva o título e a transcrição. A interface apresenta a
@@ -520,7 +520,7 @@ Já há prova nativa delimitada para voz e ditado, código e diffs por
 pet, cartões de serviço, chat do telefone e atalhos. A fábrica reserva
 o chat aos domínios que oferecem conversa com um modelo. O n8n tem
 a vista de workflows e execuções do seu domínio.
-[Matriz de comparação](PETS-UPSTREAM-PARITY-2026-11-11.md) ·
+[Matriz de comparação](archive/PETS-UPSTREAM-PARITY-2026-11-11.md) ·
 [Contrato dos domínios](PET-FACTORY.md).
 
 Em Wayland privado, o binário de desenvolvimento arrancou com os pets
@@ -549,7 +549,7 @@ sucessão na mesma vista, revisão 7, recuperação e restauro dos
 registos. O centro e a visibilidade passaram em X11 privado. A
 instalação operacional continua na 44 e a proposta do 55 exige uma
 autorização própria.
-[Âmbito e hashes](PETS-INSTALLED-DELIVERY-55.md).
+[Âmbito e hashes](archive/PETS-INSTALLED-DELIVERY-55.md).
 
 **18/11 — RPM 54 verificado em X11 e detetado bloqueio da segunda sucessão.**
 O próprio pacote passou retirada de anexos e reinício, controlo do centro,
@@ -560,7 +560,7 @@ controlo ao receber confirmação válida e conserva a proteção de uma
 escolha com confirmação incerta. No binário corrigido, passaram a
 segunda sucessão na mesma vista, a revisão 7, o reinício e o restauro
 dos registos. A instalação operacional continua na 44.
-[Âmbito do RPM 54 e evidência](PETS-INSTALLED-DELIVERY-54.md).
+[Âmbito do RPM 54 e evidência](archive/PETS-INSTALLED-DELIVERY-54.md).
 
 **18/11 — correção do reenvio de anexos retirados numa conversa ativa.**
 Os binários exatos da 44 e do RPM 53 reenviavam o conteúdo de um anexo
@@ -588,7 +588,7 @@ plano e as conversas ao ocultar os pets. Passaram primeira abertura,
 atalho por linha de comandos, reinício, leitura histórica 6/7 e
 prévia de backup sintética. A proposta com hashes e alteração focada
 do sysworkspace está pronta. A instalada continua na 44.
-[Provas, limites e âmbito de entrega](PETS-INSTALLED-DELIVERY-53.md).
+[Provas, limites e âmbito de entrega](archive/PETS-INSTALLED-DELIVERY-53.md).
 
 **18/11 — RPM 52 validado em X11 privado. Corrigido o fecho do centro em Wayland na fonte posterior.**
 O 52 alternou o centro, guardou a visibilidade dos pets após reinício e
@@ -596,7 +596,7 @@ reabriu o mesmo pedido pendente. No Hyprland, a configuração em segundo
 plano ainda podia fechar o centro no 52. A correção integrada preserva
 a navegação explícita e passou 29 testes dirigidos e um ensaio no
 Hyprland em binário privado. A proposta 52 fica suspensa. A instalada
-continua na 44. [Artefactos, evidência e limites](PETS-INSTALLED-DELIVERY-52.md).
+continua na 44. [Artefactos, evidência e limites](archive/PETS-INSTALLED-DELIVERY-52.md).
 
 **17/11 — recuperado mostrar/ocultar os pets configurados, em composição privada.**
 O oficial0.5.0 alterna a saída/regresso do seu pet; na privada anterior o atalho
@@ -606,7 +606,7 @@ de um pedido Codex sintético/CID passaram, sem aceitar/executar o comando.
 14 Rust dirigidos/64 web/tipos; instalada44 e RPM51 preservados. O binário privado
 12230fac tem versão interna51, mas não é esse RPM. Falta pacote sucessor,
 compositor real e entrega própria; a paridade útil e os49 não estão concluídos.
-[Contrato, comparação, provas e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#desktop-pets-1711).
+[Contrato, comparação, provas e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#desktop-pets-1711).
 
 **17/11 — limite de associação do terminal comparado, sem alteração de produto.**
 No oficial e na privada atual, peer vivo→janela correta/tecla q; criador terminado
@@ -615,7 +615,7 @@ EWMH de QA. A captura/associação existente é igual nos dois. Este limite herd
 não prova a causa da tentativa anterior com relay rápido, que permanece aberta.
 Zero inferência, atalhos globais ou alterações instaladas. Segue desktopToggle;
 não acrescentar cache/protocolo para resolver uma regressão ainda não demonstrada.
-[Provas e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#relay-lifecycle-1711).
+[Provas e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#relay-lifecycle-1711).
 
 **17/11 — recuperada a alternância abrir/fechar no centro dos pets, em composição privada.**
 O oficial alternou quatro pressões; o RPM51 abriu sempre. A correção consulta o
@@ -624,7 +624,7 @@ contexto nativo e reutiliza a recolha existente, sem usar o modo da vista legada
 antigas de abertura e recusa de pet inválido. O RPM51 não contém esta correção.
 Terminal: foco/tecla/pasta passaram no âmbito controlado; fallback com relay rápido
 na privada continua sem causa demonstrada. Instalada44 e RPM49/50/51 preservados.
-[Contrato, comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#ilha-terminal-1711).
+[Contrato, comparação e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#ilha-terminal-1711).
 
 **17/11 — RPM51 com a correção dos atalhos verificado, sem instalação.**
 No próprio executável embalado passaram pedido CLI/dono/CID, duas reaberturas sem
@@ -632,7 +632,7 @@ decisão, Stop/retirada e navegação legada equivalente ao oficial0.5.0. Um tur
 RPC sintético, zero modelos reais;44 web/tipos reutilizados por código exato.
 Instalada44 e RPM49/50 preservados. A proposta50 foi sucedida; Wayland real,
 âmbito próprio para entrega operacional, paridade integral e49 continuam abertos.
-[Artefacto, provas, limites e próximo passo](PETS-INSTALLED-DELIVERY-51.md).
+[Artefacto, provas, limites e próximo passo](archive/PETS-INSTALLED-DELIVERY-51.md).
 
 **17/11 — atalhos comparados com o oficial; corrigida a reabertura de pedidos CLI.**
 Avançar/recuar entre pets e voltar a permissões/perguntas passaram no oficial0.5.0
@@ -642,7 +642,7 @@ reabriu o mesmo pedido/CID duas vezes, sem decidir, e deixou de o reabrir após
 Stop.44 testes web/tipos e percursos nativos privados passaram. Instalada44 e
 RPM50 preservados; o RPM50 não contém esta correção. Segue um pacote novo,
 antes de proposta operacional. Sem quota real ou aceitação Wayland/humana/global.
-[Contrato, comparação, provas e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#atalhos-pedidos-cli-1711).
+[Contrato, comparação, provas e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md#atalhos-pedidos-cli-1711).
 
 **17/11 — chat do telefone verificado no próprio RPM50, sem alteração de produto.**
 O probe de sete pedidos sob consultas readonly e o ciclo completo TLS/conversa/
@@ -661,7 +661,7 @@ restauro/quarentena/revisão/ativação com grants[]. Resposta e decisão restau
 foram vistas após reinício na captura X11 virtual real e no WebDriver. Instalada44,
 preferências e artefacto49 preservados; sem quota real, aceitação humana ou49
 integrais. Wayland continua bloqueado; a entrega operacional exige âmbito próprio.
-[Artefacto, falhas conservadas, provas e proposta](PETS-INSTALLED-DELIVERY-50.md).
+[Artefacto, falhas conservadas, provas e proposta](archive/PETS-INSTALLED-DELIVERY-50.md).
 
 **17/11 — corrigida contenção na preparação e no selo das ocorrências.**
 O binário privado `0ba38c5e…` autentica a listagem fora do bloqueio longo e valida
@@ -674,7 +674,7 @@ O leitor histórico atual também passou recusas/reinício com zero HTTP. A pint
 pós-reinício no compositor real continua por confirmar: WebKit/DOM legíveis,
 captura física X11 virtual em branco. Instalada44/RPM49 e49 critérios preservados;
 sem publicação, quota real ou aceitação humana/global.
-[Contrato, provas e limites](PETS-PROJECT-DECISION-2026-11-17.md#consultas-e-publicação-da-captura-sob-contenção).
+[Contrato, provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md#consultas-e-publicação-da-captura-sob-contenção).
 
 **17/11 — prazo de confirmação corrigido e decisões preservadas em dois restauros nativos.**
 O binário privado `b321a700…` recusa confirmação anterior à revisão ou após120s
@@ -685,7 +685,7 @@ nova autoridade e reinícios sem HTTP/replay. A instalação44 e o RPM49 estão 
 Uma tentativa separada ficou na preparação antes de contexto/admissão (seed5);
 a causa está aberta e será investigada antes de novas capacidades. Não certifica
 fiabilidade prolongada, paridade global, entrega instalada/humana ou49 integrais.
-[Provas, cadeia de tentativas e limites](PETS-PROJECT-DECISION-2026-11-17.md#prazo-e-restauro-da-composição-atual).
+[Provas, cadeia de tentativas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md#prazo-e-restauro-da-composição-atual).
 
 **17/11 — pedido e resposta de decisão de projeto validados em composição privada atual.**
 A rotina pode pedir uma decisão limitada. A supervisão revê e guarda a resposta
@@ -696,7 +696,7 @@ próprias. UI legível, reinício e zero replay passaram no binário `bbac7a16�
 5 Rust/79 web/tipos. Registry2/Goal69/Admission32 conservados, sem novo ledger.
 Instalada44/RPM49 intactos; restauro nativo atual, uso prolongado, ações próprias,
 entrega instalada/humana e49 integrais continuam abertos.
-[Contrato, provas e limites](PETS-PROJECT-DECISION-2026-11-17.md).
+[Contrato, provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md).
 
 **17/11 — corrigida a consulta de ocorrências de projeto sem notas opcionais.**
 A listagem nativa já reconhecia ContextBinding12, mas a vista de progresso só
@@ -706,7 +706,7 @@ notas, e recusa identidades/revisões inconsistentes.24 web e tipos passaram.
 No binário privado `0a3e9482…`, duas respostas e uma tentativa desconhecida foram
 consultadas na UI nativa e após reinício, com os mesmos ficheiros e zero inferência.
 Instalada44/RPM49 intactos; sem novos formatos, permissões ou aceitação humana.
-[Contrato, provas e limites](PETS-PROJECT-PROGRESS-2026-11-17.md#ocorrências-do-acompanhamento-sem-notas-opcionais).
+[Contrato, provas e limites](archive/PETS-PROJECT-PROGRESS-2026-11-17.md#ocorrências-do-acompanhamento-sem-notas-opcionais).
 
 **17/11 — acompanhamento de objetivos de projeto validado na composição privada atual.**
 Source17/build5/native9 (`14036407…`): escolhas próprias de dados futuros,
@@ -715,7 +715,7 @@ sucessão6/revisão7, revogação da origem durante HTTP e reinício sem replay.
 71 Rust dirigidos,58 web/tipos; restauro novo em fixtures. Sem quota real,
 instalação ou aceitação humana. AUTO04 integral/pedido de decisão governado,
 uso prolongado e entrega instalada continuam abertos. Instalada44 e RPM49
-preservados. [Contrato, provas e limites](PETS-PROJECT-FOLLOWUP-2026-11-17.md).
+preservados. [Contrato, provas e limites](archive/PETS-PROJECT-FOLLOWUP-2026-11-17.md).
 
 **17/11 — rotina com notas fixadas validada na composição privada atual.**
 Source4/fontes1343, binário `fd04c0d6…`: seleção/revisão próprias, duas ocorrências
@@ -724,7 +724,7 @@ revogação durante HTTP e reinício sem replay. Uma chamada interrompida conser
 resultado desconhecido e reserva65536B; a resposta não verifica critérios.
 Reutiliza scheduler/Authority/contextos/Driver existentes. Instalada44 e RPM49
 intactos; AUTO04 integral, uso prolongado, manutenção nativa atual e entrega
-instalada continuam abertos. [Provas e limites](PETS-PROJECT-RULE-2026-11-17.md).
+instalada continuam abertos. [Provas e limites](archive/PETS-PROJECT-RULE-2026-11-17.md).
 
 **17/11 — progresso por projeto implementado e validado nativamente em perfil privado.**
 Consulta explícita de objetivos ligados por ID, critérios, revisão capturada/atual,
@@ -732,7 +732,7 @@ resposta e resultados desconhecidos. Reutiliza leitores existentes; o chat só l
 objetivos do pet mostrado. Arquivo, restauro e reinícios passaram sem inferência
 adicional ou alteração dos bytes do runtime. Fontes1342/binário `9a83c8cb…`, fora
 do RPM49/instalada44. Rotina prolongada, atualização de contexto, recorrência e
-entrega integral permanecem abertas. [Provas e limites](PETS-PROJECT-PROGRESS-2026-11-17.md).
+entrega integral permanecem abertas. [Provas e limites](archive/PETS-PROJECT-PROGRESS-2026-11-17.md).
 
 **17/11 — preservação/restauro dos projetos validado na composição atual.**
 O binário privado `6873c5e8…`/fontes1340 preservou catálogo, notas, objetivos,
@@ -740,7 +740,7 @@ respostas, incerteza e metadados Codex2 em dois restauros nativos. Um único tur
 Codex sintético, revisão de dados própria, reinícios sem replay e recusa específica
 de execução histórica. Reutiliza manutenção/autoridade existentes; sem novo código
 de produto, instalação ou inferência real. Progresso/recorrência e entrega integral
-continuam abertos. [Provas e limites](PETS-PROJECT-RECOVERY-2026-11-17.md).
+continuam abertos. [Provas e limites](archive/PETS-PROJECT-RECOVERY-2026-11-17.md).
 
 **17/11 — projeto ligado a um objetivo limitado, percurso nativo privado validado.**
 A UI escolhe CID de origem/projeto/notas e prepara contexto Dedicated sem copiar
@@ -842,7 +842,7 @@ Fontes1332 exatas, dados/identidades/modelos preservados, metadados de suspensã
 proveniência qualificados. Zero quota de modelo real; sem aceitação humana,
 física, instalada49 ou paridade global. Instalada44/Source35 intacta.
 Substitui a proposta48; exige autorização própria e registo focado/assinado.
-[Artefacto, provas, limites e aplicação proposta](PETS-INSTALLED-DELIVERY-49.md).
+[Artefacto, provas, limites e aplicação proposta](archive/PETS-INSTALLED-DELIVERY-49.md).
 
 
 **16/11 — seleção do caso real corrigida; entrega operacional pendente.**
@@ -927,9 +927,9 @@ As entradas anteriores abaixo conservam os seus âmbitos históricos.
 
 **14/11 — CTX-04/AUTO-03 em desenvolvimento:** seleção explícita e revisionada de calendários no rascunho da rotina integrada no backend/UI;5 web/3 Rust novos e5 de compatibilidade/TypeScript passaram nos âmbitos registados. Autoridade de dados futuros, aceitação nativa/preservação e rotina diária ainda pendentes. A candidata47 anterior não inclui esta unidade em curso. Prova local: `.build/rule-calendar-selection-20261114/VERIFIED-PARTIAL.json`.
 
-**14/11 — candidata atual validada em privado:** novo RPM47 `ebc550c8…` inclui a retirada móvel; menu/política/HTTP-TLS/reinício/históricos passaram sem novas inferências. [Proposta e limites](PETS-INSTALLED-DELIVERY-RETIRED-MOBILE.md). Instalação44 preservada; proposta42 substituída.
+**14/11 — candidata atual validada em privado:** novo RPM47 `ebc550c8…` inclui a retirada móvel; menu/política/HTTP-TLS/reinício/históricos passaram sem novas inferências. [Proposta e limites](archive/PETS-INSTALLED-DELIVERY-RETIRED-MOBILE.md). Instalação44 preservada; proposta42 substituída.
 
-**14/11 — retirada móvel:** correção integrada;38 web/53 hub Rust/TypeScript passados, ainda sem pacote/instalação. [Âmbito, falhas e provas](PETS-UPSTREAM-PARITY-2026-11-11.md).
+**14/11 — retirada móvel:** correção integrada;38 web/53 hub Rust/TypeScript passados, ainda sem pacote/instalação. [Âmbito, falhas e provas](archive/PETS-UPSTREAM-PARITY-2026-11-11.md).
 
 <!-- publication-restart42-20261114 -->
 **14/11/2026 — publicação nativa após reinício verificada no mesmo RPM47/42.**
@@ -1034,7 +1034,7 @@ ensaio nativo; os episódios antigos22/82 mantêm causa exata não demonstrada.
 Sem Android físico, aceitação humana/instalada/global ou quota real/paga.
 
 RPM e91116b9…, binário8c49d520…,1323 inputs exatos/13 payloads/relay preservado.
-[Proposta45](PETS-INSTALLED-DELIVERY-SOURCE37.md) e patch de quatro fontes da
+[Proposta45](archive/PETS-INSTALLED-DELIVERY-SOURCE37.md) e patch de quatro fontes da
 estação preparados e verificados apenas no projeto. Ainda sem autorização45.
 Normal44/Source35 e settings/pets/launcher/relay mantêm-se iguais depois do
 reinício do anfitrião;43 preservada. Registo final35 concluído em1462828, assinatura verificada e índice alheio
@@ -1091,7 +1091,7 @@ palavra; prova acústica completa continua aberta, sem causa atribuída.
 **Entrega35 aplicada e tecnicamente verificada:** dono/binário/version44 e Hub/Pets
 na janela real; backup nativo43/35 e prefixo43 conservados.49 ficheiros:48 iguais,
 só log mudou, nenhum ausente/novo. Settings/pets integrais e seis caminhos de
-integração iguais; só launcher aplicado. [Entrega35](PETS-INSTALLED-DELIVERY-SOURCE35.md).
+integração iguais; só launcher aplicado. [Entrega35](archive/PETS-INSTALLED-DELIVERY-SOURCE35.md).
 Registos assinados16d53be/1462828, ambos verificados; índice alheio preservado. Nenhuma
 quota Copilot/GitHub ou inferência real de teste; fork/push/merge suspensos.
 
@@ -1113,7 +1113,7 @@ ou criar infraestrutura sem delta/necessidade demonstrada.
 
 Os seis cartões de serviço passaram agora na apresentação nativa do compositor:12 etapas sem sobreposição, n8n com22 GET locais autenticados/Refresh/sucesso/erro/detalhe/Back e reinício/retirada de chave; os outros cinco com eventos sintéticos. `COMPOSITOR-SERVICES33-VERIFIED.json`. Sem mutações/inferência ou contas remotas. Texto secundário Resend pouco contrastado, sem certificação geral de qualidade. As tentativas sobrepostas e as provas antigas mantêm os seus âmbitos. Compilação normal32 reutilizada com código/runtime exatos e só documento alinhado em33; qualificação/falha original conservadas. Instalada43/processo/preferências/fábrica intactos; QA próprio encerrado. Escolhas de QA automatizadas não são aceitação humana, instalada ou global49. Zero inferência real/paga/publicação nesta unidade.
 
-**Próximo:** âmbito concreto de [entrega33](PETS-INSTALLED-DELIVERY-SOURCE33.md), com patch incremental preparado/verificado; restantes lacunas úteis da [matriz](PETS-UPSTREAM-PARITY-2026-11-11.md), incluindo formatos de ferramentas, hardware e uso instalado. A proposta [instalada29](PETS-INSTALLED-DELIVERY-SOURCE29.md) refere outro artefacto e não autoriza33. O incidente pré-HTTP continua aberto. Objetivo integral e49 critérios ativos; notas anteriores conservam data/fonte/âmbito.
+**Próximo:** âmbito concreto de [entrega33](archive/PETS-INSTALLED-DELIVERY-SOURCE33.md), com patch incremental preparado/verificado; restantes lacunas úteis da [matriz](archive/PETS-UPSTREAM-PARITY-2026-11-11.md), incluindo formatos de ferramentas, hardware e uso instalado. A proposta [instalada29](archive/PETS-INSTALLED-DELIVERY-SOURCE29.md) refere outro artefacto e não autoriza33. O incidente pré-HTTP continua aberto. Objetivo integral e49 critérios ativos; notas anteriores conservam data/fonte/âmbito.
 
 **Vistas de código/diff atuais:**33 passou Write/MultiEdit via relay oficial real nos três transportes Codex/Copilot/Gravity: linhas/contagens iguais aos seis casos nativos do original, Ctrl+E/Escape, centro e seleção por sessão/pet. Codex MultiEdit também observado completo no compositor real com Back; uma captura X11 recortada permanece sem aceitação. O ensaio oficial completo falhou no regresso tardio porque o original limpa diffs5,2s após Stop; os seis formatos anteriores mantêm prova separada. `HOOK-FORMATS-SOURCE33-VERIFIED.json`. Sem IDE/ferramenta/modelo executado, sem prova de todos os formatos realmente emitidos pelas IDEs ou de persistência de diffs após reinício.
 
@@ -1130,14 +1130,14 @@ As variantes restantes de gestão de pets por voz, recursos granulares, contas/p
 
 Privada85 e RPM normal29 passaram com provas próprias UI/TLS/sete POSTs sintéticos, leituras concorrentes, contexto/reset, cancelamento, revogação e reinício sem replay. Recibo `INFERENCE-READER-SOURCE29-VERIFIED.json`. Isto não identifica a causa exata da recusa nativa22/82, que permanece aberta. As provas anteriores conservam fonte/âmbito; não há aceitação humana, hardware, instalada ou dos49 critérios globais. Instalada43 e dados verificados intactos; sem commits/pushes/merges ou inferência real/paga nesta unidade.
 
-**Próxima unidade:** obter apresentação atual de código/diff no compositor com perfil privado e controlos existentes, preservando as superfícies operacionais; manter o incidente intermitente acompanhado, sem aperfeiçoar indefinidamente a mesma infraestrutura. Depois entrega autorizada e restantes dependências dos49 critérios. [Matriz e limites](PETS-UPSTREAM-PARITY-2026-11-11.md). As notas anteriores mantêm o seu âmbito histórico.
+**Próxima unidade:** obter apresentação atual de código/diff no compositor com perfil privado e controlos existentes, preservando as superfícies operacionais; manter o incidente intermitente acompanhado, sem aperfeiçoar indefinidamente a mesma infraestrutura. Depois entrega autorizada e restantes dependências dos49 critérios. [Matriz e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md). As notas anteriores mantêm o seu âmbito histórico.
 
 <!-- end-inference-reader-wait-20261112 -->
 
 <!-- phone-chat-http-status-20261112 -->
 **Atualização vigente12/11/2026 — Source25:** prioridade continua a recuperar o valor útil do oficial dentro da arquitetura atual. Correção de erros HTTP do chat local implementada e validada em testes dirigidos e na privada84: o telefone distingue resposta503 de falha de ligação e recebe apenas mensagem sanitizada, mesmo com401 no corpo privado. O percurso nativo privado inclui escolha explícita do modelo, TLS, sete pedidos sintéticos, continuação/reset, cancelamento, revogação e reinício sem replay. Zero inferência real ou paga nesta unidade.
 
-O RPM normal Source25 foi preparado e passou este percurso nativo com prova própria;13 payloads/ELF/fontes/relay verificados num prefixo privado. Recibo `PHONE-CHAT-SOURCE25-VERIFIED.json`. As provas anteriores Source22 conservam apenas os seus próprios âmbitos. A recusa intermitente pré-HTTP do chat do telefone permanece aberta, com causa nativa exata não confirmada; os sucessos84 não a encerram. Instalada43 intacta, sem commits/pushes/merges. O objetivo integral e os49 critérios continuam ativos. Próximo: fechar a recusa com causa provada e concluir a apresentação/entrega dos percursos úteis ainda abertos, antes de novas capacidades de autonomia. [Comparação, provas e limites](PETS-UPSTREAM-PARITY-2026-11-11.md).
+O RPM normal Source25 foi preparado e passou este percurso nativo com prova própria;13 payloads/ELF/fontes/relay verificados num prefixo privado. Recibo `PHONE-CHAT-SOURCE25-VERIFIED.json`. As provas anteriores Source22 conservam apenas os seus próprios âmbitos. A recusa intermitente pré-HTTP do chat do telefone permanece aberta, com causa nativa exata não confirmada; os sucessos84 não a encerram. Instalada43 intacta, sem commits/pushes/merges. O objetivo integral e os49 critérios continuam ativos. Próximo: fechar a recusa com causa provada e concluir a apresentação/entrega dos percursos úteis ainda abertos, antes de novas capacidades de autonomia. [Comparação, provas e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md).
 
 <!-- end-phone-chat-http-status-20261112 -->
 
@@ -1158,7 +1158,7 @@ A paridade gráfica permanece por provar: os cortes também apareceram no oficia
 
 **Telefone Android atual:** oficial0.5.0 e RPM normal Source22 passaram UI/QR, TLS pinned, sessões/diff pelo relay, recusa ao socket certo, retirada de diffs, rotação, UI-off e reinício da app, com cliente sintético/rede/cofre privados e zero inferência. Sem correção de produção. As fontes Android estão preservadas nos mesmos objetos Git; ausências do checkout são `sparse-checkout`, não perda. Recibo `PHONE-NATIVE-VERIFIED-COMPARISON.json`; Android físico, relay, chat, perguntas e serviços/consumo por aceitar.
 
-**Próxima unidade:** verificar o chat do telefone com provider sintético no isolamento já preparado e continuar integrações úteis pendentes. Concluir a observação gráfica Hyprland sem sobreposição nem confundir mapeamento de automação com arranque normal; preservar superfícies operacionais. Antes de novas capacidades de autonomia, fechar os percursos úteis aplicáveis, hardware e entrega no âmbito autorizado. Fonte Source22 exata,49 critérios ativos e instalação43 intacta. [Matriz, provas e limites](PETS-UPSTREAM-PARITY-2026-11-11.md).
+**Próxima unidade:** verificar o chat do telefone com provider sintético no isolamento já preparado e continuar integrações úteis pendentes. Concluir a observação gráfica Hyprland sem sobreposição nem confundir mapeamento de automação com arranque normal; preservar superfícies operacionais. Antes de novas capacidades de autonomia, fechar os percursos úteis aplicáveis, hardware e entrega no âmbito autorizado. Fonte Source22 exata,49 critérios ativos e instalação43 intacta. [Matriz, provas e limites](archive/PETS-UPSTREAM-PARITY-2026-11-11.md).
 
 <!-- publication-handoff-20261111 -->
 **Estado 11/11/2026:** Revisão governada7 implementada na cadeia Authority comum: carryRemaining conserva saldo/limites/validade; renewFiniteAllocation exige decisão própria e nova alocação finita, sem somar saldo antigo. Só slots futuros à aprovação; consumo histórico permanece visível. Core Rust, web1566, fábrica e build58 passaram nos âmbitos descritos. Aceitação Tauri/HTTP, hardware, migração completa7 e entrega instalada pendentes. Publicação autorizada uma vez; parar depois do push. [Passagem integral de contexto](../coucou-migration/HANDOFF-CONTINUIDADE-INTEGRAL-2026-11-11.md). Os estados antigos abaixo conservam data e âmbito; não reativam permissões substituídas.

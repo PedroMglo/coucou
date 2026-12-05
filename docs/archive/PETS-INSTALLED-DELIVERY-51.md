@@ -26,7 +26,7 @@ A instalada44/Source35, dados, escolhas e preferências estão preservados.
 | RPM, 28566526 bytes | [Coucou-0.5.1-mochi.51-native-64187cf810ec4596.rpm](../.build/release-checkpoints/Coucou-0.5.1-mochi.51-native-64187cf810ec4596.rpm) |
 | SHA256 do RPM | `64187cf810ec4596f77d89e28a6b111531c01aae78169e6c77669607263db6d9` |
 | SHA256 do executável embalado | `fae4139c640021a0586fddca61da0ed1d6a709d86d1b8b17c7ab0b9888bf69ef` |
-| Fontes compiladas | [Manifesto1367](../.build/operational51-20261117/SOURCE1.json), mais o relay original adicional |
+| Fontes compiladas | [Manifesto1367](../../.build/operational51-20261117/SOURCE1.json), mais o relay original adicional |
 | Arquivo de fontes | [Coucou-0.5.1-mochi.51-source-087a33fc3b77edb1.tar.gz](../.build/release-checkpoints/Coucou-0.5.1-mochi.51-source-087a33fc3b77edb1.tar.gz) |
 | SHA256 do arquivo | `7241a0ae2cf16f3a6588f191e6c1be29a4222a28b88f7ed7331a0607280e5fd1` |
 
@@ -92,7 +92,7 @@ autostart, serviços, rede ou políticas globais por conveniência de teste.
 Enquanto esse gate estiver fechado, continuar lacunas funcionais delimitadas
 de paridade e dependências49 sem acrescentar infraestrutura desnecessária.
 
-[Verificação agregada](../.build/operational51-20261117/VERIFIED.json),
-[preservação](../.build/operational51-20261117/PRESERVATION.json),
-[reutilização proporcional das provas](../.build/operational51-20261117/PROOF-REUSE.json),
-[observação gráfica privada](../.build/operational51-20261117/VISUAL-REVIEW.json).
+[Verificação agregada](../../.build/operational51-20261117/VERIFIED.json),
+[preservação](../../.build/operational51-20261117/PRESERVATION.json),
+[reutilização proporcional das provas](../../.build/operational51-20261117/PROOF-REUSE.json),
+[observação gráfica privada](../../.build/operational51-20261117/VISUAL-REVIEW.json).

@@ -81,7 +81,7 @@ No RPM 59, após guardar a resposta como nota e selecioná-la num novo
 objetivo do mesmo projeto, a interface bloqueava o planeamento. A
 validação de admissão também exigia uma resposta própria sem ferramentas.
 Isso deixava a correspondência planeada com memória fora deste percurso.
-[Observação no RPM 59](../.build/upstream-parity-20261111/normal59-project-action1/RESULT.json).
+[Observação no RPM 59](../../.build/upstream-parity-20261111/normal59-project-action1/RESULT.json).
 
 Na fonte atual, um objetivo com notas de projeto continua com uma
 resposta local como opção inicial. Se o utilizador escolher planear,
@@ -111,12 +111,12 @@ adotou o pedido como rascunho próprio, sem admissão de execução ou de
 modelo. O reinício conservou os dois objetivos e o recibo, com zero
 chamadas adicionais. Depois de alterar a revisão do projeto, a
 confirmação pendente de outro uso e uma preparação nova foram recusadas.
-[Ensaio nativo](../.build/upstream-parity-20261111/normal59-project-action7/RESULT.json).
+[Ensaio nativo](../../.build/upstream-parity-20261111/normal59-project-action7/RESULT.json).
 
 O RPM 60 repetiu o percurso com o próprio executável. O ensaio de
 restauro abriu o recibo em histórico após novo reinício. O rascunho
 do destinatário mantém a sua própria admissão por fazer.
-[Resultado no pacote](PETS-VALIDATION.md#rpm60-correspondencia-2111).
+[Resultado no pacote](../PETS-VALIDATION.md#rpm60-correspondencia-2111).
 
 O primeiro binário chegou à proposta, mas a conversa pública de origem
 não coincidia com a sessão privada do recibo. A comparação passou com
@@ -126,7 +126,7 @@ final aguardou as consultas sem repetir uma confirmação de envio.
 Usaram-se perfis novos e três respostas sintéticas no percurso final.
 Falta preparar pacote normal e validar a gestão dos dados novos numa
 atualização e reversão. A versão operacional continua na 44.
-[Recibo conjunto](../.build/project-decision-action-20261121-r2/VERIFIED.json).
+[Recibo conjunto](../../.build/project-decision-action-20261121-r2/VERIFIED.json).
 
 Passaram os 39 testes Rust filtrados por projeto, os cinco testes de
 estrutura da proveniência e a verificação TypeScript com quatro suites
@@ -341,7 +341,7 @@ no RPM privado .77, mediante uma autorização distinta para a revisão exata
 da nota. Uso prolongado, qualidade semântica, experiência instalada e os
 restantes critérios AUTO-04 mantêm-se em aberto. Guardar uma escolha regista
 dados. Autorizar ferramentas ou ações do Guardian exige uma decisão própria.
-[Ensaio nativo](PETS-VALIDATION.md#resposta-revista-em-rotina-futura-2211).
+[Ensaio nativo](../PETS-VALIDATION.md#resposta-revista-em-rotina-futura-2211).
 
 ## Verificação no pacote normal50
 

@@ -805,4 +805,4 @@ extensa de proveniência ocorre fora do bloqueio partilhado do catálogo. Altera
 invalidam a linha; mudança de catálogo torna complete false, mesmo que unavailable
 seja zero. Esse resultado nunca constitui autoridade ou substitui revisão por
 ID/revisão na preparação/admissão/execução. Sem novo formato ou cache de permissões.
-[Provas e limites](PETS-PROJECT-DECISION-2026-11-17.md#consultas-e-publicação-da-captura-sob-contenção).
+[Provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md#consultas-e-publicação-da-captura-sob-contenção).

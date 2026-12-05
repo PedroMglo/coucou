@@ -10,9 +10,9 @@ A instalação operacional é a 0.5.1-mochi.44.
 | RPM normal, 28 570 645 bytes | [Coucou-0.5.1-mochi.52-native-6a88427a9e6648a0.rpm](../.build/release-checkpoints/Coucou-0.5.1-mochi.52-native-6a88427a9e6648a0.rpm) |
 | SHA256 do RPM | `6a88427a9e6648a095522816004695100649721ff6367881f72aa945ee1c6fe2` |
 | SHA256 do executável empacotado | `301ab556ed19f840aa213184a3e0c9b61c0a699510560d461aca46d7bb58e07a` |
-| Fontes exatas com 1369 entradas e relay original adicional | [Manifesto 52](../.build/operational52-20261117/SOURCE1.json) |
+| Fontes exatas com 1369 entradas e relay original adicional | [Manifesto 52](../../.build/operational52-20261117/SOURCE1.json) |
 | Binário privado com correção do arranque | `73b79717300d6ce82a818675b1f4360e325da398acdd763d7b02b10097f7307a` |
-| Resultados e limites | [Verificação agregada](../.build/operational52-20261117/VERIFIED.json) |
+| Resultados e limites | [Verificação agregada](../../.build/operational52-20261117/VERIFIED.json) |
 
 O executável extraído do RPM alternou a vista do centro quatro vezes e
 conservou as chamadas antigas de abertura explícita. Uma tentativa com
@@ -44,4 +44,4 @@ pedido explícito, com as preferências iguais.
 O sucessor deve conter esta correção e passar as verificações do próprio
 executável. A aceitação humana, a entrega operacional autorizada e a
 aceitação integral dos 49 requisitos continuam pendentes.
-[Preservação](../.build/operational52-20261117/PRESERVATION.json).
+[Preservação](../../.build/operational52-20261117/PRESERVATION.json).

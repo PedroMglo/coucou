@@ -15,7 +15,7 @@ lidas conversas pessoais. Antes de promover49, avaliar os metadados pertinentes
 ou preparar um artefacto corrigido distinto, com proposta própria. Nenhuma
 aprovação de49 autoriza trocar o binário por outro. As provas49 abaixo conservam
 o âmbito original e não certificam este histórico.
-[Identidade da fonte e prova dirigida](../.build/project-memory-20261117/FROZEN49-COMPATIBILITY-LIMIT.json).
+[Identidade da fonte e prova dirigida](../../.build/project-memory-20261117/FROZEN49-COMPATIBILITY-LIMIT.json).
 
 # Candidata49: domínios, preservação e voz —16/11/2026
 
@@ -30,7 +30,7 @@ dos49 requisitos permanece aberto.
 - SHA-256 RPM: `27525c49bb97c046c7c92717f52342caf219c603a04642a2f7523ef91c249f2c`.
 - SHA-256 executável do pacote: `07f44298897c721304396465e698aa75a25370d206e21189a58217191fcca756`.
 - Fontes/arquivo/ambiente: `.build/pet-goal-execution-next-r1/release49-domain-resident-20261116/`.
-- [Provas consolidadas e qualificações](../.build/operational49-20261116/VERIFIED.json).
+- [Provas consolidadas e qualificações](../../.build/operational49-20261116/VERIFIED.json).
 
 Desde48, o único ficheiro de código funcional alterado é `pet-control.ts`:
 o centro consome `contextAction/metrics` da fábrica. Botão direito no n8n abre
@@ -93,7 +93,7 @@ ausência de clipping ou qualidade física. Não há conclusão integral AUTO-03
 
 ## Aplicação proposta
 
-[Patch e bases de revisão](../.build/operational49-20261116/installed-proposal/REVIEW.json)
+[Patch e bases de revisão](../../.build/operational49-20261116/installed-proposal/REVIEW.json)
 preparam apenas quatro fontes Coucou no projeto: receita, launcher declarado,
 `domains/desktop/COUCOU.md` e referência em `manifests/applications.json`.
 Dry-run do patch, JSON e sintaxe do launcher passaram; sysworkspace não alterado.

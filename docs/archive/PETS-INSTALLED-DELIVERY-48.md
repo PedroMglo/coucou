@@ -15,7 +15,7 @@ os artefactos anteriores permanecem preservados.
 - SHA-256 RPM: `45983dfee0bbc9832614ee88f4ab8c81a30cdde83600206a77b56dec2f35b292`.
 - SHA-256 executável do pacote: `050bf265427a143c837a4afc842ae53c36b0486f981e7eb86e329d6e40765fb0`.
 - Fontes/arquivo/ambiente: `.build/pet-goal-execution-next-r1/release48-domain-calendar-20261116/`.
-- [Prova consolidada](../.build/operational48-20261116/VERIFIED.json).
+- [Prova consolidada](../../.build/operational48-20261116/VERIFIED.json).
 
 A fábrica aplica funcionalidades na camada de domínio, fora da base comum.
 Serviços como n8n mantêm widgets, workflows/execuções observados e dados antigos;
@@ -71,7 +71,7 @@ mecanismos existentes e ponteiro privado. Seis imagens X11 observadas. A primeir
 tentativa conservou uma falha de observação imediata do resumo; a espera limitada
 pelo controlo real passou, sem alteração de produto. O percurso no compositor
 operacional não iniciou por falta de região livre, logo continua por verificar.
-[Recibo e limites](../.build/diff-return48-20261116/VERIFIED.json). RPM e âmbito de
+[Recibo e limites](../../.build/diff-return48-20261116/VERIFIED.json). RPM e âmbito de
 aplicação mantêm-se; não acrescenta autorização instalada.
 
 ## Medição adicional de recursos16/11
@@ -81,7 +81,7 @@ No cenário curto e privado de arranque Wayland,48 e os mesmos bytes de44 usaram
 e contagem. A diferença medida é pequena; não certifica fluidez, todos os percursos,
 GPU/energia/fugas ou uso instalado. O oficial0.5.0 teve385,08 MiB e4 WebKit contra
 5 no fork, mas outra geometria impede interpretar CPU como equivalência visual.
-[Provas/limites](../.build/resources48-20261116/VERIFIED.json). O RPM e o âmbito de
+[Provas/limites](../../.build/resources48-20261116/VERIFIED.json). O RPM e o âmbito de
 aplicação propostos mantêm-se; esta observação não autoriza instalação.
 
 ## Limitação confirmada após preparar este RPM
@@ -90,14 +90,14 @@ No RPM48, botão direito no residente n8n abre Sessões e descreve contagens CLI
 A correção posterior reutiliza a política de domínio da fábrica e passou o
 percurso nativo em desenvolvimento: n8n abre o widget próprio, Codex mantém
 Sessões. Não está neste RPM. Nenhum backend, grant, modelo ou dado foi alterado.
-[Prova, bruto anterior e limites](../.build/domain-menu-20261116/VERIFIED.json).
+[Prova, bruto anterior e limites](../../.build/domain-menu-20261116/VERIFIED.json).
 A próxima composição normal deve incluir esse delta antes de nova entrega;
 o artefacto48 e o pedido já apresentado continuam identificados exatamente,
 sem promover a pergunta pendente a autorização de outro pacote.
 
 ## Aplicação proposta
 
-[Patch e bases de revisão](../.build/operational48-20261116/installed-proposal/REVIEW.json)
+[Patch e bases de revisão](../../.build/operational48-20261116/installed-proposal/REVIEW.json)
 preparam apenas quatro fontes Coucou no projeto: receita
 `domains/desktop/recipes/coucou-fork.json`, launcher declarado,
 `domains/desktop/COUCOU.md` e referência em `manifests/applications.json`.

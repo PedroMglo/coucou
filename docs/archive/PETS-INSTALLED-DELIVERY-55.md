@@ -9,8 +9,8 @@ empacotado em perfis privados. A versão 44 continua operacional.
 | RPM Fedora, 28 578 612 bytes | [Coucou-0.5.1-mochi.55-native-cb8289a2291a7f28.rpm](../.build/release-checkpoints/Coucou-0.5.1-mochi.55-native-cb8289a2291a7f28.rpm) |
 | SHA256 do RPM | `cb8289a2291a7f281aed23bfca7b7b6d0efdfded08361c7c6f2f5f5423534baa` |
 | SHA256 do executável | `fce695e5412c1691c3225ac26559f324a89e66c04317e6986f342448518275f3` |
-| Fontes exatas | [1373 entradas](../.build/pet-goal-execution-next-r1/release55-rule-succession-20261118/SOURCE-VERSION.json) · [Arquivo com o relay original](../.build/release-checkpoints/Coucou-0.5.1-mochi.55-source-be9a7a5b4f59a15e.tar.gz) |
-| Evidência | [Validação do pacote](../.build/pet-goal-execution-next-r1/release55-rule-succession-20261118/VERIFIED.json) · [Alteração proposta da estação](../.build/pet-goal-execution-next-r1/release55-rule-succession-20261118/installed-proposal/sysworkspace-coucou55.diff) |
+| Fontes exatas | [1373 entradas](../../.build/pet-goal-execution-next-r1/release55-rule-succession-20261118/SOURCE-VERSION.json) · [Arquivo com o relay original](../.build/release-checkpoints/Coucou-0.5.1-mochi.55-source-be9a7a5b4f59a15e.tar.gz) |
+| Evidência | [Validação do pacote](../../.build/pet-goal-execution-next-r1/release55-rule-succession-20261118/VERIFIED.json) · [Alteração proposta da estação](../.build/pet-goal-execution-next-r1/release55-rule-succession-20261118/installed-proposal/sysworkspace-coucou55.diff) |
 
 ## Ensaios do executável
 

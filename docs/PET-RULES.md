@@ -35,7 +35,7 @@ restaurada dos formatos6/7 e10 com execução recusada. Provas e falhas qualific
 no recibo; sem quota real no RPM, aceitação humana ou paridade global. Instalada44/
 Source35 e preferências preservadas;49 critérios intactos e abertos. A substituição
 requer autorização própria do artefacto e registo Coucou focado/assinado.
-[Âmbito, artefacto, provas e aplicação proposta](PETS-INSTALLED-DELIVERY-48.md).
+[Âmbito, artefacto, provas e aplicação proposta](archive/PETS-INSTALLED-DELIVERY-48.md).
 
 ## Seleção entre calendários —16/11, caso real corrigido; entrega instalada pendente
 
@@ -786,7 +786,7 @@ observações, dentro da alocação/prazo existentes; uma escolha manual ou de n
 não os substitui. Context12 contém a fotografia datada e usa a leitura única
 existente; excesso de dados, mudança de definição/projeto e revogação de origem
 recusam novos usos. Não existe outro ledger ou worker de acompanhamento.
-[Contrato completo, formato e aceitação privada](PETS-PROJECT-FOLLOWUP-2026-11-17.md).
+[Contrato completo, formato e aceitação privada](archive/PETS-PROJECT-FOLLOWUP-2026-11-17.md).
 
 
 ### Pergunta e resposta de projeto sem nova autoridade —17/11
@@ -801,7 +801,7 @@ por confirmações incertas. Dados revogados não são revividos por repor texto
 A nova utilização da nota exige a seleção/revisão própria existente; não há
 retoma, ferramenta ou consumo automático. Native2 atual passou esse percurso e
 reinício; restauro/uso prolongado/entrega operacional continuam próprios.
-[Contrato, provas e limites](PETS-PROJECT-DECISION-2026-11-17.md).
+[Contrato, provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md).
 
 ## Confirmação da captura sob contenção — 17/11
 
@@ -810,4 +810,4 @@ com dono, referência, partição e prazos originais. Revalida validade/relógio
 writer; não repete extração, contexto, reserva, admissão ou modelo. Publicação
 incerta/expiração/alteração não entram nessa espera. O resultado assinado continua
 pré-requisito da admissão; um contexto existente sem esse resultado não o recria.
-[Provas e limites](PETS-PROJECT-DECISION-2026-11-17.md#consultas-e-publicação-da-captura-sob-contenção).
+[Provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md#consultas-e-publicação-da-captura-sob-contenção).

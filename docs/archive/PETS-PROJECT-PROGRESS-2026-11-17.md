@@ -52,11 +52,11 @@ leitura tornou visível o débito desconhecido, sem repetir os turnos. Três
 inferências sintéticas estabeleceram o cenário; a consulta/restauro/reinícios
 acrescentaram zero. Não houve inferência real/paga ou uso de contas pessoais.
 
-[Recibo agregado e composição](../.build/project-progress-20261117/VERIFIED.json),
-[delta de produto preservado](../.build/project-progress-20261117/PRODUCT-DELTA.json),
-[testes web/tipos](../.build/project-progress-20261117/web2/RESULT.json),
-[testes Rust](../.build/project-progress-20261117/rust1/RESULT.json),
-[preservação da instalação](../.build/project-progress-20261117/PRESERVATION.json).
+[Recibo agregado e composição](../../.build/project-progress-20261117/VERIFIED.json),
+[delta de produto preservado](../../.build/project-progress-20261117/PRODUCT-DELTA.json),
+[testes web/tipos](../../.build/project-progress-20261117/web2/RESULT.json),
+[testes Rust](../../.build/project-progress-20261117/rust1/RESULT.json),
+[preservação da instalação](../../.build/project-progress-20261117/PRESERVATION.json).
 Os86 testes web dirigidos incluem os leitores antigos afetados; os7 Rust usam
 exatamente os mesmos825 inputs nativos da compilação atual. Não se repetiu a
 suite integral sem delta que o justificasse. Os caminhos privados não são Git.

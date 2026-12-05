@@ -7,7 +7,7 @@ ferramenta; referências antigas a Codex e conversas antigas são dados preserva
 sem nova inferência. LLMs continuam a exigir adaptador/configuração explícitos.
 Esta regra altera intencionalmente as descrições históricas de assistentes
 Codex genéricos nos serviços abaixo. Ver [fábrica](PET-FACTORY.md#funcionalidades-por-domínio-13112026)
-e [estado/provas atuais](PETS-UPSTREAM-PARITY-2026-11-11.md).
+e [estado/provas atuais](archive/PETS-UPSTREAM-PARITY-2026-11-11.md).
 <!-- end-factory-domain-policy-20261113 -->
 
 # Binding explícito de inferência por pet
