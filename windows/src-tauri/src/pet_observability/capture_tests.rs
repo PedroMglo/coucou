@@ -1,5 +1,6 @@
 //! Synthetic actor/bootstrap regressions. No provider, model or application data.
 use super::*;
+use crate::pet_observability::usage::Ledger;
 use serde_json::json;
 use std::{fs, os::unix::fs::{MetadataExt, PermissionsExt}, path::Path};
 

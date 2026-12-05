@@ -136,6 +136,17 @@ Conectores em falta → issue em `PedroMglo/PIF`; sem extratores paralelos.
 | Relay de hooks | `windows/hook/` | `coucou-hook` |
 | Testes | `windows/tests/` (JS), `#[test]` Rust | ver `AGENTS.md` |
 
+### Ledger de consumo (`pet_observability`)
+
+O consumo por tentativa é registado como snapshots do servidor com sequência,
+nunca como deltas: uma repetição é ignorada e um conflito na mesma sequência é
+rejeitado. O ledger ativo é limitado (4 096 tentativas, 4 MiB no pior caso
+serializado). Quando cheio e sem tentativas pendentes, é arquivado num segmento
+numerado e um novo ledger ativo começa; os arquivos não são apagados e entram
+nos totais. Um índice permite recuperar um rename interrompido e um ledger
+legado sem índice é migrado sem perda. A captura reenvia o último snapshot até
+o actor confirmar a escrita.
+
 ## 9. Invariantes
 
 Ver `AGENTS.md` (secção *Invariants*). Resumo: autonomia ≠ auto-autorização;

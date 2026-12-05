@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 
 use super::usage::{self, AttemptKey, AttemptOutcome, AttemptStart, Completeness,
-    CoverageStatus, Ledger, LedgerError, PersistenceState, ServerCounters,
+    ArchiveLedger, CoverageStatus, LedgerError, PersistenceState, ServerCounters,
     ServerSnapshot, UsageSummary};
 
 const QUEUE_CAPACITY: usize = 1024;
@@ -37,8 +37,7 @@ pub struct Activation {
 /// Prepared, inactive bootstrap state. No registry entry, actor or MutexGuard.
 /// Drop only releases memory/the already-synced owner lease; it never commits.
 pub struct Prepared {
-    ledger: Ledger,
-    path: PathBuf,
+    ledger: ArchiveLedger,
     owner_lock: File,
     nonce: String,
     published: Published,
@@ -401,7 +400,7 @@ impl Service {
 }
 impl Drop for Service { fn drop(&mut self) { self.shared.request_shutdown(); } }
 
-fn publish(shared: &Shared, ledger: &Ledger) {
+fn publish(shared: &Shared, ledger: &ArchiveLedger) {
     let value = Published { provider: ledger.summarize("ollama", None),
         owner: ledger.summarize("ollama", Some("ollama")) };
     let mut published = shared.published.write().unwrap_or_else(|error| {
@@ -409,22 +408,25 @@ fn publish(shared: &Shared, ledger: &Ledger) {
     });
     *published = value;
 }
-fn persist(shared: &Shared, ledger: &mut Ledger, path: &std::path::Path) {
+fn persist(shared: &Shared, ledger: &mut ArchiveLedger) {
     // Known memory counters are visible as Dirty before any filesystem work.
     publish(shared, ledger);
-    match usage::now_seconds().and_then(|at| ledger.commit(path, ledger.store_revision(), at)) {
+    match usage::now_seconds().and_then(|at| ledger.commit(at)) {
         Ok(_) => {},
         Err(error) => shared.fail(error),
     }
     publish(shared, ledger);
 }
-fn actor(mut ledger: Ledger, path: PathBuf, owner_lock: File, receiver: Receiver<Event>, shared: &Shared) {
+fn actor(mut ledger: ArchiveLedger, owner_lock: File, receiver: Receiver<Event>, shared: &Shared) {
     let _owner_lock = owner_lock;
     loop {
         match receiver.recv_timeout(ACTOR_POLL) {
             Ok(event) => {
                 let result = match event {
-                    Event::Begin(start) => ledger.begin(start).map(|_| ()),
+                    Event::Begin(start) => usage::now_seconds().and_then(|now| {
+                        let allow_rotation = shared.guards.load(Ordering::Acquire) <= 1;
+                        ledger.begin(start, allow_rotation, now).map(|_| ())
+                    }),
                     Event::Observe { key, snapshot } => ledger.observe(&key, snapshot).map(|_| ()),
                     Event::Finish { key, snapshot, outcome, at } => {
                         let measured = match snapshot { Some(snapshot) => ledger.observe(&key, snapshot).map(|_| ()), None => Ok(()) };
@@ -433,7 +435,7 @@ fn actor(mut ledger: Ledger, path: PathBuf, owner_lock: File, receiver: Receiver
                     }
                 };
                 if let Err(error) = result { shared.fail(error); }
-                if ledger.is_dirty() { persist(shared, &mut ledger, &path); }
+                if ledger.is_dirty() { persist(shared, &mut ledger); }
                 else { publish(shared, &ledger); }
                 shared.queued.fetch_sub(1, Ordering::AcqRel);
             }
@@ -444,7 +446,7 @@ fn actor(mut ledger: Ledger, path: PathBuf, owner_lock: File, receiver: Receiver
         }
         if shared.closing.load(Ordering::Acquire) && shared.guards.load(Ordering::Acquire) == 0 &&
             shared.queued.load(Ordering::Acquire) == 0 {
-            if ledger.is_dirty() { persist(shared, &mut ledger, &path); }
+            if ledger.is_dirty() { persist(shared, &mut ledger); }
             break;
         }
     }
@@ -462,16 +464,12 @@ pub fn prepare(activation: Activation) -> Result<Prepared, LedgerError> {
         let nonce = bootstrap::nonce()?;
         bootstrap::check_data(&activation.path, &activation.ledger_id)?;
         let now = usage::now_seconds()?;
-        let mut ledger = match Ledger::open(&activation.path) {
-            Ok(ledger) => ledger,
-            Err(LedgerError::NotFound) => Ledger::new(&activation.ledger_id, now)?,
-            Err(error) => return Err(error),
-        };
+        let mut ledger = ArchiveLedger::open(&activation.path, &activation.ledger_id, now)?;
         ledger.interrupt_open(now)?;
-        ledger.commit(&activation.path, ledger.store_revision(), now)?;
+        ledger.commit(now)?;
         let published = Published { provider: ledger.summarize("ollama", None),
             owner: ledger.summarize("ollama", Some("ollama")) };
-        Ok(Prepared { ledger, path: activation.path, owner_lock, nonce, published })
+        Ok(Prepared { ledger, owner_lock, nonce, published })
     }
 }
 
@@ -489,7 +487,7 @@ impl Prepared {
             service.queued.load(Ordering::Acquire) != 0 || service.gap.load(Ordering::Acquire)) {
             return Err(LedgerError::Busy);
         }
-        let Prepared { ledger, path, owner_lock, nonce, published } = self;
+        let Prepared { ledger, owner_lock, nonce, published } = self;
         let (sender, receiver) = mpsc::sync_channel(QUEUE_CAPACITY);
         let shared = Arc::new(Shared { sender, published: RwLock::new(published),
             admission: Mutex::new(()), accepting: AtomicBool::new(true), closing: AtomicBool::new(false),
@@ -500,7 +498,7 @@ impl Prepared {
         // actor with an owner lease that no returned Service can close.
         std::thread::Builder::new().name("pet-usage-capture".into()).spawn(move || {
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(||
-                actor(ledger, path, owner_lock, receiver, &worker)));
+                actor(ledger, owner_lock, receiver, &worker)));
             if result.is_err() { worker.fail(LedgerError::Io); }
             worker.accepting.store(false, Ordering::Release);
             worker.stopped.store(true, Ordering::Release);
