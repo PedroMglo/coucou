@@ -194,6 +194,39 @@ A revisão de código encontrou uma leitura adicional na confirmação de receit
 
 HostComponents v1 significa apenas distribuição efetiva e kernel em execução. Pacotes, processos, serviços, logs ou novas classes de fontes exigem novo âmbito/operação/concessão revista; não ampliar retroativamente este grant. NativeUser e TaskRuntime finito não autorizam envio destes dados a modelos, memória ou outros pets. Perfis/decisões QA sintéticos não são aceitação humana, inferência real, proatividade ou entrega instalada. [Composição, comandos e limites](../.build/pet-goal-execution-next-r1/guardian-inventory-runtime/VERIFIED.json).
 
+## Versões RPM selecionadas no editor de Sistema
+
+O editor revê até oito nomes de pacotes, com uma concessão
+`Inventory/Observe/RpmPackage` por nome e por pet. O campo vazio retira
+essas concessões na confirmação. Consultar usa a revisão guardada e os
+nomes exatos. O backend revalida a janela, o pet, a revisão e a identidade
+do anfitrião antes da consulta e da publicação. As concessões de Saúde,
+Som e distribuição/kernel conservam os seus âmbitos.
+
+A consulta nativa usa o RPM instalado e a base Fedora em
+`/usr/lib/sysimage/rpm`. Lê apenas nome, época, versão, release e
+arquitetura, com até 4 KiB e dezasseis registos por pacote e quatro segundos
+para o pedido. Uma versão por confirmar ou dados incompatíveis dão cobertura
+parcial. Um resultado de outro nome nunca é apresentado como confirmação.
+A origem é local e o estado desejado continua por comparar.
+[Campos da consulta RPM](https://rpm.org/docs/latest/manual/tags).
+
+No próprio RPM .79 passaram revisão, consulta, recusa fora do âmbito,
+reinício e revogação independente, com uma base de teste só para leitura.
+O arquivo reproduziu a configuração em modo inativo e o leitor .77
+preservou os dados ao recusar a nova variante.
+[Provas e limites](PETS-VALIDATION.md#guardian-rpm-selecionados-2211).
+
+Na gestão de objetivos, a tarefa finita de RPM usa um nome da concessão
+do pet. A admissão vincula o pet, o nome, a revisão da concessão, o
+arranque e os namespaces do anfitrião. O runtime usa o mesmo coletor
+da consulta manual depois de reservar a ação e confirmar a autoridade.
+A verificação final usa o recibo original e exige pelo menos uma versão
+válida do nome revisto. Uma resposta indisponível conserva a evidência
+da tentativa e deixa o critério por verificar. A consulta de distribuição
+e kernel mantém a sua operação e concessão próprias.
+[Validação da tarefa RPM](PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
+
 ## Arranque pedido de um plano finito de Sistema — contrato09/11/2026
 
 Uma escolha explícita na admissão original pode pedir execução do plano exato quando houver recurso, com conversa/vista fechada e backend vivo. `ExecutionStart/nativeSystemPlan` integra o hash assinado da admissão; ausência conserva execução manual. Não é regra recorrente, autostart, serviço, autorização de modelos ou autonomia geral do pet. Usar o requested_dispatch/Driver/Owned/Authority e os mesmos recursos/receitas/intenções/orçamentos/recolha existentes, sem outro scheduler/ledger.

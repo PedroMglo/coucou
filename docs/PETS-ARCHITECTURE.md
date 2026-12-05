@@ -288,6 +288,27 @@ O contexto ASR de Voice foi composto num RecognitionScope comum, reutilizando Re
 
 [Fontes, comandos, provas e limites](../.build/pet-goal-execution-next-r1/VOICE-CAPTURE-CHECKPOINT-C6C4A4.json).
 
+### 23/11 — revisão do texto ditado no Flow
+
+A transcrição e a colagem funcionam localmente por omissão. A revisão por
+um modelo fica desligada por omissão. O utilizador pode ativá-la e escolher
+o serviço, o destino e o modelo no Flow. A escolha fica no domínio do ditado,
+independente do pet ativo e do coordenador, e é capturada antes de abrir o
+microfone. Em caso de falha, o Flow usa a transcrição local e avisa o
+utilizador, sem reenviar o texto a outro serviço.
+
+«Limpar com Claude» é a opção herdada, com adesão já guardada. A candidata
+.103 corrigiu o modelo fixo. A .105 acrescenta a seleção independente nos
+Estilos do Flow. O utilizador pode rever o endereço Anthropic configurado ou
+indicar um servidor Ollama local e escolher o modelo a usar. A desativação
+conserva a escolha para futura ativação. Na .107, a preferência antiga fica
+guardada até à primeira alteração explícita e o Flow pede confirmação do
+serviço e do modelo. Até lá, o ditado cola a transcrição local com um aviso.
+As escolhas explícitas feitas no Flow continuam válidas. No restauro de um
+perfil, a revisão fica desligada. Os modelos, plugins e capacidades
+selecionados nos pets continuam a pertencer aos respetivos domínios.
+[Provas e limites atuais](PETS-VALIDATION.md#flow-escolha-independente-2311).
+
 ## 01/11 — Fala nativa e candidata mochi.32 (C6C3)
 
 A fala nativa recebe apenas o ID da resposta; conteúdo, idioma, superfície GTK/WebKit, geração do documento e validade são conservados no backend. A execução reutiliza o supervisor de helpers e conserva o recurso até recolher a família própria. A origem capturada reutiliza as revisões e testemunhos de IO existentes, sem confundir leitores concorrentes com uma gravação nem conceder autoridade nova.

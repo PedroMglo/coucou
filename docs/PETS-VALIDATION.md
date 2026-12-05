@@ -1,3 +1,937 @@
+**24/11 — .107 no Hyprland operacional.** O RPM verificado assumiu a
+instância e abriu as Definições. Por acessibilidade passaram Estilos,
+Dicionário, Snippets e regresso a Estilos. O seletor de revisão do ditado
+estava disponível. O ensaio leu a interface e o backup comparado conservou
+os 19 ficheiros acompanhados. [Entrega e recibos](PETS-INSTALLED-DELIVERY-107.md).
+
+<a id="flow-escolha-independente-2311"></a>
+
+## 24/11 — revisão do ditado no RPM privado .107
+
+Um perfil novo transcreveu e colou localmente com a revisão desligada.
+Um perfil com a antiga opção Claude ativa conservou essa preferência até à
+primeira alteração. O Flow mostrou o aviso nos Estilos e depois de colar a
+transcrição, sem pedidos ao modelo. Ao escolher e guardar Anthropic no Flow,
+o modelo enviado correspondeu ao campo do Flow. Os modelos do chat e dos
+pets do perfil sintético conservaram as suas escolhas. Ao desligar a revisão,
+o ditado voltou à transcrição local e o destino e modelo ficaram guardados.
+
+No mesmo RPM, o percurso com escolha explícita passou com Ollama local
+e Anthropic sintéticos, incluindo a colagem, a reposição da área de transferência
+e o reinício. Um endereço Anthropic alterado, redirecionamentos e um modelo
+Ollama remoto ou divergente foram recusados. Em Sway privado, o pedido longo
+de decisão continuou legível até à última linha e só o socket de origem
+recebeu a recusa. Codex, Gravity, Copilot e Ollama usaram a seleção exata nos
+adaptadores sintéticos e apresentaram a recusa quando esse modelo falhou.
+Os ensaios privados usaram áudio virtual, perfis isolados e zero pedidos pagos.
+[Migração](../.build/flow-choice-independent-20261123/rpm107-legacy-review/RESULT.json) ·
+[Escolha explícita](../.build/flow-choice-independent-20261123/rpm107-explicit-choice/RESULT.json) ·
+[Adaptadores de chat](../.build/flow-cleanup-model-20261123/chat-models107-acp/RESULT.json) ·
+[Decisão longa](../.build/decisions-current105-20261123/long107/RESULT.json).
+
+O mesmo RPM passou a revisão e sucessão 6/7 com três respostas sintéticas,
+o reinício e a preservação de oito registos assinados de teste. A repetição
+passou após a suspensão da estação durante o primeiro ensaio. Em Sway
+privado, a .63 encaminhou o pedido da segunda instância enquanto era dona
+da sessão. Depois de sair normalmente, a .107 assumiu o nome D-Bus, abriu as
+definições e conservou os quatro ficheiros sintéticos comparados. A .63 e a
+.107 restauraram os mesmos 54 ficheiros de um backup sintético da .63, com
+o perfil restaurado inativo. [Recibo completo](../.build/flow-choice-independent-20261123/VERIFIED-CURRENT.json).
+
+<a id="decisao-detalhes-2311"></a>
+
+## 23/11 — leitura completa dos pedidos de decisão na .106
+
+No Coucou oficial `841a81ce` e na .105 privada, o cartão ocultava a parte
+do comando após as reticências. Testámos o mesmo pedido sintético no RPM
+.106. Em Sway privado, a área de detalhe permitiu chegar à última linha
+com End, com pets de desktop ligados e desligados. Quando um segundo
+agente usou o mesmo ID de sessão, o pedido concorrente voltou ao terminal.
+O primeiro cartão manteve a posição de leitura e só o seu socket recebeu a
+recusa. Um pedido curto e uma pergunta também receberam as respostas
+esperadas.
+
+O mesmo RPM passou a revisão e sucessão 6/7, com oito registos assinados
+de teste preservados e dados restaurados inativos. Os ensaios de transporte
+passaram em Xvfb, onde a captura do cartão de permissão continuou cortada.
+Foram usados perfis isolados, zero comandos dos pedidos executados e zero
+chamadas pagas. A instalação operacional conserva a .63.
+[Recibo e capturas privadas da .106](../.build/decision-detail-20261123/VERIFIED-CURRENT.json).
+
+<a id="flow-revisao-escolha-2311"></a>
+
+## 23/11 — escolha independente da revisão do ditado na .105 privada
+
+Em Flow → Estilos, a revisão fica desligada num perfil novo. O utilizador
+pode escolher o endereço e o modelo Ollama local ou confirmar o endereço
+Anthropic configurado e escolher um modelo. O RPM exato passou as duas escolhas,
+a opção legada, colagem e restauro da área de transferência. Um endereço Anthropic
+alterado ficou por confirmar e o ditado colou a transcrição local com aviso.
+O Ollama não seguiu redirecionamentos nem aceitou metadados de um modelo remoto.
+A desativação durante um pedido impediu colar a resposta pendente. O reinício
+manteve a escolha explícita e o histórico. No restauro, destino e modelo foram
+preservados com a opção desligada. A pesquisa abriu o cartão dos Estilos e o
+editor de Snippets com rótulos legíveis.
+
+No próprio pacote passaram o diff ligado ao ficheiro exato e o regresso à
+sessão, o ciclo de voz local com fim natural e Stop, a seleção exata de modelo
+em quatro adaptadores sintéticos e a revisão/sucessão 6/7. Foram preservados oito
+registos assinados de teste e três respostas sintéticas. Passaram 64 testes
+dirigidos de interface, tradução e pesquisa. Os ensaios usaram áudio virtual,
+perfis isolados e zero chamadas pagas. A .63 continua a versão operacional.
+[Recibo da .105](../.build/flow-cleanup-localized-20261123/VERIFIED-CURRENT.json).
+
+Em Wayland privado e X11, o botão Copiar entregou o bloco de código exato
+à área de transferência e produziu um ACK nativo. O ensaio inicial por
+teclado virtual em Wayland não produziu eventos, pelo que esse método de
+ativação continua por verificar. [Provas da cópia](../.build/flow-cleanup-localized-20261123/CODE-COPY-VERIFIED.json).
+
+Arrastar um ficheiro de texto para a conversa e perguntar pelo conteúdo
+passou no oficial `841a81ce` e no RPM .105. O original apresentou a ação
+«Ask a question about it». O fork conservou a cópia original mesmo depois de
+alterarmos o ficheiro de origem. A conversa e o anexo sobreviveram ao reinício,
+com revisão explícita para renovar a leitura. O Codex ficou fora da concessão
+do Ollama. O ensaio usou dois perfis isolados e um modelo sintético por perfil.
+[Comparação](../.build/attachments-current105-20261123/VERIFIED-COMPARISON.json).
+
+<a id="flow-revisao-modelo-2311"></a>
+
+## 23/11 — ditado com revisão opcional no RPM privado .103
+
+A opção herdada do Coucou oficial `841a81ce` enviava sempre
+`claude-haiku-4-5`, comportamento reproduzido na candidata .101. A .103
+mostra o modelo Anthropic configurado e usa essa escolha. Com áudio virtual,
+WebKit/Tauri e um destino Anthropic sintético, passaram revisão, colagem,
+restauro da área de transferência e histórico após reinício. Modelo ou
+credencial ausente não originou pedido. A troca de modelo durante o ditado
+cancelou a ocorrência. A troca de credencial descartou a resposta pendente.
+Uma falha HTTP ou a perda de um marcador de snippet manteve o texto local
+e mostrou o aviso. [Comparação](../.build/flow-reopen-drafts-20261123/BASELINES.json) ·
+[Áudio, pedidos e resultados](../.build/flow-cleanup-model-20261123/rpm103-cleanup/CLEANUP.json).
+
+No mesmo RPM, Codex, Gravity, Copilot e Ollama enviaram cada modelo selecionado
+uma vez nos adaptadores sintéticos. O Copilot mostrou a necessidade de login
+para `-32000` e uma recusa da operação para `-32602`. O primeiro ensaio
+tinha usado o código de autenticação para simular uma recusa do modelo.
+[Ensaio corrigido](../.build/flow-cleanup-model-20261123/ACP-MODEL-AUDIT-VERIFIED.json) ·
+[Erros do ACP v1](https://agentclientprotocol.com/protocol/v1/errors).
+
+A captura de duas fontes e a revisão manual de um resumo no Notetaker
+também passaram, incluindo a conservação do resumo após uma reescrita
+falhada e o reinício. [Resumo](../.build/flow-cleanup-model-20261123/note-summary103/RESULT.json).
+
+O ensaio usou perfis privados, áudio virtual e servidores sintéticos, com
+zero chamadas pagas. A instalação operacional continua na .63. A qualidade da
+revisão por um modelo real e a aceitação humana continuam por verificar.
+
+<a id="chat-fila-recurso-2211"></a>
+
+## Chat e objetivos a partilhar o motor
+
+No RPM .74, uma rotina do Ollama reteve o recurso enquanto
+outro objetivo aguardava. A janela da conversa recusou o envio
+antes do HTTP, retirou o texto do campo e guardou-o na revisão
+de falha. O botão permaneceu desativado depois de os dois
+objetivos libertarem o recurso.
+[Campo e aviso na .74](../.build/chat-contention-20261122/rpm74-contention/control/REFUSED.json) ·
+[Estado após libertar o recurso](../.build/chat-contention-20261122/rpm74-contention/control/AFTER-RELEASE.json).
+
+No percurso inverso, o chat conservou a conversa e o turno
+originais. Entre os dois objetivos em fila, o primeiro expirou
+sem reservar sessão nem enviar um pedido. O segundo usou a
+admissão original e avançou após a resposta do chat. O
+reinício preservou os registos. O motor foi sintético.
+[Recibo de partilha e prazo na .74](../.build/chat-contention-20261122/rpm74-expiry/control/result.json).
+
+A correção distingue a recusa de admissão, antes de qualquer
+envio, de uma falha com entrega incerta. A primeira conserva
+o rascunho e permite um novo envio explícito. A segunda
+conserva a revisão do pedido. Os testes dirigidos também
+confirmam que a recusa preserva texto escrito depois do
+primeiro clique.
+[Testes dirigidos](../.build/chat-contention-20261122/WEB-DIRECTED.log).
+
+No RPM privado .75, a janela manteve o texto e o mesmo
+modelo no campo durante a recusa. Depois de o objetivo
+seguinte libertar o recurso, um novo clique enviou a
+mensagem na conversa original. Uma resposta HTTP 503
+depois do envio conservou o texto para revisão. O reinício
+preservou a resposta confirmada e os recibos dos objetivos,
+sem repetir pedidos.
+[Rascunho na janela](../.build/chat-contention-20261122/rpm75-contention-retake/control/REFUSED.png) ·
+[Recibo da .75](../.build/chat-contention-20261122/rpm75-contention-retake/control/result.json).
+
+A .75 repetiu o percurso com o chat a ocupar o motor.
+O objetivo que passou o prazo ficou sem reserva e sem
+envio. O objetivo seguinte avançou com a admissão
+original depois de a resposta da conversa ficar disponível.
+O ensaio conservou o turno original e os registos após
+reiniciar. A prioridade durante uma sequência de vários
+envios interativos ainda exige prova nativa própria.
+[Prazo e posse no RPM .75](../.build/chat-contention-20261122/rpm75-expiry/control/result.json).
+
+<a id="cooperacao-direta-pets-2211"></a>
+
+## Mensagem e resposta diretas entre pets
+
+Num perfil gerado do RPM .72, o Codex enviou uma mensagem
+local ao Antigravity. A entrega ficou na caixa do destinatário.
+Antigravity criou um objetivo de resposta pela interface, com
+orçamento e revisão próprios. A resposta manteve a correlação
+com a mensagem original. A consulta após reinício devolveu o
+mesmo recibo. A origem e o seu registo de autorização
+conservaram os mesmos bytes. O perfil continha apenas Codex e
+Antigravity e a troca decorreu com zero chamadas a motores.
+[Recibo .72](../.build/direct-peer-20261122/rpm72-direct-exchange/control/result.json) ·
+[Resposta concluída](../.build/direct-peer-20261122/rpm72-direct-exchange/control/DIRECT-REPLY.png).
+
+O mesmo par passou uma delegação com reserva de orçamento
+no remetente, admissão própria e resposta correlacionada no
+destinatário. A reserva, o vínculo e o recibo permaneceram
+após reinício. Num caso separado, o cancelamento do ramo
+drenou o executor original e libertou a reserva comprovadamente
+não usada. A contabilidade manteve-se após reiniciar e os dois
+casos fizeram zero pedidos aos motores.
+[Delegação .72](../.build/direct-peer-20261122/rpm72-funded-reviewed/control/result.json) ·
+[Cancelamento de ramo .72](../.build/direct-peer-20261122/rpm72-branch/control/result.json).
+
+Num terceiro ensaio da .72, Codex enviou dois subobjetivos
+do mesmo trabalho. Antigravity e Copilot ficaram com reservas
+e executores próprios em simultâneo. Cancelar e reconciliar
+Antigravity conservou o executor de Copilot, que concluiu a
+sua resposta local. A contabilidade dos dois ramos sobreviveu
+ao reinício. O percurso fez zero pedidos a motores, incluindo
+Copilot.
+[Dois ramos na .72](../.build/direct-peer-20261122/rpm72-siblings/control/result.json).
+
+Na primeira consulta, antes de existir armazenamento do runtime,
+a .72 apresentou `storageUnavailable`. A .73 mostrou zero
+mensagens e consulta completa num perfil vazio, sem criar
+ficheiros do runtime. Com o diretório de autoridade incompleto,
+a consulta voltou a apresentar o erro. A .73 passou depois
+a mensagem e a resposta diretas, a delegação com orçamento,
+a drenagem do ramo e a preservação do ramo vizinho.
+[Caixa de entrada vazia](../.build/direct-peer-20261122/rpm73-direct-inbox-current-page/control/EMPTY-INBOX.png) ·
+[Consulta e resposta .73](../.build/direct-peer-20261122/rpm73-direct-inbox-current-page/control/result.json) ·
+[Delegação .73](../.build/direct-peer-20261122/rpm73-funded/control/result.json) ·
+[Cancelamento e drenagem .73](../.build/direct-peer-20261122/rpm73-branch/control/result.json) ·
+[Dois ramos na .73](../.build/direct-peer-20261122/rpm73-siblings/control/result.json).
+
+<a id="falha-inferencia-ramos-2211"></a>
+
+## Falha de inferência com outro ramo ativo
+
+No RPM privado .73, o Codex delegou dois trabalhos, com
+reservas distintas. A janela nativa apresentou os dados, o
+modelo e o destino do pedido Ollama antes da decisão sintética.
+O endpoint privado reteve a única chamada enquanto o ramo
+Copilot mantinha uma reserva ativa. O HTTP 503 deixou o ramo
+Ollama pausado e a tentativa incerta, seguindo a política
+existente para uma chamada já despachada.
+
+A autorização e o estado do ramo Copilot ficaram idênticos.
+O ramo completou e entregou uma resposta local correlacionada
+com a delegação original. O reinício preservou o runtime sem
+repetir o pedido. Todo o tráfego ficou no loopback privado.
+[Identidade do RPM](../.build/chat-keyboard-20261122/rpm73-pressure-metadata/ARTIFACT.json) ·
+[Recibo nativo](../.build/chat-keyboard-20261122/rpm73-pressure-metadata/control/result.json).
+
+Num segundo ensaio, o mesmo RPM manteve uma chamada em curso
+e três pedidos em fila no mesmo recurso, nas posições 1, 2 e 3,
+sem sessão reservada. Cancelar a posição 2 manteve a ordem dos
+outros pedidos. Depois de libertar a chamada em curso, os dois
+pedidos restantes produziram respostas próprias pela ordem de
+entrada. O pedido cancelado ficou sem envio e o reinício
+preservou os registos. Os limites de justiça sob interações
+concorrentes continuam por verificar.
+[Identidade do RPM](../.build/chat-keyboard-20261122/rpm73-queue-requested/ARTIFACT.json) ·
+[Recibo de fila e cancelamento](../.build/chat-keyboard-20261122/rpm73-queue-requested/control/result.json).
+
+Na .74, o ensaio com HTTP 503 também conservou a reserva do
+ramo vizinho até à entrega local. A primeira execução do
+ensaio de fila, lançada em paralelo com outros perfis
+privados, excedeu o prazo de observação da posição esperada.
+A repetição no mesmo RPM confirmou as posições 1, 2 e 3, o
+cancelamento sem envio e a ordem dos restantes. A causa da
+primeira observação ficou por determinar.
+[Falha isolada .74](../.build/chat-keyboard-20261122/rpm74-pressure/control/result.json) ·
+[Primeira observação de fila](../.build/chat-keyboard-20261122/rpm74-queue/control/result.json) ·
+[Fila e reinício .74](../.build/chat-keyboard-20261122/rpm74-queue-observed/control/result.json).
+
+<a id="rpm73-revisao-67-2211"></a>
+
+## Revisão e sucessão 6/7 — RPM .73
+
+A .73 passou a sucessão, a revisão, a renovação e a recuperação
+de uma sondagem interrompida. Produziu três respostas HTTP
+sintéticas. O restauro preservou oito registos assinados e três
+objetivos. A aplicação reabriu o perfil inativo e mostrou a
+resposta histórica sem outro pedido ao motor.
+
+No primeiro ensaio, a consulta da revisão de recuperação
+devolveu `ruleAuthorityUnavailable` após o reinício. O novo
+ensaio passou no mesmo executável. A causa da primeira recusa
+continua por confirmar. As decisões pertenceram aos perfis
+sintéticos. A aceitação instalada continua pendente.
+[Primeiro ensaio](../.build/direct-peer-20261122/rpm73-rules-fresh/RESULT.json) ·
+[Recibo 6/7 da .73](../.build/direct-peer-20261122/RULES-VERIFIED.json) ·
+[Resposta restaurada](../.build/direct-peer-20261122/rpm73-rules-reopen/RESTORED-RESPONSE.png).
+
+<a id="rpm74-revisao-67-2211"></a>
+
+## Revisão e sucessão 6/7 — RPM .74
+
+O mesmo RPM que passou a escrita em Wayland passou a
+revisão, a sucessão, a renovação explícita, o Stop e a
+recuperação depois de reiniciar. As escolhas de teste
+produziram três respostas HTTP sintéticas. O backup e o
+restauro inativo conservaram oito registos assinados e três
+objetivos. A janela reaberta apresentou a resposta histórica
+sem nova inferência. O leitor anterior recusou os dados mais
+recentes sem os alterar.
+[Recibo 6/7 da .74](../.build/chat-keyboard-20261122/RULES-VERIFIED.json) ·
+[Restauro inativo](../.build/chat-keyboard-20261122/rpm74-rules-archive/EXACT-INACTIVE-RESTORATION.json) ·
+[Resposta restaurada](../.build/chat-keyboard-20261122/rpm74-rules-reopen/RESTORED-RESPONSE.png) ·
+[Identidade e conjunto de provas .74](../.build/chat-keyboard-20261122/VERIFIED-CURRENT.json).
+
+<a id="rpm75-revisao-67-2211"></a>
+
+O RPM .75 repetiu a revisão, a sucessão, a renovação
+explícita, o Stop e a recuperação, com três respostas
+HTTP sintéticas. O restauro inativo conservou oito
+registos assinados. A janela reaberta mostrou a resposta
+histórica sem novo envio.
+[Recibo 6/7 da .75](../.build/chat-contention-20261122/RULES-VERIFIED.json) ·
+[Resposta restaurada](../.build/chat-contention-20261122/rpm75-rules-reopen/RESTORED-RESPONSE.png).
+
+### Horário local e ocorrências atrasadas
+
+Em rotinas sintéticas de Lisboa, a .74 mostrou os dois
+instantes da hora repetida, separados por uma hora. Na
+hora inexistente, ignorar ou pedir decisão deixou o dia
+sem instante executável. Para horários passados, a prévia
+agrupou os atrasos em no máximo uma ocorrência ou mostrou
+os totais a ignorar ou decidir, conforme a escolha.
+
+O ensaio usou a gestão de rotinas e o leitor nativo. O
+reinício preservou os rascunhos, sem criar autorizações
+nem chamar um modelo. A janela ainda mostra a razão da
+resolução como identificador técnico.
+[Recibo da .74](../.build/chat-contention-20261122/rpm74-rule-time-ui/control/result.json) ·
+[Prévia na gestão de rotinas](../.build/chat-contention-20261122/rpm74-rule-time-ui/control/TIME-PREVIEW.png) ·
+[Repetição da prévia no RPM .75](../.build/chat-contention-20261122/rpm75-rule-time-ui/control/result.json).
+
+<a id="rotinas-retoma-offline-2211"></a>
+
+Com o processo .74 parado no momento de um horário real,
+três rotinas sintéticas perderam a ocorrência. Ao reabrir
+durante a validade das autorizações, a rotina configurada
+para agrupar produziu uma única resposta. Ignorar deixou
+a ocorrência sem execução. Pedir decisão bloqueou o
+envio e mostrou o estado nativo de decisão ou recuperação.
+Novo reinício conservou o resultado e os recibos. Um
+primeiro ensaio reabriu depois da validade e registou zero
+pedidos. O ensaio de retoma cobriu uma ocorrência perdida
+por rotina.
+[Antes da paragem](../.build/offline-rules-20261122/rpm74-offline-within-authority/BEFORE-OFFLINE.json) ·
+[Após reabrir](../.build/offline-rules-20261122/rpm74-offline-within-authority/AFTER-OFFLINE.json) ·
+[Recibo .74](../.build/offline-rules-20261122/rpm74-offline-within-authority/RESULT.json).
+
+O mesmo percurso passou no RPM .75. O primeiro reinício
+produziu uma resposta para a ocorrência agrupada e zero
+pedidos nas outras duas rotinas. O segundo conservou a
+resposta sem inferência adicional.
+[Recibo .75](../.build/offline-rules-20261122/rpm75-offline/RESULT.json).
+
+<a id="rotina-revista-horario-anterior-2211"></a>
+
+Num segundo ensaio nativo da .75, a revisão limitou o saldo herdado
+a ocorrências futuras. A data anterior à revisão bloqueou a ocorrência
+seguinte quando esta ainda estava dentro da tolerância. O processo
+reiniciou com uma ocorrência disponível no saldo e fez zero pedidos ao
+servidor sintético. O bloqueio foi observado depois de gravar a nova
+autorização pelo controlo de revisão.
+[Estado e calendário revistos](../.build/rule-schedule-decision-20261122/rpm75-reviewed-future-reproduction/REVIEWED-FUTURE-BLOCKED.json) ·
+[Recibo .75](../.build/rule-schedule-decision-20261122/rpm75-reviewed-future-reproduction/RESULT.json).
+
+<a id="rotinas-decisao-horario-2211"></a>
+
+### Decisão sobre o horário e preservação 6/7 no RPM .76
+
+O WebKit nativo apresentou o dia, a hora local, o fuso, a razão do
+atraso e o prazo original em UTC. O processo esteve parado no horário
+da ocorrência. Consultar a autorização conservou os bytes e o saldo.
+Ignorar e pedir decisão ficaram sem envio. Agrupar produziu uma só
+resposta sintética, consultável após novo reinício. Um segundo caso
+incluiu também duas datas anteriores à autorização. A primeira consulta
+do caso recebeu `Busy`. O novo ensaio apenas repetiu essa leitura se
+necessário. Nos dois casos, houve uma ocorrência perdida durante a paragem.
+[Captura do estado](../.build/rule-schedule-decision-20261122/rpm76-offline-decision/LATE-OCCURRENCE-DECISION.png) ·
+[Recibos do RPM .76](../.build/rule-schedule-decision-20261122/VERIFIED-CURRENT.json).
+
+A revisão, sucessão, renovação, Stop, reinício e restauro 6/7 foram
+ensaiados no mesmo RPM. O restauro conservou oito registos autenticados
+em modo inativo e reabriu a resposta sem novo envio. A prévia nativa
+mostrou novamente a hora repetida e a hora inexistente. Ficam em aberto
+a execução numa transição de fuso, a decisão sobre uma ocorrência
+individual e o percurso instalado.
+[Preservação 6/7](../.build/rule-schedule-decision-20261122/RULES-VERIFIED.json) ·
+[Prévia dos horários](../.build/rule-schedule-decision-20261122/rpm76-rule-time-ui/control/result.json).
+
+<a id="rotina-futura-rpm77-2211"></a>
+
+### Retoma de uma rotina revista para ocorrências futuras no RPM .77
+
+O ensaio repetiu a configuração da .75, com uma data anterior ao limite da
+revisão. Na .77, a ocorrência futura executou uma vez após a
+paragem do processo. O único pedido sintético usou o saldo herdado e o prazo
+original. A autorização anterior ficou byte a byte igual, e a resposta pôde
+ser consultada depois de um novo reinício sem repetir o pedido.
+[Recibo da retoma](../.build/rule-revision-future-boundary-20261122/rpm77-reviewed-future/RESULT.json).
+
+O próprio RPM .77 passou revisão, sucessão, renovação, Stop e recuperação
+6/7 com pedidos HTTP sintéticos. O restauro inativo conservou os oito
+registos autenticados. O WebKit reabriu a resposta histórica com zero
+novos pedidos. A instalação operacional continua na .63. A execução numa
+transição de fuso e a decisão sobre uma ocorrência individual ficam em aberto.
+[Prova 6/7](../.build/rule-revision-future-boundary-20261122/RULES-VERIFIED.json) ·
+[Resposta restaurada](../.build/rule-revision-future-boundary-20261122/rpm77-rules-reopen/RESTORED-RESPONSE.png) ·
+[Identidade do RPM .77](../.build/rule-revision-future-boundary-20261122/VERIFIED-CURRENT.json).
+
+<a id="resposta-revista-em-rotina-futura-2211"></a>
+
+### Usar uma resposta revista numa rotina futura no RPM .77
+
+Em WebKit nativo, foi guardada uma resposta como nota de projeto. Guardar
+a nota acrescentou zero pedidos ao modelo. A nota e a sua revisão foram
+selecionadas na nova rotina. A caixa da autorização recorrente só permitiu
+confirmar depois do consentimento específico para os dados. A prévia mostrou
+a nota e a sua proveniência. A captura inclui a prévia com deslocação parcial.
+
+Após reiniciar antes da hora prevista, a ocorrência enviou um pedido HTTP
+sintético. A nota exata entrou como dados do utilizador. O pedido excluiu a
+outra nota e o objetivo não selecionado. A ocorrência consumiu uma chamada,
+zero ferramentas e o prazo já revisto. Outro reinício manteve os registos e
+a resposta byte a byte e não repetiu o envio.
+
+Num perfil separado, editar a nota entre a autorização e a hora prevista
+bloqueou a execução mesmo após reiniciar. O backend devolveu
+`configurationChanged`, com a autorização original e o saldo intactos. Os
+dois primeiros ensaios do observador pararam ao recarregar a vista ou ler a
+referência da nota. As correções limitaram-se ao ensaio. O próprio RPM .77
+foi usado em todos estes casos. A utilidade semântica ao longo do tempo, a
+aceitação humana e o percurso instalado permanecem por verificar.
+[Recibos e identidade do RPM](../.build/project-reviewed-note-future-20261122/VERIFIED-CURRENT.json).
+
+<a id="resumo-imagem-clipboard-2211"></a>
+
+## Copiar imagem do resumo semanal
+
+O Coucou oficial 0.5.0 e o RPM privado .80 abriram o resumo da
+mesma semana de teste em X11 privado. O botão Copiar publicou
+um PNG de 1080 × 1920. Em cada aplicação, os píxeis coincidiram
+com os do ficheiro guardado. Os hashes das exportações também
+coincidiram entre as duas aplicações, tanto com os nomes dos
+projetos à vista como com os nomes ocultos.
+[Comparação e provas](../.build/upstream-parity-20261111/RECAP-CLIPBOARD-COMPARISON-2211.json).
+
+No Sway privado, a confirmação do botão acionado pelo WebDriver
+apareceu nas duas aplicações, mas o PNG de controlo continuou
+na área de transferência. A tentativa de teclado nativo não
+obteve foco na vista do resumo. A cópia com gesto nativo em
+Wayland continua por verificar nas duas versões.
+[Ensaio e controlo PNG](../.build/upstream-parity-20261111/RECAP-CLIPBOARD-COMPARISON-2211.json).
+
+<a id="guardian-rpm-objetivo-2211"></a>
+
+## Objetivo finito de inventário RPM
+
+A tarefa vincula um nome RPM, o pet, a concessão e o anfitrião à
+admissão. Os testes dirigidos cobrem substituição do nome, separação
+das concessões, revogação antes da operação e validação da origem
+e cobertura. Os ensaios web verificam os campos da revisão nativa.
+[Fontes congeladas](../.build/guardian-rpm-task-runtime-20261122/SOURCE-MANIFEST.json) ·
+[Rust](../.build/guardian-rpm-task-runtime-20261122/RUST-DIRECTED.log) ·
+[Web](../.build/guardian-rpm-task-runtime-20261122/WEB-DIRECTED.log).
+
+O RPM .80 passou criação, admissão, reserva, revisão da receita,
+execução e consulta do resultado após reiniciar. A leitura da base
+RPM de teste montada em leitura devolveu a versão existente com o
+hash da saída. A verificação final conservou esse recibo. A versão
+indisponível deixou o objetivo por concluir e apareceu como «versão
+por confirmar». A base de teste e a autorização assinada do objetivo
+concluído conservaram os bytes. Houve zero pedidos de inferência.
+[Pacote](../.build/guardian-rpm-task-runtime-20261122/PACKAGE-QUALIFIED.json) ·
+[Recibo da execução](../.build/guardian-rpm-task-runtime-20261122/rpm80-native-task-manual/RESULT.json) ·
+[Resultado após reiniciar](../.build/guardian-rpm-task-runtime-20261122/rpm80-native-task-manual/VISIBLE-RPM-AFTER-RESTART.png).
+
+No mesmo RPM .80, os perfis de teste passaram revisão, execução e
+reinício das regras 6/7. O restauro inativo conservou oito registos
+assinados e abriu na janela nativa uma resposta histórica sem
+repetir inferência.
+[Recibo de regras 6/7](../.build/guardian-rpm-task-runtime-20261122/RULES-VERIFIED.json).
+
+Separadamente, a cópia própria dos dois objetivos RPM repôs todos
+os bytes do perfil inativo. As duas concessões originais foram
+autenticadas e colocadas em quarentena.
+[Restauro dos objetivos RPM](../.build/guardian-rpm-task-runtime-20261122/rpm80-task-archive/RESULT.json).
+
+O mesmo ensaio expôs uma falha de visibilidade no formulário de objetivos.
+A opção de arranque pedido ficava escondida quando o pet não usava
+um adaptador de inferência. A fonte corrigida mostra a opção para
+um plano finito de Sistema elegível e mantém-na inicialmente
+desmarcada. No próprio RPM .81, selecionar a opção e aprovar a
+revisão iniciou e concluiu a consulta. O recibo assinado registou
+uma chamada à ferramenta e zero ao modelo. O restauro inativo
+preservou os três objetivos e as respetivas concessões.
+[Falha observada](../.build/guardian-rpm-task-runtime-20261122/rpm80-native-task-verified/NATIVE-FAILURE-DOM.json) ·
+[Teste da correção](../.build/guardian-rpm-start-control-20261122/WEB-WITH-START-FIX.log) ·
+[Arranque pedido na .81](../.build/guardian-rpm-start-control-20261122/rpm81-native-task/REQUESTED-RPM-RECEIPT.json) ·
+[Restauro na .81](../.build/guardian-rpm-start-control-20261122/rpm81-task-archive/RESULT.json).
+
+O mesmo RPM .81 passou a revisão, a execução com respostas
+sintéticas, o reinício e a sucessão das regras 6/7. O restauro
+inativo conservou oito registos assinados. A janela reabriu a
+resposta histórica sem uma nova chamada. A instalação continua
+na .63.
+[Verificação da .81](../.build/guardian-rpm-start-control-20261122/VERIFIED-CURRENT.json) ·
+[Regras 6/7 na .81](../.build/guardian-rpm-start-control-20261122/RULES-VERIFIED.json).
+
+<a id="guardian-rpm-selecionados-2211"></a>
+
+### Inventário de pacotes RPM por pet no RPM .79
+
+No WebKit nativo, o Guardian reviu dois nomes numa base RPM de teste
+montada só para leitura. Espaços e linhas em branco foram normalizados
+antes da confirmação e da consulta. O Coucou mostrou versão, release e
+arquitetura do pacote observado. O outro nome ficou com a indicação
+«versão por confirmar» e a consulta apresentou cobertura parcial.
+
+A concessão de distribuição/kernel de Ollama não abriu a consulta RPM.
+Foram recusados nomes fora da concessão, uma opção de linha de comandos e
+uma revisão diferente. Reiniciar conservou a concessão. A .77 recusou a
+nova variante da configuração sem a reescrever. Revogar a lista RPM no
+Guardian não afetou a concessão de Ollama. A base de teste conservou os
+mesmos bytes e a consulta fez zero pedidos de inferência.
+
+O backup nativo conservou os dados de configuração e o restauro inativo
+reproduziu esses dados byte a byte. O percurso de preparação de autoridade
+independente recusou o arquivo do perfil sem registos de execução. Este
+perfil restaurado ficou inativo. Abrir a aplicação sobre esse perfil
+recusou o arranque e conservou os dados. A base RPM operacional e a
+execução de trabalho finito com pacotes selecionados permanecem por verificar.
+[Consulta e recusas](../.build/guardian-rpm-inventory-normalized-20261122/rpm79-native-packages-inactive/RESULT.json) ·
+[Backup e restauro inativo](../.build/guardian-rpm-inventory-normalized-20261122/rpm79-native-packages-inactive-restore/RESULT.json) ·
+[Recusa no arranque](../.build/guardian-rpm-inventory-normalized-20261122/rpm79-inactive-launch-proof/RESULT.json).
+
+No mesmo RPM passaram revisão, sucessão, renovação, Stop e restauro 6/7.
+O restauro desse percurso manteve oito registos autenticados e reabriu a
+resposta histórica sem novo pedido. A instalação operacional mantém a .63.
+[Identidade e recibos da .79](../.build/guardian-rpm-inventory-normalized-20261122/VERIFIED-CURRENT.json).
+
+<a id="atalhos-wayland-arranque-2211"></a>
+
+## Atalhos em Wayland — portal e arranque
+
+Sem portal, o oficial 0.5.0 e a .70 mostraram os comandos de
+atalho nas definições. Em Sway privado, o compositor recebeu
+Ctrl+Alt+S e executou o comando apresentado. Com o Coucou
+aberto, duas pressões alternaram o som e repuseram o estado
+inicial nas duas versões.
+
+Ao arrancar pelo mesmo comando, o oficial e a .70 conservaram
+o estado inicial e perderam o pedido de alternar o som. A .71
+conserva o argumento do processo principal até a janela
+da ilha registar os recetores. Só essa janela pode pedir a entrega,
+uma única vez. Isto mantém a política de pedidos secundários
+durante o arranque.
+[Oficial](../.build/wayland-shortcuts-20261122/official-cold/RESULT.json) ·
+[RPM .70](../.build/wayland-shortcuts-20261122/rpm70-cold/RESULT.json).
+O próprio compositor reproduziu a falha nas duas versões, desde
+a aplicação fechada, com uma combinação ligada ao executável.
+[Arranque pelo Sway no oficial](../.build/wayland-shortcuts-20261122/official-cold-from-compositor/RESULT.json) ·
+[Arranque pelo Sway na .70](../.build/wayland-shortcuts-20261122/rpm70-cold-from-compositor/RESULT.json).
+
+O mesmo percurso no RPM privado .71 arrancou a aplicação e
+alternou o som logo na primeira combinação. Repetir a indicação
+de que a janela estava pronta não voltou a executar o pedido.
+A .71 abriu o guarda-roupa e, com Codex configurado como pet
+principal, mostrou a conversa desse pet. Este ensaio de conversa
+observou a janela e o editor, sem verificar foco nem escrita.
+[Arranque pelo Sway na .71](../.build/wayland-shortcuts-20261122/rpm71-cold-from-compositor/RESULT.json) ·
+[Execução única](../.build/wayland-shortcuts-20261122/rpm71-cold/RESULT.json) ·
+[Guarda-roupa](../.build/wayland-shortcuts-20261122/rpm71-cold-wardrobe/COLD-WINDOW.png) ·
+[Conversa Codex](../.build/wayland-shortcuts-20261122/rpm71-cold-chat-codex/COLD-WINDOW.png).
+
+Com Ollama inscrito como principal no perfil privado, a .71
+recebeu a ação abrir chat e mostrou o cartão Claude Code. A
+seleção ficou guardada como Ollama. O seletor normal e a
+reconciliação da ilha ainda usam a lista de ferramentas de
+workspace, embora o restauro aceite Ollama como principal.
+[Reprodução .71](../.build/wayland-shortcuts-20261122/rpm71-cold-chat/FAILURE.png).
+
+A .72 reconhece no Linux as escolhas de pet principal
+que já têm runtime LLM e rota de conversa na fábrica. A mesma
+regra é usada pelo seletor, pela normalização da ilha e pela
+validação nativa de alteração. A escolha altera a apresentação
+e o roster existente. Modelos, contas e autoridade de execução
+continuam no respetivo domínio.
+
+No próprio RPM .72, selecionar Ollama nas definições conservou
+Gravity como pet ativo e as restantes preferências efetivas.
+O arranque seguinte pelo comando de chat abriu a conversa do
+Ollama com o modelo de teste já configurado. O seletor omitiu
+n8n e o backend recusou a tentativa explícita de o promover.
+O percurso foi observado em Sway privado, com zero pedidos de
+inferência. O foco de teclado e a escrita ficaram fora deste ensaio.
+[Escolha de Ollama](../.build/main-pet-domain-20261122/rpm72-main-ollama-settings-canonical/MAIN-PET-SELECTION.png) ·
+[Conversa depois do reinício](../.build/main-pet-domain-20261122/rpm72-main-ollama-settings-canonical/RESTARTED-OLLAMA-CHAT.png) ·
+[Recibo .72](../.build/main-pet-domain-20261122/VERIFIED-MAIN-PET.json).
+
+Com um portal sintético num D-Bus privado, o oficial e a .70
+aceitaram o registo parcial, executaram o atalho atribuído e
+ignoraram uma emissão para outra sessão. Quando o portal retirou
+o atalho, a .70 atualizou o estado e recusou outra emissão para
+esse atalho. Quando o serviço terminou, a .70 deixou de mostrar
+o registo como ativo. O oficial conservou o estado anterior nas
+duas situações.
+[Protocolo GlobalShortcuts](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html) ·
+[Oficial](../.build/wayland-shortcuts-20261122/official-portal-observed/RESULT.json) ·
+[RPM .70](../.build/wayland-shortcuts-20261122/rpm70-portal-observed/RESULT.json) ·
+[RPM .71 com portal sintético v1](../.build/wayland-shortcuts-20261122/rpm71-portal-v1/RESULT.json).
+
+O próprio RPM .72 voltou a passar o atalho de som quando
+arranca pelo compositor, a abertura do guarda-roupa e o
+percurso de registo parcial, ativação e retirada no portal
+sintético v1.
+[Som .72](../.build/main-pet-domain-20261122/rpm72-cold-from-compositor/RESULT.json) ·
+[Guarda-roupa .72](../.build/main-pet-domain-20261122/rpm72-wardrobe/RESULT.json) ·
+[Portal sintético .72](../.build/main-pet-domain-20261122/rpm72-portal-v1/RESULT.json).
+
+Num novo ensaio de abertura pelo comando, a janela de chat
+apareceu no oficial e na .72. Os campos ficaram sem a sequência
+enviada pelo teclado virtual do Sway. A .72 repetiu o caso ao
+arrancar pelo comando. O foco direto da camada Wayland é uma
+limitação herdada neste percurso privado. A sessão operacional
+ainda exige prova própria.
+[Oficial residente](../.build/direct-peer-20261122/official-resident/KEYBOARD.json) ·
+[.72 residente](../.build/direct-peer-20261122/rpm72-resident/KEYBOARD.json) ·
+[.72 desde o arranque](../.build/direct-peer-20261122/rpm72-wayland-chat-keyboard/KEYBOARD.json).
+
+Quando o próprio Sway arrancou a .72 através da combinação
+Ctrl+Alt+Espaço, a captura confirmou o editor visível e vazio
+após a sequência de teclas. O arranque deste ensaio não usou
+WebDriver. No traço Wayland, a camada pediu foco a pedido e
+o compositor entregou as teclas à janela Hub por baixo.
+[Captura após escrever](../.build/direct-peer-20261122/rpm72-stock-chat-focus-stable/STOCK-CHAT-AFTER.png) ·
+[Recibo do arranque nativo](../.build/direct-peer-20261122/rpm72-stock-chat-focus-stable/RESULT.json) ·
+[Traço de teclado](../.build/direct-peer-20261122/rpm72-stock-chat-protocol/KEYBOARD-PROTOCOL.json).
+
+Um teste GTK isolado no Sway 1.11 confirmou que a passagem
+de foco exclusivo para foco a pedido devolve imediatamente o
+teclado à janela anterior. Noutro teste, uma janela normal
+recebeu texto e o compositor devolveu o teclado à janela
+anterior após um clique.
+[Código do Sway 1.11](https://github.com/swaywm/sway/blob/1.11/sway/desktop/layer_shell.c) ·
+[Teste GTK da janela normal](../.build/chat-keyboard-20261122/toplevel-probe.py).
+
+<a id="foco-chat-wayland-2211"></a>
+
+A .74 abre pelo atalho a janela de conversa existente do pet
+com inferência. O compositor gere a posição e o foco dessa
+janela. No Sway privado, a combinação Ctrl+Alt+Espaço abriu
+Ollama no arranque e com o Coucou já a correr. Nos dois
+percursos o editor recebeu texto. Esc fechou a janela e
+devolveu o teclado ao controlo anterior. Um clique no controlo
+também lhe devolveu o teclado, com o chat ainda aberto. Os
+ensaios de Sway usaram a aplicação normal, sem WebDriver.
+[Arranque](../.build/chat-keyboard-20261122/rpm74-stock-cold/RESULT.json) ·
+[Aplicação residente](../.build/chat-keyboard-20261122/rpm74-stock-resident-ready/RESULT.json) ·
+[Texto no editor](../.build/chat-keyboard-20261122/rpm74-stock-cold/AFTER.png) ·
+[Leitura do editor nativo](../.build/chat-keyboard-20261122/rpm74-keyboard-native-held/KEYBOARD.json).
+
+No Hyprland privado com saída virtual, o comando do atalho
+abriu a janela flutuante com a aplicação residente. O campo
+recebeu texto e Esc devolveu o foco. O teste de domínio
+confirmou que n8n abre a sua vista de serviço. Os ensaios de
+teclado fizeram zero chamadas de inferência. Falta validar a
+ativação do portal real e a experiência instalada na estação.
+[Hyprland privado](../.build/chat-keyboard-20261122/rpm74-hyprland-private/RESULT.json) ·
+[Captura do Hyprland privado](../.build/chat-keyboard-20261122/rpm74-hyprland-private/AFTER.png) ·
+[Testes dirigidos](../.build/chat-keyboard-20261122/WEB-FILES.log).
+
+Na estação, o manifesto do Hyprland anuncia GlobalShortcuts e
+a configuração existente seleciona esse backend. O log de arranque
+da .63 registou a versão 1 do protocolo e a conclusão do registo
+dos atalhos. A prova da ativação por tecla na sessão operacional
+continua pendente. A observação foi só de leitura.
+[Observação da estação](../.build/wayland-shortcuts-20261122/STATION-OBSERVATION.json) ·
+[Provas e identidade da .71](../.build/wayland-shortcuts-20261122/VERIFIED-WAYLAND.json).
+
+<a id="rpm71-revisao-67-2211"></a>
+<a id="rpm72-revisao-67-2211"></a>
+
+## Revisão e sucessão 6/7 — RPMs .71 e .72
+
+Os executáveis da .71 e da .72 passaram sucessão com saldo
+original, revisão vinculada, renovação explícita, execução
+autorizada e Stop. Cada ensaio fez três chamadas HTTP sintéticas.
+O percurso de arquivo, verificação e restauro preservou oito
+registos assinados em formatos 1, 6 e 7 e três objetivos. Ao
+reabrir o perfil restaurado, a janela apresentou a resposta
+histórica e a execução ficou inativa, sem novo pedido ao motor.
+As decisões foram ensaiadas num perfil gerado. A aceitação humana
+e o percurso instalado continuam em aberto.
+[Recibo do RPM .71](../.build/wayland-shortcuts-20261122/RULES-VERIFIED.json) ·
+[Recibo do RPM .72](../.build/main-pet-domain-20261122/RULES-VERIFIED.json) ·
+[Resposta restaurada na .72](../.build/main-pet-domain-20261122/rpm72-rules-reopen/RESTORED-RESPONSE.png).
+
+<a id="rpm70-calendario-multifonte-2211"></a>
+<a id="rpm71-calendario-multifonte-2211"></a>
+<a id="rpm72-calendario-multifonte-2211"></a>
+
+## Preparação diária — várias fontes e aviso
+
+Nos RPMs privados .70, .71 e .72, a preparação diária recebeu três fontes ICS
+sintéticas. A resposta mostrou os eventos escolhidos, o intervalo
+observado, a hora da captura e a cobertura de cada fonte. Uma fonte
+tinha um evento e cobertura completa. Outra devolveu 32 dos 35
+eventos e apareceu como parcial. A terceira estava indisponível e
+foi identificada como tal na resposta. O calendário incompleto e
+o indisponível ficaram explícitos no controlo de consulta da resposta.
+[Resposta visível na .72](../.build/main-pet-domain-20261122/rpm72-calendar-brief-v4/FACTUAL-RESULT-CONTROL.png).
+
+A regra manual e a agendada usaram o Ollama sintético por HTTP,
+com uma chamada por ocorrência. O reinício preservou a resposta
+manual sem outra chamada. A segunda regra executou no horário
+revisto, com os painéis fechados. O D-Bus privado recebeu uma
+notificação genérica da primeira ocorrência. Na segunda, o serviço
+ficou sem responder e a tentativa foi registada sem repetição.
+O desktop operacional, o banner real e a semântica de inferência
+com dados novos permanecem por verificar.
+[Recibo .70](../.build/wayland-shortcuts-20261122/VERIFIED-CALENDAR-70.json) ·
+[Recibo .71](../.build/wayland-shortcuts-20261122/VERIFIED-CALENDAR-71.json) ·
+[Recibo .72](../.build/main-pet-domain-20261122/rpm72-calendar-brief-v4/RESULT.json) ·
+[Aviso recebido](../.build/main-pet-domain-20261122/rpm72-calendar-brief-v4/NOTICE-ACCEPTED-NATIVE-DBUS.json) ·
+[Timeout sem repetição](../.build/main-pet-domain-20261122/rpm72-calendar-brief-v4/NOTICE-UNCERTAIN-NO-REPLAY.json).
+
+<a id="rpm107-calendario-multifonte-2411"></a>
+
+**24/11 — executável exato da .107, em X11 privado.** O percurso manual
+mostrou um evento de uma fonte completa, 32 eventos de uma fonte parcial e
+uma fonte indisponível, com intervalo e hora de captura. O D-Bus privado
+recebeu um aviso genérico. Depois de aprovar a segunda regra, mudámos o
+evento da primeira fonte. Com os painéis fechados, a ocorrência agendada
+enviou o evento novo ao Ollama sintético e mostrou-o na resposta guardada.
+A segunda tentativa de aviso ficou sem resposta do serviço. Reiniciar
+conservou a resposta e a única tentativa, sem novos pedidos ao modelo ou
+ao desktop. Noutra ronda, a resposta foi produzida depois de expirar a
+janela do aviso e dentro do prazo do modelo. Houve zero chamadas ao desktop.
+
+Os ensaios usaram só calendários gerados, rede de loopback e um serviço de
+notificações privado. O hash coincide com o executável instalado. O banner
+no desktop operacional, a inferência real e a aceitação humana continuam
+em aberto.
+[Recibo consolidado](../.build/daily-preparation-107-20261124/VERIFIED.json) ·
+[Resposta na interface](../.build/daily-preparation-107-20261124/rpm107-calendar-brief/FACTUAL-RESULT-CONTROL.png).
+
+<a id="spotify-volume-retoma-2211"></a>
+
+## Volume do Spotify — gesto com confirmação pendente
+
+Em Sway privado, o mesmo gesto iniciou o ajuste em 61%, passou
+por 34% e terminou em 61% antes da primeira resposta MPRIS. O
+leitor de teste recebeu 61%, 34% e 61% do Coucou oficial 0.5.0
+(`841a81ce`). Do RPM .69 recebeu 61% e 34%, deixando o volume
+abaixo do escolhido quando terminou o gesto.
+[Oficial](../.build/multimedia-parity-20261122/official050-volume-rerun/RESULT.json) ·
+[RPM .69](../.build/multimedia-parity-20261122/rpm69-volume-rerun/RESULT.json).
+
+A correção substitui a intenção pendente pela última posição.
+Se essa posição já está em envio, elimina o valor intermédio
+da fila. Mantém a cadência existente e usa o estado confirmado
+pelo leitor. O teste dirigido reproduziu 60%, 35% e 60%
+com a primeira resposta em espera. Na fonte corrigida,
+o leitor recebeu apenas 60%.
+[Teste antes](../.build/multimedia-parity-20261122/VOLUME-TEST-BEFORE.log) ·
+[Testes da correção](../.build/multimedia-parity-20261122/VOLUME-TEST-AFTER.log).
+
+O próprio RPM privado .70 repetiu o gesto e o leitor recebeu
+apenas 61%. No gesto que acabou em 50%, recebeu 61% e 50%.
+A janela mostrou o volume confirmado nos dois casos. Por
+teclado, o leitor aceitou 35% e recusou o pedido seguinte de
+40%. O controlo conservou 35% e mostrou a recusa, com um único
+envio para cada ajuste. O ensaio usou Sway privado e um
+leitor de teste no D-Bus.
+[Comparação e RPM](../.build/multimedia-parity-20261122/VERIFIED.json).
+
+Em X11 privado, a .69 e a .70 confirmaram reprodução, pausa,
+navegação entre faixas, aleatório, repetição e avanço dirigido à
+faixa certa. O leitor de teste devolveu a falha de um comando e
+a janela mostrou o aviso, sem repetir o pedido. O reinício manteve
+o volume do leitor, sem repetir efeitos.
+[Percurso da .69](../.build/multimedia-parity-20261122/rpm69-mpris-x11-atomic/RESULT.json) ·
+[Percurso da .70](../.build/multimedia-parity-20261122/rpm70-mpris-x11-event/RESULT.json).
+
+<a id="atalho-x11-ocupado-2211"></a>
+
+## Conflito de atalho em X11
+
+Um segundo cliente X11 reservou Ctrl+Alt+S antes do arranque.
+O oficial 0.5.0, a .69, a .70 e a .71 indicaram que outra aplicação ocupava
+o atalho. A tecla chegou a esse cliente e o som do Coucou manteve
+o estado. Ctrl+Alt+G continuou a abrir o guarda-roupa. Após
+libertar a combinação e reiniciar, Ctrl+Alt+S voltou a alternar
+o som nos quatro RPMs. O ensaio usou um ecrã privado, sem efeitos
+no ambiente de trabalho da estação.
+[Oficial](../.build/multimedia-parity-20261122/official050-x11-occupied/RESULT.json) ·
+[RPM .69](../.build/multimedia-parity-20261122/rpm69-x11-occupied/RESULT.json) ·
+[RPM .70](../.build/multimedia-parity-20261122/rpm70-x11-occupied/RESULT.json) ·
+[RPM .71](../.build/multimedia-parity-20261122/rpm71-x11-occupied/RESULT.json).
+
+<a id="rpm70-revisao-67-2211"></a>
+
+## Revisão, sucessão e restauro 6/7 na .70
+
+O próprio RPM .70 passou a revisão e a sucessão governadas
+com decisões de teste num perfil gerado. O saldo original, a
+sucessão e a renovação finita produziram três respostas por
+HTTP sintético. Depois de interromper uma sondagem, o reinício
+preservou a decisão e recuperou a execução. Após Stop, a decisão
+anterior foi recusada.
+
+O restauro inativo preservou oito registos assinados, três objetivos
+e o registo de recuperação. A janela restaurada mostrou a resposta
+histórica e manteve a execução bloqueada, com zero pedidos de
+inferência. A captura foi inspecionada no executável do mesmo RPM.
+A .63 continua selecionada na estação.
+[Verificação 6/7](../.build/multimedia-parity-20261122/RULES-VERIFIED.json).
+
+<a id="cli-retoma-conta-2211"></a>
+
+## Retoma de sessões CLI — conta Codex
+
+Em Sway privado, a .68 retomou os mesmos identificadores locais
+e nativos de Codex, Copilot e Gravity após reinício. Abriu o histórico
+sem enviar pedidos e recusou a retoma numa pasta diferente antes
+de enviar o pedido. Uma segunda conta Codex sintética recebeu um
+pedido na sessão nativa da primeira. O ensaio confirmou o envio
+pelo Coucou em três arranques, com respostas de processos de teste.
+[Registo da .68](../.build/cli-continuity68-20261122/BASELINE.json).
+
+A correção usa a identidade disponível em `account/read` e guarda
+uma impressão do endereço na associação existente da sessão Codex.
+Compara a conta antes de procurar a sessão e volta a consultá-la
+antes de transmitir o pedido. Se a sessão anterior estiver sem uma
+identidade confirmada, o histórico continua acessível e a ação
+**Nova conversa** permite começar com a conta atual. O protocolo
+pode omitir o endereço. A comparação por endereço também não
+distingue espaços de trabalho com o mesmo endereço.
+[Protocolo Codex App Server](https://learn.chatgpt.com/docs/app-server).
+
+No RPM privado .69, Codex, Copilot e Gravity voltaram às mesmas
+sessões e pastas após reinício, sem repetir pedidos. Codex recusou
+a outra conta antes da procura da sessão. Também recusou a perda
+do endereço e a troca de conta durante a procura, antes de enviar
+o pedido. Com a conta original, retomou a mesma sessão. Num
+histórico anterior, a ação **Nova conversa** da janela do pet
+abriu outra sessão e a conversa anterior continuou acessível.
+As capturas da janela mostraram os avisos específicos da mudança de
+conta e da sessão antiga sem uma conta confirmada.
+
+Os leitores .68 e .69 restauraram os mesmos 11 ficheiros de cada
+perfil sintético nas quatro combinações. O histórico e a impressão
+registada na .69 conservaram os mesmos bytes, com o restauro
+inativo. Os testes usaram processos sintéticos em Sway privado,
+com zero chamadas a provedores reais. A .63 continua selecionada
+na estação. A verificação 6/7 abaixo refere-se ao RPM .68.
+[RPM, ensaios e capturas](../.build/cli-continuity68-20261122/VERIFIED.json).
+
+<a id="rpm68-paridade-2211"></a>
+
+## RPM .68 — anexos, decisões e código
+
+A .68 privada reúne a indicação de cobertura dos anexos, o cartão
+de decisão em Sway e a cópia de código pelo clipboard nativo.
+Face à .67 anterior, o único delta funcional é a apresentação da
+cobertura por cópia. A fonte congelada conserva os 1 391 ficheiros
+do manifesto. O arquivo foi verificado por membro e o instalador
+restrito verificou os 13 ficheiros do RPM num prefixo de teste.
+[Fontes e arquivo](../.build/consolidated-parity-68-20261122/SOURCE-ARCHIVE.json) ·
+[RPM e prefixo de teste](../.build/consolidated-parity-68-20261122/PACKAGE-QUALIFIED.json).
+
+O gesto nativo de arrastar trouxe um PDF e um texto para a conversa
+Ollama. O pedido sintético incluiu texto até à página 40 e a remoção
+do PDF retirou o seu conteúdo do pedido seguinte. Depois do reinício,
+a conversa e os dois registos por pedido voltaram sem autorizações
+de leitura. Ao abrir uma cópia de um histórico anterior, a janela
+distinguiu a cobertura por confirmar do PDF da preparação integral
+do texto. Os bytes do histórico foram preservados e essa consulta
+fez zero pedidos de inferência.
+[Arrasto e reinício](../.build/attachment-coverage-20261118/corrected/rpm68-consolidated-attachments/RESULT.json) ·
+[Histórico anterior](../.build/attachment-coverage-20261118/corrected/rpm68-consolidated-history/RESULT.json).
+
+Em Sway privado, a recusa e a escolha sintética `QA_B` voltaram
+aos sockets de origem. As capturas mostraram o comando e as opções.
+O transporte e o reinício passaram em Xvfb, onde o corte visual do
+cartão de permissão persiste. O diagnóstico em XWayland isolado
+parou no arranque do próprio servidor gráfico. A cópia exata de
+código passou em Sway e Xvfb. O leitor de diffs abriu o ficheiro
+exato no editor de teste e permitiu voltar à sessão. Em Sway,
+os eventos de Codex, Copilot e Gravity também passaram pelo
+relay e pelo controlo do resumo do pet.
+[Diffs dos três pets](../.build/consolidated-parity-68-20261122/DIFFS-WAYLAND-2211.json).
+
+A sessão de voz usou ASR e síntese local com áudio virtual. Depois
+do fim natural da fala, Stop fechou a captura e preservou a resposta.
+A sessão voltou a abrir. O reinício preservou o texto, com zero
+repetições de inferência ou de áudio. [Ensaio de voz](../.build/voice-stop-20261121/rpm68-consolidated-voice/RESULT.json).
+
+A revisão e sucessão 6/7 voltaram a passar no próprio RPM. O saldo
+original e a renovação explícita produziram três respostas sintéticas.
+O reinício preservou a decisão de origem depois de uma sondagem
+interrompida. Após Stop, recusou a decisão antiga. O restauro inativo
+guardou oito registos assinados, três objetivos e a resposta histórica.
+Na janela restaurada, a execução foi recusada e a inferência ficou em
+zero. Os leitores .63 e .68 restauraram os mesmos 54 ficheiros de cada
+arquivo sintético nas quatro combinações ensaiadas.
+[Verificação integrada](../.build/consolidated-parity-68-20261122/VERIFIED.json) ·
+[Compatibilidade de arquivos](../.build/consolidated-parity-68-20261122/ARCHIVE-COMPATIBILITY.json).
+
+Os resultados abrangem a composição privada e os perfis gerados.
+O mesmo RPM passou duas rondas de navegação de 70 segundos contra
+a .63 e o oficial. A aceitação humana, o áudio físico e a experiência
+instalada continuam por verificar.
+[Fluidez e consumo](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-68-2211) ·
+[Proposta de entrega](PETS-INSTALLED-DELIVERY-68.md).
+
+<a id="rpm67-decisoes-2211"></a>
+
+## RPM .67 — decisões, código e restauro 6/7
+
+O RPM privado de SHA-256
+`d77d81a7cb6b6d36c0ce72daecf86fee08655e17acacfcd95fa2cb81adde0735`
+inclui as correções de apresentação de decisões em Sway e de cópia
+de código. Comparado com o RPM .67 de 21/11, mudaram três dos
+1 391 ficheiros do manifesto, todos do frontend. O corte do cartão
+de permissão em Xvfb continua observado. [Comparação e capturas](PETS-UPSTREAM-PARITY-2026-11-11.md#resultado-observado).
+
+A revisão de sucessão usou o saldo original e a renovação explícita
+executou no horário previsto. O ensaio observou três respostas HTTP
+sintéticas, incluindo a reconciliação de uma sondagem interrompida,
+sem repetir a sondagem. Stop e reinício bloquearam a decisão antiga.
+O backup e restauro preservaram oito registos assinados, três objetivos
+e a recuperação nativa. A janela do perfil restaurado mostrou a resposta
+histórica, recusou execução e fez zero chamadas de inferência.
+
+No próprio RPM passaram também a cópia de código em Sway e Xvfb,
+a abertura do ficheiro da sessão pelo diff em Xvfb e as verificações
+de pin, diff e revogação no cliente Kotlin. Todos os perfis foram
+gerados para o ensaio. A aceitação humana, o equipamento físico
+e a instalação ficam por verificar. A correção local do rótulo de
+cobertura de anexos ainda está fora deste pacote.
+[Hashes e recibos integrados](../.build/approval-layout-20261122/INTEGRATED-VERIFIED.json).
+
 <a id="rpm67-nativo-2111"></a>
 
 ## RPM .67 — voz, integrações e preservação de regras

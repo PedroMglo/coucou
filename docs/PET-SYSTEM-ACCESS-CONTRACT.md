@@ -395,6 +395,23 @@ Prova privada33: Guardian/Ollama conservaram grants próprios; Saúde não autor
 
 O limite8451bytes do inventário conta apenas as3 fontes de componentes, incluindo deteção de excesso; as verificações originais limitadas de política e identidade/namespace têm IO adicional. A janela de publicação2s abrange também essas verificações e a espera do worker, sem prometer interromper um syscall bloqueado.
 
+### Um pacote RPM por tarefa
+
+`system.inventory.observeRpmPackage` v1 recebe apenas `{"name":"…"}`
+e exige `Inventory/Observe/RpmPackage` para esse nome e pet. Reutiliza
+a família de leitura finita, com o vínculo `systemRpmInventory` e o
+critério `systemRpmPackageObserved` para o mesmo nome. O formato do
+inventário de distribuição e kernel conserva os campos anteriores.
+
+A revisão e a reserva confirmam a identidade e a concessão. A leitura
+começa depois de registada a intenção da ferramenta e usa o mesmo
+coletor da consulta manual. O recibo fixa o nome, as versões e
+arquiteturas observadas, a origem, o hash da saída e o tempo. Uma
+versão por confirmar deixa o critério por verificar. O verificador
+usa o recibo assinado original. O arranque manual e o arranque pedido
+usam os controlos de objetivos existentes.
+[Provas da tarefa RPM](PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
+
 ## Inventário no runtime comum — privada35,09/11/2026
 
 `system.inventory.observe`v1 recebe apenas `{}` e exige Inventory/Observe/HostComponents próprio. Usa Binding/Target/Snapshot de Inventário distintos de Saúde e Policy3 com campo inventory. Reutiliza a família de leitura finita do anfitrião Admission28/Goal63/Step5/Recipe6/Criteria7/Verification4, Grant48 e os mesmos Store/Review/Authority/fila/leases/recursos/intenções/orçamentos. Não criar scheduler/ledger por especialização. Os domínios HMAC históricos e bytes de Som/Saúde mantêm-se: novo alvo/operação/predicado integram o corpo assinado e o hash semântico System exato; leitor43 recusa variantes desconhecidas sem as destruir.

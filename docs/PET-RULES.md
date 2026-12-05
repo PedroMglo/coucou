@@ -510,6 +510,28 @@ Treze recibos CLI52 comprovaram backup/restauro inativo, quarentena e ativação
 
 O agendamento automático desta fase aceita apenas o adaptador Ollama; a revisão nativa e o controlo recusam promover os restantes. LM Studio fica adiado por decisão do utilizador, mantendo o adaptador/manual existentes. Não foi instalado nem testado de novo. Instalada43 preservada; não se reclama suspensão física, execução sem backend, fontes/dados futuros, rotina integral ou produção. AUTO-01/02: recuperação exata de sondagens/intenções incertas, sem deduzir fim do worker por expiry, depois reativação/alteração governada com saldo restante e decisões de atraso/DST. Completar dados/fontes futuros, preparação diária e notificações; integrar e entregar após preservação/aceitação próprias. LM Studio adiado por decisão do utilizador; manter o adaptador, sem novo QA ou requisito de entrega nesta fase. Os49 critérios integrais mantêm-se abertos.
 
+## Consulta de uma ocorrência que aguarda decisão
+
+Quando a política de uma rotina automática impede o envio por atraso ou por
+uma hora local por resolver, a consulta pode devolver `scheduleDecisionRequired`
+com `dispatchAvailable:false`. O seletor partilhado com o agendador usa os
+horários da autorização autenticada e as reservas da cadeia. `scheduleDecision`
+identifica a posição da ocorrência nessa autorização e a razão do bloqueio.
+Para um atraso, apresenta o prazo original em UTC. Para uma hora local inexistente
+ou repetida por resolver, apresenta a data e o fuso IANA sem escolher um instante.
+
+A consulta mantém o saldo e a validade originais. O estado perde precedência
+se a autorização estiver revogada ou expirada, a configuração tiver mudado,
+o relógio for incerto ou a prontidão exigir recuperação. O controlo apresenta
+o motivo e conserva desativada a admissão de uma ocorrência vencida.
+[Ensaio nativo no RPM .76](PETS-VALIDATION.md#rotinas-decisao-horario-2211).
+
+Uma revisão limitada a ocorrências futuras só considera atrasos posteriores ao
+seu limite autenticado. A consulta, o agendador e a reserva partilham essa regra.
+As datas anteriores permanecem no calendário autenticado. A ocorrência futura
+usa o prazo que corresponde ao seu horário e o saldo da alocação vigente.
+[Ensaio nativo no RPM .77](PETS-VALIDATION.md#rotina-futura-rpm77-2211).
+
 ## Recuperação de prontidão,10/11/2026 — aceitação parcial
 
 Uma sondagem nova conserva OperationId, hash de âmbito, perfil, processo/incarnação/boot/namespace e inode do bloqueio antes de IO. O guard único acompanha o futuro de IO até ao fim e partilha o diretório/Proc/primitivas de exclusão existentes. Não cria um Goal, lease, scheduler ou ledger de autoridade. RuleGrant4 tem domínio HMAC próprio;1/2/3 mantêm os seus bytes/semântica e não recebem autoridade nova ao serem lidos. A reserva original pode passar3→4 ao acrescentar uma sondagem com dono, sem mudar a decisão/aprovação ou o orçamento.

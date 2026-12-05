@@ -1,4 +1,231 @@
+### Ponto de situação — 24/11
+
+A .107 está instalada. O RPM exato abriu a janela de definições e
+os percursos de leitura Estilos, Dicionário e Snippets no Hyprland.
+O backup foi verificado por ambos os leitores e os 19 ficheiros
+observados conservaram o conteúdo e os modos. A assinatura do registo
+da estação continua em aberto após o hook ter passado.
+[Entrega e limites](PETS-INSTALLED-DELIVERY-107.md).
+
+No RPM privado .107, o Flow só revê o ditado quando há uma escolha
+explícita nos Estilos. A preferência antiga por Claude fica guardada para
+revisão. Enquanto aguarda confirmação, o ditado cola a transcrição local
+e mostra um aviso. O percurso passou com perfil legado, perfil novo,
+Ollama e Anthropic sintéticos, reinício e preservação da área de transferência.
+Os quatro adaptadores de chat e o pedido longo de decisão também passaram
+no mesmo RPM, em perfis isolados.
+[Provas da .107](PETS-VALIDATION.md#flow-escolha-independente-2311).
+
+A .108 privada reutilizou uma única tela entre Dicionário, Snippets e
+Estilos. O desenho manteve-se nas capturas, mas durante a navegação a
+poupança de memória da aplicação ficou entre 3,6 e 5,0 MiB. A memória do
+renderer do Hub e a latência tiveram resultados em sentidos diferentes
+nas duas sequências. A .108 fica como experiência privada. A .107 é a
+versão operacional.
+[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-tela-108-2411).
+
+A preparação diária passou com o executável da .107, num perfil isolado.
+Depois da revisão da regra, alterámos um calendário de teste. A ocorrência
+agendada leu o evento novo e manteve a indicação de cobertura parcial e de
+fonte indisponível. Após reiniciar, a resposta e a tentativa de aviso ficaram
+consultáveis sem novos pedidos. Um ensaio separado confirmou que não sai
+aviso fora da janela autorizada. Falta observar o banner no desktop operacional.
+[Provas e limites](PETS-VALIDATION.md#rpm107-calendario-multifonte-2411).
+
+### Ponto de situação — 23/11
+
+A candidata privada .106 tornou consultável o texto completo dos pedidos
+longos de decisão. A validação em Sway confirmou a leitura por teclado e
+a recusa no socket de origem, incluindo pedidos concorrentes com o mesmo
+ID de sessão. O RPM passou a revisão/sucessão 6/7 e a preservação após
+restauro. A apresentação do cartão de permissão em Xvfb continua em aberto.
+[Provas da .106](PETS-VALIDATION.md#decisao-detalhes-2311).
+
+Em duas rondas controladas por versão, a .106 usou cerca de 10% menos
+CPU durante a navegação do Flow que o executável da .63 e mais 44,4 MiB
+de PSS. Um ensaio adicional com quatro arranques atribuiu a maior parte
+da diferença ao renderer das definições. A diferença já existe em Ditado
+e cresce durante as mudanças entre páginas. A origem da memória retida
+e a sua relação com a sessão instalada continuam em aberto.
+[Comparação e limites](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-106-2311).
+
+A candidata privada .105 passou o percurso do Flow com escolha independente
+de serviço, endereço e modelo. A revisão fica desligada por omissão e ao
+restaurar um perfil. A escolha explícita e o histórico persistiram. Em caso de
+falha do serviço, o Flow colou a transcrição local e mostrou um aviso.
+Codex, Gravity, Copilot e Ollama conservaram a escolha de modelo nos percursos
+de chat sintéticos ensaiados. A validação abrange também voz, diff e
+revisão/sucessão 6/7. A instalação operacional conserva a .63.
+[Provas e limites](PETS-VALIDATION.md#flow-revisao-escolha-2311).
+
 <a id="estado-coucou-2011"></a>
+
+### Ponto de situação — 22/11
+
+A tarefa finita de inventário RPM passou o percurso manual no
+RPM privado .80. O Guardian escolheu um pacote da sua concessão,
+executou a consulta sem inferência e apresentou o mesmo recibo
+após reiniciar. Um pacote sem versão disponível deixou o critério
+por verificar. O ensaio revelou que o formulário escondia o
+arranque pedido nos pets sem motor. A .81 mostrou a opção
+desmarcada por omissão e executou o plano após seleção e
+aprovação, com uma chamada à ferramenta e zero ao modelo.
+[Objetivo RPM](PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
+
+O RPM privado .79 acrescenta ao System Guardian a consulta
+de versões RPM de pacotes escolhidos, com uma concessão por
+pet e por nome. O ensaio nativo confirmou cobertura parcial,
+recusa fora do âmbito, reinício, revogação independente e
+restauro inativo. A instalação operacional continua na .63.
+[Inventário no RPM .79](PETS-VALIDATION.md#guardian-rpm-selecionados-2211).
+
+No RPM privado .77, uma rotina futura usou a resposta revista
+de um projeto depois de o utilizador de teste selecionar a nota
+e autorizar essa revisão para a rotina. Reiniciar antes da hora
+conservou a autorização. Reiniciar depois manteve a resposta
+sem repetir o envio. Noutro perfil, editar a nota antes da hora
+bloqueou a ocorrência e conservou o saldo.
+[Acompanhamento de projeto na .77](PETS-VALIDATION.md#resposta-revista-em-rotina-futura-2211).
+
+No RPM privado .76, a consulta de uma rotina atrasada indica
+a ocorrência, o fuso, o motivo e o prazo original. Passou após
+uma paragem à hora prevista, com saldo intacto e sem envio na
+rotina que pedia decisão. A revisão e sucessão 6/7 também
+passaram no próprio RPM. A recuperação manteve oito registos
+autenticados e reabriu a resposta histórica.
+[Provas da .76](PETS-VALIDATION.md#rotinas-decisao-horario-2211).
+
+Uma data anterior à revisão de uma rotina deixou de bloquear
+as suas ocorrências futuras. No RPM privado .77, a rotina usou
+o saldo herdado e o prazo original, completou um pedido e
+reabriu a resposta após reiniciar. Revisão, sucessão e restauro
+6/7 também passaram no mesmo pacote.
+[Provas da .77](PETS-VALIDATION.md#rotina-futura-rpm77-2211).
+
+O RPM privado .75 conserva o rascunho quando um objetivo
+ocupa o motor. A janela permite tentar novamente com um
+novo clique depois de o recurso ficar livre. Se o envio
+chegou ao servidor e a resposta falhou, o pedido permanece
+na revisão. O ensaio nativo confirmou os dois percursos e
+o reinício da conversa.
+[Chat e objetivos em fila](PETS-VALIDATION.md#chat-fila-recurso-2211).
+
+A .75 também passou a retoma de uma ocorrência perdida
+por rotina. A escolha de agrupar produziu uma resposta.
+Ignorar e pedir decisão ficaram sem envio. O reinício
+seguinte preservou a resposta.
+[Retoma de rotinas](PETS-VALIDATION.md#rotinas-retoma-offline-2211).
+
+A .75 repetiu a revisão e recuperação 6/7. O restauro
+inativo preservou oito registos assinados e reabriu a
+resposta histórica sem envio adicional.
+[Revisão e restauro .75](PETS-VALIDATION.md#rpm75-revisao-67-2211).
+
+O RPM privado .74 recupera a escrita no chat aberto pelo
+atalho Wayland. Reutiliza a janela de conversa do pet. Sway
+privado passou o arranque pelo atalho, a abertura com o
+Coucou já a correr e a devolução do foco. Hyprland isolado
+passou o comando com a aplicação residente, a escrita e Esc.
+A instalação operacional está na .63.
+[Atalho de conversa](PETS-VALIDATION.md#foco-chat-wayland-2211).
+
+A .74 também passou a revisão, sucessão e recuperação 6/7.
+O restauro inativo preservou oito registos assinados e a
+janela voltou a apresentar a resposta histórica, sem nova
+inferência.
+[Revisão e restauro .74](PETS-VALIDATION.md#rpm74-revisao-67-2211).
+
+O RPM privado .73 mostra a caixa de entrada vazia na primeira
+consulta sem criar dados do runtime. A autoridade incompleta
+continua a produzir erro. Codex e Antigravity trocaram mensagem
+e resposta, com autorização própria e recibo preservado após
+reinício. Noutra execução, cancelar Antigravity conservou o
+ramo de Copilot até à sua resposta local.
+[Cooperação direta](PETS-VALIDATION.md#cooperacao-direta-pets-2211).
+
+Ensaios na .73 e na .74 mantiveram dois ramos ativos
+durante um pedido de inferência. A resposta HTTP 503 pausou o
+ramo Ollama com uma tentativa registada como incerta. O ramo
+Copilot conservou a reserva e entregou a resposta local ao Codex
+sem invocar o seu provider. O reinício preservou os registos sem
+reenviar o pedido ao Ollama.
+Com o mesmo recurso ocupado, três pedidos aguardaram
+sem reservar sessões. O cancelamento do segundo preservou a
+ordem de execução dos restantes.
+[Falha de inferência e fila](PETS-VALIDATION.md#falha-inferencia-ramos-2211).
+
+A .73 preservou os registos 6/7 e mostrou a resposta histórica
+após o restauro inativo. O primeiro ensaio encontrou uma recusa
+ao abrir a revisão de recuperação. A repetição no mesmo RPM passou.
+[Revisão e restauro](PETS-VALIDATION.md#rpm73-revisao-67-2211).
+
+O RPM privado .71 voltou a executar a combinação Wayland quando
+esta precisa de arrancar o Coucou. Em Sway privado, passou som,
+guarda-roupa e abertura da conversa do Codex quando é o pet
+principal. A instalação operacional continua na .63.
+[Arranque e limites](PETS-VALIDATION.md#atalhos-wayland-arranque-2211).
+
+O RPM privado .72 usa as rotas de conversa da fábrica para
+admitir pets de IA como principais no Linux. O ensaio nativo
+selecionou Ollama nas definições e abriu a sua conversa após
+reinício, com o modelo e as restantes preferências preservados.
+O backend recusou a promoção de n8n.
+[Caso Ollama](PETS-VALIDATION.md#atalhos-wayland-arranque-2211).
+
+A própria .72 voltou a passar a revisão e sucessão 6/7, três
+respostas sintéticas, reinício e preservação de oito registos
+assinados. O perfil restaurado apresentou a resposta histórica
+com execução inativa.
+[Revisão e restauro](PETS-VALIDATION.md#rpm72-revisao-67-2211).
+
+O RPM privado .70 corrige o volume do Spotify quando o utilizador
+volta ao valor que o leitor ainda está a confirmar. No ensaio
+nativo, a janela e o leitor terminaram no valor escolhido. O
+conflito de atalho em X11 também foi comparado no oficial, na
+.69 e na .70, com aviso e recuperação verificados.
+[Volume](PETS-VALIDATION.md#spotify-volume-retoma-2211) ·
+[Conflito de atalho](PETS-VALIDATION.md#atalho-x11-ocupado-2211).
+
+A preparação diária voltou a passar na .72 com três calendários
+sintéticos, incluindo cobertura parcial e fonte indisponível. A
+execução agendada ocorreu com os painéis fechados. O aviso foi
+verificado no protocolo do desktop privado e a resposta manteve-se
+depois de reiniciar.
+[Preparação diária](PETS-VALIDATION.md#rpm72-calendario-multifonte-2211).
+
+O RPM privado .69 corrige a retoma de conversas Codex quando a
+conta ativa muda. Em Sway privado, os três pets CLI retomaram as
+sessões de teste, e o Codex recusou outra conta antes de enviar
+o pedido. A nova conversa explícita preservou o histórico antigo.
+[Retoma e preservação de dados](PETS-VALIDATION.md#cli-retoma-conta-2211).
+
+O RPM privado .68 reúne a indicação de cobertura dos anexos,
+a apresentação das decisões em Sway e a cópia nativa de código.
+O próprio pacote passou os percursos de anexos, decisões, código,
+diffs, voz virtual e revisão/restauro 6/7. A .63 e a .68 leram
+ambos os arquivos de teste com o mesmo conteúdo restaurado.
+A .63 continua a ser o prefixo selecionado na estação.
+[Validação .68](PETS-VALIDATION.md#rpm68-paridade-2211) ·
+[Proposta de entrega](PETS-INSTALLED-DELIVERY-68.md).
+
+No ensaio Flow em Sway privado, a .68 manteve latência e CPU
+próximos dos da .63. Em navegação, usou cerca de 61% menos CPU
+do que o oficial 0.5.0. A primeira abertura de Estilos atrasou
+o segundo callback nas três versões.
+[Fluidez e consumo](PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-68-2211).
+
+O RPM .67 privado com a correção de apresentação voltou a mostrar
+pedidos de permissão e perguntas em Sway. As decisões sintéticas
+chegaram aos sockets de origem e a captura do cartão ativo mostrou
+o comando completo. O corte visual em Xvfb persiste e foi observado
+também no oficial 0.5.0. A instalação continua fora do âmbito deste
+ensaio. [Comparação e provas](PETS-UPSTREAM-PARITY-2026-11-11.md#resultado-observado).
+
+O mesmo pacote passou a cópia de código, a abertura do ficheiro a
+partir do diff e o transporte Kotlin. A revisão e sucessão 6/7
+produziram três respostas sintéticas. O restauro preservou oito
+registos assinados e o histórico reabriu sem autorizar execução.
+[Validação integrada](PETS-VALIDATION.md#rpm67-decisoes-2211).
 
 ### Ponto de situação — 21/11
 

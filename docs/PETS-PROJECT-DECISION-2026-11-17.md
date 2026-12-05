@@ -336,11 +336,12 @@ abertos. Instalada44/RPM49 e as regras de domínio/fábrica anteriores permanece
 
 ## Dependências restantes
 
-Backup/restauro nativo destes dados passou no âmbito acima. O diagnóstico de preparação foi tratado no âmbito acima; pintura no compositor
-real, uso prolongado, qualidade semântica com trabalho útil e consumo/revisão de
-respostas em rotinas futuras, autorização própria de ações e restantes critérios
-AUTO04/49, pacote/instalação e aceitação humana permanecem abertos. A escolha de
-uma opção é informação: não é uma autorização de ferramentas ou do Guardian.
+O uso de uma resposta revista numa ocorrência futura passou posteriormente
+no RPM privado .77, mediante uma autorização distinta para a revisão exata
+da nota. Uso prolongado, qualidade semântica, experiência instalada e os
+restantes critérios AUTO-04 mantêm-se em aberto. Guardar uma escolha regista
+dados. Autorizar ferramentas ou ações do Guardian exige uma decisão própria.
+[Ensaio nativo](PETS-VALIDATION.md#resposta-revista-em-rotina-futura-2211).
 
 ## Verificação no pacote normal50
 

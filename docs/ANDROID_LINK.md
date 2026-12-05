@@ -24,6 +24,11 @@ network. The JVM run covers the Android transport code. APK build, on-device
 UI, camera, biometrics and physical networking remain open.
 [Compile and native test receipt](../.build/android-client-20261121/VERIFIED.json).
 
+The same Kotlin client also passed the certificate pin, Codex diff and
+revocation checks against the private .67 package with the approval and
+clipboard fixes. The diff fixture file stayed intact and turning off the
+link closed the listener. [Native replay](../.build/android-client-20261121/approval-corrected-kotlin-2211/RESULT.json).
+
 ## Transport
 
 - TCP, then TLS 1.2 or 1.3. The desktop uses a self-signed certificate it generates once.

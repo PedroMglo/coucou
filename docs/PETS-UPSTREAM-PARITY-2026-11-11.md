@@ -1,3 +1,50 @@
+**23/11 — nova comparação dos cartões de decisão na .105.** No Sway
+privado, o oficial `841a81ce` e a .105 mostraram o texto e os controlos de
+um pedido curto e de uma pergunta. Os dois sockets devolveram as respostas
+esperadas. Na .105, um segundo agente com o mesmo ID de sessão recebeu o
+pedido no terminal, enquanto o cartão do primeiro se manteve à espera.
+Em Xvfb, a recusa chegou ao socket de origem, mas a captura continuou a
+cortar o cartão.
+
+Um pedido sintético longo revelou uma limitação comum às duas versões.
+O cartão mostrava uma linha com reticências e o restante texto não podia
+ser consultado a partir do controlo. No RPM privado .106, o texto quebra
+em linhas e a tecla End permite chegar ao fim do pedido. A posição de
+leitura sobreviveu a um pedido concorrente. Os botões ficaram visíveis em
+Sway e a decisão chegou ao socket original. Em Xvfb, a captura do cartão
+continuou cortada. [Comparação](../.build/decisions-current105-20261123/VERIFIED-BASELINE.json) ·
+[Provas da .106](../.build/decision-detail-20261123/VERIFIED-CURRENT.json).
+
+**24/11 — revisão de ditado preservada e escolha independente na .107.**
+O Coucou oficial `841a81ce` permitia rever o texto transcrito com Claude
+antes de o colar, usando um modelo fixo. A .101 conservava o modelo fixo.
+A candidata privada .103 preserva a adesão a esta opção e usa o modelo
+configurado. O ensaio nativo passou revisão, falha visível, inserção local,
+preservação de snippets e reinício. A .105 privada permite escolher serviço e
+modelo nos Estilos do Flow. A .107 mantém o padrão local e retira a seleção
+automática do modelo de chat na migração. Até confirmar uma escolha, o perfil
+com a opção antiga cola a transcrição local com aviso. Perfis com escolha já
+guardada no Flow conservam-na. A revisão foi recuperada como escolha opcional
+de destino e modelo, com migração intencional em relação ao oficial.
+[Provas e limites](PETS-VALIDATION.md#flow-escolha-independente-2311).
+
+**23/11 — anexar por arrasto preservado na .105.** No oficial `841a81ce`, o
+ficheiro abre uma ação de análise. A .105 liga o ficheiro à conversa do pet
+e usa uma cópia própria. Ambos enviaram o conteúdo original ao modelo
+sintético escolhido. O restauro da leitura após reinício exige nova revisão
+na .105. Essa diferença é intencional. [Comparação nativa](../.build/attachments-current105-20261123/VERIFIED-COMPARISON.json).
+
+**22/11 — voz, código e diffs confirmados no RPM privado .80.**
+Com um perfil de teste, o relay do Coucou abriu o diff, encaminhou
+o ficheiro exato para o editor e voltou à sessão em X11. Em Sway,
+o botão de copiar entregou o bloco de código exato à área de
+transferência. A sessão de voz passou síntese local, fim natural,
+Stop e reinício sem repetir a resposta. A voz usou áudio virtual
+e uma resposta sintética. A instalação operacional continua na .63.
+[Diff e editor](../.build/upstream-diff-editor-20261121/rpm80-diff-editor/RESULT.json) ·
+[Cópia de código](../.build/wayland-layer-qa-20261120/rpm80-code-copy-sway/RESULT.json) ·
+[Voz](../.build/voice-stop-20261121/rpm80-voice-stop-reopen/RESULT.json).
+
 **21/11 — RPM 62 instalado e verificado na sessão operacional.**
 O executável corresponde ao RPM validado e a página Pets abriu pela
 janela nativa. A cópia específica e o prefixo .44 permanecem disponíveis.
@@ -50,6 +97,18 @@ Os resultados descrevem a navegação ensaiada em X11 privado.
 | Manter o detalhe aberto durante atualização | Limitação herdada, corrigida | Oficial e fork anterior trocavam o deploy pelo mais recente. A correção mantém o ID escolhido e indica se esse deploy sair da lista atual. |
 
 [Comparação, composição e limites](PETS-VALIDATION.md#vercel-1811).
+
+**22/11 — cartão Vercel na composição do PR #2.**
+O cartão conservou o deploy selecionado quando chegou um mais recente.
+Quando o selecionado saiu dos resultados, mostrou essa situação e o
+botão de voltar abriu a lista atualizada. A cópia privada do RPM com
+apenas o endereço Vercel adaptado fez cinco leituras GET autenticadas
+com a chave de teste, incluindo a recuperação de 401. O executável
+intacto mostrou a falha de transporte e os mesmos estados do cartão
+quando recebeu os eventos gerados pelo ensaio em X11 e Sway privados.
+No Sway, o commit, a branch e a ligação permaneceram visíveis no detalhe.
+TLS com o serviço real e a experiência instalada continuam por verificar.
+[Recibos](../.build/publication-20261121/PR2-VERCEL-NATIVE-VALIDATION.json).
 
 **18/11 — recuperado abrir o chat API a partir do pet Anthropic.**
 A fábrica já distinguia a conversa Anthropic da associação de um motor
@@ -276,6 +335,22 @@ desenvolvimento, um servidor local e a versão de API já configurada.
 O RPM 61 foi congelado antes desta alteração.
 [Resultados e fontes exatas](../.build/calcom-agenda-20261121/VERIFIED.json).
 
+**22/11 — regressão ao integrar a agenda paginada no PR #2.** O
+novo leitor conserva o intervalo de agenda, o detalhe das reservas e
+o cursor da API. O cartão ordenou corretamente duas reservas
+recebidas em páginas diferentes. A validação de datas desapareceu
+desse leitor. O teste com HTTP privado enviou uma data inválida e
+o cartão mostrou «Invalid Date». A correção local volta a validar
+o início e valida também o fim e a ordem do intervalo antes de
+publicar a agenda.
+Na janela Wayland, o mesmo servidor privado reproduziu datas de
+início ou fim inválidas e um intervalo invertido. A correção mostrou
+um erro nos três casos. Duas leituras paginadas válidas recuperaram
+o cartão e mostraram a reserva mais próxima primeiro. Foram sete
+GETs autenticados com uma chave sintética. A correção está na
+compilação privada e aguarda integração, publicação e entrega.
+[Reprodução e resultados](../.build/publication-20261121/PR2-INTEGRATION-CHECKPOINT.json).
+
 <a id="notion-titulos-2111"></a>
 
 ## 21/11 — títulos compostos no cartão Notion
@@ -374,6 +449,13 @@ O próprio RPM 59 confirmou a indicação de falha de ligação nos quatro
 cartões com os destinos originais. O ensaio de recuperação conserva o
 âmbito do binário de desenvolvimento.
 [Verificação do RPM](PETS-VALIDATION.md#rpm59-servicos-2111).
+
+**22/11 — composição do PR #2.** O executável intacto voltou a
+publicar um aviso em cada cartão após a recusa dos quatro túneis.
+Vercel, Resend e Notion mostraram «Could not reach the service.».
+O leitor paginado de Cal.com mostrou «Not available». A sessão
+Wayland privada usou chaves sintéticas e recusou todo o tráfego externo.
+[Percurso e recibos](../.build/publication-20261121/PR2-SERVICE-TRANSPORT-20261122.json).
 
 ### Atualização de um serviço em pausa ou desativado
 
@@ -526,6 +608,101 @@ por software. A comparação com a série do RPM 57 tem condições
 diferentes. Falta medir a experiência instalada e o uso prolongado.
 [Amostras e recibos](../.build/wayland-layer-qa-20261120/FLOW-NAVIGATION-60-VERIFIED.json).
 
+## 21/11 — edições e navegação do Flow na revisão `8aefb121`
+
+O oficial Linux 0.5.0 (`841a81ce`) e o RPM privado construído da revisão
+`8aefb121` passaram os mesmos controlos do Flow. Em cada pacote, inserimos
+uma palavra Unicode e uma substituição, guardámos um snippet com duas linhas
+e alterámos o estilo de uma aplicação. A leitura dos ficheiros confirmou as
+quatro edições e a preservação das entradas anteriores. As três páginas
+voltaram a mostrar os valores após reiniciar. O fork também preservou os
+bytes dos ficheiros legados que usou na migração. Ambos correram com perfis
+gerados e Sway privado. [Oficial](../.build/wayland-layer-qa-20261120/pr2-flow-edits-official-c/RESULT.json) ·
+[PR](../.build/wayland-layer-qa-20261120/pr2-flow-edits-pr-c/RESULT.json).
+
+Em quatro arranques alternados, com 18 transições por arranque, a aplicação
+do PR usou menos CPU durante a navegação. A PSS mediana ficou cerca de
+128 MiB acima da do oficial durante as transições, com valores próximos
+em repouso antes de navegar. A diferença de memória apareceu nos dois
+arranques do PR. A medição usa WebKit com renderização por software,
+sem ecrã. Na janela de cinco segundos a seguir à navegação, a PSS mediana
+ficou entre 983 e 989 MiB nos dois controlos do PR, face a 777 MiB no
+controlo oficial. Libertar as superfícies removidas recuperou parte da
+memória. Estreitar a superfície dos personagens teve pouco efeito. As
+variantes foram ensaiadas no perfil de teste. A causa do restante consumo,
+a experiência instalada e a apresentação física continuam por confirmar.
+[Amostras comparáveis](../.build/publication-20261121/PR2-FLOW-NAVIGATION-COMPARISON.json) ·
+[Diagnóstico](../.build/publication-20261121/PR2-FLOW-NAVIGATION-MEMORY-DIAGNOSIS.json).
+
+Em 22/11, o excesso continuou presente aos 45 segundos. A maior subida
+no fork apareceu num processo WebKit de conteúdo, sobretudo em memória
+anónima. Uma segunda série de transições no mesmo processo acrescentou
+menos memória do que a primeira. Adiar a animação durante a série
+reduziu pouco a diferença. A medição identifica o processo e o tipo de
+memória. O ponto de alocação continua por confirmar.
+[Mapas de memória](../.build/publication-20261121/PR2-FLOW-MEMORY-MAP-20261122.json).
+
+## 21/11 — Notetaker na revisão `8aefb121`
+
+O oficial Linux 0.5.0 e o RPM da revisão do PR gravaram pelo Notetaker
+o microfone e o som do computador. A leitura dos WAV durante a gravação
+confirmou sinal em ambas as fontes. A transcrição local produziu as mesmas
+duas falas, atribuídas às mesmas pessoas. Os dois pacotes exportaram pelo
+botão Markdown, removeram os WAV depois da transcrição e reabriram a nota
+após reinício. O fork confirmou também o destino da exportação na interface.
+
+No perfil sem saída de áudio, o fork conservou a fala do microfone,
+indicou a cobertura parcial no aviso, na nota e no Markdown e voltou a
+apresentá-la após reiniciar. O ensaio também confirmou os bytes da nota
+legada usada para testar compatibilidade. O resumo manual foi pedido ao
+modelo escolhido. A indisponibilidade desse modelo ficou visível, o
+novo pedido explícito gravou o resumo e uma falha posterior conservou a
+versão válida. Sem modelo selecionado, houve zero pedidos de resumo.
+O resumo automático usou esse mesmo modelo. Quando o pedido passou, a
+interface e o Markdown mostraram o resumo, o ponto-chave e a tarefa.
+Quando falhou, a aplicação mostrou o aviso e manteve a transcrição. Nos
+dois casos houve um único pedido ao destino de teste. Os bytes da nota
+ficaram intactos no reinício.
+
+Os ensaios usaram Parakeet local, áudio gerado, PipeWire e Sway isolados,
+e um destino de teste em loopback para o resumo. A gravação física, a
+utilização de um serviço real de resumo e a aceitação instalada continuam
+por verificar. [Comparação e recibos](../.build/publication-20261121/PR2-NOTETAKER-NATIVE-COMPARISON.json).
+
+## 21–22/11 — PDF e seleção de anexos na revisão `8aefb121`
+
+O oficial Linux 0.5.0 e o RPM do PR aceitaram um PDF gerado pelo gesto
+nativo de arrastar. Na rota Ollama, o oficial encaminhou o nome do PDF.
+O fork preparou a camada de texto localmente. O pedido incluiu a página
+40, excluiu a página 41 e levou apenas texto, com indicação do limite.
+O próprio RPM declara a dependência de `poppler-utils`.
+
+O fork também recebeu um ficheiro de texto no mesmo gesto. Depois de
+retirar o PDF, o segundo pedido manteve as mensagens anteriores e incluiu
+apenas o texto da cópia que continuava selecionada. A conversa reabriu
+com os dois registos por mensagem. As autorizações de leitura ficaram
+por renovar e o outro pet consultado recebeu zero cópias. O ensaio usou
+X11 isolado e um destino Ollama sintético em loopback.
+[Comparação e pedidos observados](../.build/publication-20261121/PR2-NATIVE-PDF-PARITY.json).
+
+No RPM do PR, a ficha do PDF concluído mostrava a cópia e deixava
+implícita a ausência de um resultado de cobertura. A fonte local mostra
+«Cobertura da preparação por confirmar» por cópia quando esse dado falta
+num pedido concluído. Os resultados registados mantêm os rótulos próprios.
+Passaram 52 testes dirigidos na árvore do RPM privado da correção. O
+próprio pacote reabriu uma cópia do histórico do ensaio, mostrou
+cobertura por confirmar no PDF e preparação integral no texto. O
+histórico manteve os bytes, os contextos de leitura ficaram vazios e
+saíram zero pedidos de inferência. A prova gráfica usou X11 privado.
+[RPM verificado](../.build/publication-20261121/PR2-ATTACHMENT-COVERAGE-VIEW-BUILD.json) ·
+[Recibo nativo](../.build/attachment-coverage-20261118/corrected/pr2-attachment-coverage-label-native-d/RESULT.json).
+
+A .68 reuniu essa correção com as de decisões e cópia de código.
+O próprio RPM passou o arrasto de PDF e texto, a retirada do PDF
+antes do envio seguinte e a recuperação do histórico após
+reinício. O rótulo também foi observado ao reabrir o histórico
+gerado na .53. [Validação .68](PETS-VALIDATION.md#rpm68-paridade-2211).
+
 <a id="recursos-instalada-62-2111"></a>
 ## 21/11 — consumo da sessão instalada .62
 
@@ -555,6 +732,13 @@ ficaram fora do controlo experimental. A amostra caracteriza a sessão
 observada. A comparação controlada do issue #1 continua a ser a das
 rondas privadas emparelhadas.
 [Observação da .63](../.build/installed63-sample-20261121/RESULT.json).
+
+Em 23/11, uma nova amostra passiva de 60 s confirmou o mesmo executável
+.63 em uso. A PSS mediana foi 1 842,5 MiB e a CPU média foi 37,4% de um
+núcleo. Um processo WebKit representou cerca de 1 500 MiB da PSS. A sessão
+e a visibilidade das janelas ficaram fora do controlo do ensaio e havia uma
+compilação em curso. A origem da memória nesse processo continua por
+determinar. [Amostra operacional](../.build/installed63-observation-20261123/VERIFIED-OBSERVATION.json).
 
 <a id="flow-navegacao-62-2111"></a>
 ## 21/11 — reconexão do microfone escolhido
@@ -612,6 +796,128 @@ miniaturas visíveis pintaram. A passagem da galeria ao detalhe e a
 volta também passaram. O ganho de CPU na sessão instalada continua por
 medir numa composição que inclua esta alteração.
 [Comparação dos desenhos](../.build/mini-visible-20261121/VERIFIED.json).
+
+<a id="flow-navegacao-106-2311"></a>
+
+## 23/11 — fluidez e consumo no oficial, na .63 e na .106
+
+Repetimos a comparação em Sway privado com conteúdo sintético igual e
+o hash do executável .63 que o launcher operacional seleciona. A ordem
+foi oficial, .63, .106, .106, .63, oficial. Cada ronda observou 25 s em
+repouso no dicionário e 42 mudanças entre Snippets, Estilos e Dicionário
+durante 70 s. [Série e recibos](../.build/parity-flow106-20261123/VERIFIED.json).
+
+| Medida por ronda | Oficial 0.5.0 | RPM .63 | RPM privado .106 |
+| --- | ---: | ---: | ---: |
+| Mediana até ao segundo callback visível (ms) | 42,0 / 47,0 | 41,0 / 44,5 | 45,0 / 47,5 |
+| Percentil 95 do intervalo (ms) | 59,0 / 64,8 | 67,8 / 68,8 | 60,0 / 65,0 |
+| CPU média em repouso (% de um núcleo) | 561,5 / 572,8 | 85,1 / 91,0 | 87,8 / 88,0 |
+| CPU média durante a navegação (% de um núcleo) | 554,4 / 569,1 | 230,4 / 229,6 | 206,1 / 207,8 |
+| PSS mediana durante a navegação (MiB) | 758,9 / 766,9 | 743,2 / 745,1 | 790,7 / 786,5 |
+
+A .106 usou cerca de 10% menos CPU durante a navegação do que a .63
+e mais 44,4 MiB de PSS. O aumento concentrou-se nos processos WebKit
+de conteúdo. Em repouso, com o dicionário aberto, a diferença já era
+de 21,7 MiB. As medianas do tempo de resposta da .106 foram alguns
+milissegundos superiores às da .63, com percentis 95 inferiores às
+duas rondas da .63. A métrica mede callbacks do renderer sob carga
+variável do anfitrião. O ensaio continua separado da amostra da .63
+instalada e da observação no ecrã físico.
+[Distribuição por processo](../.build/parity-flow106-20261123/MEMORY-BREAKDOWN.json) ·
+[Distribuição por fase](../.build/parity-flow106-20261123/MEMORY-PHASES.json).
+
+Quatro novos arranques privados compararam .63 e .106 com ordens
+invertidas de primeira abertura de Snippets e Estilos. Identificámos o
+renderer da janela de definições com uma alocação de calibração separada
+no fim de cada ronda. A .106 já tinha mais 34,2 a 34,6 MiB de PSS nessa
+vista ao abrir Ditado. A diferença foi de 28,3 a 31,0 MiB na primeira
+abertura do Dicionário e de 63,6 a 65,2 MiB durante as 30 mudanças de
+página. Dez segundos de repouso no Dicionário conservaram a diferença
+em ambas as ordens. Quase todo o acréscimo nessa vista foi PSS anónima.
+O ensaio localiza a diferença no Hub e deixa por identificar a origem
+das alocações. A sessão instalada ficou fora desta medição.
+[Medições por vista e fase](../.build/flow-view-pss-20261123/VERIFIED.json).
+
+Em 24/11, repetimos o percurso na .63 e na .107 com 34 trocas de
+página por arranque e uma pausa no Dicionário. Em ambas as rondas
+da .107, continuavam acessíveis por referência fraca 26 objetos
+JavaScript de páginas removidas. Em ambas as rondas da .63, restava
+um. Durante a navegação, a PSS anónima mediana no renderer do Hub
+ficou entre 316,8 e 321,1 MiB na .107, face a 269,3 a 271,5 MiB
+na .63. A ronda de recolha contínua do JavaScriptCore conservou a
+diferença. Os objetos observados já tinham saído do DOM. O ensaio
+delimita a retenção e deixa a origem das alocações e o seu limite a longo
+prazo por verificar. [Medição da .107](../.build/flow-collection-20261124/VERIFIED.json) ·
+[Opções do JavaScriptCore](https://github.com/WebKit/WebKit/blob/main/Source/JavaScriptCore/runtime/OptionsList.h).
+
+Num ensaio separado, a recolha completa deixou apenas um objeto
+de página acessível. Desligar o observador dos rótulos acessíveis e
+remover as telas de páginas já fechadas tiveram pouco efeito na
+memória medida. Ao impedir a criação dos contextos dos banners, a
+PSS anónima no Hub caiu de 314,1 para 257,5 MiB durante a navegação,
+sob a mesma configuração de recolha completa. Essa variante também
+suprimiu a pintura. A .108 reutilizou a tela de Estilos, Dicionário e
+Snippets para testar essa hipótese com a arte presente.
+[Diagnóstico e limites](../.build/flow-canvas-causes-20261124/VERIFIED.json).
+
+<a id="flow-tela-108-2411"></a>
+
+## 24/11 — reutilização da tela no RPM privado .108
+
+Em Sway privado, os executáveis exatos fizeram duas rondas por versão,
+com as ordens invertidas e 30 trocas de página medidas por ronda. A
+.108 usou uma tela em cada ronda e a .107 usou 30. As quatro capturas
+mostram o banner, o fundo, os sprites e os controlos do Dicionário.
+Os quatro percursos também verificaram a pintura após a medição.
+
+| Diferença da .108 face à .107 durante a navegação | Snippets primeiro | Estilos primeiro |
+| --- | ---: | ---: |
+| PSS mediana da aplicação (MiB) | −3,6 | −5,0 |
+| PSS anónima mediana do Hub (MiB) | +0,1 | −8,5 |
+| CPU média (pontos percentuais de um núcleo) | −1,2 | −9,5 |
+| Mediana até ao segundo callback visível (ms) | +3,0 | −4,5 |
+
+Na primeira abertura do Dicionário, a PSS da aplicação baixou 13,6 e
+6,9 MiB. Após dez segundos de repouso, as diferenças foram +0,2 e
+−3,8 MiB. A poupança em navegação ficou abaixo de 1% nas duas rondas e
+a diferença do Hub variou com a ordem. O ensaio confirma a reutilização
+e deixa por resolver o aumento de memória observado face à .63. A .108
+foi arquivada como experiência. A .107 continua instalada. As rondas
+usaram perfis privados e renderização por software.
+[Comparação](../.build/flow-hero-reuse-20261124/COMPARISON.json) ·
+[Inspeção das capturas](../.build/flow-hero-reuse-20261124/ART-REVIEW.json).
+
+<a id="flow-navegacao-68-2211"></a>
+
+## 22/11 — fluidez e consumo no oficial, na .63 e na .68
+
+Cada executável fez duas rondas em Sway privado, com renderização
+por software e o mesmo conteúdo sintético. A ordem foi oficial,
+.63, .68, .68, .63, oficial. Cada ronda teve 25 segundos com o
+dicionário aberto e 70 segundos com 42 mudanças entre snippets,
+estilos e dicionário. Os três ficheiros de conteúdo mantiveram os
+mesmos bytes. O executável .63 ensaiado tinha o hash do prefixo
+selecionado na estação. [Série e recibos](../.build/parity-flow68-20261122/VERIFIED.json).
+
+| Medida por ronda | Oficial 0.5.0 | RPM .63 | RPM privado .68 |
+| --- | ---: | ---: | ---: |
+| Mediana até ao segundo callback com conteúdo visível (ms) | 39,5 / 40,5 | 42,5 / 39,0 | 40,0 / 38,0 |
+| Percentil 95 do mesmo intervalo (ms) | 67,4 / 62,8 | 71,8 / 57,0 | 70,2 / 63,5 |
+| CPU média em repouso (% de um núcleo) | 550,4 / 550,1 | 81,1 / 79,2 | 78,2 / 81,1 |
+| CPU média durante a navegação (% de um núcleo) | 539,8 / 542,5 | 213,0 / 212,1 | 211,3 / 211,3 |
+| PSS mediana durante a navegação (MiB) | 756,2 / 767,9 | 743,9 / 744,8 | 735,5 / 735,8 |
+
+A .68 manteve latências próximas das outras duas versões e usou
+cerca de 61% menos CPU do que o oficial durante a navegação. O
+consumo de CPU ficou próximo do da .63. A primeira abertura de
+Estilos foi a mais lenta em todas as rondas. O primeiro callback
+com conteúdo chegou em 27–34 ms e o segundo em 467–507 ms. O
+atraso ocorreu também no oficial.
+
+O CPU e a PSS referem-se à árvore de processos da aplicação.
+A latência mede callbacks do renderer, sob carga variável do
+anfitrião. A experiência instalada e a latência no ecrã físico
+continuam por verificar.
 
 <a id="relay-terminal-2011"></a>
 ## 20/11 — foco da sessão com o relay original no RPM 57
@@ -1171,7 +1477,46 @@ A comparação no X11 privado confirmou depois o percurso completo no oficial
 0.5.0 e no RPM .66. Cada executável encaminhou uma vez o ficheiro exato para
 o capturador do editor e voltou ao mesmo diff. [Recibos](../.build/upstream-diff-editor-20261121/VERIFIED.json).
 
+**22/11 — diffs por pet em Wayland.** No RPM .67, o relay
+entregou um `Edit` sintético nos formatos de Codex, Copilot e
+Gravity. Em cada pet, «Ver última alteração» mostrou o diff
+correspondente. O editor de teste recebeu uma vez o caminho
+exato com espaços e Unicode. O ficheiro ficou intacto e «Voltar»
+regressou ao resumo do mesmo pet. O ensaio Wayland do oficial
+0.5.0 continuou inconclusivo após a ativação da linha do ticker.
+O percurso comparativo em X11 conserva o seu âmbito.
+[Recibos Wayland](../.build/wayland-layer-qa-20261120/FORK67-DIFF-EDITOR-WAYLAND-20261122.json).
+
+O RPM privado .68 passou os mesmos três percursos em Sway.
+Cada evento sintético chegou pelo relay original, abriu as duas
+linhas no resumo do pet e entregou uma vez o caminho exato ao
+editor de teste. «Voltar» regressou ao mesmo resumo e os
+ficheiros conservaram os bytes. O ensaio usou a WebView nativa
+em perfis gerados, com zero chamadas a modelos.
+[Recibos .68](../.build/consolidated-parity-68-20261122/DIFFS-WAYLAND-2211.json).
+
 ## Resultado observado
+
+**22/11 — código na conversa em Wayland.** O oficial 0.5.0 e o
+RPM privado .67 renderizaram as mesmas cinco linhas TypeScript
+de uma resposta Ollama sintética. No ensaio comparativo em Sway
+privado, o WebKit devolveu sucesso e o botão mostrou «Copied» nos
+dois programas, embora o clipboard conservasse o texto de controlo.
+No fork, uma chamada de teste ao comando de cópia que o ditado já
+usa devolveu confirmação e escreveu o bloco exato. A fonte
+corrigida usa esse comando no desktop. O botão só mostra o visto
+após confirmação e assinala a indisponibilidade se a operação for
+recusada ou ficar incerta.
+[Comparação inicial](../.build/wayland-layer-qa-20261120/MARKDOWN-COPY-PARITY-20261122.json) ·
+[Traço oficial](../.build/wayland-layer-qa-20261120/markdown-copy-official-wayland-trace/RESULT.json) ·
+[Traço fork](../.build/wayland-layer-qa-20261120/markdown-copy-67-wayland-trace/RESULT.json).
+
+No RPM privado corrigido, o clique na conversa Ollama fez uma
+escrita nativa confirmada em cada ensaio. `wl-paste` em Sway e
+`xsel` em Xvfb leram o mesmo código com Unicode, indentação e
+linhas em branco. A recusa e o duplo clique durante uma cópia
+passaram no teste dirigido do controlo. O RPM continua privado.
+[Pacote e resultados](../.build/markdown-native-copy-20261122/VERIFIED.json).
 
 | Componente | Classificação e evidência | Original, fork e ação |
 | --- | --- | --- |
@@ -1186,7 +1531,7 @@ o capturador do editor e voltou ao mesmo diff. [Recibos](../.build/upstream-diff
 | Cartões especializados na vista de cada pet | **Perdidos no normal29; recuperados funcionalmente30/33 e observados no compositor33** | Oficial0.5.0: n8n Refresh→GET autenticado→resultado/detalhe/retorno/erro.29: dados chegavam mas cartão/Refresh ausentes.30 reutiliza seis widgets originais no resumo comum. Agora33 passou12 etapas no compositor real, n8n com22 GET locais autenticados, Refresh/sucesso/erro/detalhe/Back, reinício sem resultado repetido e retirada de chave sem mais leituras. Notion/Vercel/Resend/Cal.com/Stripe passaram apresentação de eventos nativos sintéticos; detalhe Vercel/Back também. Nenhuma mutação ou inferência. Área privada lateral após mudança observada para ultrawide; galeria operacional intacta. Falhas gráficas anteriores conservadas. Texto secundário Resend pouco contrastado; sem aceitação geral de qualidade, contas remotas ou instalada. `COMPOSITOR-SERVICES33-VERIFIED.json`; comparação original e correção em `SERVICE-CARDS-SOURCE30-VERIFIED.json`. |
 | Pet GitHub | **Alterado intencionalmente** | A retirada temporária de `integration_github`, com preservação dos seus dados, é decisão do proprietário. Não classificar essa retirada como regressão. Gravity, Copilot, Codex e Ollama continuam no âmbito. |
 | Hub: Flow, notas, dicionário, snippets, estilos, definições, agentes, chat, voz, integrações, telefone e atalhos | **Preservado no âmbito de navegação ensaiado** | Doze destinos abriram com conteúdo no oficial, no executável exato da instalada43 com perfil privado e na candidata60. Isto verifica abertura/navegação; não certifica gravação, áudio, serviços ou todos os controlos de cada página. |
-| Aprovações e perguntas nativas | **Preservadas no transporte ensaiado; cartões atuais observados no compositor real** | Oficial0.5.0 e candidata68 conservaram recusa Codex e pergunta Claude no socket. O RPM normal Source29 mostrou agora comando/botões completos e pergunta/opções legíveis no Hyprland; cliques nativos devolveram `deny` e exatamente `QA_B` ao socket correspondente. Reinício sem pedidos/inferência repetidos, zero comandos executados. Perfis e escolhas automatizadas inteiramente sintéticos, não aceitação humana ou de providers/sessões operacionais. Cortes antigos X11 e atribuição diferencial inconclusiva conservam o âmbito histórico; não se repôs qualquer workaround no produto. |
+| Aprovações e perguntas nativas | **Transporte preservado. Apresentação degradada em Sway na .67 anterior e recuperada no RPM privado corrigido.** | Em Sway, o oficial 0.5.0 mostrou o cartão e a .67 anterior passou o pedido ao terminal antes de apresentar os controlos. A correção prepara o tamanho do cartão antes de esperar pelo próximo frame. As ações sintéticas devolveram `deny` e `QA_B` aos sockets originais. O corte em Xvfb ocorreu nas duas versões e persiste no RPM corrigido. A prova anterior no Hyprland refere-se à Source29. [Recibos e capturas](../.build/approval-layout-20261122/VERIFIED.json). |
 | Código Markdown na conversa do pet | **Preservado no âmbito nativo ensaiado; observado graficamente no normal29 atual** | O renderer original mantém blocos/cópia. O normal29 mostrou cinco linhas TypeScript legíveis numa conversa flutuante nativa Hyprland do Ollama, com modelo/destino sintéticos explícitos; o mesmo CID e mensagens voltaram após reinício, com um único POST e sem replay/execução de código. O controlo de cópia estava visível, sem tocar no clipboard pessoal. A cópia efetiva permanece validada no X11 privado anterior, com renderer/bridge de hashes iguais; não se certifica por isso o clipboard Wayland pessoal ou todos os providers. |
 | Diffs Write/MultiEdit por pet e sessão | **Preservados nos seis casos nativos atuais48; retenção alterada intencionalmente** | RPM48 exato: relay oficial→socket→cartão/centro para Codex/Copilot/Gravity, Write/MultiEdit. Ficheiro, linhas e contagens coincidem com as seis observações originais; Back/Ctrl+E/Escape e isolamento passaram. Seis imagens X11 privadas legíveis. Um MultiEdit permaneceu aberto23s com Ctrl+P existente e ponteiro privado no cartão; não prova pin isoladamente. O ensaio original completo falhou por limpeza5,2s após Stop; preserva-se esse bruto. A falha histórica35 de Back no Hyprland continua sem causa exata estabelecida;48 não iniciou nessa sessão por ausência de região livre, sem mover superfícies operacionais. Não certifica IDEs reais, todos os payloads, reinício ou Back no compositor operacional. [Provas/limites48](../.build/diff-return48-20261116/VERIFIED.json);35 preservada no seu âmbito. |
 | Espaço útil para conversar/ler código | **Degradado; corrigido na privada67** | O chat original não reserva espaço para os novos controlos de memória do fork. Na66, mesmo fechados, reservavam142,1px numa janela760×620, reduzindo a conversa a20px. A67 conserva esses controlos e o limite de260px, mas usa a altura do conteúdo:32px fechados, conversa130,1px, bloco de cinco linhas75px inteiramente visível ao deslocar. Abrir/fechar a memória conserva16 controlos acessíveis e overflow. Medição deste perfil/viewport, sem extrapolação para todos os ecrãs. |
@@ -1198,8 +1543,11 @@ o capturador do editor e voltou ao mesmo diff. [Recibos](../.build/upstream-diff
 | Contexto do residente por domínio no centro | **Degradado no contrato do fork48; corrigido e validado no próprio RPM49** | Oficial0.5.0 oferece o widget n8n (prova30), sem este centro.48 encaminhava o botão direito n8n para Sessões/contagens CLI.49 consome contextAction/metrics da fábrica: clique a partir do Codex abre o widget n8n, sem contagem CLI/chat; inverso conserva Sessões Codex. Duas imagens atuais observadas em X11 privado, zero inferências. Widget sem chave neste caso; backend/HTTP anterior48 mantêm seu âmbito. Sem entrega instalada ou menu flutuante certificado. [Prova49](PETS-INSTALLED-DELIVERY-49.md). |
 | Chat e modelos em pets de aplicações/serviços | **Retirada intencional por domínio40/42; validada no RPM48** | Os widgets de ferramenta do oficial são o valor a preservar. O fork até39 associava assistentes Codex genéricos aos serviços. A regra do proprietário retira conversa/modelos/métricas/sessões de inferência desses pets, sem apagar preferências ou história. A política pertence aos moldes llm/application, nunca à base, conta ou preferência individual. O RPM48 mostrou n8n com workflow e sem controlos LLM, recusou chat/modelos/envio e conservou dados após reinício; conversa sintética só no Codex. Outros serviços conservam contratos/fixtures; não há nova aceitação nativa integral de todos eles. Não é regressão a recuperar nem entrega instalada. [Âmbito48](PETS-INSTALLED-DELIVERY-48.md). |
 | Chat integral e outros motores de inferência | **Ainda não verificado quanto à paridade integral** | As provas de código/anexos usam uma inferência sintética por execução, sem autenticação ou quota real. Os percursos equivalentes dos outros providers e das suas ferramentas continuam abertos. Preservar destinos/modelos escolhidos e ausência de fallback. |
+| Chat quando um objetivo ocupa o mesmo motor | **Degradado na .74 do fork. Corrigido e validado na .75 privada.** | A .74 recusava o envio antes do HTTP, retirava o rascunho do campo e deixava o botão desativado após a libertação do motor. A .75 conserva o rascunho na conversa e permite repetir com um clique explícito. Uma falha depois do envio conserva a revisão do pedido. [Comparação nativa](PETS-VALIDATION.md#chat-fila-recurso-2211). |
+| Retoma das conversas CLI geridas pelo Coucou | **Sessão e pasta verificadas na .69 privada. Troca de conta Codex corrigida.** | Este percurso pertence ao fork. A .68 enviava à segunda conta sintética um pedido da sessão anterior. A .69 recusa o envio, retoma com a conta original e permite começar outra conversa com a conta atual. O histórico anterior permanece acessível. A verificação de troca de conta abrange Codex. [Ensaios](PETS-VALIDATION.md#cli-retoma-conta-2211). |
 | Spotify/MPRIS: reprodução e controlos | **Preservado no âmbito nativo comparado** | RPM oficial0.5.0 e RPM normal44/Source10 passaram abrir sem efeito, reprodução/pausa, anterior/seguinte, shuffle, repetição, volume, posição ligada à faixa exata, sinal externo de metadados, reinício sem repetição de comandos e desaparecimento do leitor. Foram clicados controlos reais; o serviço MPRIS sintético registou as chamadas D-Bus efetivas. Capturas de ambos inspecionadas e legíveis. No fork, uma recusa sintética de Next foi mostrada sem retry automático. Não certifica Spotify real, dispositivos, pesquisa externa ou qualidade sonora. |
 | Resumo semanal e partilha | **Preservados nos percursos nativos ensaiados; apresentação atual observada no compositor real** | Oficial0.5.0 e Source10 exportaram PNGs iguais no mesmo X11 privado. O RPM normal Source29 mostrou resumo e partilha completos no Hyprland, exportou PNGs1080×1920 com/sem projeto, registou atividade sintética pelo socket e conservou ocultação/histórico/imagem após reinício. As exportações atuais Wayland e anteriores X11 diferem nos pixels/fontes, com mesmos dados/layout/privacidade observados; não se alega igualdade entre backends. Semana anterior semeada explicitamente; não prova disparo automático de segunda-feira, clipboard de imagem ou uso instalado. |
+| Copiar imagem do resumo semanal | **Preservado em X11 privado** | O oficial 0.5.0 e a .80 copiaram um PNG de 1080 × 1920 com os mesmos píxeis do respetivo ficheiro exportado. Com e sem nomes de projeto, o hash da exportação coincidiu entre os dois executáveis e mudou quando se alterou a opção de privacidade. No Sway privado, o gesto automatizado manteve o PNG de controlo em ambos e o teclado não focou a vista; a cópia com gesto nativo continua por verificar. [Comparação](PETS-VALIDATION.md#resumo-imagem-clipboard-2211) |
 | Guarda-roupa: escolha e persistência existentes | **Preservado no âmbito nativo comparado** | Escolher Crown pela UI mostra a coroa e guarda a preferência, mantida após reinício nos dois RPMs. O oficial grava settings.json; o fork grava o payload canónico da fábrica e preserva o ficheiro legado. Não foi necessário alterar o produto. Captura atual legível. Não prova escolhas individuais de todos os pets ou todas as roupas/animações. |
 | Atalhos globais X11: editor, mute, guarda-roupa e chat | **Preservado no âmbito nativo comparado; revisão alterada intencionalmente** | RPM oficial0.5.0 e RPM atual44/Source10 registaram três atalhos num X11 privado. O editor recebeu teclas reais e mudou mute para Ctrl+Alt+Shift+S; a tecla anterior deixou de executar, a nova alternou duas vezes e os outros atalhos mantiveram-se após essa alteração de preferências. Ctrl+Alt+G abriu o guarda-roupa e Ctrl+Alt+Space abriu o chat do pet Ollama, com foco e escrita real de qakeytext, sem envio. A configuração persistiu após reinício. Perfis novos válidos registaram inicialmente em ambos; após edição/revisão nativa, o fork exige nova revisão no reinício e não regista implicitamente. A revisão foi clicada apenas num perfil sintético, sem representar aprovação humana. Não prova todos os atalhos, layouts, conflitos entre apps, portal Wayland ou sessão instalada. |
 | Atalhos next/previous e retorno a permissões/perguntas | **Preservado no âmbito nativo comparado** | Oficial0.5.0/841a81ce e privada71e4889d: mesmo ciclo completo e inverso, com workspace Claude legítimo, e retorno ao pedido original ainda sem resposta. XTest/socket nativos privados; sem aceitação Wayland/instalada. [Provas](#atalhos-pedidos-cli-1711). |
@@ -1208,7 +1556,13 @@ o capturador do editor e voltou ao mesmo diff. [Recibos](../.build/upstream-diff
 | Centro dos pets durante a configuração da barra | **Degradado no 52 em Wayland. Corrigido e verificado em binário privado posterior.** | O centro chegava a expandir e a atualização em segundo plano podia ocultá-lo. O backend preserva agora a navegação existente enquanto reconcilia a barra compacta. Confirmado no Hyprland com primeira abertura, atualização em segundo plano e fecho explícito. [Provas](PETS-INSTALLED-DELIVERY-52.md). |
 | Mostrar/ocultar os pets no desktop | **Degradado no fork anterior; adaptado intencionalmente e recuperado na privada12230fac** | Oficial faz sair/voltar o singleton; o fork anterior recebia a tecla sem efeito. Agora alterna a apresentação dos pets configurados, sem mudar pausa/roster/modelos. Atalho, controlo Geral, janela real, reinício e pedido pendente intacto passaram em X11 privado. Falta pacote sucessor, compositor real e entrega. [Provas e limites](#desktop-pets-1711). |
 | Abrir janela/pasta da sessão | **Limitação corrigida e verificada no RPM 62.** | Oficial e RPM 60 abriram só a pasta no Hyprland isolado. A .62 focou o WezTerm certo, incluindo pelo botão do chat. A .61 teve perdas de efeito em X11. A .62 passou duas séries de cinco sessões no X11 privado e abriu a pasta quando a ligação perdeu a origem. [Provas e âmbito](PETS-VALIDATION.md#rpm62-nativo-2111). |
-| Multimédia adicional e outros atalhos | **Ainda não verificado de ponta a ponta nesta comparação** | Permanecem efeitos fora dos percursos documentados, incluindo dispositivos/volume do anfitrião, conflitos/layouts, portal Wayland e outras ações globais. |
+| Ajustar o volume do Spotify durante uma resposta pendente | **Degradado na .69. Corrigido e validado no RPM privado .70.** | Com o primeiro pedido em espera, o gesto começou em 61%, passou por 34% e terminou em 61%. O oficial terminou em 61%. A .69 ficou nos 34% após soltar o cursor. A .70 conservou 61% com um único envio. Um gesto que terminou nos 50% confirmou que a fila mantém uma última escolha diferente. [Comparação nativa](PETS-VALIDATION.md#spotify-volume-retoma-2211). |
+| Multimédia adicional e outros atalhos | **Ainda não verificado de ponta a ponta nesta comparação** | Permanecem efeitos fora dos percursos documentados, incluindo dispositivos e volume do anfitrião, outros layouts e conflitos de atalhos, portal Wayland e outras ações globais. |
+| Atalho ocupado por outra aplicação em X11 | **Preservado no âmbito verificado** | O oficial 0.5.0, a .69 e a .70 mostraram o conflito de Ctrl+Alt+S. A aplicação que reservou a combinação recebeu a tecla e o Coucou manteve o estado de som. Abrir o guarda-roupa por outro atalho continuou a funcionar. Após libertação e reinício, o atalho voltou a alternar o som. [Comparação nativa](PETS-VALIDATION.md#atalho-x11-ocupado-2211). |
+| Atalhos do compositor em Wayland sem portal | **Preservados com a aplicação aberta. Limitação de arranque herdada corrigida na .71 privada.** | O oficial 0.5.0 e a .70 perderam o primeiro pedido quando o Coucou estava fechado. A .71 alternou o som logo no arranque pelo compositor, abriu o guarda-roupa e apresentou o chat do Codex com esse pet principal. [Comparação](PETS-VALIDATION.md#atalhos-wayland-arranque-2211). |
+| Atalho para conversar com Ollama como pet principal | **Degradado na .71. Seleção corrigida na .72 e escrita validada na .74 privada.** | Na .71, o perfil guardou Ollama como principal e o atalho abriu o cartão Claude Code. A .72 permite selecionar Ollama nas definições e abre a sua conversa após reinício. A elegibilidade usa os domínios da fábrica. A .74 encaminha o atalho do n8n para a vista de serviço. [Seleção](PETS-VALIDATION.md#atalhos-wayland-arranque-2211) · [Escrita](PETS-VALIDATION.md#foco-chat-wayland-2211). |
+| Foco do editor ao abrir o chat por comando em Wayland | **Limitação herdada. Corrigida e validada no RPM privado .74.** | No oficial 0.5.0 e na .72, as teclas chegavam à janela anterior mesmo com o editor visível. A .74 reutiliza a janela de conversa do pet para que o compositor lhe possa atribuir o teclado. Sway privado confirmou escrita no arranque e com o Coucou aberto, Esc e troca de foco por clique. Hyprland privado confirmou o comando, a escrita e Esc. A sessão operacional e o portal real continuam pendentes. [Comparação](PETS-VALIDATION.md#foco-chat-wayland-2211). |
+| Atalhos registados através de GlobalShortcuts | **Preservados no ensaio nativo com um portal sintético** | O oficial 0.5.0 e a .72 aceitaram registo parcial e executaram o atalho atribuído. A .72 também refletiu a retirada e a perda do dono do portal v1, mantendo a via explícita de comando. A sessão operacional ainda requer prova própria. [Comparação](PETS-VALIDATION.md#atalhos-wayland-arranque-2211). |
 | Acessos de ditado/notetaker e feedback Flow | **Degradado; recuperado no âmbito nativo ensaiado** | O original oferece ditar, gravar chamada e abrir Coucou na barra Flow. O fork oculta essa barra no modo de pets, só oferece ditado no Ollama e ancora todo o feedback nesse pet. Na62, um perfil só com Codex não tem esses acessos/feedback. A correção oferece as três ações existentes em qualquer menu de pet e acesso à página de ditado pelo centro; o feedback global dispensa Ollama, incluindo catálogo vazio sintético. Gravação ativa apresenta Terminar. A63 abria o Hub na última página; a65/66 corrigiu o destino explicitamente para ditado. Os ensaios de feedback usam eventos sintéticos; não captam áudio. |
 | Workers de reconhecimento e síntese escolhidos | **Validados com áudio/texto sintéticos; paridade de qualidade ainda não verificada** | A configuração existente resolve `auto` para Whisper e escolhe Edge/Raquel. O worker atual transcreveu7,10s de áudio sintético local em CUDA; o Edge produziu MP3 válido de7,34s. Sem download de modelo, reprodução ou mudança de preferências. Houve uma substituição de palavra (`voz`→`vós`), sem amostra original comparável: não se atribui regressão nem se certifica precisão. São workers reais; não é um teste integrado da sessão nativa de voz. |
 | Entrada de voz no dashboard LLM atual | **Acesso direto ausente no49; corrigido e validado nativamente após49, sem instalação** | O oficial já oferecia voz global e pelo pet; esses mecanismos estavam preservados. O novo dashboard não tinha entrada direta sem os pets flutuantes. O botão reutiliza a rota explícita da fábrica e o backend existente. Ollama selecionado/global Codex, ambos os modos de apresentação desativados: clique real→áudio virtual→resposta/TTS→Stop pelo Hub→mesmo CID após reinício, sem replay. n8n permanece sem chat/voz genéricos. Outros LLMs têm prova dirigida de routing, sem chamadas reais. RPM49 e instalada44 não contêm esta alteração. [Âmbito e falhas retidas](../.build/voice-card-entry-20261116/VERIFIED.json). |
@@ -1238,7 +1592,7 @@ o capturador do editor e voltou ao mesmo diff. [Recibos](../.build/upstream-diff
 | Operações originais por voz dentro do broker | **Preservadas nas variantes nativas controladas33; HOME agora atestado** | Cinco nomes originais: snapshot, listar pets sem mutação, abrir janela GTK de QA pelo lançador real, preparar URI mailto Unicode/multilinha num capturador sem correio/envio e Play/Playing em MPRIS privado. Mais recusa por permissão. Seis casos frescos com HOME/XDG/roots de credenciais atestados no processo, ASR/TTS reais com áudio virtual e provider sintético; CID/mensagens/efeitos sem replay após reinício.12 rondas sintéticas, zero modelo real/pago. Erro de HOME do helper anterior detetado, corrigido e qualificado em15 runners retidos; os históricos não isolados não foram importados. Não prova variantes de mutação do roster, recursos granulares, hardware, providers/serviços reais ou instalada. `VOICE-EFFECTS-SOURCE33-VERIFIED.json`; qualificação antiga em `VOICE-QA-HOME-ISOLATION-QUALIFICATION33.json`. |
 | Mudar o pet principal por voz | **Degradado na33; corrigido35, validado novamente no RPM49 por API** |35 recuperou resposta/histórico/TTS após o CAS do roster. No49, ASR virtual→broker/modelo sintéticos→Antigravity para Codex→resposta/Edge/fim natural→reinício passou, com mesmo CID e restantes escolhas intactas. Não prova compreensão por modelo real, entrada gráfica49, hardware ou uso instalado. Recusa por permissão35 mantém o âmbito anterior. [Prova49](PETS-INSTALLED-DELIVERY-49.md). |
 | Voz física/instalada, notetaker e telefone reais | **Ainda não verificado de ponta a ponta nesta comparação** | A comparação não fez gravação física, emparelhamento, chamadas pagas ou mudanças de dispositivos. A leitura passiva da configuração confirma runtimes/modelo ASR existentes e saída Edge; hotword está desligado por preferência, não é perda demonstrada. Áudio virtual, fixtures ou uma página do Hub não substituem áudio, ligação móvel e uso reais. O perfil operacional usa Codex; não foi trocado por Ollama para estes testes. Capacidades macOS não são automaticamente regressões de Linux. |
-| Fluidez, consumo e experiência instalada | **Consumo medido na .62. Navegação espaçada comparada com o oficial.** | A sessão .62 mostrou 1 199,5 MiB de PSS mediana e 114,9% de um núcleo em cinco minutos de atividade não controlada. Com a mesma navegação privada, as medianas de tempo ficaram próximas e a .62 usou menos CPU e PSS. O desenho de miniaturas escondidas foi corrigido na fonte posterior à .62. [Sessão instalada](#recursos-instalada-62-2111) · [Navegação e miniaturas](#flow-navegacao-62-2111). |
+| Fluidez, consumo e experiência instalada | **Navegação preservada no percurso comparado. Memória degradada na .106 privada.** | A .106 percorreu as mesmas páginas com menos CPU do que o oficial e a .63. A PSS mediana em navegação foi superior nas duas rondas da .106. Em quatro arranques adicionais, a diferença concentrou-se na vista das definições e já existia em Ditado. Falta identificar a origem da memória e validar uma correção. A experiência instalada da candidata continua por verificar. [Navegação .106 e medição por vista](#flow-navegacao-106-2311) · [Amostra instalada .62](#recursos-instalada-62-2111). |
 
 **Defeito visual delimitado, em aberto12/11:** a inspeção das capturas de decisões revelou
 que o primeiro cartão de permissão da68 fica cortado no X11 privado, apesar de
@@ -1267,6 +1621,51 @@ Hyprland real, com cliques e efeitos próprios confirmados, sem alteração de
 produção. `COMPOSITOR-DECISIONS-RECAP-SOURCE29-VERIFIED.json`. Isto fecha a lacuna
 de apresentação destes percursos no âmbito atual privado; mantém a incerteza
 histórica X11 e não certifica todos os cartões, instalada ou paridade global.
+
+**22/11 — nova comparação dos cartões de decisão.** O oficial 0.5.0
+e o RPM privado .67 apresentaram o corte do cartão de
+permissão em Xvfb, também quando lançados sem WebDriver. As capturas
+da região visível ocultam partes do comando e os botões. O DOM
+continuava a medir a largura completa. Nos ensaios separados de
+transporte, o socket de origem recebeu a recusa e a resposta
+sintéticas esperadas. Inverter a ordem dos pedidos mostrou a
+pergunta completa e o pedido de permissão cortado a seguir.
+Nos dois executáveis, a zona do botão «Allow» era preta na
+captura X11, apesar de o botão existir no DOM. As variantes
+temporárias de transição, fundo e recorte da linha mantiveram
+o defeito.
+
+Em Sway privado, o oficial mostrou o pedido na janela. O fork
+entregou o pedido ao terminal porque a abertura parou antes
+de caberem o texto e os controlos. O efeito foi observado com
+os pets de desktop ligados e desligados. A fonte passa a preparar
+o tamanho completo e o conteúdo da decisão antes de esperar por
+um frame. A confirmação continua condicionada ao pedido original
+e à visibilidade dos seus controlos.
+[Capturas, geometria e recibos](../.build/approval-layout-20261122/BASELINE.json).
+
+**Correção verificada em Sway privado.** O RPM .67 corrigido apresentou
+o comando completo e os botões ativos depois de estabilizar. A recusa
+chegou ao socket que fez o pedido, com os pets de desktop desligados.
+Com os pets ligados, as opções da pergunta ficaram legíveis e o mesmo
+percurso devolveu a escolha sintética `QA_B` ao socket de origem. O
+lançamento direto do executável, sem WebDriver, também mostrou o cartão
+de permissão. A captura feita enquanto a confirmação ainda estava
+pendente mostrou a linha do comando parcialmente cortada. O teste que
+simula a ausência de frames falhou na fonte de referência e passou na
+corrigida. Passaram 54 testes dirigidos e a verificação TypeScript.
+
+Em Xvfb, o corte visual do cartão de permissão persistiu. O transporte
+das duas respostas e o reinício sem repetição de inferência passaram
+nesse ambiente. A comparação de compatibilidade visual em X11 fora de
+Xvfb fica por fazer. Os ensaios usaram perfis privados, sem executar
+comandos dos pedidos, alterar a instalação ou usar quotas reais.
+[RPM, resultados e capturas privadas](../.build/approval-layout-20261122/VERIFIED.json).
+
+No mesmo RPM, a cópia para o clipboard foi de novo confirmada em
+Sway e Xvfb. O relay, o leitor de diffs e o editor de teste no Xvfb
+abriram o ficheiro exato sem o alterar e permitiram voltar à sessão.
+[Recibos desta composição](../.build/approval-layout-20261122/REPLAY-CODE-VERIFIED.json).
 
 ## Correção, prova e limites
 
@@ -2561,6 +2960,15 @@ não repetir o percurso6/7/preservação sem novo delta/defeito que o justifique
 
 
 ### Frase falada completa e reabertura sem replay — Source35,13/11
+
+**22/11 — terminar a sessão depois de a resposta acabar, RPM .67.**
+O executável empacotado reproduziu a resposta Piper até ao fim e
+voltou a abrir o microfone escolhido. Terminar a sessão fechou a
+captura. Foi possível voltar a abrir e fechar a escuta do mesmo pet.
+Ao reiniciar, regressaram o mesmo ID e as mesmas mensagens. Houve
+um pedido Ollama sintético e uma reprodução ao longo do ensaio.
+A escuta usou áudio PipeWire virtual e perfil privado em X11.
+[Resultado nativo](../.build/voice-stop-20261121/rpm67-after-natural-end-a/RESULT.json).
 
 `VOICE-NATURAL-SOURCE35-VERIFIED.json`: a gravação privada contém a frase
 completa “Resposta sintética de voz confirmada.”, reconhecida independentemente

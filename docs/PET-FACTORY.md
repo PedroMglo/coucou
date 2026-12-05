@@ -12,6 +12,15 @@
 
 ## Funcionalidades por domínio —13/11/2026, reafirmadas16/11
 
+**Escolhas do utilizador — 23/11.** Os moldes de domínio definem as
+capacidades pertinentes de cada pet. O utilizador decide quais ativar e que
+configuração usar. As funcionalidades da aplicação com configuração própria
+mantêm essa escolha no respetivo domínio. No Flow, o padrão é transcrição
+local, com revisão desligada. Se a ativar, o utilizador escolhe o serviço,
+o destino e o modelo nas definições do próprio Flow. Esta escolha é
+independente do pet ativo, dos seus plugins e do coordenador.
+[Contrato e provas](PETS-ARCHITECTURE.md#2311--revisão-do-texto-ditado-no-flow).
+
 Por instrução do proprietário, recuperar uma funcionalidade do Coucou oficial
 exige que ela faça sentido para o pet representado. Os moldes existentes
 `llm` e `application` são a camada de domínio: `features.inference` pertence

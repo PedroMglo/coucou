@@ -210,6 +210,11 @@ Integrado nas fontes locais1080. `pet.reply/v1` usa o mesmo resolvedor de inputs
 
 Goal23/Envelope2/Ledger2/Grant15 recusam leitura incompatível; os campos omitidos preservam os formatos anteriores. A referência é resolvida diretamente no mesmo Grant HMAC da Authority, com prova/sessão próprias do pet que responde. A revisão mostra também o texto original recebido. Antes de publicar, os dois fences voltam a verificar origem, destino, autorização e prazo sob o lock comum. O ACK de uma entrega já persistida confirma apenas o facto; não recria worker, saldo ou execução. A revisão de planos e a continuação preservam causas/recibos anteriores.
 
+A primeira consulta de um perfil sem entradas do runtime devolve uma caixa de entrada
+vazia e não cria armazenamento nem autoridade. Uma publicação em preparação ou
+entradas do runtime com autoridade em falta mantêm a consulta indisponível. O leitor
+autentica as entradas do runtime inicializado pelo percurso existente. [Prova .73](PETS-VALIDATION.md#cooperacao-direta-pets-2211).
+
 A inbox só projeta endereços de resposta quando o utilizador pede includeReplySources. O rascunho funcional cria um objetivo/contexto próprios e mantém dados/identificador perante criação incerta; orçamento, reserva e entrega exata têm decisões separadas. Os sete donos nativos abrangidos usam o mesmo caminho sem modelo carregado. `goals.messageReply` admite nativeUser/taskRuntime nos seus scopes próprios e não expõe uma ferramenta de aprovação a providerModel. Consulta passiva não autentica contas, carrega modelos ou consome quota.
 
 Native357 demonstrou a criação pela inbox, aprovações distintas, texto hostil como dados, recusa/confirmação da resposta, revogação da janela com objetivo ainda ativo, uma resposta/um débito/zero inferência, reinício/recibo e leitor anterior sem destruição. Native358 inspecionou/restaurou/ativou o mesmo arquivo/binário, preservando pedido, resposta, contextos e correlação apenas como histórico, sem endereços de resposta reutilizáveis ou autoridade antiga. [Fontes, comandos, falhas conservadas e limites](../.build/pet-goal-execution-next-r1/CORRELATED-REPLY-R9A-FINAL-VERIFICATION-F1.json).
