@@ -2,6 +2,7 @@
   "schema": 1,
   "sourceRevision": "e75149876570bc854a4f91e31d33f3ab46daa62c",
   "testSource": "windows/crates/pets-adapters/src/openai/tests.rs",
+  "testSourceNormalization": "LF",
   "testSourceSha256": "c7a09b9938a3f97ccaa1241ab400a3c972022e99e4c31009dbcf6bc28f574c2f",
   "logSha256": "0771bcc41b33525ad0cb72a39b354dd262c1eca5522f4f4167a86d1201c243eb",
   "scope": "synthetic HTTP fixtures for the extracted LM Studio/OpenAI-compatible transport; no live provider, host integration or installed acceptance",

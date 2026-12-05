@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { renderM4 } from "../scripts/render-m4-status.mjs";
+import { canonicalSourceHash } from "../scripts/provider-parity.mjs";
 
 const root = new URL("../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -19,7 +19,7 @@ test("M4 snapshot keeps every issue open for review and makes blockers explicit"
     assert.ok(!row.dependsOn.includes(row.issue));
     for (const dependency of row.dependsOn) assert.ok(m4.issues.some((r) => r.issue === dependency) || dependency === 110);
   }
-  assert.equal(read("docs/status/M4.md"), renderM4(m4));
+  assert.equal(read("docs/status/M4.md").replaceAll("\r\n", "\n"), renderM4(m4));
 });
 
 test("transport fixtures and backend decisions cannot promote requirements to installed acceptance", () => {
@@ -34,7 +34,8 @@ test("transport fixtures and backend decisions cannot promote requirements to in
 
 test("generated parity evidence belongs to the tested source and never claims live acceptance", () => {
   const matrix = JSON.parse(read("docs/status/adapters.json"));
-  assert.equal(matrix.testSourceSha256, createHash("sha256").update(read(matrix.testSource)).digest("hex"));
+  assert.equal(matrix.testSourceNormalization, "LF");
+  assert.equal(matrix.testSourceSha256, canonicalSourceHash(read(matrix.testSource)));
   assert.equal(matrix.adapters.length, 6);
   for (const row of matrix.adapters) for (const cell of Object.values(row.capabilities)) {
     assert.equal(cell.installedAcceptance, false);

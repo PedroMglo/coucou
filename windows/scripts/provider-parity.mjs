@@ -13,6 +13,7 @@ const evidence = {
 };
 
 export function parityFromLog(log, exitCode) {
+  log = log.replaceAll("\r\n", "\n");
   if (exitCode !== 0 || !/test result: ok\. [1-9]\d* passed; 0 failed;/.test(log) || /test result: FAILED|\.\.\. FAILED/.test(log)) {
     throw new Error("a successful test log with executed cases is required");
   }
@@ -29,6 +30,10 @@ export function parityFromLog(log, exitCode) {
   }));
 }
 
+export function canonicalSourceHash(text) {
+  return createHash("sha256").update(text.replaceAll("\r\n", "\n")).digest("hex");
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [logfile, exitCode] = process.argv.slice(2);
   if (!logfile || exitCode === undefined) throw new Error("usage: node provider-parity.mjs TEST_LOG EXIT_CODE");
@@ -38,7 +43,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(JSON.stringify({ schema: 1,
     sourceRevision: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
     testSource: source,
-    testSourceSha256: createHash("sha256").update(readFileSync(new URL(source, root))).digest("hex"),
+    testSourceNormalization: "LF",
+    testSourceSha256: canonicalSourceHash(readFileSync(new URL(source, root), "utf8")),
     logSha256: createHash("sha256").update(log).digest("hex"),
     scope: "synthetic HTTP fixtures for the extracted LM Studio/OpenAI-compatible transport; no live provider, host integration or installed acceptance",
     adapters: parityFromLog(log, Number(exitCode)) }, null, 2));
