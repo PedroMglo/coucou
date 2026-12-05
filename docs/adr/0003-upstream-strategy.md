@@ -3,11 +3,13 @@
 - Estado: aceite (proprietário, 05/12/2026)
 - Contexto: `upstream/main` (`Louis-CFM/coucou`, `ff88a078`, 0.10.0 / Win-Linux 0.7.0)
   está 944 commits à frente da base do fork (`841a81ce`).
-- Medição (`git merge-tree`, `feat/mochi-cli-accounts`@`eec7a571` ↔ upstream):
-  **53 ficheiros em conflito** — 25 Rust, 24 TypeScript/testes, mais manifestos,
-  CHANGELOG e README. Mais críticos: `lib.rs`, `settings.rs`, `chat.rs`, `island.rs`,
-  `agents.rs`, `pipe.rs`, `integrations.rs`, `voice/mod.rs`, `flow/*`,
-  `platform/linux*.rs`, `island/*.ts`, `hub/*.ts`, `core/*.ts`, `views/*.ts`.
+- Medição inicial (base antiga `eec7a571`): 53 ficheiros em conflito. Ficou
+  obsoleta: o `origin/feat/mochi-cli-accounts` já tinha integrado parte do upstream.
+- Medição atual (`git merge-tree`, `fork/main` ↔ `upstream/main`): upstream está
+  **330 commits** à frente; **22 ficheiros em conflito** — `lib.rs`,
+  `platform/linux_focus.rs`, `tauri.conf.json`, manifestos/lockfiles, `core/*.ts`,
+  `hub/*.ts`, `island/*.ts`, `main.ts`, `settings/main.ts`, 2 testes JS, 1 teste Kotlin.
+  Conflitos concentrados em poucos ficheiros: merge por A é viável.
 - Decisão: **A** — integrar `upstream/main` em `fork/main` por merge, com
   cadência semanal depois do primeiro merge; **preparar C** isolando o código dos
   pets em módulos/crates próprios (`pets-*`) com ganchos finos, para poder enviar
