@@ -41,20 +41,27 @@ cd windows && npm install
 npx tsc --noEmit                 # type check (clean on 2026-12-05)
 npm test                         # 470 JS tests, ~0.5 s
 ```
-Rust (verified 2026-12-05 on `fork/main`: `cargo test --lib` → 4083 passed, 0 failed,
-92 ignored, 171 s warm). Native host, no container, pinned project environment from
-`.build/pet-goal-execution-next-r1/release67-voice-stripe-20261121/ENVIRONMENT.json`
-(`CARGO_HOME`, `CARGO_TARGET_DIR`, `PKG_CONFIG*`, `RUSTFLAGS`, `LIBCLANG_PATH`,
-`SHERPA_ONNX_LIB_DIR`, `CARGO_NET_OFFLINE=true`), plus `RUST_MIN_STACK=4194304`
-(as in `linux.yml`; without it a deep test overflows the stack):
+Rust (verified 2026-12-05 on `fork/main`: `cargo test --lib -- --test-threads=1` →
+4086 passed, 0 failed, 92 ignored, ~21 min serial; ~171 s parallel warm). Native host,
+no container, no host `-devel` packages: the pinned project environment lives in
+`~/Projects/coucou-codex/.build/pet-goal-execution-next-r1/release67-voice-stripe-20261121/ENVIRONMENT.json`
+(`projectEnvironment`: `CARGO_HOME`, `CARGO_TARGET_DIR`, `PKG_CONFIG*` with the
+project's own ALSA/PipeWire/WebKit roots, `RUSTFLAGS`, `LIBCLANG_PATH`,
+`SHERPA_ONNX_LIB_DIR`, `CARGO_NET_OFFLINE=true`). Export those variables, plus
+`PATH=~/.cargo/bin:$PATH` and `RUST_MIN_STACK=4194304` (as in `linux.yml`; without
+it a deep test overflows the stack). In a fresh worktree the Tauri build script
+also needs the `windows/target/release/coucou-hook` resource (gitignored): copy
+the trusted binary from the main checkout or build `windows/hook` first.
 
 ```
-storage-governance build-run --project <repo>/windows \
+storage-governance build-run --project <worktree>/windows \
   --sdk-id e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6 \
   --existing-target "$CARGO_TARGET_DIR" \
-  --compatibility-lock <repo>/.build/podman-shared-mount.lock \
+  --compatibility-lock ~/Projects/coucou-codex/.build/podman-shared-mount.lock \
   -- ~/.cargo/bin/cargo test --offline --locked --lib
 ```
+Missing `alsa`/`libpipewire-0.3` from pkg-config means the environment was not
+loaded; do not install host packages for it.
 New dependencies after a merge: `cargo fetch --locked` once, with the project
 `CARGO_HOME` and network enabled. The checkout is sparse; `git sparse-checkout add
 extensions` is needed for the Tauri resources. Narrow with a test-name filter when

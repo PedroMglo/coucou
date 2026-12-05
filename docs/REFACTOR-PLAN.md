@@ -124,7 +124,8 @@ barato) → S3 (SQLite) → S2 (Cedar) → S1 (ACP) → S5 (MCP).
   inventário `receipts → requisito/versão instalada` e uma lista de eliminação
   *proposta* (nunca automática) por ciclo de 14 dias.
 - **Marcos reais**, não de histórico: M1 base+CI, M2 estado como dados,
-  M3 crates, M4 percurso de referência (F2), M5 uso prolongado 7 dias (F4).
+  M3 crates, M4 percurso de referência (F2), M5 uso prolongado 7 dias (F4),
+  M6 aceitação instalada dos requisitos G10.
 
 ## Ordem e esforço (estimativa grosseira)
 
@@ -135,6 +136,7 @@ barato) → S3 (SQLite) → S2 (Cedar) → S1 (ACP) → S5 (MCP).
 | M3 | Fase 3 (passos 1–3) | 1–2 semanas, em fatias |
 | M4 | S3/S4 + F1/F2 (percurso de referência) | 2–3 semanas |
 | M5 | Fase 5 + S1/S2 + F4/F6 | contínuo |
+| M6 | Aceitação instalada G10 (OBS/REL), após M4/M5 | por entrega |
 
 ## O que NÃO fazer
 

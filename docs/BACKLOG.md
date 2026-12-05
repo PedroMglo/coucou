@@ -7,11 +7,12 @@ Issues criados em `PedroMglo/coucou`. Estado dos 49 requisitos:
 
 | Marco | Objetivo | Issues-chave |
 |---|---|---|
-| M1 | Base única, CI leve, merge de teste do upstream | #62 #63 #64 #65 #66 #67 · épico #13 (G10) |
+| M1 | Base única, CI leve, merge de teste do upstream (fechado; incrementos G10 em #103 #104) | #62 #63 #64 #65 #66 #67 |
 | M2 | Estado como dados, docs arquivados | #68 #69 #70 #71 |
 | M3 | Crates testáveis sem Tauri | #72 #73 #74 #75 |
 | M4 | Spikes, paridade e percurso de referência | #76–#82 · defeitos #83–#86 · épicos #4 (G1) #5 (G2) #7 (G4) |
 | M5 | Fábrica, Guardian, uso prolongado | #87–#92 · #3 · épicos #6 #8 #9 #10 #11 #12 |
+| M6 | Entrega e aceitação instalada (G10) | #51 #52 #55 #56 · épico #13 (G10) |
 
 ## Épicos por grupo
 
