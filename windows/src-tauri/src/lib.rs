@@ -1156,10 +1156,7 @@ pub fn run() {
         .manage(shortcuts::Registry::default())
         .invoke_handler(tauri::generate_handler![
             boot,
-<<<<<<< HEAD
             startup_requests::dispatch_primary_shortcut,
-||||||| eec7a571
-=======
             mail::mail_refresh,
             mail::mail_more,
             mail::mail_search,
@@ -1174,7 +1171,6 @@ pub fn run() {
             mail::mail_plan_test,
             mail::mail_plan_start,
             mail::mail_plan_cancel,
->>>>>>> 5fce3d31d7af17a7270ab9f48bedf2537b6345ca
             save_settings,
             settings_io_status,
             settings::review::settings_review_prepare,
