@@ -1,4 +1,4 @@
-**Entrega incremental42 (09/11):** volume/silêncio finitos TaskRuntime estão no pacote normal e na instalação42. Provas de efeitos continuam sobre áudio virtual privado; o arranque instalado foi verificado tecnicamente, sem aceitação visual/humana por sessão bloqueada. Registo assinado do anfitrião pendente. [Composição, comandos e limites](../.build/pet-goal-execution-next-r1/release42-native/VERIFIED.json).
+**Entrega incremental42 (09/11):** volume/silêncio finitos TaskRuntime estão no pacote normal e na instalação42. Provas de efeitos continuam sobre áudio virtual privado; o arranque instalado foi verificado tecnicamente, sem aceitação visual/humana por sessão bloqueada. Registo assinado do anfitrião pendente. [Composição, comandos e limites](../../.build/pet-goal-execution-next-r1/release42-native/VERIFIED.json).
 
 # Concessões de Sistema por pet
 
@@ -32,9 +32,9 @@ Backup conserva a política original como dados. A inspeção estrita reconhece 
 
 ## Prova e sequência
 
-[Fontes, comandos, falha de fixture preservada e limites](../.build/pet-goal-execution-next-r1/system-pet-sound-grants/VERIFIED.json). Casos dirigidos verificam independência entre pets, ABA, recurso/argumentos trocados, observadores, origem retirada, writers antigos, defaults, restauro suspenso, gestão/ACK e publicação sem dados de outras classes. Não houve serviço de áudio real, inferência, quota, alteração do anfitrião, commit ou instalação.
+[Fontes, comandos, falha de fixture preservada e limites](../../.build/pet-goal-execution-next-r1/system-pet-sound-grants/VERIFIED.json). Casos dirigidos verificam independência entre pets, ABA, recurso/argumentos trocados, observadores, origem retirada, writers antigos, defaults, restauro suspenso, gestão/ACK e publicação sem dados de outras classes. Não houve serviço de áudio real, inferência, quota, alteração do anfitrião, commit ou instalação.
 
-Composição41 e manutenção nativa com dois pets passaram: política/revisão/recursos preservados no backup/restauro e `enabled=false` após projeção operacional. Duas falhas de preparação do ensaio estão preservadas no checkpoint: expectativa errada sobre backup opaco e ficheiro privado de escolhas com modo inadequado; não exigiram alterações ao produto. A voz NativeUser foi integrada depois da41: estado/volume0–100/silêncio das saídas, captura do alvo antes da espera, revalidação da origem/grant, Stop e recusa de sucesso após incerteza. [Provas e limites1236](../.build/pet-goal-execution-next-r1/system-sound-voice-adoption/VERIFIED.json). O caminho direto de voz não comprova admissão/journal de tarefa autónoma; essa consolidação, TaskRuntime/ProviderModel, migração integral do legado, restante matriz e aceitação funcional/instalada continuam pendentes. O Guardian continua sem especialização operacional; estas concessões são uma base comum, não a conclusão do pet ou do Sistema.
+Composição41 e manutenção nativa com dois pets passaram: política/revisão/recursos preservados no backup/restauro e `enabled=false` após projeção operacional. Duas falhas de preparação do ensaio estão preservadas no checkpoint: expectativa errada sobre backup opaco e ficheiro privado de escolhas com modo inadequado; não exigiram alterações ao produto. A voz NativeUser foi integrada depois da41: estado/volume0–100/silêncio das saídas, captura do alvo antes da espera, revalidação da origem/grant, Stop e recusa de sucesso após incerteza. [Provas e limites1236](../../.build/pet-goal-execution-next-r1/system-sound-voice-adoption/VERIFIED.json). O caminho direto de voz não comprova admissão/journal de tarefa autónoma; essa consolidação, TaskRuntime/ProviderModel, migração integral do legado, restante matriz e aceitação funcional/instalada continuam pendentes. O Guardian continua sem especialização operacional; estas concessões são uma base comum, não a conclusão do pet ou do Sistema.
 
 ## Tarefas e alvo físico comum — raiz1239
 
@@ -44,13 +44,13 @@ Scope3 de passo e Scope4 de receita/critério aplicam-se apenas à admissão man
 
 A fábrica nativa mantém `native_dispatch_available=false`: um pedido real de tarefa de Som é recusado antes de consultar o serviço. A integração está validada com fixtures; não equivale a uma operação autónoma disponível. O transporte `pactl` usa ligações separadas e deixa uma lacuna entre identificação e alteração. Próxima dependência: reter o objeto PipeWire original pela API Quickshell já usada pelo DMS, sem recriar definições, mantendo supervisor, autoridade, limites, recurso e journal existentes. Remoção, reconexão, ACK real e identidade/grants precisam de prova antes de abrir a guarda. Esta limitação também impede declarar completos os percursos físicos anteriores baseados em `pactl`.
 
-[Fontes, comandos, resultados, falhas conservadas e limites1239](../.build/pet-goal-execution-next-r1/runtime-system-sound-steps/VERIFIED.json). A candidata41/instalada38 não incluem esta unidade nem a adoção de voz1236.
+[Fontes, comandos, resultados, falhas conservadas e limites1239](../../.build/pet-goal-execution-next-r1/runtime-system-sound-steps/VERIFIED.json). A candidata41/instalada38 não incluem esta unidade nem a adoção de voz1236.
 
 ### Transporte nativo retido — leitura1242
 
 `pet_audio/pipewire_reader.rs` usa o mesmo `pet_helper::Resident`, agora também com um único stream Unix autenticado pelo processo supervisionado. O helper Quickshell é código fixo, com perfil temporário privado, sem janelas, setters, perfis autenticados ou nova infraestrutura persistente. Cada troca vincula sessão aleatória, sequência, prazo e autoridade original; um canal incerto não aceita replay. O mesmo OwnedChild mantém a família/recurso até à recolha. PID/grupo/uid e código de confiança não constituem sandbox contra código arbitrário do mesmo utilizador.
 
-O leitor captura uma única referência QObject por id/serial nativos, conserva-a entre consultas e não a procura novamente pelo nome/default. Perda observada de objeto, readiness ou ligação retira a captura. A consulta real nesta máquina enumerou duas saídas, conservou o alvo em duas leituras e recusou um comando de alteração não suportado, sem escrever no áudio. Dez casos do supervisor e a regressão afetada do clipboard passaram; a primeira compilação falhou em três tipos de fixtures novos e foi corrigida. [Fontes, comandos e limites1242](../.build/pet-goal-execution-next-r1/pipewire-retained-reader/VERIFIED.json).
+O leitor captura uma única referência QObject por id/serial nativos, conserva-a entre consultas e não a procura novamente pelo nome/default. Perda observada de objeto, readiness ou ligação retira a captura. A consulta real nesta máquina enumerou duas saídas, conservou o alvo em duas leituras e recusou um comando de alteração não suportado, sem escrever no áudio. Dez casos do supervisor e a regressão afetada do clipboard passaram; a primeira compilação falhou em três tipos de fixtures novos e foi corrigida. [Fontes, comandos e limites1242](../../.build/pet-goal-execution-next-r1/pipewire-retained-reader/VERIFIED.json).
 
 Esta prova é de leitura do serviço real. Não demonstra remoção/reconexão física, setter/ACK ou aceitação humana/voz. O despacho de tarefa de Som continua fechado: falta mapear o recurso concedido sem renovar grants, executar através do objeto retido com a intenção/orçamento originais e confirmar a pós-condição com evidência nativa independente do cache otimista. A API já usada pelos widgets pode atualizar o cache ao receber um setter; isso não é ACK do servidor. Não houve nova instalação ou alteração dos widgets.
 
@@ -60,7 +60,7 @@ O mesmo driver tem agora um modo de efeito escolhido apenas pelo backend. O cons
 
 Prepare conserva os argumentos sem alterar o serviço. Um callback obrigatório é a fronteira de intenção/orçamento que a integração de tarefas tem de ligar à Authority existente. Depois de eventuais esperas, o backend revalida caller e origem de preferências; só então envia commit com uma transação consumível uma vez. O helper não aprova planos nem interpreta texto de políticas. Replay é recusado. Aceitação do transporte e cache otimista não são confirmação: outra ligação nativa lê a mesma encarnação e verifica a pós-condição. O escritor é consumido e a sua família, bem como a do observador, é recolhida antes de libertar o recurso físico comum; a validade é conferida novamente após a recolha. ACK ausente não provoca repetição.
 
-Na raiz1243 passaram alterações de volume/silêncio num daemon PipeWire privado com saídas virtuais, recusa do callback, Stop após a intenção, replay após outra alteração, substituição com o mesmo nome e reinício com id reutilizado. A leitura da instalação PipeWire do utilizador continuou sem alterações. A biblioteca fora de cfg(test) passou check; o percurso Tauri real de autoridade ainda não foi exercitado nesta unidade. [Fontes, comandos, falha de compilação preservada e limites1243](../.build/pet-goal-execution-next-r1/pipewire-retained-effects/VERIFIED.json).
+Na raiz1243 passaram alterações de volume/silêncio num daemon PipeWire privado com saídas virtuais, recusa do callback, Stop após a intenção, replay após outra alteração, substituição com o mesmo nome e reinício com id reutilizado. A leitura da instalação PipeWire do utilizador continuou sem alterações. A biblioteca fora de cfg(test) passou check; o percurso Tauri real de autoridade ainda não foi exercitado nesta unidade. [Fontes, comandos, falha de compilação preservada e limites1243](../../.build/pet-goal-execution-next-r1/pipewire-retained-effects/VERIFIED.json).
 
 O callback nativo foi ensaiado com fixtures de controlo, não com o ledger real de um objetivo; essa ligação permanece pendente. Falta relacionar as chaves/concessões existentes com cookie/id/serial sem as renovar, adotar o executor no Target/journal comuns, completar admissão determinística e controlo funcional, e provar preservação/leitores/aceitação apropriada. TaskRuntime/ProviderModel continuam sem nova capacidade anunciada. Não houve alteração do áudio do utilizador, instalação, criação de serviço persistente ou conclusão do Guardian.
 
@@ -70,7 +70,7 @@ O callback nativo foi ensaiado com fixtures de controlo, não com o ledger real 
 
 O Target comum conserva uma âncora de leitura sobre o objeto original. Cada efeito cria um escritor para a mesma instância/id/serial antes da espera física; a intenção original da Authority é chamada antes do commit. Escritor e observador são recolhidos pelo supervisor comum. A âncora, que nunca escreve, verifica de novo o estado final. O volume segue a escala dos widgets nativos (`audio.volume ×100`); o Pulse relaciona a identidade. Os percursos legados de Pulse/voz conservam o seu histórico e exigem migração/paridade explícitas, sem presumir equivalência de escala.
 
-Cinco cenários com serviços Pulse/PipeWire privados e Authority real passaram: passo único/orçamento e replay que conserva uma alteração externa; receita de dois passos com conclusão certificada e recusa após alteração externa; grants de pets independentes/revogação observada permanente; substituição/reinício sem efeito ou reserva; revogação durante consulta nativa observada em execução, sem worker perdido. A consulta de identidade no serviço real do utilizador passou sem alterações. [Fontes, comandos, deltas, falha de compilação preservada e limites1245](../.build/pet-goal-execution-next-r1/native-sound-task-adoption/VERIFIED.json).
+Cinco cenários com serviços Pulse/PipeWire privados e Authority real passaram: passo único/orçamento e replay que conserva uma alteração externa; receita de dois passos com conclusão certificada e recusa após alteração externa; grants de pets independentes/revogação observada permanente; substituição/reinício sem efeito ou reserva; revogação durante consulta nativa observada em execução, sem worker perdido. A consulta de identidade no serviço real do utilizador passou sem alterações. [Fontes, comandos, deltas, falha de compilação preservada e limites1245](../../.build/pet-goal-execution-next-r1/native-sound-task-adoption/VERIFIED.json).
 
 Esta prova usa admissão2/validade preparadas por fixtures. Não é a admissão determinística operacional, autoridade Tauri, voz real ou entrega instalada. Os limites da âncora são180s/256trocas e os slots de leitura existentes; revisão/expiração/Stop/cache/recolha precisam de aceitação nas superfícies funcionais. Seguem extensão fechada da admissão comum e controlos mínimos, preservação/restauro/leitores e percurso nativo efetivo. A fábrica pública continua a recusar Som antes do IO; nenhum caller recebe capacidade nova só por esta integração. A candidata41 e a instalada38 não contêm este incremento; Guardian operacional e o objetivo integral continuam pendentes.
 
@@ -109,7 +109,7 @@ recolha de anchors fora das locks globais também continuam gates explícitos.
 Não usar a admissão peer existente para confirmar um Review System: a observação
 System deve ser escolhida pelo estado nativo retido, não por um texto/JSON recebido.
 Não abrir taskRuntime/providerModel nem renovar autoridade ao reconstruir alvos.
-Fontes, comandos, falhas conservadas, deltas exatos e limites: [VERIFIED](../.build/pet-goal-execution-next-r1/deterministic-system-admission/VERIFIED.json).
+Fontes, comandos, falhas conservadas, deltas exatos e limites: [VERIFIED](../../.build/pet-goal-execution-next-r1/deterministic-system-admission/VERIFIED.json).
 
 ## Controlos nativos da admissão System (09/11/2026, em integração)
 
@@ -145,7 +145,7 @@ o executor blocking existente. Há prova nativa privada de expiração/duplicado
 com retenção até libertar a lock. Não é prova de recuperação de helpers após
 crash, nem cobre ainda as caches nativas de passos/receitas.
 
-Provas e falhas conservadas: [VERIFIED](../.build/pet-goal-execution-next-r1/system-admission-controls/VERIFIED.json). As três confirmações novas usam Frames/escolhas e metadados de provider sintéticos sobre serviços nativos privados. O bundle web privado e check da biblioteca não demonstram a composição Tauri ou instalação. Próximo: retirada de grants48 órfãos, preservação62/restauro/leitores anteriores, caches de alvos e recuperação de famílias de processos; depois composição e teste nativo dos controlos antes de abrir o gate público.
+Provas e falhas conservadas: [VERIFIED](../../.build/pet-goal-execution-next-r1/system-admission-controls/VERIFIED.json). As três confirmações novas usam Frames/escolhas e metadados de provider sintéticos sobre serviços nativos privados. O bundle web privado e check da biblioteca não demonstram a composição Tauri ou instalação. Próximo: retirada de grants48 órfãos, preservação62/restauro/leitores anteriores, caches de alvos e recuperação de famílias de processos; depois composição e teste nativo dos controlos antes de abrir o gate público.
 
 ## Retirada de autorização System sem admissão (09/11/2026, em implementação)
 
@@ -177,7 +177,7 @@ Publicação parcial, retirada recusada antes de commit e ACK após perda/reiní
 preservam a escolha original; uma admissão ou claim omitido impede retirar.
 Os leitores antigos da aplicação e o restauro/migração completos ainda precisam
 de aceitação própria. Isto fecha a lacuna da retirada48, não a entrega do Sistema
-ou do Guardian. [Evidência exata](../.build/pet-goal-execution-next-r1/system-orphan-retirement/VERIFIED.json).
+ou do Guardian. [Evidência exata](../../.build/pet-goal-execution-next-r1/system-orphan-retirement/VERIFIED.json).
 
 ## Preservação nativa System62/48 — composição privada42 (09/11/2026)
 
@@ -201,7 +201,7 @@ recusa o replay dos donos admitidos e apresenta consumo como snapshot histórico
 sem renovar autoridade. O leitor41 aceitou revisão de backup opaco e recusou
 a inspeção de autoridade nos quatro casos, sem alterar payloads. Não foi testado
 o arranque normal desse leitor nem uma janela/aceitação humana. A fixture de
-incerteza não despacha áudio. [Composição, comandos e limites](../.build/pet-goal-execution-next-r1/system-preservation42/VERIFIED.json).
+incerteza não despacha áudio. [Composição, comandos e limites](../../.build/pet-goal-execution-next-r1/system-preservation42/VERIFIED.json).
 
 A atualização instalada está autorizada pelo utilizador. A instalada38 continua
 preservada enquanto se fecha a composição e a aceitação aplicável; a build42
@@ -230,7 +230,7 @@ passos/receitas e6 de manutenção passaram; quatro helpers privados permanecem
 excluídos da invocação direta e são documentados na prova. Não foi repetida a
 suite integral. A build22 privada42 antecede esta correção; crash real do backend,
 controlos Tauri e entrega instalada mantêm aceitação própria.
-[Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/system-task-cache-reaping/VERIFIED.json).
+[Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/system-task-cache-reaping/VERIFIED.json).
 
 ## Tauri nativo: revisão, admissão e crash antes do efeito (09/11/2026)
 
@@ -254,7 +254,7 @@ Próxima unidade: falha real do worker no limite intenção/despacho/recibo,
 preservando incerteza, saldo e ausência de replay no journal existente. Segue
 a composição/execução Tauri e a entrega instalada autorizada. Voz real, restantes
 componentes de Sistema, Guardian e os requisitos integrais não ficam concluídos
-por estas provas. [Fontes, comandos, resultados e limites](../.build/pet-goal-execution-next-r1/system-native-crash-lifecycle/VERIFIED.json).
+por estas provas. [Fontes, comandos, resultados e limites](../../.build/pet-goal-execution-next-r1/system-native-crash-lifecycle/VERIFIED.json).
 
 ## Crash no limite do efeito nativo (09/11/2026, em implementação)
 
@@ -282,7 +282,7 @@ Tauri completa. A exclusão atual do Coordinator é em memória: esta prova não
 fecha a reserva física contra um novo backend enquanto um auxiliar órfão estiver
 parado/vivo. Essa reserva entre processos é a próxima dependência antes de abrir
 o gate público; não pode ser substituída por expiração da lease ou morte só do
-backend. [Comandos, fontes, falhas preservadas e limites](../.build/pet-goal-execution-next-r1/system-effect-crash-recovery/VERIFIED.json).
+backend. [Comandos, fontes, falhas preservadas e limites](../../.build/pet-goal-execution-next-r1/system-effect-crash-recovery/VERIFIED.json).
 
 ## Reserva física de áudio entre processos (09/11/2026, em implementação)
 
@@ -318,7 +318,7 @@ reinício, token antigo recusado e Cancel continuaram válidos. As aprovações 
 QA, não aceitação humana. Gate TaskRuntime mantém-se fechado nesta composição.
 Próximo: projetar capacidades por caller e ativar/testar o percurso de tarefas
 revistas na aplicação nativa, antes da composição e entrega instalada autorizada.
-[Fontes exatas, comandos, falhas preservadas e limites](../.build/pet-goal-execution-next-r1/audio-effect-process-fence/VERIFIED.json).
+[Fontes exatas, comandos, falhas preservadas e limites](../../.build/pet-goal-execution-next-r1/audio-effect-process-fence/VERIFIED.json).
 
 ## Adoção pública de tarefas determinísticas de Som (09/11/2026, em integração)
 
@@ -356,7 +356,7 @@ A integração na raiz e build privada não é entrega instalada nem aceitação
 Segue composição nativa com identificador normal, preservação do pacote e
 atualização já autorizada, respeitando o registo do anfitrião. Os restantes
 subplugins, voz real, Guardian e requisitos integrais continuam com critérios
-próprios. [Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/system-task-public-adoption/VERIFIED.json).
+próprios. [Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/system-task-public-adoption/VERIFIED.json).
 
 
 
@@ -366,16 +366,16 @@ A mesma Policy1 suporta Health/Observe/HostHealth e mantém Sound/Observe/Volume
 
 pet_health_snapshot é NativeUser apenas e não escolhe modelos, publica memória ou admite tarefas. Consulta três caminhos procfs fixos e limitados; devolve origem/instante/cobertura/erro parcial. Contadores de CPU exigem baseline separado; finding de memória é amostra com limiar explícito5%, não vulnerabilidade ou autorização de tuning. Máximos:8835 bytes lidos e8192 de resultado, com janela de publicação250ms; não se promete interromper um syscall bloqueado. O editor existente permite rever concessão e consultar Saúde, sem criar definições próprias de hardware.
 
-A revisão de catálogo1 permite adicionar identidades futuras declaradas sem substituir dados anteriores e sem grants/modelos herdados. O restauro reconhece apenas o campo conhecido e passa pelo resolvedor tipado; revisões futuras e campos desconhecidos continuam recusados. Restauro suspende concessões e não renova consentimento. [Provas e limites](../.build/pet-goal-execution-next-r1/guardian-health-inventory/VERIFIED.json). O código está em composição privada29, ainda fora da instalação42.
+A revisão de catálogo1 permite adicionar identidades futuras declaradas sem substituir dados anteriores e sem grants/modelos herdados. O restauro reconhece apenas o campo conhecido e passa pelo resolvedor tipado; revisões futuras e campos desconhecidos continuam recusados. Restauro suspende concessões e não renova consentimento. [Provas e limites](../../.build/pet-goal-execution-next-r1/guardian-health-inventory/VERIFIED.json). O código está em composição privada29, ainda fora da instalação42.
 
 ## Saúde nativa no runtime comum —09/11/2026
 
 `system.health.observe` v1 aceita apenas `{}`. É um único passo dedicado RuntimeOnly/zero modelos, com concessão própria Health/Observe/HostHealth, identidade de arranque/namespaces capturada antes do hash e aprovações originais. Criterion7/SystemHealthObserved certifica cobertura válida dos3 contadores; não diagnóstico, otimização ou segurança. Policy2/Admission28/Goal63/Step5/Recipe6/Verification4 distinguem a nova família. Domínios assinados anteriores preservados; não há novo scheduler ou ledger.
 
-NativeUser pode consultar diretamente; TaskRuntime pode admitir o plano finito pela mesma revisão/autoridade de Sistema. ProviderModel, geração/delegação de Saúde e executionStart automático permanecem indisponíveis. Consulta passiva não lê procfs nem seleciona modelo. Janela2s para tarefas,250ms manual; cada amostra conserva limites de bytes e publicação após revalidação. Prontidão/verificação usam observações limitadas sob a concessão original. A build privada31 comprovou Guardian/Ollama, reinício, revogação independente e replay recusado; não foi instalada. Restauro63/48 passou pela CLI nativa com autoridade histórica em quarentena e ativação sem grants; a entrega continua pendente. [Prova](../.build/pet-goal-execution-next-r1/guardian-health-preservation/VERIFIED.json). [Provas exatas e limites](../.build/pet-goal-execution-next-r1/guardian-health-runtime/VERIFIED.json).
+NativeUser pode consultar diretamente; TaskRuntime pode admitir o plano finito pela mesma revisão/autoridade de Sistema. ProviderModel, geração/delegação de Saúde e executionStart automático permanecem indisponíveis. Consulta passiva não lê procfs nem seleciona modelo. Janela2s para tarefas,250ms manual; cada amostra conserva limites de bytes e publicação após revalidação. Prontidão/verificação usam observações limitadas sob a concessão original. A build privada31 comprovou Guardian/Ollama, reinício, revogação independente e replay recusado; não foi instalada. Restauro63/48 passou pela CLI nativa com autoridade histórica em quarentena e ativação sem grants; a entrega continua pendente. [Prova](../../.build/pet-goal-execution-next-r1/guardian-health-preservation/VERIFIED.json). [Provas exatas e limites](../../.build/pet-goal-execution-next-r1/guardian-health-runtime/VERIFIED.json).
 
 
-Entrega incremental43 (09/11): mesmas bases nativas31 com versões alinhadas, pacote normal43 comprovado e instalado, seleção/grants/modelos preservados. Guardian disponível desligado;26 entradas de catálogo não significam26 ativos/operacionais. Prova automatizada e registo assinado do anfitrião pendente; não fecha GUA integral. [Composição, preservação, instalação e limites](../.build/pet-goal-execution-next-r1/release43-native/VERIFIED.json).
+Entrega incremental43 (09/11): mesmas bases nativas31 com versões alinhadas, pacote normal43 comprovado e instalado, seleção/grants/modelos preservados. Guardian disponível desligado;26 entradas de catálogo não significam26 ativos/operacionais. Prova automatizada e registo assinado do anfitrião pendente; não fecha GUA integral. [Composição, preservação, instalação e limites](../../.build/pet-goal-execution-next-r1/release43-native/VERIFIED.json).
 
 ## Medição curta de Saúde — privada32,09/11/2026
 
@@ -383,7 +383,7 @@ Entrega incremental43 (09/11): mesmas bases nativas31 com versões alinhadas, pa
 
 NativeUser dispõe do controlo existente; TaskRuntime usa uma tarefa finita dedicada, um passo/zero modelos pela admissão comum. Intenção e reserva originais antecedem a medição; prontidão não recolhe métricas extra. O predicado `SystemHealthBaselineMeasured` só é satisfeito por amostras completas e derivados válidos. A verificação reutiliza o recibo assinado original, sem recolher outra medição. Stop/revogação/prazo são revistos durante espera/IO e antes da publicação. ProviderModel, geração/delegação e arranque automático continuam fechados. Policy2/Admission28/Goal63/Step5/Recipe6/Criteria7/Verification4 mantêm as famílias assinadas de Saúde; Som anterior fica compatível.
 
-Build32/Tauri nativo e preservação CLI passaram em perfis gerados; o leitor43 recusa a nova evidência sem destruir dados anteriores. Restauro conserva objetivos/rascunhos/recibos, põe autoridade em quarentena e não renova grants. Decisões QA são sintéticas, não aceitação humana. A instalação43 não contém esta medição. [Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/guardian-health-baseline/VERIFIED.json).
+Build32/Tauri nativo e preservação CLI passaram em perfis gerados; o leitor43 recusa a nova evidência sem destruir dados anteriores. Restauro conserva objetivos/rascunhos/recibos, põe autoridade em quarentena e não renova grants. Decisões QA são sintéticas, não aceitação humana. A instalação43 não contém esta medição. [Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/guardian-health-baseline/VERIFIED.json).
 
 ## Inventário seletivo OS/kernel — privada33,09/11/2026
 
@@ -391,7 +391,7 @@ Primeiro recurso fechado: Inventory/Observe/HostComponents, próprio por pet e s
 
 Implementação inicial na raiz: `pet_host_inventory`, concessão Inventory/Observe/HostComponents e controlo explícito no editor existente. O leitor só admite o symlink conhecido para `/usr/lib/os-release`; a ausência de `/etc/os-release` permite usar explicitamente a fonte vendor, identificada na evidência. Campos selecionados repetidos, symlinks desconhecidos e texto inválido falham fechados; campos alheios não são publicados. [Formato de referência](https://github.com/systemd/systemd/blob/main/man/os-release.xml). Estado: controlos e grants próprios passaram em Tauri nativo privado33, reinício/leitor43 e preservação CLI; não instalado e sem admissão autónoma.
 
-Prova privada33: Guardian/Ollama conservaram grants próprios; Saúde não autorizou Inventário, nem Inventário autorizou Saúde. O controlo existente publicou distribuição/kernel com origem/hash e estado desejado desconhecido, sem modelo. Revogação de um pet não afetou o outro; reinício conservou configuração/revisões exatas. Leitor43 recusou o grant desconhecido sem reescrever a configuração. Backup/restauro nativo preservou dados e concessões suspensas, com preparação independente de autoridade futura e ativação sem grants, sem renovar execução histórica. Consentimento QA sintético, não aceitação humana/produção instalada; processos/pacotes/serviços/logs, diagnóstico de vulnerabilidade e remediação continuam pendentes. [Provas, comandos e composição](../.build/pet-goal-execution-next-r1/guardian-host-inventory/VERIFIED.json).
+Prova privada33: Guardian/Ollama conservaram grants próprios; Saúde não autorizou Inventário, nem Inventário autorizou Saúde. O controlo existente publicou distribuição/kernel com origem/hash e estado desejado desconhecido, sem modelo. Revogação de um pet não afetou o outro; reinício conservou configuração/revisões exatas. Leitor43 recusou o grant desconhecido sem reescrever a configuração. Backup/restauro nativo preservou dados e concessões suspensas, com preparação independente de autoridade futura e ativação sem grants, sem renovar execução histórica. Consentimento QA sintético, não aceitação humana/produção instalada; processos/pacotes/serviços/logs, diagnóstico de vulnerabilidade e remediação continuam pendentes. [Provas, comandos e composição](../../.build/pet-goal-execution-next-r1/guardian-host-inventory/VERIFIED.json).
 
 O limite8451bytes do inventário conta apenas as3 fontes de componentes, incluindo deteção de excesso; as verificações originais limitadas de política e identidade/namespace têm IO adicional. A janela de publicação2s abrange também essas verificações e a espera do worker, sem prometer interromper um syscall bloqueado.
 
@@ -410,7 +410,7 @@ arquiteturas observadas, a origem, o hash da saída e o tempo. Uma
 versão por confirmar deixa o critério por verificar. O verificador
 usa o recibo assinado original. O arranque manual e o arranque pedido
 usam os controlos de objetivos existentes.
-[Provas da tarefa RPM](archive/PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
+[Provas da tarefa RPM](../archive/PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
 
 ## Inventário no runtime comum — privada35,09/11/2026
 
@@ -422,7 +422,7 @@ Prova privada35: o formulário guardou um objetivo Guardian com contexto dedicad
 
 A revisão de código encontrou uma leitura adicional na confirmação de receitas. Preparação e confirmação de Inventário/baseline agora validam só identidade/autoridade; contadores de teste por alvo comprovam0 invocações do coletor até à aprovação e1 operação através de efeito/verificação/replay. Uma operação baseline conserva as suas2 amostras internas. Health.observe antigo mantém o seu contrato de observações de prontidão. A compatibilidade de Saúde com múltiplos critérios anteriormente revistos foi preservada; Inventory novo exige exatamente o seu critério único. Domínios HMAC anteriores e bytes dos campos opcionais ausentes não mudam.
 
-HostComponents v1 significa apenas distribuição efetiva e kernel em execução. Pacotes, processos, serviços, logs ou novas classes de fontes exigem novo âmbito/operação/concessão revista; não ampliar retroativamente este grant. NativeUser e TaskRuntime finito não autorizam envio destes dados a modelos, memória ou outros pets. Perfis/decisões QA sintéticos não são aceitação humana, inferência real, proatividade ou entrega instalada. [Composição, comandos e limites](../.build/pet-goal-execution-next-r1/guardian-inventory-runtime/VERIFIED.json).
+HostComponents v1 significa apenas distribuição efetiva e kernel em execução. Pacotes, processos, serviços, logs ou novas classes de fontes exigem novo âmbito/operação/concessão revista; não ampliar retroativamente este grant. NativeUser e TaskRuntime finito não autorizam envio destes dados a modelos, memória ou outros pets. Perfis/decisões QA sintéticos não são aceitação humana, inferência real, proatividade ou entrega instalada. [Composição, comandos e limites](../../.build/pet-goal-execution-next-r1/guardian-inventory-runtime/VERIFIED.json).
 
 ## Arranque pedido de um plano finito de Sistema — contrato09/11/2026
 

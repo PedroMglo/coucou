@@ -16,9 +16,10 @@ Orientation docs (read in this order):
 2. `docs/REFACTOR-PLAN.md` — what we are changing and in which order.
 3. `docs/BUILD-VS-REUSE.md` — what must not be rebuilt from scratch.
 4. `docs/adr/` — decisions. Add one for any non-trivial choice.
-5. Pet system contracts (`PET-*-CONTRACT.md`, `SYSTEM-GUARDIAN-ARCHITECTURE.md`,
-   `PETS-AUTONOMY-PLAN.md`) live on `feat/mochi-cli-accounts` (worktree
-   `../coucou-codex`) until Phase 0 of the refactor plan lands.
+5. `docs/ARCHITECTURE.md` — current design (short); normative pet contracts are
+   indexed in `docs/pets/README.md`; history is in `docs/archive/`.
+6. Branch model: `fork/main` is the single base (ADR 0002); work in short branches
+   and PR into it.
 
 ## Before you start
 

@@ -527,8 +527,8 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/PET-CAPABILITIES-CONTRACT.md](PET-CAPABILITIES-CONTRACT.md) — `Contrato de identidade e capacidades dos pets — v1`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
-- [docs/SYSTEM-GUARDIAN-ARCHITECTURE.md](SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
+- [docs/pets/PET-CAPABILITIES-CONTRACT.md](pets/PET-CAPABILITIES-CONTRACT.md) — `Contrato de identidade e capacidades dos pets — v1`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/pets/SYSTEM-GUARDIAN-ARCHITECTURE.md](pets/SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
 
 **Prova disponível e alcance:**
 
@@ -1596,7 +1596,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 - [windows/src/core/session-drafts.ts](../windows/src/core/session-drafts.ts) — `draftTarget`, `targetFromKey`, `parseStoredDraft`
 - [windows/src/desktop/pet-chat.ts](../windows/src/desktop/pet-chat.ts) — `acceptRect`, `fromLocal`, `report`
 - [windows/src/views/chat.ts](../windows/src/views/chat.ts) — `watchCapabilities`, `capabilityText`, `bubble`
-- [docs/PETS-DATA-BACKUP.md](PETS-DATA-BACKUP.md) — `Backup nativo — uso e cobertura`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/pets/PETS-DATA-BACKUP.md](pets/PETS-DATA-BACKUP.md) — `Backup nativo — uso e cobertura`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
 - [.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/mod.rs](../.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/mod.rs) — `allowed`, `path`, `current`
 - [.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/model.rs](../.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/model.rs) — `Record`, `validate`
 - [.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/store.rs](../.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/store.rs) — `read`
@@ -1776,7 +1776,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 - [windows/src/core/session-drafts.ts](../windows/src/core/session-drafts.ts) — `draftTarget`, `targetFromKey`, `parseStoredDraft`
 - [windows/src/desktop/pet-chat.ts](../windows/src/desktop/pet-chat.ts) — `acceptRect`, `fromLocal`, `report`
 - [windows/src/views/chat.ts](../windows/src/views/chat.ts) — `watchCapabilities`, `capabilityText`, `bubble`
-- [docs/PETS-DATA-BACKUP.md](PETS-DATA-BACKUP.md) — `Backup nativo — uso e cobertura`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/pets/PETS-DATA-BACKUP.md](pets/PETS-DATA-BACKUP.md) — `Backup nativo — uso e cobertura`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
 - [.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/mod.rs](../.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/mod.rs) — `allowed`, `path`, `current`
 - [.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/model.rs](../.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/model.rs) — `Record`, `validate`
 - [.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/store.rs](../.build/pet-goal-execution-next-r1/settings-review-r43f10b2c3b1b4-source/windows/src-tauri/src/pet_drafts/store.rs) — `read`
@@ -1940,7 +1940,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/SYSTEM-GUARDIAN-ARCHITECTURE.md](SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
+- [docs/pets/SYSTEM-GUARDIAN-ARCHITECTURE.md](pets/SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
 - [windows/src-tauri/src/pet_factory_runtime.rs](../windows/src-tauri/src/pet_factory_runtime.rs) — `parse`, `recognizes_owner`
 - [windows/src-tauri/src/pet_runtime/model.rs](../windows/src-tauri/src/pet_runtime/model.rs) — `Record`, `Owner`, `validate`
 
@@ -1960,7 +1960,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/SYSTEM-GUARDIAN-ARCHITECTURE.md](SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
+- [docs/pets/SYSTEM-GUARDIAN-ARCHITECTURE.md](pets/SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
 - [windows/src-tauri/src/pet_factory_runtime.rs](../windows/src-tauri/src/pet_factory_runtime.rs) — `parse`, `recognizes_owner`
 - [windows/src-tauri/src/pet_runtime/model.rs](../windows/src-tauri/src/pet_runtime/model.rs) — `Record`, `Owner`, `validate`
 
@@ -1978,7 +1978,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/SYSTEM-GUARDIAN-ARCHITECTURE.md](SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
+- [docs/pets/SYSTEM-GUARDIAN-ARCHITECTURE.md](pets/SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
 - [windows/src-tauri/src/pet_factory_runtime.rs](../windows/src-tauri/src/pet_factory_runtime.rs) — `parse`, `recognizes_owner`
 - [windows/src-tauri/src/pet_runtime/model.rs](../windows/src-tauri/src/pet_runtime/model.rs) — `Record`, `Owner`, `validate`
 
@@ -1998,7 +1998,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/SYSTEM-GUARDIAN-ARCHITECTURE.md](SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
+- [docs/pets/SYSTEM-GUARDIAN-ARCHITECTURE.md](pets/SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
 - [windows/src-tauri/src/pet_factory_runtime.rs](../windows/src-tauri/src/pet_factory_runtime.rs) — `parse`, `recognizes_owner`
 - [windows/src-tauri/src/pet_runtime/model.rs](../windows/src-tauri/src/pet_runtime/model.rs) — `Record`, `Owner`, `validate`
 
@@ -2016,7 +2016,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/SYSTEM-GUARDIAN-ARCHITECTURE.md](SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
+- [docs/pets/SYSTEM-GUARDIAN-ARCHITECTURE.md](pets/SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
 - [windows/src-tauri/src/pet_factory_runtime.rs](../windows/src-tauri/src/pet_factory_runtime.rs) — `parse`, `recognizes_owner`
 - [windows/src-tauri/src/pet_runtime/model.rs](../windows/src-tauri/src/pet_runtime/model.rs) — `Record`, `Owner`, `validate`
 
@@ -2034,7 +2034,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/SYSTEM-GUARDIAN-ARCHITECTURE.md](SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
+- [docs/pets/SYSTEM-GUARDIAN-ARCHITECTURE.md](pets/SYSTEM-GUARDIAN-ARCHITECTURE.md) — `System Guardian — especialização do runtime comum`, `1. Identidade, motor, runtime e papel`
 - [windows/src-tauri/src/pet_factory_runtime.rs](../windows/src-tauri/src/pet_factory_runtime.rs) — `parse`, `recognizes_owner`
 - [windows/src-tauri/src/pet_runtime/model.rs](../windows/src-tauri/src/pet_runtime/model.rs) — `Record`, `Owner`, `validate`
 
@@ -2340,7 +2340,7 @@ certificação geral. Há custo adicional de entrada/contexto, discriminado no r
 Histórico restaurado formato10 continua legível e sem execução na composição atual.
 Seguem candidata operacional e paridade pertinente; instalada44/Source35 preservada,
 sem nova instalação/publicação/quota paga.49 critérios intactos e abertos.
-[Contrato, provas e limites](PET-RULES.md).
+[Contrato, provas e limites](pets/PET-RULES.md).
 
 **Atualização16/11 — AUTO-03 com falha semântica confirmada.**
 A publicação do contexto sob contenção passou fixture e percurso nativo atual,
@@ -2349,7 +2349,7 @@ escolhido recebeu os dados corretos, mas inventou compromissos: a preparação d
 não está aceite. Investigar/garantir o contexto efetivamente processado pelo
 adaptador antes de nova prova; máximo anunciado não certifica contexto alocado.
 Não altera nenhum dos49 critérios originais nem transforma transporte/build em
-aceitação semântica, humana ou instalada. [Recibos e limites](PET-RULES.md).
+aceitação semântica, humana ou instalada. [Recibos e limites](pets/PET-RULES.md).
 
 **Atualização16/11 — aviso próprio integrado; AUTO-03 continua parcial.**
 Consentimento separado, janela revista, tentativa durável única no Authority,
@@ -2359,7 +2359,7 @@ falhada foram qualificados sem reclassificar o seu resultado global. Outra
 captura automática parou após persistir contexto e antes de ligar o objetivo;
 causa ainda por estabelecer. Sem banner real, aceitação humana/instalada ou
 semântica comprovada num modelo com dados novos. Não fecha nenhum dos49 critérios
-integrais. [Contrato e recibos](PET-RULES.md). As entradas anteriores conservam
+integrais. [Contrato e recibos](pets/PET-RULES.md). As entradas anteriores conservam
 os respetivos âmbitos históricos.
 
 **Revisão parcial16/11 — CTX-04/AUTO-03 continuam abertos.** A composição atual
@@ -2369,7 +2369,7 @@ painéis fechados. Passou também revogação durante HTTP sem resultado tardio 
 13 comandos de preservação/recusa do leitor anterior. Tudo sintético, sem quota
 real ou instalação. Faltam notificação deduplicada, semântica de modelo com dados
 novos, ciclo das regras com dados futuros, janela restaurada e entrega operacional.
-Os49 critérios originais permanecem inalterados. [Contrato](PET-RULES.md); recibo
+Os49 critérios originais permanecem inalterados. [Contrato](pets/PET-RULES.md); recibo
 privado `.build/rule-calendar-inference-20261116/VERIFIED-INFERENCE.json`.
 
 **Revisão parcial16/11 — CTX-04/AUTO-03 continuam abertos.** Captura própria
@@ -2378,7 +2378,7 @@ aplicação de desenvolvimento atual: três fontes sintéticas, cobertura parcia
 indisponível, Busy sem reserva, reinício/preservação e revogação. Zero chamadas de
 modelo. Falta a ligação ao corpo real/autoridade filha, resposta e notificação,
 preservação/backup/leitor anterior e entrega da composição final. Não se alterou
-nenhum dos49 critérios originais. [Contrato](PET-RULES.md); recibo privado
+nenhum dos49 critérios originais. [Contrato](pets/PET-RULES.md); recibo privado
 `.build/rule-calendar-materialization-20261116/VERIFIED-CAPTURE.json`.
 
 <!-- domain-header42-20261113 -->

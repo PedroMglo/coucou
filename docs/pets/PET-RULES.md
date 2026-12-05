@@ -3,7 +3,7 @@ O próprio executável completou três respostas HTTP sintéticas, uma
 renovação agendada, Stop, reinício e leitura no perfil restaurado.
 Os dados assinados conservaram os bytes. O histórico abriu com
 execução recusada. A .62 foi depois instalada no âmbito autorizado.
-[Percurso e recibos](archive/PETS-VALIDATION.md#rpm62-nativo-2111).
+[Percurso e recibos](../archive/PETS-VALIDATION.md#rpm62-nativo-2111).
 
 **21/11 — revisão e restauro 6/7 verificados no próprio RPM 61.**
 O executável passou revisão, sucessão, renovação agendada, três respostas
@@ -11,13 +11,13 @@ HTTP sintéticas, proteção do saldo cumulativo, Stop e reinício. O widget
 de recuperação e a janela restaurada passaram. O histórico abriu com os
 formatos e respostas preservados e com execução recusada. O âmbito é QA
 nativo privado. A instalação operacional continua na 44.
-[Percurso e recibos](archive/PETS-VALIDATION.md#rpm61-nativo-2111).
+[Percurso e recibos](../archive/PETS-VALIDATION.md#rpm61-nativo-2111).
 
 **20/11 — revisão 6/7 revalidada no próprio RPM 57.**
 Passaram a segunda sucessão, renovação, recuperação, três respostas
 sintéticas e restauro da regra e das respostas. O histórico abriu com
 execução recusada e sem repetir pedidos. O âmbito é técnico em X11
-privado. [Percurso e recibos](archive/PETS-VALIDATION.md#rpm57-percursos-2011).
+privado. [Percurso e recibos](../archive/PETS-VALIDATION.md#rpm57-percursos-2011).
 
 **20/11 — revisão, sucessão e restauro de regras 6/7 no RPM 56.**
 Passaram a segunda sucessão na mesma vista, a revisão com saldo
@@ -26,7 +26,7 @@ O executável confirmou três respostas HTTP sintéticas, persistência,
 restauro inativo e recusa de repetir a execução do histórico.
 A validação tem âmbito técnico em X11 privado. A instalação
 operacional e a aceitação humana continuam pendentes.
-[Percurso e recibos](archive/PETS-VALIDATION.md#rpm56-regra67-2011).
+[Percurso e recibos](../archive/PETS-VALIDATION.md#rpm56-regra67-2011).
 
 **Candidata48 preparada16/11 — ainda não instalada.** O RPM normal atual passou
 n8n sem chat/modelos genéricos, conversa Codex sintética, calendários/reinício/
@@ -35,7 +35,7 @@ restaurada dos formatos6/7 e10 com execução recusada. Provas e falhas qualific
 no recibo; sem quota real no RPM, aceitação humana ou paridade global. Instalada44/
 Source35 e preferências preservadas;49 critérios intactos e abertos. A substituição
 requer autorização própria do artefacto e registo Coucou focado/assinado.
-[Âmbito, artefacto, provas e aplicação proposta](archive/PETS-INSTALLED-DELIVERY-48.md).
+[Âmbito, artefacto, provas e aplicação proposta](../archive/PETS-INSTALLED-DELIVERY-48.md).
 
 ## Seleção entre calendários —16/11, caso real corrigido; entrega instalada pendente
 
@@ -74,9 +74,9 @@ ou fallback. Uma falha do primeiro harness sintético deixou apenas o driver pri
 órfão; a identidade foi verificada e esse processo foi encerrado, sem atingir apps
 operacionais. O percurso completo seguinte passou.
 
-[Recibo](../.build/calendar-agenda-selection-20261116/VERIFIED-AGENDA-SELECTION.json),
-[avaliação do caso real](../.build/calendar-agenda-selection-20261116/SEMANTIC-ASSESSMENT.json)
-e [qualificações/reutilização](../.build/calendar-agenda-selection-20261116/QUALIFICATIONS.json).
+[Recibo](../../.build/calendar-agenda-selection-20261116/VERIFIED-AGENDA-SELECTION.json),
+[avaliação do caso real](../../.build/calendar-agenda-selection-20261116/SEMANTIC-ASSESSMENT.json)
+e [qualificações/reutilização](../../.build/calendar-agenda-selection-20261116/QUALIFICATIONS.json).
 Instalada44/Source35 e preferências preservadas;0 chamadas pagas/Copilot/GitHub,
 commits/push/merge ou nova instalação. AUTO-03/49 abertos. Segue candidata operacional
 concreta e aceitação pertinente da paridade, respeitando os domínios da fábrica.
@@ -133,10 +133,10 @@ repetido para completar UI. Segue correção funcional dessa seleção no domín
 sem novo framework comum, mantendo a recuperação de funcionalidades pertinentes
 do oficial. Chat geral/voz e pets de serviço como n8n conservam os seus contratos.
 
-[Recibo consolidado](../.build/calendar-count-lifecycle-20261116/VERIFIED-COUNT-LIFECYCLE.json),
-[qualificações](../.build/calendar-count-lifecycle-20261116/QUALIFICATIONS.json),
-[falha semântica](../.build/calendar-count-lifecycle-20261116/SEMANTIC-SELECTION-QUALIFICATION.json)
-e [preservação nativa](../.build/calendar-count-lifecycle-20261116/maintenance1/RESULT.json).
+[Recibo consolidado](../../.build/calendar-count-lifecycle-20261116/VERIFIED-COUNT-LIFECYCLE.json),
+[qualificações](../../.build/calendar-count-lifecycle-20261116/QUALIFICATIONS.json),
+[falha semântica](../../.build/calendar-count-lifecycle-20261116/SEMANTIC-SELECTION-QUALIFICATION.json)
+e [preservação nativa](../../.build/calendar-count-lifecycle-20261116/maintenance1/RESULT.json).
 Instalada44/Source35, launcher, pets e preferências conservam hashes. Sem nova
 instalação, commits/push/merge ou inferência paga/Copilot/GitHub. AUTO-03/49 critérios
 abertos; entrega operacional e aceitação humana continuam pendentes. A secção
@@ -192,10 +192,10 @@ continua falhado**. Não se voltou a chamar o modelo só para completar harness/
 Os brutos e qualificações mantêm-se. Faltam uma quantidade de saída configurável e
 revista, validação nativa correspondente e nova prova, sem fixar artificialmente2.
 
-[Recibo consolidado](../.build/calendar-factual-response-20261116/VERIFIED-FACTUAL-RESPONSE.json),
-[avaliação da ordem](../.build/calendar-factual-response-20261116/SEMANTIC1-ORDER-QUALIFICATION.json),
-[avaliação da quantidade](../.build/calendar-factual-response-20261116/SEMANTIC2-COUNT-QUALIFICATION.json)
-e [qualificações dos testes](../.build/calendar-factual-response-20261116/QUALIFICATIONS.json).
+[Recibo consolidado](../../.build/calendar-factual-response-20261116/VERIFIED-FACTUAL-RESPONSE.json),
+[avaliação da ordem](../../.build/calendar-factual-response-20261116/SEMANTIC1-ORDER-QUALIFICATION.json),
+[avaliação da quantidade](../../.build/calendar-factual-response-20261116/SEMANTIC2-COUNT-QUALIFICATION.json)
+e [qualificações dos testes](../../.build/calendar-factual-response-20261116/QUALIFICATIONS.json).
 Um caso UI separado devolveu Busy antes da alocação/modelo, conservando o rascunho;
 a causa exata não está estabelecida e não foi renovada uma leitura retida. A prova
 visual final foi isolada da contenção artificial, já validada no percurso completo.
@@ -237,9 +237,9 @@ limitar a resposta a referências verificáveis de eventos e renderizar os facto
 cobertura da DATA selada, com recusa de referências inválidas, sem nova tentativa
 ou fallback silencioso. Esse contrato de resposta ainda não está implementado.
 
-[Recibo consolidado](../.build/ollama-runtime-context-20261116/VERIFIED-CONTEXT.json),
-[primeira avaliação falhada](../.build/ollama-runtime-context-20261116/SEMANTIC1-FAILED-QUALIFICATION.json)
-e [segunda avaliação falhada](../.build/ollama-runtime-context-20261116/SEMANTIC2-FAILED-QUALIFICATION.json).
+[Recibo consolidado](../../.build/ollama-runtime-context-20261116/VERIFIED-CONTEXT.json),
+[primeira avaliação falhada](../../.build/ollama-runtime-context-20261116/SEMANTIC1-FAILED-QUALIFICATION.json)
+e [segunda avaliação falhada](../../.build/ollama-runtime-context-20261116/SEMANTIC2-FAILED-QUALIFICATION.json).
 Instalada44/Source35, launcher, pets e preferências conservam hashes; nenhuma nova
 instalação, commit, push, merge ou inferência paga/Copilot/GitHub. Formatos
 Spec30/Context11/Ref2/RuleGrant9 mantêm-se. Janela restaurada, edição/sucessão das
@@ -264,7 +264,7 @@ o catálogo partilhado150ms depois do rename do contexto, sem alteração do hea
 e depois resposta, aviso, reinício, agendamento civil com painéis fechados e
 aviso com timeout sem replay. Não foi necessário mudar formatos, saldo, scheduler
 ou Authority. Corrigiu-se também o texto que ainda anunciava indisponível a
-revisão de dados futuros. [Prova da ligação](../.build/rule-calendar-link-20261116/VERIFIED-LINK.json).
+revisão de dados futuros. [Prova da ligação](../../.build/rule-calendar-link-20261116/VERIFIED-LINK.json).
 
 A aceitação semântica FALHOU no modelo local escolhido `gemma3:4b`. Uma única
 chamada real/gratuita, por agendamento com painéis fechados, recebeu pelo gateway
@@ -293,7 +293,7 @@ não é prova de falha ou aceitação desse aviso. Perfil/Secret Service/display
 privados; a rede do anfitrião foi usada só pelo gateway explicitamente fixo para
 Ollama local, sem comandos de configuração de rede. Sem dados pessoais copiados,
 quota paga/Copilot/GitHub, instalação nova ou aceitação humana.
-[Recibos, resposta e limites](../.build/rule-calendar-link-20261116/SEMANTIC-FAILED-QUALIFICATION.json).
+[Recibos, resposta e limites](../../.build/rule-calendar-link-20261116/SEMANTIC-FAILED-QUALIFICATION.json).
 AUTO-03/49 continuam abertos. Segue corrigir o contexto realmente processado,
 antes de outra inferência de aceitação. Entradas abaixo conservam o âmbito anterior.
 
@@ -340,7 +340,7 @@ Não há aceitação humana, banner real da estação ou instalação nova. Inst
 Source35 preservada. A funcionalidade por domínio mantém a regra da fábrica:
 serviços como n8n não recebem chat ou inferência por esta extensão do runtime.
 
-[Fontes, recibos e falhas](../.build/rule-result-notification-20261116/VERIFIED-NOTIFICATION.json).
+[Fontes, recibos e falhas](../../.build/rule-result-notification-20261116/VERIFIED-NOTIFICATION.json).
 As secções seguintes conservam o âmbito anterior sem esta extensão de aviso.
 
 ## Dados futuros e resposta por ocorrência — integração parcial,16/11
@@ -379,7 +379,7 @@ Prova atual:21 testes Rust dirigidos,38 testes web distintos (15 afetados
 repetidos após a correção final), TypeScript e aplicação Tauri/WebKit de
 desenvolvimento com três calendários sintéticos, leitura parcial/indisponível,
 Busy sem reserva, reinício e revogação. Imagem observada e contexto preservado;
-zero chamadas de modelo. [Recibo e limites privados](../.build/rule-calendar-materialization-20261116/VERIFIED-CAPTURE.json).
+zero chamadas de modelo. [Recibo e limites privados](../../.build/rule-calendar-materialization-20261116/VERIFIED-CAPTURE.json).
 Esse recibo anterior cobre apenas a captura; não certifica RPM/instalada ou
 aceitação humana. O incremento de inferência e preservação descrito a seguir
 tem provas próprias. A notificação governada continua pendente.
@@ -414,7 +414,7 @@ leitor e escritor conservam os âmbitos exatos registados no recibo.
 
 13 comandos reais da CLI preservaram os dois Goal67/Spec30, dados11, referências2
 e Authority8: backup, restauro inativo exato, quarentena, ativação sem concessões e
-recusa do leitor anterior sem alterar payload. [Recibo atual e limites privados](../.build/rule-calendar-inference-20261116/VERIFIED-INFERENCE.json).
+recusa do leitor anterior sem alterar payload. [Recibo atual e limites privados](../../.build/rule-calendar-inference-20261116/VERIFIED-INFERENCE.json).
 
 Falta a notificação governada/deduplicada e a aceitação semântica com dados novos
 para o modelo. Edição/sucessão de regras com dados futuros, janela nativa
@@ -466,13 +466,13 @@ Confirmação repetida da decisão original não cria outro saldo; uma segunda r
 
 ## Preservação e prova
 
-[Fontes Source5/1292, testes, falhas conservadas e limites](../.build/pet-goal-execution-next-r1/rule-authority/VERIFIED.json). [Binário privado49](../.build/pet-goal-execution-next-r1/host-native-development-20261107/build49/BUILD-RESULT.json), identificador de desenvolvimento, sem substituir a instalação normal43.
+[Fontes Source5/1292, testes, falhas conservadas e limites](../../.build/pet-goal-execution-next-r1/rule-authority/VERIFIED.json). [Binário privado49](../../.build/pet-goal-execution-next-r1/host-native-development-20261107/build49/BUILD-RESULT.json), identificador de desenvolvimento, sem substituir a instalação normal43.
 
 A janela Tauri real sobre perfil gerado confirmou revisão/consentimento próprios, recusa de âmbito manual e modelo/saldo forjados, persistência após reinício, orçamento original e revogação sem renovação. Foram observados zero POSTs de inferência, modelos ou quota reais. É entrada de utilizador automatizada, não aceitação humana.
 
 A CLI nativa preservou a regra e os bytes assinados em backup, restauro inativo, quarentena, configuração e ativação sem grants, incluindo segunda geração. Históricos tipados de raiz3/época4 usam protocolos4/5; os antigos sem regras conservam1/2 e protocolos2/3. O leitor anterior47 recusou a ativação incompatível sem alterar o payload. Os23 recibos incluem17 comandos concluídos antes de uma asserção errada do harness: a segunda geração conserva o par de raízes completo num nível adicional. A comparação foi corrigida e só os6 comandos em falta foram executados. Não foi reativada autoridade histórica. Não se reclama janela do perfil restaurado ou aceitação instalada.
 
-A [prova anterior de definições/prévia](../.build/pet-goal-execution-next-r1/persistent-rules/VERIFIED.json) permanece histórica e não implica concessão ou execução naquela composição.
+A [prova anterior de definições/prévia](../../.build/pet-goal-execution-next-r1/persistent-rules/VERIFIED.json) permanece histórica e não implica concessão ou execução naquela composição.
 
 ## Próxima dependência vigente
 
@@ -488,7 +488,7 @@ A janela Tauri privada51 provou a revisão/consentimento próprios, o controlo �
 
 Treze recibos CLI51 preservaram os dois Goal67 e os dois RuleGrant2, regras/revisões, decisões, orçamentos e quatro registos assinados. A quarentena e ativação sem grants não reativaram autoridade; a49 recusou ativação sem alterar o payload. Histórico3/protocolo4 conservados. O percurso da segunda geração comprovado na unidade anterior não foi repetido; a janela restaurada não foi reclamada nesta unidade.
 
-[Fontes Source5/1294, provas e limites](../.build/pet-goal-execution-next-r1/rule-occurrence-admission/VERIFIED-PARTIAL.json). A composição privada51 não substituiu a instalação normal43. Os testes Rust usam descritores sintéticos; o teste Tauri usa o backend real e um fornecedor Ollama HTTP sintético. Não é aceitação humana, outro protocolo local ou operação instalada.
+[Fontes Source5/1294, provas e limites](../../.build/pet-goal-execution-next-r1/rule-occurrence-admission/VERIFIED-PARTIAL.json). A composição privada51 não substituiu a instalação normal43. Os testes Rust usam descritores sintéticos; o teste Tauri usa o backend real e um fornecedor Ollama HTTP sintético. Não é aceitação humana, outro protocolo local ou operação instalada.
 
 A materialização automática por horário ainda não está ligada. O controlo atual admite uma ocorrência vencida já consentida, sem outro orçamento, e o dispatcher comum executa-a. A segunda rota local LM Studio, prontidão automática limitada, atraso/suspensão e os restantes critérios da rotina continuam pendentes. Não promover `dispatchAvailable` ou as capacidades dos callers por existir o novo tipo/controlo.
 
@@ -506,7 +506,7 @@ A janela nativa privada52 sobre Source2/1297 confirmou a revisão automática pr
 
 As primeiras quatro tentativas do harness pararam antes de IO por pressupostos incorretos sobre janelas/WebDriver/Wayland; foram corrigidas sem alterar código do produto. A quinta preservou a prova válida de horário/Hub e parou ao ler um campo opcional ainda omitido; a sexta executou apenas as fases em falta num perfil novo e parou após a revogação ao ler outro campo vazio omitido do Goal2. As asserções de dados em falta foram verificadas sobre os registos originais, assinados na preservação52, sem repetir efeitos. A53 comprovou apenas o caminho alterado do escritor: uma sondagem contada, uma resposta e reinício sem replay. Não se repetiu a ocorrência concluída. Os resultados/falhas originais foram conservados.
 
-Treze recibos CLI52 comprovaram backup/restauro inativo, quarentena e ativação sem grants, preservando RulePolicy2/RuleGrant3, Goal67/Admission29 e o rascunho Goal2 byte a byte; a51 recusou ativação incompatível sem alterar payload. A segunda geração e a janela restaurada não foram repetidas nesta unidade. [Fontes, provas e limites](../.build/pet-goal-execution-next-r1/rule-scheduled-dispatch/VERIFIED-PARTIAL.json).
+Treze recibos CLI52 comprovaram backup/restauro inativo, quarentena e ativação sem grants, preservando RulePolicy2/RuleGrant3, Goal67/Admission29 e o rascunho Goal2 byte a byte; a51 recusou ativação incompatível sem alterar payload. A segunda geração e a janela restaurada não foram repetidas nesta unidade. [Fontes, provas e limites](../../.build/pet-goal-execution-next-r1/rule-scheduled-dispatch/VERIFIED-PARTIAL.json).
 
 O agendamento automático desta fase aceita apenas o adaptador Ollama; a revisão nativa e o controlo recusam promover os restantes. LM Studio fica adiado por decisão do utilizador, mantendo o adaptador/manual existentes. Não foi instalado nem testado de novo. Instalada43 preservada; não se reclama suspensão física, execução sem backend, fontes/dados futuros, rotina integral ou produção. AUTO-01/02: recuperação exata de sondagens/intenções incertas, sem deduzir fim do worker por expiry, depois reativação/alteração governada com saldo restante e decisões de atraso/DST. Completar dados/fontes futuros, preparação diária e notificações; integrar e entregar após preservação/aceitação próprias. LM Studio adiado por decisão do utilizador; manter o adaptador, sem novo QA ou requisito de entrega nesta fase. Os49 critérios integrais mantêm-se abertos.
 
@@ -524,13 +524,13 @@ A consulta mantém o saldo e a validade originais. O estado perde precedência
 se a autorização estiver revogada ou expirada, a configuração tiver mudado,
 o relógio for incerto ou a prontidão exigir recuperação. O controlo apresenta
 o motivo e conserva desativada a admissão de uma ocorrência vencida.
-[Ensaio nativo no RPM .76](archive/PETS-VALIDATION.md#rotinas-decisao-horario-2211).
+[Ensaio nativo no RPM .76](../archive/PETS-VALIDATION.md#rotinas-decisao-horario-2211).
 
 Uma revisão limitada a ocorrências futuras só considera atrasos posteriores ao
 seu limite autenticado. A consulta, o agendador e a reserva partilham essa regra.
 As datas anteriores permanecem no calendário autenticado. A ocorrência futura
 usa o prazo que corresponde ao seu horário e o saldo da alocação vigente.
-[Ensaio nativo no RPM .77](archive/PETS-VALIDATION.md#rotina-futura-rpm77-2211).
+[Ensaio nativo no RPM .77](../archive/PETS-VALIDATION.md#rotina-futura-rpm77-2211).
 
 ## Recuperação de prontidão,10/11/2026 — aceitação parcial
 
@@ -542,9 +542,9 @@ Uma intenção assinada de início/conclusão/recuperação só é reconhecida b
 
 Source4/1303 e a privada54 comprovaram cinco cenários nativos de processo/FD/publicação/compatibilidade,11 regressões de regras e8 controlos/ponte simulados. O produtor de fixtures é explicitamente executado como processo de teste próprio; não há testes ignorados nas seleções de aceitação. A janela Tauri real confirmou crash durante HTTP de metadados, recusa de recuperação enquanto o worker vive, revisão/consentimento próprios, continuação após30s e uma única resposta sintética, sem prazo/saldo novos. Também comprovou uma falha temporária de escrita no catálogo gerado com modo restaurado, recuperação pelo lifetime nativo sem reiniciar o backend, e revogação com a revisão aberta impedindo a confirmação tardia. Zero modelos/quota reais; não é aceitação humana.
 
-Treze recibos CLI54 preservaram três RuleGrant4, Goal67 e dois rascunhos Goal2, decisões e dados. Backup/restauro inativo/quarentena/ativação sem grants conservaram autoridade apenas histórica; a53 recusou ativação incompatível sem alterar payload. Os owners serializados não restauram FDs ou provas nativas. A segunda geração e a janela restaurada não foram repetidas nesta unidade. A instalação43 continua byte a byte igual. [Fontes, falhas corrigidas, provas e limites](../.build/pet-goal-execution-next-r1/rule-readiness-recovery/VERIFIED-PARTIAL.json).
+Treze recibos CLI54 preservaram três RuleGrant4, Goal67 e dois rascunhos Goal2, decisões e dados. Backup/restauro inativo/quarentena/ativação sem grants conservaram autoridade apenas histórica; a53 recusou ativação incompatível sem alterar payload. Os owners serializados não restauram FDs ou provas nativas. A segunda geração e a janela restaurada não foram repetidas nesta unidade. A instalação43 continua byte a byte igual. [Fontes, falhas corrigidas, provas e limites](../../.build/pet-goal-execution-next-r1/rule-readiness-recovery/VERIFIED-PARTIAL.json).
 
-Limites: sondagens antigas em curso sem dono comprovável continuam bloqueadas, sem atribuição retroativa de identidade. Mudança de boot/namespace não é aceite como este percurso de recuperação; não houve reboot/suspensão física. A retenção/GC dos owners partilha o limite existente de4096 entradas e permanece trabalho de lifecycle/retensão. O campo herdado `hostSystemReads:false` do harness significa ausência de inventário/ações de Sistema: houve leituras nativas do processo/FD/boot/namespace necessárias à prova, explicitadas no [âmbito real](../.build/pet-goal-execution-next-r1/rule-readiness-recovery/NATIVE-SCOPE-CLARIFICATION.json).
+Limites: sondagens antigas em curso sem dono comprovável continuam bloqueadas, sem atribuição retroativa de identidade. Mudança de boot/namespace não é aceite como este percurso de recuperação; não houve reboot/suspensão física. A retenção/GC dos owners partilha o limite existente de4096 entradas e permanece trabalho de lifecycle/retensão. O campo herdado `hostSystemReads:false` do harness significa ausência de inventário/ações de Sistema: houve leituras nativas do processo/FD/boot/namespace necessárias à prova, explicitadas no [âmbito real](../../.build/pet-goal-execution-next-r1/rule-readiness-recovery/NATIVE-SCOPE-CLARIFICATION.json).
 
 Próxima dependência: Corrigir a projeção temporal da regra: depois de validUntil não deve anunciar dispatchAvailable/authorizedScheduled; o dispatcher já recusa a execução. Depois reativação/alteração com saldo restante, decisões de atraso/DST, dados/fontes futuros e rotinas/notificações. Entrega/aceitação instalada e os49 critérios integrais mantêm-se abertos. LM Studio continua adiado pelo utilizador.
 
@@ -554,7 +554,7 @@ O DTO nativo, sem alterar RuleGrant/Policy/Probe ou HMAC, acrescenta `observedAt
 
 Sete testes de autoridade (incluindo a nova matriz temporal), nove testes dos controlos/ponte e TypeScript passaram em Source1/1303. A janela Tauri privada55, num perfil gerado marcado, leu uma concessão3 expirada assinada pelo produtor de fixture nativo, mostrou o motivo e desativou a admissão; o pedido direto ao backend foi recusado. Zero POSTs de metadados/inferência e regra/concessão byte a byte iguais. O produtor de fixture foi executado explicitamente; não é um novo comando do produto. Não foi alterada a hora da máquina nem fabricada aceitação humana.
 
-Os modelos persistidos e a mensagem/HMAC são byte-equivalentes aos da unidade54; a prova CLI54 continua identificada como anterior, sem repetir a suite. A55 é privada e não substituiu a43. [Fontes exatas, testes, interrupção antes do arranque e limites](../.build/pet-goal-execution-next-r1/rule-temporal-status/VERIFIED.json).
+Os modelos persistidos e a mensagem/HMAC são byte-equivalentes aos da unidade54; a prova CLI54 continua identificada como anterior, sem repetir a suite. A55 é privada e não substituiu a43. [Fontes exatas, testes, interrupção antes do arranque e limites](../../.build/pet-goal-execution-next-r1/rule-temporal-status/VERIFIED.json).
 
 Próxima dependência: Reconciliar intenções de metadados preparadas antes de revogar: o corpo pendente Active não pode substituir o canónico Revoked nem perder reservas. Reutilizar Authority/recibos/retirement existentes, provar falhas antes/depois da publicação e ACK/reinício. Só depois reativação/alteração governada com saldo restante. Decisões de atraso/DST, dados/fontes futuros, rotinas/notificações e aceitação instalada continuam abertas; LM Studio adiado.
 
@@ -570,7 +570,7 @@ Source2/1309:23 testes Rust dirigidos passaram, incluindo falhas antes/depois da
 
 Treze recibos CLI preservaram bytes no backup/restauro inativo, quarentena histórica e ativação sem grants; a55 recusou ativação incompatível sem alterar o payload. A janela restaurada e uma segunda época de restauro não foram novamente verificadas nesta unidade. Instalação43 e anfitrião inalterados. A unidade fecha apenas esta lacuna de metadados; reativação/sucessão com saldo restante e os49 critérios integrais continuam abertos. LM Studio adiado.
 
-[Fontes, comandos, resultados e limitações](../.build/pet-goal-execution-next-r1/revoked-rule-intents/VERIFIED.json).
+[Fontes, comandos, resultados e limitações](../../.build/pet-goal-execution-next-r1/revoked-rule-intents/VERIFIED.json).
 
 ## Sucessão com saldo restante — aceitação parcial
 
@@ -586,7 +586,7 @@ Source4 acrescenta apenas uma fixture offline explícita pela publicação nativ
 
 **Pendente:** a sessão Hyprland estava bloqueada e o guard terminou antes de criar app1/iniciar a aplicação. A revisão gráfica Tauri, uma resposta HTTP sintética na nova decisão e o reinício desse percurso ainda não foram aceites; existe harness preparado com fontes congeladas2 e build57. Source3/4/5 só alteram o módulo cfg(test), mantendo o produto/recursos byte-equivalentes a2; essas provas não substituem aceitação da composição final. Janela restaurada e segunda época não foram novamente testadas. Instalada43, configuração do anfitrião, commits/push/merges e49 critérios originais preservados. O objetivo global mantém-se aberto; LM Studio adiado.
 
-[Fontes exatas, comandos, falhas preservadas, provas e limites](../.build/pet-goal-execution-next-r1/rule-authority-succession/VERIFIED-PARTIAL.json).
+[Fontes exatas, comandos, falhas preservadas, provas e limites](../../.build/pet-goal-execution-next-r1/rule-authority-succession/VERIFIED-PARTIAL.json).
 
 ## Alteração e renovação governadas — aceitação parcial
 
@@ -598,7 +598,7 @@ Na fonte1 passaram33 dos34 testes Rust dirigidos; a fixture de renovação expir
 
 A58 é privada (versão interna44, ID de desenvolvimento) e não substitui a instalada43. Revisão/HTTP/reinício Tauri6/7, aceitação instalada/hardware e preservação CLI específica7 continuam pendentes. A preservação6 anterior não é promovida a prova7. Sessão gráfica bloqueada; nenhum app de QA6/7 iniciado. O utilizador autorizou esta publicação sem assinatura Git por comando e pediu parar depois do push. O objetivo integral não está concluído.
 
-[Provas locais e limites](../.build/pet-goal-execution-next-r1/rule-governed-revisions/VERIFIED-PARTIAL.json) · [passagem integral e requisitos](../coucou-migration/HANDOFF-CONTINUIDADE-INTEGRAL-2026-11-11.md).
+[Provas locais e limites](../../.build/pet-goal-execution-next-r1/rule-governed-revisions/VERIFIED-PARTIAL.json) · [passagem integral e requisitos](../../coucou-migration/HANDOFF-CONTINUIDADE-INTEGRAL-2026-11-11.md).
 
 
 ## Preservação CLI7 — composição privada60, retoma de11/11/2026
@@ -786,7 +786,7 @@ observações, dentro da alocação/prazo existentes; uma escolha manual ou de n
 não os substitui. Context12 contém a fotografia datada e usa a leitura única
 existente; excesso de dados, mudança de definição/projeto e revogação de origem
 recusam novos usos. Não existe outro ledger ou worker de acompanhamento.
-[Contrato completo, formato e aceitação privada](archive/PETS-PROJECT-FOLLOWUP-2026-11-17.md).
+[Contrato completo, formato e aceitação privada](../archive/PETS-PROJECT-FOLLOWUP-2026-11-17.md).
 
 
 ### Pergunta e resposta de projeto sem nova autoridade —17/11
@@ -801,7 +801,7 @@ por confirmações incertas. Dados revogados não são revividos por repor texto
 A nova utilização da nota exige a seleção/revisão própria existente; não há
 retoma, ferramenta ou consumo automático. Native2 atual passou esse percurso e
 reinício; restauro/uso prolongado/entrega operacional continuam próprios.
-[Contrato, provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md).
+[Contrato, provas e limites](../archive/PETS-PROJECT-DECISION-2026-11-17.md).
 
 ## Confirmação da captura sob contenção — 17/11
 
@@ -810,4 +810,4 @@ com dono, referência, partição e prazos originais. Revalida validade/relógio
 writer; não repete extração, contexto, reserva, admissão ou modelo. Publicação
 incerta/expiração/alteração não entram nessa espera. O resultado assinado continua
 pré-requisito da admissão; um contexto existente sem esse resultado não o recria.
-[Provas e limites](archive/PETS-PROJECT-DECISION-2026-11-17.md#consultas-e-publicação-da-captura-sob-contenção).
+[Provas e limites](../archive/PETS-PROJECT-DECISION-2026-11-17.md#consultas-e-publicação-da-captura-sob-contenção).

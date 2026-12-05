@@ -18,7 +18,7 @@ A candidata é o RPM normal `0.5.1-mochi.44`, Source33/1323 inputs:
   SHA-256 `a072d28170bbcfcaf92b0bff8c021bb9c3a0d69adbb065b93104bd5601b388fd`.
 
 A compilação foi Source32:1322 entradas de código/runtime/build/recursos
-coincidem; apenas `docs/PET-FACTORY.md` mudou durante a compilação. O wrapper
+coincidem; apenas `docs/pets/PET-FACTORY.md` mudou durante a compilação. O wrapper
 falhou a igualdade integral e esse recibo foi preservado. Source33 alinha o
 arquivo documental completo e reutiliza o mesmo RPM, sem alegar nova compilação.
 `SOURCE33-ARTIFACT-REUSE-QUALIFICATION.json` fixa a diferença e os hashes.

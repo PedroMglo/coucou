@@ -91,7 +91,7 @@ grants executáveis.
 | Pets de serviço (Spotify, calendário…) | Controlos do domínio | Nenhuma |
 
 A fábrica de pets parte de `windows/src-tauri/pets.factory.json`;
-`pets.default.json` é **gerado**, nunca editado à mão ([PET-FACTORY.md](PET-FACTORY.md)).
+`pets.default.json` é **gerado**, nunca editado à mão ([PET-FACTORY.md](pets/PET-FACTORY.md)).
 
 ## 6. Guardian ⇄ sysworkspace
 
@@ -147,14 +147,14 @@ estáveis; segredos só em cofre; sem telemetria.
 - **Lease**: reserva temporária de um recurso ou tarefa, com expiração e
   manutenção.
 - **Mesh**: mensagens entre pets; o destinatário admite com os seus próprios
-  grants ([PET-MESH-CONTRACT.md](PET-MESH-CONTRACT.md)).
+  grants ([PET-MESH-CONTRACT.md](pets/PET-MESH-CONTRACT.md)).
 - **Molde (template)**: definição da fábrica a partir da qual se instancia um pet.
 - **Recibo**: prova durável de um efeito e do seu critério de verificação.
 - **Reconciliação**: tratamento de um efeito incerto sem o repetir às cegas.
 
 ## 11. Contratos normativos
 
-[PET-RULES.md](PET-RULES.md) · [PET-CAPABILITIES-CONTRACT.md](PET-CAPABILITIES-CONTRACT.md) ·
-[PET-MESH-CONTRACT.md](PET-MESH-CONTRACT.md) · [PET-SYSTEM-ACCESS-CONTRACT.md](PET-SYSTEM-ACCESS-CONTRACT.md) ·
-[PET-DETERMINISTIC-RUNTIME.md](PET-DETERMINISTIC-RUNTIME.md) · [PET-INFERENCE-BINDING.md](PET-INFERENCE-BINDING.md) ·
-[PET-FACTORY.md](PET-FACTORY.md) · [SYSTEM-GUARDIAN-ARCHITECTURE.md](SYSTEM-GUARDIAN-ARCHITECTURE.md).
+[PET-RULES.md](pets/PET-RULES.md) · [PET-CAPABILITIES-CONTRACT.md](pets/PET-CAPABILITIES-CONTRACT.md) ·
+[PET-MESH-CONTRACT.md](pets/PET-MESH-CONTRACT.md) · [PET-SYSTEM-ACCESS-CONTRACT.md](pets/PET-SYSTEM-ACCESS-CONTRACT.md) ·
+[PET-DETERMINISTIC-RUNTIME.md](pets/PET-DETERMINISTIC-RUNTIME.md) · [PET-INFERENCE-BINDING.md](pets/PET-INFERENCE-BINDING.md) ·
+[PET-FACTORY.md](pets/PET-FACTORY.md) · [SYSTEM-GUARDIAN-ARCHITECTURE.md](pets/SYSTEM-GUARDIAN-ARCHITECTURE.md).

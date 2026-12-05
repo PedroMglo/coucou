@@ -2050,7 +2050,7 @@ widget real, Stop/reinício sem replay, preservação CLI do perfil executado e
 janela restaurada com regra/resposta histórica e recusa de execução. Os oito
 registos assinados, três Goal67 e catálogo de regras conservaram os seus bytes.
 As continuações e falhas de fixture permanecem enumeradas; não se misturam
-provas da60 nem se fabricam decisões humanas. [Contrato, percurso e limites](../PET-RULES.md#revisão67-aceitação-técnica-no-rpm-source191211).
+provas da60 nem se fabricam decisões humanas. [Contrato, percurso e limites](../pets/PET-RULES.md#revisão67-aceitação-técnica-no-rpm-source191211).
 
 Não houve nova infraestrutura ou mudança do produto nesta unidade. A aceitação
 humana/instalada e gráfica geral permanece aberta. O próximo trabalho verifica
@@ -2401,7 +2401,7 @@ sete POSTs sintéticos, consultas readonly concorrentes, continuação/reset,
 mensagem `busy`, cancelamento/revogação, retirada de modelo e reinício sem
 replay. Isto não força contenção do mutex pela GUI: essa condição foi provada
 nas fixtures. Recibo independente: `INFERENCE-READER-SOURCE29-VERIFIED.json`.
-Contrato: [PET-INFERENCE-BINDING.md](../PET-INFERENCE-BINDING.md).
+Contrato: [PET-INFERENCE-BINDING.md](../pets/PET-INFERENCE-BINDING.md).
 
 O episódio nativo intermitente22/82 permanece sem causa exata confirmada. Um
 probe pré-correção25 completou sete respostas e640 consultas readonly, sem o
@@ -2624,7 +2624,7 @@ continua recortado no X11 privado, embora erro/detalhe sejam legíveis; falta
 observação no compositor real desbloqueado. Nenhum workaround de pintura.
 
 **Composição auditável:** a compilação normal pertence a Source32. O wrapper
-falhou a igualdade integral porque foi editado apenas `docs/PET-FACTORY.md`
+falhou a igualdade integral porque foi editado apenas `docs/pets/PET-FACTORY.md`
 durante a build; resultado original conservado como falso. Todos os inputs de
 código/runtime/build/recursos são iguais. Source33 alinha o arquivo completo de
 fontes com esse documento, verifica novamente13 payloads/ELF/relay/Copilot e
@@ -3175,7 +3175,7 @@ que continua **não verificada**. Os moldes LLM/application mantêm as funcional
 pertinentes por domínio; nenhuma conversa é herdada por serviços. Voz, código/diffs,
 integrações, fluidez, recursos e instalada conservam os seus âmbitos de prova próprios.
 Segue preparação da próxima candidata/aceitação operacional, sem recertificação global
-da matriz; não autoriza substituição da instalação. [Provas e limites](../PET-RULES.md).
+da matriz; não autoriza substituição da instalação. [Provas e limites](../pets/PET-RULES.md).
 
 **16/11 — qualidade do novo percurso autónomo; paridade não presumida.**
 A publicação do contexto passou contenção real e o teste nativo completo atual.
@@ -3194,7 +3194,7 @@ Os moldes `llm`/`application` governam as funcionalidades aplicáveis; a base co
 e extensões de conta não podem distribuir chat/inferência a serviços. Foram
 corrigidas descrições antigas da fábrica que ainda sugeriam essa possibilidade.
 A prova funcional40/42 mantém o âmbito e limites registados abaixo; esta edição
-não reclama nova aceitação instalada ou paridade global. [Contrato atual](../PET-FACTORY.md).
+não reclama nova aceitação instalada ou paridade global. [Contrato atual](../pets/PET-FACTORY.md).
 
 **14/11 — integração da retirada móvel concluída em candidata privada:** [RPM47 atual, prova e âmbito de entrega](PETS-INSTALLED-DELIVERY-RETIRED-MOBILE.md). O ensaio nativo passou no próprio pacote; a instalação continua44.
 

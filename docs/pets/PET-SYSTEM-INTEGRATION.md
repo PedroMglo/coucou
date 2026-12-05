@@ -1,6 +1,6 @@
 # Integração de Sistema com as definições e widgets existentes
 
-Decisão normativa de **07/11/2026**, por pedido explícito do utilizador. Complementa o capítulo 13 de [PETS-ARCHITECTURE.md](archive/PETS-ARCHITECTURE.md), preserva SYS-01/02/03, EXE, VOICE e GUA e substitui a intenção anterior de construir definições próprias ou retirar o centro de controlo existente.
+Decisão normativa de **07/11/2026**, por pedido explícito do utilizador. Complementa o capítulo 13 de [PETS-ARCHITECTURE.md](../archive/PETS-ARCHITECTURE.md), preserva SYS-01/02/03, EXE, VOICE e GUA e substitui a intenção anterior de construir definições próprias ou retirar o centro de controlo existente.
 
 ## Resultado pretendido
 
@@ -60,7 +60,7 @@ A superfície Sistema encaminha Wi-Fi, Bluetooth, Som e Bateria para `control-ce
 
 A consulta periódica de estado deixou de criar ou renovar leases que ocultavam widgets nativos. O processo novo não reclama o centro humano; os entry points antigos de release permanecem apenas por compatibilidade dos callers. Os editores próprios de Rede/Som saem desta superfície. Brokers, grants e controlos do pet Spotify conservam a sua autoridade própria. Metadados, Discos, Gravação e Tray mantêm o bridge tipado anterior até haver paridade aceite; não se apagam módulos úteis.
 
-Os10 testes Rust dirigidos e a verificação de tipos passaram. Não foi enviado qualquer pedido de abertura/mutação ao DMS durante estes testes; a sessão está bloqueada. O delta está na raiz depois da candidata40 e ainda não foi empacotado/instalado. A40 já inclui o reforço de recuperação financiada; a instalada continua38. Sem alteração persistente do anfitrião, autorização nova, commits ou quota. [Fontes, comandos e limites](../.build/pet-goal-execution-next-r1/system-native-settings/VERIFIED.json).
+Os10 testes Rust dirigidos e a verificação de tipos passaram. Não foi enviado qualquer pedido de abertura/mutação ao DMS durante estes testes; a sessão está bloqueada. O delta está na raiz depois da candidata40 e ainda não foi empacotado/instalado. A40 já inclui o reforço de recuperação financiada; a instalada continua38. Sem alteração persistente do anfitrião, autorização nova, commits ou quota. [Fontes, comandos e limites](../../.build/pet-goal-execution-next-r1/system-native-settings/VERIFIED.json).
 
 ## Plano de execução e aceitação
 
@@ -74,6 +74,6 @@ Esta mudança reduz a duplicação de UI; não reduz o objetivo dos pets, a matr
 
 ## Concessões próprias de Sistema — unidade iniciada em 09/11/2026
 
-A configuração revista de cada pet já dispõe de `systemAccess`, separado de música, UI e motor. A primeira unidade implementa observar/volume/silêncio das saídas de Som, com recurso exato ou todas as saídas explicitamente revistas; entradas, streams, Rede/Bluetooth e restantes operações mantêm os requisitos próprios. Cada gravação humana gera revisão própria; a revogação de um pet não afeta outro e um consumidor antigo não revive por reativação. O percurso inicial é NativeUser endereçado ao pet, sem anunciar TaskRuntime/ProviderModel antes de integrar a admissão efetiva desses callers. O acesso legado Spotify/música conserva o seu contrato até migração revista e não concede acesso às novas rotas. Gestão de grants não inicia inferência, efeitos ou definições de hardware. [Contrato e aceitação](../.build/pet-goal-execution-next-r1/system-pet-sound-grants/CONTRACT.json).
+A configuração revista de cada pet já dispõe de `systemAccess`, separado de música, UI e motor. A primeira unidade implementa observar/volume/silêncio das saídas de Som, com recurso exato ou todas as saídas explicitamente revistas; entradas, streams, Rede/Bluetooth e restantes operações mantêm os requisitos próprios. Cada gravação humana gera revisão própria; a revogação de um pet não afeta outro e um consumidor antigo não revive por reativação. O percurso inicial é NativeUser endereçado ao pet, sem anunciar TaskRuntime/ProviderModel antes de integrar a admissão efetiva desses callers. O acesso legado Spotify/música conserva o seu contrato até migração revista e não concede acesso às novas rotas. Gestão de grants não inicia inferência, efeitos ou definições de hardware. [Contrato e aceitação](../../.build/pet-goal-execution-next-r1/system-pet-sound-grants/CONTRACT.json).
 
 A unidade está implementada com gestão nativa, rotas endereçadas NativeUser, projeção de capacidades e restauro suspenso. Adoção TaskRuntime/ProviderModel e migração do legado permanecem explícitas. Ver [contrato de concessões](PET-SYSTEM-ACCESS-CONTRACT.md) para formato, prova e limitações.

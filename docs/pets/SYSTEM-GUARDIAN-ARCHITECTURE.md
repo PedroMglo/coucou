@@ -95,7 +95,7 @@ Cada incremento atravessa contrato, backend, controlo funcional mínimo, teste, 
 | GUA-05 | GUA-01/04, RUN, EXE, SYS-01, REL-01/02 | Remediação limitada com autorização, efeito verificado e recuperação/recusa corretas. |
 | GUA-06 | GUA-01/05, AUTO, TEAM, OBS | Proatividade/cooperacão resilientes no runtime comum. |
 
-Os 43 IDs anteriores conservam todos os critérios. A [auditoria rastreável](PETS-REQUIREMENTS-AUDIT-2026-10-25.md) discrimina estado, código, provas, limites e próxima aceitação dos 49 requisitos.
+Os 43 IDs anteriores conservam todos os critérios. A [auditoria rastreável](../PETS-REQUIREMENTS-AUDIT-2026-10-25.md) discrimina estado, código, provas, limites e próxima aceitação dos 49 requisitos.
 
 ## Prova no RPM .63 — 21/11/2026
 
@@ -112,10 +112,10 @@ concessão do Ollama independentes, inclusive após reinício. O
 perfil da sessão operacional ficou fora deste ensaio. Os
 findings de segurança, o adaptador sysworkspace, a remediação,
 a proatividade e a cooperação integral conservam os critérios
-em aberto. [Recibo nativo](../.build/pet-goal-execution-next-r1/guardian-current-20261121/VERIFIED-63.json).
+em aberto. [Recibo nativo](../../.build/pet-goal-execution-next-r1/guardian-current-20261121/VERIFIED-63.json).
 
 O mesmo percurso passou no próprio RPM privado .66.
-[Recibo .66](../.build/pet-goal-execution-next-r1/guardian-current-20261121/VERIFIED-66.json).
+[Recibo .66](../../.build/pet-goal-execution-next-r1/guardian-current-20261121/VERIFIED-66.json).
 
 ## 11. Integração de Sistema revista em 07/11/2026
 
@@ -141,7 +141,7 @@ A build privada29 provém das fontes1266; os controlos de concessão/consulta e 
 
 O restauro conservou os bytes do rascunho e suspendeu os grants de ambos os pets. Como não havia consentimento autónomo original, foi usado o percurso existente de preparação independente de autoridade futura, com revisão sintética própria; não se renovou autoridade histórica. A navegação nativa conserva o último destino até o frontend estar pronto, e respostas tardias não substituem navegação mais recente.
 
-Provas, comandos, tentativas parciais, composição e limites em [VERIFIED](../.build/pet-goal-execution-next-r1/guardian-health-inventory/VERIFIED.json). Não é aceitação humana/instalada, inventário completo, utilização de CPU por percentagem, diagnóstico de vulnerabilidades, remediação ou proatividade. Segue a admissão de Saúde no runtime comum antes de regras/cooperação autónoma; não criar outro scheduler/ledger.
+Provas, comandos, tentativas parciais, composição e limites em [VERIFIED](../../.build/pet-goal-execution-next-r1/guardian-health-inventory/VERIFIED.json). Não é aceitação humana/instalada, inventário completo, utilização de CPU por percentagem, diagnóstico de vulnerabilidades, remediação ou proatividade. Segue a admissão de Saúde no runtime comum antes de regras/cooperação autónoma; não criar outro scheduler/ledger.
 
 ## 14. Admissão autónoma de Saúde — em implementação09/11/2026
 
@@ -157,10 +157,10 @@ Guardian e Ollama completaram admissão/claim/receita/critério assinado via Tau
 
 O coletor é comum. A janela manual continua250ms; tarefas têm janela limitada2s incluindo verificações nativas de autoridade antes/depois das leituras e antes da publicação. O limite8835bytes refere-se aos3 contadores por amostra; identidade usa ainda boot_id limitado64bytes e metadados dos2 namespaces fixos. Preparação de receita e verificação podem observar amostras adicionais, também autorizadas e limitadas; o orçamento conta o passo de ferramenta, não cada chamada interna de prontidão/verificação. Não confundir percentagem de CPU com ticks cumulativos. Sem novos processos/serviços persistentes.
 
-Step5/Recipe6/Verification4 têm domínios HMAC próprios de Saúde; Grant48 conserva o formato/domínio original e vincula o hash semântico da política exata. Famílias anteriores de Som não mudam. A execução pública31, reinício e leitor42 foram comprovados; backup/restauro63/48 também passou em11 comandos CLI nativos: objetivos concluídos preservados, autoridade histórica em quarentena, concessões desativadas e ativação futura sem novas concessões. A composição/entrega continua pendente. [Prova própria](../.build/pet-goal-execution-next-r1/guardian-health-preservation/VERIFIED.json). GUA-01/03 continuam parciais, restantes módulos Guardian e49 critérios integrais abertos. Evidências: `.build/pet-goal-execution-next-r1/guardian-health-runtime/VERIFIED.json`.
+Step5/Recipe6/Verification4 têm domínios HMAC próprios de Saúde; Grant48 conserva o formato/domínio original e vincula o hash semântico da política exata. Famílias anteriores de Som não mudam. A execução pública31, reinício e leitor42 foram comprovados; backup/restauro63/48 também passou em11 comandos CLI nativos: objetivos concluídos preservados, autoridade histórica em quarentena, concessões desativadas e ativação futura sem novas concessões. A composição/entrega continua pendente. [Prova própria](../../.build/pet-goal-execution-next-r1/guardian-health-preservation/VERIFIED.json). GUA-01/03 continuam parciais, restantes módulos Guardian e49 critérios integrais abertos. Evidências: `.build/pet-goal-execution-next-r1/guardian-health-runtime/VERIFIED.json`.
 
 
-Entrega incremental43 (09/11): mesmas bases nativas31 com versões alinhadas, pacote normal43 comprovado e instalado, seleção/grants/modelos preservados. Guardian disponível desligado;26 entradas de catálogo não significam26 ativos/operacionais. Prova automatizada e registo assinado do anfitrião pendente; não fecha GUA integral. [Composição, preservação, instalação e limites](../.build/pet-goal-execution-next-r1/release43-native/VERIFIED.json).
+Entrega incremental43 (09/11): mesmas bases nativas31 com versões alinhadas, pacote normal43 comprovado e instalado, seleção/grants/modelos preservados. Guardian disponível desligado;26 entradas de catálogo não significam26 ativos/operacionais. Prova automatizada e registo assinado do anfitrião pendente; não fecha GUA integral. [Composição, preservação, instalação e limites](../../.build/pet-goal-execution-next-r1/release43-native/VERIFIED.json).
 
 ## Medição curta de desempenho — integrada e validada em privada32,09/11/2026
 
@@ -170,7 +170,7 @@ A operação reutiliza Health/Observe/HostHealth por pet e a identidade capturad
 
 A métrica de CPU é a fração agregada de tempo reportado fora de idle/iowait. O kernel documenta que iowait pode ser impreciso e diminuir; a medição trata deltas incoerentes como indeterminados e não atribui causa a processos: https://docs.kernel.org/filesystems/proc.html#miscellaneous-kernel-statistics-in-proc-stat .
 
-A prova privada32 abrange o botão nativo de medição, dois objetivos Guardian/Ollama sem modelo, igualdade da evidência original com a verificação assinada, reinício, revogação independente e replay recusado. O leitor43 recusa os novos objetivos sem destruir registos anteriores; acrescentou apenas uma importação legada vazia verificada. Backup/restauro preservou os dois objetivos, rascunho não vazio e10 artefactos de passos/receitas/verificações, mantendo autoridade histórica em quarentena e ativação futura sem grants. Testes dirigidos de contadores/espera, runtime, Som partilhado e controlos passaram. Tudo usa perfis gerados e consentimento QA sintético; não é aceitação humana, inferência real ou entrega instalada. [Provas exatas](../.build/pet-goal-execution-next-r1/guardian-health-baseline/VERIFIED.json).
+A prova privada32 abrange o botão nativo de medição, dois objetivos Guardian/Ollama sem modelo, igualdade da evidência original com a verificação assinada, reinício, revogação independente e replay recusado. O leitor43 recusa os novos objetivos sem destruir registos anteriores; acrescentou apenas uma importação legada vazia verificada. Backup/restauro preservou os dois objetivos, rascunho não vazio e10 artefactos de passos/receitas/verificações, mantendo autoridade histórica em quarentena e ativação futura sem grants. Testes dirigidos de contadores/espera, runtime, Som partilhado e controlos passaram. Tudo usa perfis gerados e consentimento QA sintético; não é aceitação humana, inferência real ou entrega instalada. [Provas exatas](../../.build/pet-goal-execution-next-r1/guardian-health-baseline/VERIFIED.json).
 
 ## Inventário seletivo OS/kernel — privada33,09/11/2026
 
@@ -178,7 +178,7 @@ Primeiro recurso fechado: Inventory/Observe/HostComponents, próprio por pet e s
 
 Implementação inicial na raiz: `pet_host_inventory`, concessão Inventory/Observe/HostComponents e controlo explícito no editor existente. O leitor só admite o symlink conhecido para `/usr/lib/os-release`; a ausência de `/etc/os-release` permite usar explicitamente a fonte vendor, identificada na evidência. Campos selecionados repetidos, symlinks desconhecidos e texto inválido falham fechados; campos alheios não são publicados. [Formato de referência](https://github.com/systemd/systemd/blob/main/man/os-release.xml). Estado: controlos e grants próprios passaram em Tauri nativo privado33, reinício/leitor43 e preservação CLI; não instalado e sem admissão autónoma.
 
-Prova privada33: Guardian/Ollama conservaram grants próprios; Saúde não autorizou Inventário, nem Inventário autorizou Saúde. O controlo existente publicou distribuição/kernel com origem/hash e estado desejado desconhecido, sem modelo. Revogação de um pet não afetou o outro; reinício conservou configuração/revisões exatas. Leitor43 recusou o grant desconhecido sem reescrever a configuração. Backup/restauro nativo preservou dados e concessões suspensas, com preparação independente de autoridade futura e ativação sem grants, sem renovar execução histórica. Consentimento QA sintético, não aceitação humana/produção instalada; processos/pacotes/serviços/logs, diagnóstico de vulnerabilidade e remediação continuam pendentes. [Provas, comandos e composição](../.build/pet-goal-execution-next-r1/guardian-host-inventory/VERIFIED.json).
+Prova privada33: Guardian/Ollama conservaram grants próprios; Saúde não autorizou Inventário, nem Inventário autorizou Saúde. O controlo existente publicou distribuição/kernel com origem/hash e estado desejado desconhecido, sem modelo. Revogação de um pet não afetou o outro; reinício conservou configuração/revisões exatas. Leitor43 recusou o grant desconhecido sem reescrever a configuração. Backup/restauro nativo preservou dados e concessões suspensas, com preparação independente de autoridade futura e ativação sem grants, sem renovar execução histórica. Consentimento QA sintético, não aceitação humana/produção instalada; processos/pacotes/serviços/logs, diagnóstico de vulnerabilidade e remediação continuam pendentes. [Provas, comandos e composição](../../.build/pet-goal-execution-next-r1/guardian-host-inventory/VERIFIED.json).
 
 O limite8451bytes do inventário conta apenas as3 fontes de componentes, incluindo deteção de excesso; as verificações originais limitadas de política e identidade/namespace têm IO adicional. A janela de publicação2s abrange também essas verificações e a espera do worker, sem prometer interromper um syscall bloqueado.
 
@@ -192,7 +192,7 @@ Prova privada35: o formulário guardou um objetivo Guardian com contexto dedicad
 
 A revisão de código encontrou uma leitura adicional na confirmação de receitas. Preparação e confirmação de Inventário/baseline agora validam só identidade/autoridade; contadores de teste por alvo comprovam0 invocações do coletor até à aprovação e1 operação através de efeito/verificação/replay. Uma operação baseline conserva as suas2 amostras internas. Health.observe antigo mantém o seu contrato de observações de prontidão. A compatibilidade de Saúde com múltiplos critérios anteriormente revistos foi preservada; Inventory novo exige exatamente o seu critério único. Domínios HMAC anteriores e bytes dos campos opcionais ausentes não mudam.
 
-HostComponents v1 significa apenas distribuição efetiva e kernel em execução. Pacotes, processos, serviços, logs ou novas classes de fontes exigem novo âmbito/operação/concessão revista; não ampliar retroativamente este grant. NativeUser e TaskRuntime finito não autorizam envio destes dados a modelos, memória ou outros pets. Perfis/decisões QA sintéticos não são aceitação humana, inferência real, proatividade ou entrega instalada. [Composição, comandos e limites](../.build/pet-goal-execution-next-r1/guardian-inventory-runtime/VERIFIED.json).
+HostComponents v1 significa apenas distribuição efetiva e kernel em execução. Pacotes, processos, serviços, logs ou novas classes de fontes exigem novo âmbito/operação/concessão revista; não ampliar retroativamente este grant. NativeUser e TaskRuntime finito não autorizam envio destes dados a modelos, memória ou outros pets. Perfis/decisões QA sintéticos não são aceitação humana, inferência real, proatividade ou entrega instalada. [Composição, comandos e limites](../../.build/pet-goal-execution-next-r1/guardian-inventory-runtime/VERIFIED.json).
 
 ## Versões RPM selecionadas no editor de Sistema
 
@@ -215,7 +215,7 @@ No próprio RPM .79 passaram revisão, consulta, recusa fora do âmbito,
 reinício e revogação independente, com uma base de teste só para leitura.
 O arquivo reproduziu a configuração em modo inativo e o leitor .77
 preservou os dados ao recusar a nova variante.
-[Provas e limites](archive/PETS-VALIDATION.md#guardian-rpm-selecionados-2211).
+[Provas e limites](../archive/PETS-VALIDATION.md#guardian-rpm-selecionados-2211).
 
 Na gestão de objetivos, a tarefa finita de RPM usa um nome da concessão
 do pet. A admissão vincula o pet, o nome, a revisão da concessão, o
@@ -225,7 +225,7 @@ A verificação final usa o recibo original e exige pelo menos uma versão
 válida do nome revisto. Uma resposta indisponível conserva a evidência
 da tentativa e deixa o critério por verificar. A consulta de distribuição
 e kernel mantém a sua operação e concessão próprias.
-[Validação da tarefa RPM](archive/PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
+[Validação da tarefa RPM](../archive/PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
 
 ## Arranque pedido de um plano finito de Sistema — contrato09/11/2026
 

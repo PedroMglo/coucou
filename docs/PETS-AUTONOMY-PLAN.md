@@ -8,14 +8,14 @@ sessão), versão instalada 0.5.1-mochi.107, receita
 Este documento **não cria requisitos nem uma taxonomia nova**. Ordena o trabalho
 restante usando os grupos G1–G10 de [PETS-DELIVERY-GROUPS.md](PETS-DELIVERY-GROUPS.md),
 os 43+6 IDs de [PETS-REQUIREMENTS-AUDIT-2026-10-25.md](PETS-REQUIREMENTS-AUDIT-2026-10-25.md)
-e o ciclo de [PETS-DEVELOPMENT-METHOD.md](PETS-DEVELOPMENT-METHOD.md). Em caso de
+e o ciclo de [PETS-DEVELOPMENT-METHOD.md](pets/PETS-DEVELOPMENT-METHOD.md). Em caso de
 conflito, prevalecem esses documentos e os contratos normativos.
 
 ---
 
 ## 1. Objetivo: o que é "autónomo" neste projeto
 
-Definição vigente ([PETS-GOAL.md:647-669](PETS-GOAL.md)): pets persistentes e
+Definição vigente ([PETS-GOAL.md:647-669](pets/PETS-GOAL.md)): pets persistentes e
 cooperantes que trabalham **de forma proativa e autorizada** no dia a dia, com
 objetivos/tarefas/filas duráveis, trabalho agendado ou por evento, execução
 governada e verificada, recuperação de falhas, memória e fontes, decisões
@@ -25,12 +25,12 @@ falhas, sem obrigar modelos residentes.
 Autonomia **não** é auto-autorização. Invariantes que este plano nunca relaxa:
 
 1. Identidade, contexto e autoridade próprios por pet; delegar não transfere
-   privilégios ([PET-MESH-CONTRACT.md](PET-MESH-CONTRACT.md)).
+   privilégios ([PET-MESH-CONTRACT.md](pets/PET-MESH-CONTRACT.md)).
 2. Suporte desconhecido ≠ suportado; sem troca silenciosa de conta, provider
    ou modelo ([PETS-ARCHITECTURE.md:951-979](archive/PETS-ARCHITECTURE.md)).
 3. Admissão/reserva persistidas **antes** de efeitos; efeito incerto é
    reconciliado, nunca repetido automaticamente
-   ([PET-DETERMINISTIC-RUNTIME.md:129-139](PET-DETERMINISTIC-RUNTIME.md)).
+   ([PET-DETERMINISTIC-RUNTIME.md:129-139](pets/PET-DETERMINISTIC-RUNTIME.md)).
 4. Conteúdo de ferramentas, páginas, calendários, notas e memória é dado não
    fiável, nunca política nem permissão.
 5. Ações destrutivas/externas e permissões de agentes exigem clique explícito.
@@ -313,7 +313,7 @@ F0 → F6(obs) ─┴─► F6(remediação, após F2)
 ## 5. Definição de "sistema autónomo concluído"
 
 Todos os 49 critérios aplicáveis implementados, integrados, verificados e
-entregues ([PETS-GOAL.md:669](PETS-GOAL.md)), demonstrados por estes cenários
+entregues ([PETS-GOAL.md:669](pets/PETS-GOAL.md)), demonstrados por estes cenários
 na versão instalada:
 
 | # | Cenário | Grupos |
