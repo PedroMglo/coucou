@@ -38,12 +38,26 @@ Orientation docs (read in this order):
 ```
 cd windows && npm install
 npx tsc --noEmit                 # type check (clean on 2026-12-05)
-npm test                         # 466 JS tests, ~0.5 s
+npm test                         # 470 JS tests, ~0.5 s
 ```
-Rust needs the Fedora toolchain/container (`linux/Containerfile.fedora`, ~300 s
-cold). Run the narrowest `cargo test` for the crate/module you changed, offline and
-`--locked`, through the storage protocol. Do not claim Rust tests passed if you did
-not run them; say what was and was not run.
+Rust (verified 2026-12-05 on `fork/main`: `cargo test --lib` → 4083 passed, 0 failed,
+92 ignored, 171 s warm). Native host, no container, pinned project environment from
+`.build/pet-goal-execution-next-r1/release67-voice-stripe-20261121/ENVIRONMENT.json`
+(`CARGO_HOME`, `CARGO_TARGET_DIR`, `PKG_CONFIG*`, `RUSTFLAGS`, `LIBCLANG_PATH`,
+`SHERPA_ONNX_LIB_DIR`, `CARGO_NET_OFFLINE=true`), plus `RUST_MIN_STACK=4194304`
+(as in `linux.yml`; without it a deep test overflows the stack):
+
+```
+storage-governance build-run --project <repo>/windows \
+  --sdk-id e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6 \
+  --existing-target "$CARGO_TARGET_DIR" \
+  --compatibility-lock <repo>/.build/podman-shared-mount.lock \
+  -- ~/.cargo/bin/cargo test --offline --locked --lib
+```
+New dependencies after a merge: `cargo fetch --locked` once, with the project
+`CARGO_HOME` and network enabled. The checkout is sparse; `git sparse-checkout add
+extensions` is needed for the Tauri resources. Narrow with a test-name filter when
+iterating. Do not claim Rust tests passed if you did not run them.
 macOS: `cd NotchBuddy && xcodegen && xcodebuild -scheme NotchBuddy -configuration Debug build`.
 
 ## CI policy (temporary)
