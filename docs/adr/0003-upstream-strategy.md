@@ -10,6 +10,20 @@
   `platform/linux_focus.rs`, `tauri.conf.json`, manifestos/lockfiles, `core/*.ts`,
   `hub/*.ts`, `island/*.ts`, `main.ts`, `settings/main.ts`, 2 testes JS, 1 teste Kotlin.
   Conflitos concentrados em poucos ficheiros: merge por A é viável.
+- Merge de teste (worktree descartável, já removido; `git merge --no-commit
+  upstream/main` sobre `fork/main`): **43 hunks em 22 ficheiros**, classificados:
+
+  | Classe | Ficheiros (hunks) | Ação |
+  |---|---|---|
+  | Reconciliar à mão (código) | `platform/linux_focus.rs` (8), `island/island.ts` (7), `lib.rs` (4), `settings/main.ts` (2), `hub/hero.ts` (2), `hub/shell.ts` (2), `core/state.ts`, `core/bridge.ts`, `island/shortcuts.ts`, `main.ts`, `hub/pages.ts` (1 cada) | upstream como base, reaplicar ganchos do fork |
+  | Regenerar | `Cargo.lock` (2), `package-lock.json` (2) | resolver manifestos e voltar a gerar o lock |
+  | Unir chaves | `i18n/extra.json`, `whats-new/whats-new.json`, `.gitignore` | união; versão e notas do fork mantidas |
+  | Manter fork | campos de versão em `package.json`, `Cargo.toml`, `tauri.conf.json` | `0.5.1-mochi.N`; aceitar só dependências do upstream |
+  | Testes | `hub.test.mjs` (2), `pills.test.mjs`, `PillsTest.kt` | alinhar às duas partes e correr |
+
+  Estimativa: ~1 dia de trabalho focado (maior risco: `linux_focus.rs` e
+  `island.ts`, onde o fork tem +150 e +476 linhas), mais uma ronda `tsc`,
+  `npm test` e `cargo test --lib` (~6 min) para validar.
 - Decisão: **A** — integrar `upstream/main` em `fork/main` por merge, com
   cadência semanal depois do primeiro merge; **preparar C** isolando o código dos
   pets em módulos/crates próprios (`pets-*`) com ganchos finos, para poder enviar
