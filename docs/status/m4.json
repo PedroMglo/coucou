@@ -69,10 +69,10 @@
     {
       "issue": 14,
       "title": "[ARC-01] Separar arquitetura, estado e histórico; atualizar prioridade para arquitetura e pets",
-      "state": "pending",
+      "state": "ready_for_review",
       "dependsOn": [],
-      "decision": "Mantida a separação entre contrato, decisão, dados de estado e recibos de prova.",
-      "nextStep": "Validar os 49 IDs e as ligações dos contratos antes da aceitação global."
+      "decision": "Concluído para revisão no âmbito documental: os mesmos 49 IDs, títulos e grupos; vista de estado gerada; 253 ligações a ficheiros verificadas e 448 referências privadas separadas, sem promover aceitação.",
+      "nextStep": "Rever o PR #111 e manter a proteção contra divergências; ARC-03 conserva a aceitação integral do sistema."
     },
     {
       "issue": 15,
@@ -304,10 +304,10 @@
     {
       "issue": 78,
       "title": "[Spike S3] SQLite WAL como Store do pet_runtime com kill -9 por fase",
-      "state": "pending",
+      "state": "in_progress",
       "dependsOn": [],
-      "decision": "O port Store de blobs não substitui a semântica de Dir do kernel (#101). Nenhuma migração SQLite foi executada.",
-      "nextStep": "Desenhar o store WAL preservando fd, O_NOFOLLOW, fences e durabilidade; executar kill -9 no código real."
+      "decision": "Ensaio da API C SQLite 3.46.1 documentado na issue: NOFOLLOW recusa symlinks/proc-fd e uma ligação WAL aberta não substitui o fence de identidade do diretório. Nenhuma migração do kernel.",
+      "nextStep": "Preservar fd, O_NOFOLLOW, identidade/revisão e durabilidade no desenho WAL; executar kill -9 por fase no código real."
     },
     {
       "issue": 80,
@@ -376,8 +376,8 @@
       "title": "Port de provider para os adaptadores de chat (base de pets-adapters)",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "Port com fake, cancelamento, consumo e erros tipados; transporte real extraído para pets-adapters com prova própria. A aceitação completa do host Fedora permanece pendente.",
-      "nextStep": "Validar o host Tauri com os testes locais/runtime e confirmar a candidata instalada."
+      "decision": "Port com fake, cancelamento, consumo e erros tipados; transporte real extraído para pets-adapters. CI Windows compila a integração Tauri e passa os testes aplicáveis; falta a aceitação nativa Fedora.",
+      "nextStep": "Executar testes Unix locais/runtime com o SDK Fedora e confirmar a candidata instalada."
     }
   ]
 }

@@ -32,9 +32,14 @@
    "titulo": "Separar arquitetura, estado e histórico; atualizar prioridade para arquitetura e pets",
    "estado": "documentado",
    "estado_original": "documentado",
-   "lacuna": "Cobertura continua a evoluir com implementação.",
-   "proximo_criterio": "Rever ligações,49 IDs e divergências antes de um caminho incompatível.",
-   "issue": 14
+   "lacuna": "Os 49 IDs, títulos e grupos e as ligações a ficheiros dos contratos são verificados no repositório. Recibos privados, âncoras e URLs externas não foram validados; a aceitação global pertence a ARC-03.",
+   "proximo_criterio": "Rever a entrega documental do PR #111; preservar os mesmos 49 IDs e a separação entre arquitetura, estado e histórico nas alterações seguintes.",
+   "issue": 14,
+   "evidencia_documental": {
+    "issue": 14,
+    "prova": "docs/evidence/m4-docs/receipt.json",
+    "ambito": "Verificação do repositório e testes do verificador, sem prova instalada ou validação dos recibos históricos privados."
+   }
   },
   {
    "id": "ARC-02",

@@ -10,6 +10,7 @@ Referência viva (curta, atualizada no sítio):
 - [adr/](adr/) — decisões de arquitetura (um ficheiro por decisão).
 - [pets/README.md](pets/README.md) — contratos normativos dos pets.
 - [status/requirements.json](status/requirements.json) — estado dos 49 requisitos (dados).
+- [status/README.md](status/README.md) — vista gerada dos mesmos 49 requisitos.
 - [status/M4.md](status/M4.md) — acompanhamento da M4 gerado de [dados](status/m4.json).
 - [status/adapters.json](status/adapters.json) — paridade observada, com âmbito e lacunas explícitos.
 - `COMPANIONS.md`, `VOICE.md`, `LINUX-VOICE-ACCOUNTS.md`, `INTEGRATIONS.md`,
@@ -21,3 +22,11 @@ arquitetura anterior.
 
 Regras: um facto, um sítio; estado em dados, não em prosa; nada de entradas
 "ponto de situação" novas.
+
+Verificar os 49 IDs contra o inventário original, a atribuição dos grupos, a vista
+gerada e os ficheiros ligados pelos contratos com `cd windows && node --test
+tests/status.test.mjs`. `node windows/scripts/check-pets-docs.mjs` (na raiz)
+mostra o âmbito das ligações verificadas. Referências históricas a `.build/` são
+contadas à parte: a menção de um recibo privado não demonstra a sua existência,
+validade ou aceitação instalada. O verificador não consulta URLs externas nem
+valida âncoras de secção.

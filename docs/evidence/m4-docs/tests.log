@@ -1,0 +1,19 @@
+✔ M4 snapshot keeps every issue open for review and makes blockers explicit (1.848886ms)
+✔ transport fixtures and backend decisions cannot promote requirements to installed acceptance (0.825237ms)
+✔ generated parity evidence belongs to the tested source and never claims live acceptance (2.38685ms)
+✔ status file declares its schema and states (1.358714ms)
+✔ every requirement has a unique stable ID and a known state (0.776154ms)
+✔ a requirement is accepted only with a proof link (0.323477ms)
+✔ every requirement points to an issue (0.307403ms)
+✔ all 49 original IDs, titles and delivery groups survive consolidation (31.581949ms)
+✔ requirements view is generated from the current status data (0.804786ms)
+✔ current pet contracts and architecture have no missing repository file links (28.751045ms)
+✔ link audit refuses broken paths and distinguishes historical receipts from misplaced links (1.082416ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.427688
