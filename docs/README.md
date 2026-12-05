@@ -1,16 +1,21 @@
 # Documentação do fork — índice
 
 Referência viva (curta, atualizada no sítio):
-- `PROJECT-AUDIT-2026-12-05.md` — estado medido e problemas.
-- `REFACTOR-PLAN.md` — plano de consolidação por fases.
-- `BUILD-VS-REUSE.md` — frameworks open source a reutilizar.
-- `adr/` — decisões de arquitetura (um ficheiro por decisão, formato do 0001).
+- [ARCHITECTURE.md](ARCHITECTURE.md) — desenho atual do sistema de pets.
+- [PROJECT-AUDIT-2026-12-05.md](PROJECT-AUDIT-2026-12-05.md) — estado medido e problemas.
+- [REFACTOR-PLAN.md](REFACTOR-PLAN.md) — plano de consolidação por fases.
+- [PETS-AUTONOMY-PLAN.md](PETS-AUTONOMY-PLAN.md) — plano de autonomia F0–F8.
+- [BUILD-VS-REUSE.md](BUILD-VS-REUSE.md) — frameworks open source a reutilizar.
+- [BACKLOG.md](BACKLOG.md) — mapa de issues e ordem de arranque.
+- [adr/](adr/) — decisões de arquitetura (um ficheiro por decisão).
+- [pets/README.md](pets/README.md) — contratos normativos dos pets.
+- [status/requirements.json](status/requirements.json) — estado dos 49 requisitos (dados).
 - `COMPANIONS.md`, `VOICE.md`, `LINUX-VOICE-ACCOUNTS.md`, `INTEGRATIONS.md`,
   `AGENTS.md` (integração de agentes de terceiros), `SPEC.md` — comportamento.
 
-Sistema de pets (contratos normativos, ainda em `feat/mochi-cli-accounts`):
-`PETS-AUTONOMY-PLAN`, `PET-MESH-CONTRACT`, `PET-CAPABILITIES-CONTRACT`,
-`PET-RULES`, `PET-FACTORY`, `SYSTEM-GUARDIAN-ARCHITECTURE`.
+Histórico (não editar, não usar como referência): [archive/](archive/) — diário de
+entregas, notas de 2026-11-17, validação, roadmap, estado de implementação e a
+arquitetura anterior.
 
-Regras: um facto, um sítio; estado em dados, não em prosa; histórico em
-`archive/`; nada de entradas "ponto de situação" novas.
+Regras: um facto, um sítio; estado em dados, não em prosa; nada de entradas
+"ponto de situação" novas.

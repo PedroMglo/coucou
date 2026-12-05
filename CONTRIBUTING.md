@@ -3,7 +3,7 @@
 Este checkout destina-se apenas a Linux. O frontend partilhado e o backend Tauri
 mantêm o nome de pasta `windows/`; isso não amplia o âmbito para Windows ou macOS.
 O estado de entrega e os critérios de aceitação estão em
-[docs/PETS-ARCHITECTURE.md](docs/PETS-ARCHITECTURE.md). As instruções upstream
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). As instruções upstream
 sobre Swift/AppKit abaixo são referência histórica para o projeto original.
 
 A fábrica de pets tem uma candidata privada revista, ainda não integrada.
