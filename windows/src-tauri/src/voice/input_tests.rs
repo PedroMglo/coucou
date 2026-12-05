@@ -116,6 +116,19 @@ fn asr_cancel_before_call_and_between_chunks_never_publishes_partial_text(){
 }
 
 #[test]
+fn capture_source_revocation_stops_the_turn_before_asr() {
+    let input=Input::prepare(configured(),crate::pet_config::defaults(),String::new()).unwrap();
+    let stop=AtomicBool::new(false);
+    assert!(super::check_capture_source_with(&stop,||Err("voice source revoked".into())).is_err());
+    assert!(stop.load(Ordering::Acquire));
+    let mut calls=0;
+    assert!(input.recognition.transcribe_with(&[0.1;16000],Some(&stop),|_,_,_|{
+        calls+=1;result("must not be recognized")
+    }).is_none());
+    assert_eq!(calls,0);
+}
+
+#[test]
 fn failing_selected_asr_never_falls_back_or_retries_another_engine(){
     for engine in ["parakeet","whisper"]{
         let mut s=configured();s.voice_asr_engine=engine.into();let plan=Recognition::prepare(&s,&crate::pet_config::defaults()).unwrap();let mut calls=0;

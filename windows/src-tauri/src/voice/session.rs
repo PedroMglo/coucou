@@ -257,6 +257,7 @@ fn listen(app: &AppHandle, stop: &Arc<AtomicBool>, idle: &mut Idle, ready: impl 
     vad.hangover = 38; // 1.14 s: retain clauses across natural Portuguese pauses.
     FINISH.store(false, Ordering::Relaxed);
     let mut meter = audio::BandMeter::default();
+    let mut source_check_at = Instant::now();
     let segment = loop {
         if stop.load(Ordering::Relaxed)
             || idle.expired(Instant::now())
@@ -264,6 +265,13 @@ fn listen(app: &AppHandle, stop: &Arc<AtomicBool>, idle: &mut Idle, ready: impl 
             || crate::notes::is_recording(app)
         {
             break None;
+        }
+        if Instant::now() >= source_check_at {
+            if let Err(error) = input.check_capture_source(stop) {
+                capture.stop();
+                return Err(error);
+            }
+            source_check_at = Instant::now() + super::input::CAPTURE_SOURCE_RECHECK;
         }
         if FINISH.swap(false, Ordering::Relaxed) {
             if let Some(segment) = vad.feed(&vec![0.0; vad.hangover * super::wake::FRAME]).into_iter().next() { break Some(segment); }

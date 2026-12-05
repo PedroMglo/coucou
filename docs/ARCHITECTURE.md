@@ -64,6 +64,16 @@ Perceber → Propor → Admitir → Reservar → Executar → Verificar → Memo
   verificar", nunca "concluído".
 - **Recuperar**: um efeito incerto é reconciliado, nunca repetido em silêncio.
 
+### Captura de voz
+
+Uma entrada de voz captura as preferências, a configuração dos pets, a origem
+autorizada, o microfone selecionado e o motor ASR antes de abrir o dispositivo.
+O endpoint nativo é identificado e mantido pelo worker de áudio; durante a
+gravação, as rotas manual e contínua revalidam a origem e a seleção a cada 250 ms.
+Uma revogação fecha a captura, descarta o áudio em memória e impede transcrição
+ou envio posterior. Os testes sintéticos não substituem a aceitação com áudio e
+hardware reais.
+
 ## 4. Progressão de autonomia por pet
 
 Avança concedendo grants a classes de ator existentes; não há esquema de níveis
