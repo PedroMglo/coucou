@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "issues": [
+    109,
+    20,
+    15,
+    81,
+    82
+  ],
+  "baseRevision": "e75149876570bc854a4f91e31d33f3ab46daa62c",
+  "sourceFilesSha256": {
+    "windows/Cargo.lock": "944acf3a3bcd1bc0324372fd4fabc5b98d1c5f0eacebbc1dc442b1a2409159d5",
+    "windows/Cargo.toml": "d922bf6cd94a7ed2a0f91a5871e6ec2d9c070a88cae019bf454d1c34980900a6",
+    "windows/crates/coucou-voice/src/edge_tts.rs": "22e91009917869d39034ece65127459ef955d5f03db3230ea57090944ced2a86",
+    "windows/crates/coucou-voice/src/lib.rs": "34beeb086716d029b02de5abd2285eeffe7174559c721285941035ce94378277",
+    "windows/crates/coucou-voice/src/selection.rs": "6ca7b3597bcada881a95f8133316eb8fd49fe4c566ac28d2756d97f33405274d",
+    "windows/crates/pets-adapters/src/lib.rs": "49c2c04d80be84caa508f58a2133db3b7149536eee369c2fcc971291eae037cd",
+    "windows/crates/pets-adapters/src/openai.rs": "cfd18e9ebbcf3c3781dfe9d7e30370ed8681eb3aa5908b3e7e2ef7fe1e2b3d18",
+    "windows/crates/pets-adapters/src/openai/tests.rs": "c7a09b9938a3f97ccaa1241ab400a3c972022e99e4c31009dbcf6bc28f574c2f",
+    "windows/crates/pets-core/src/clock.rs": "a9d018d1f96d507d1eac37507fa087596bb0e49364215e6e64f0ac224c5fb1f9",
+    "windows/crates/pets-core/src/lib.rs": "e9aa2c7419aae7077543cd300994eb36e001b49adb6b8793573178ef51df2fa6",
+    "windows/crates/pets-core/src/process.rs": "32180d953fe76f7e87c05e8adf917b0e6d81176c015dcf709e82921af3517f06",
+    "windows/crates/pets-core/src/provider.rs": "659229342778f05d40d8ee5b2d17e98f27119f700bcc73b25e66e8d116ad4689",
+    "windows/crates/pets-core/src/store.rs": "26d8916b74863137c8a095e454246987bb101f9e82495c756204fd066853c07f",
+    "windows/src-tauri/Cargo.toml": "3ef6b4790aac54a0783553c889b67331b0427038b579507281710d37ce412ef3",
+    "windows/src-tauri/src/local_chat.rs": "cc9e66362f1bc4cfb5b16b5e6577f7ac98c1f8b06cb2117aa8e121893bf73009"
+  },
+  "platform": "Debian 13, x86_64",
+  "compiler": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+  "buildProtocol": "storage_governance.builds.run, project-owned target, offline/locked, compiler and SDK identities, lease and completion receipt",
+  "rust": {
+    "passed": 29,
+    "failed": 0,
+    "ignored": 1,
+    "packages": {
+      "pets-core": {
+        "passed": 12,
+        "ignored": 0
+      },
+      "pets-adapters": {
+        "passed": 10,
+        "ignored": 0
+      },
+      "coucou-voice": {
+        "passed": 7,
+        "ignored": 1
+      }
+    },
+    "log": "docs/evidence/m4-provider/rust-tests.log"
+  },
+  "clippy": {
+    "packages": [
+      "pets-core",
+      "pets-adapters"
+    ],
+    "allTargets": true,
+    "denyWarnings": true,
+    "exitCode": 0
+  },
+  "web": {
+    "typecheckExitCode": 0,
+    "baselinePassed": 1831,
+    "baselineFailed": 1,
+    "baselineFailure": "i18n checker treated CSS classList token failed as visible English text",
+    "fix": "classList operations excluded contextually; no global failed-word exemption",
+    "passedAfterFix": 1834,
+    "failedAfterFix": 0,
+    "additionalStatusTestsPassed": 3,
+    "baselineTests": 1832
+  },
+  "referenceRunner": {
+    "unitTestsPassed": 3,
+    "nativeExecution": "not_run"
+  },
+  "hostIntegration": "not_run: pinned native SDK, ALSA/PipeWire/GTK/WebKit environment not available",
+  "liveProviders": "not_run; no account inference or Copilot quota used",
+  "installedAcceptance": false,
+  "issuesClosed": false,
+  "milestoneClosed": false,
+  "limits": [
+    "Only the first HTTP text transport is extracted; full local_chat and openai_compat still reach host state.",
+    "Complete SSE lines now obey the existing 1 MiB unfinished-line bound.",
+    "No candidate RPM was built or installed; no desktop, personal backup/restore or reboot acceptance."
+  ]
+}

@@ -10,6 +10,8 @@ Referência viva (curta, atualizada no sítio):
 - [adr/](adr/) — decisões de arquitetura (um ficheiro por decisão).
 - [pets/README.md](pets/README.md) — contratos normativos dos pets.
 - [status/requirements.json](status/requirements.json) — estado dos 49 requisitos (dados).
+- [status/M4.md](status/M4.md) — acompanhamento da M4 gerado de [dados](status/m4.json).
+- [status/adapters.json](status/adapters.json) — paridade observada, com âmbito e lacunas explícitos.
 - `COMPANIONS.md`, `VOICE.md`, `LINUX-VOICE-ACCOUNTS.md`, `INTEGRATIONS.md`,
   `AGENTS.md` (integração de agentes de terceiros), `SPEC.md` — comportamento.
 

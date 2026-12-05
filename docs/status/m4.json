@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "milestone": 4,
+  "title": "M4 — Percurso de referência de autonomia (F1/F2) e spikes",
+  "baseBranch": "fork/main",
+  "snapshotRevision": "e75149876570bc854a4f91e31d33f3ab46daa62c",
+  "snapshotOpenIssues": 37,
+  "closurePolicy": "keep_open_for_owner_review",
+  "states": [
+    "pending",
+    "in_progress",
+    "blocked_native",
+    "ready_for_review"
+  ],
+  "issues": [
+    {
+      "issue": 4,
+      "title": "[G1] Arquitetura, fábrica e identidade dos pets",
+      "state": "pending",
+      "dependsOn": [
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        81,
+        109
+      ],
+      "decision": "Épico permanece aberto; a extração do transporte não conclui as capacidades de todos os pets.",
+      "nextStep": "Aceitar contratos, identidade e paridade de cada adaptador com prova instalada."
+    },
+    {
+      "issue": 5,
+      "title": "[G2] Autonomia individual, execução e autoridade",
+      "state": "pending",
+      "dependsOn": [
+        18,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        82
+      ],
+      "decision": "O runner usa os testes existentes; nenhum runtime ou store paralelo foi criado.",
+      "nextStep": "Executar o percurso F2, resolver lacunas de lifecycle e aceitar a composição instalada."
+    },
+    {
+      "issue": 7,
+      "title": "[G4] Contexto, memória, persistência e recuperação",
+      "state": "pending",
+      "dependsOn": [
+        31,
+        32,
+        33,
+        34,
+        53,
+        54
+      ],
+      "decision": "Preservar dados pessoais e leitores anteriores; não executar restauro automático.",
+      "nextStep": "Validar composição, migração, restauro e memória no perfil candidato."
+    },
+    {
+      "issue": 14,
+      "title": "[ARC-01] Separar arquitetura, estado e histórico; atualizar prioridade para arquitetura e pets",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "Mantida a separação entre contrato, decisão, dados de estado e recibos de prova.",
+      "nextStep": "Validar os 49 IDs e as ligações dos contratos antes da aceitação global."
+    },
+    {
+      "issue": 15,
+      "title": "[ARC-02] Rever contratos quando código/decisão revelar incompatibilidade",
+      "state": "in_progress",
+      "dependsOn": [],
+      "decision": "ADR-0007 regista a fronteira de transporte; o formato dos dados persistentes não mudou.",
+      "nextStep": "Validar a integração do port no host com o SDK nativo e ligar a decisão à prova."
+    },
+    {
+      "issue": 16,
+      "title": "[ARC-03] Manter definição de sistema completo e cobertura",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "A passagem de testes sintéticos não promove nenhum dos 49 requisitos a aceite.",
+      "nextStep": "Aceitar matrizes e cenários completos; resolver todas as exceções antes do fecho global."
+    },
+    {
+      "issue": 17,
+      "title": "[PET-01] Implementar `PetDescriptor` e capacidades versionadas a partir de `pet_factory`, `pet_conf",
+      "state": "pending",
+      "dependsOn": [
+        81
+      ],
+      "decision": "Nenhuma capacidade ou grant foi promovido por existir uma nova crate.",
+      "nextStep": "Provar scopes e callers de cada pet na fábrica e na candidata instalada."
+    },
+    {
+      "issue": 18,
+      "title": "[PET-02] Associar conversa, sessão nativa, turno, tarefa e decisões com autoridade inequívoca",
+      "state": "pending",
+      "dependsOn": [
+        82
+      ],
+      "decision": "O fence anterior ao envio e os bindings capturados permanecem no host.",
+      "nextStep": "Aceitar composição de conversa, sessão, turno e decisões no lifecycle nativo."
+    },
+    {
+      "issue": 19,
+      "title": "[PET-03] Completar continuidade e decisões Gravity/Copilot/Codex segundo capacidades nativas",
+      "state": "pending",
+      "dependsOn": [
+        76,
+        81
+      ],
+      "decision": "Nenhuma chamada real ao Copilot ou consumo de quota; o catálogo não prova suporte.",
+      "nextStep": "Obter prova por protocolo de ferramentas, aprovações, sandbox e Stop."
+    },
+    {
+      "issue": 20,
+      "title": "[PET-04] Consolidar identidade, modelos, ferramentas e falhas locais/API",
+      "state": "in_progress",
+      "dependsOn": [
+        109,
+        81
+      ],
+      "decision": "Transporte LM Studio/OpenAI compatível usa o port. Binding, credencial e admissão ficam no host; sem fallback.",
+      "nextStep": "Executar testes do host e aceitar os percursos locais/API restantes."
+    },
+    {
+      "issue": 21,
+      "title": "[PET-05] Definir o contrato comum dos pets de serviço e observadores",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "O port de LLM não atribui chat, modelos ou permissões a pets de serviço.",
+      "nextStep": "Aceitar operação e caller de cada serviço, incluindo indisponibilidade e revogação."
+    },
+    {
+      "issue": 22,
+      "title": "[RUN-01] Schema e repositório de objetivos, tarefas, planos, passos e eventos; migração do estado a",
+      "state": "pending",
+      "dependsOn": [
+        82
+      ],
+      "decision": "Runner F2 seleciona os testes originais de handoff e fechos incertos.",
+      "nextStep": "Provar migração e retoma dos restantes caminhos sem renovar autoridade histórica."
+    },
+    {
+      "issue": 23,
+      "title": "[RUN-02] Admissão, fila, leases e associação da conversa de background",
+      "state": "pending",
+      "dependsOn": [
+        82
+      ],
+      "decision": "Reservas e budgets não são reconstruídos por uma infraestrutura paralela.",
+      "nextStep": "Aceitar leases, fila e restauro/adoção na composição instalada."
+    },
+    {
+      "issue": 24,
+      "title": "[RUN-03] Ciclo comum de planeamento, progresso, orçamento e conclusão",
+      "state": "pending",
+      "dependsOn": [
+        82
+      ],
+      "decision": "Preservados os budgets e as verificações de conclusão existentes.",
+      "nextStep": "Aceitar execução geral, CLI, concorrência e critérios por adaptador."
+    },
+    {
+      "issue": 25,
+      "title": "[RUN-04] Recuperação, pausa, Stop e retoma após falha",
+      "state": "pending",
+      "dependsOn": [
+        82
+      ],
+      "decision": "O runner inclui driver_closure e recuperações entre processos; ainda não executado no Fedora.",
+      "nextStep": "Validar Stop, pausa, retoma, ACK perdido e efeitos incertos no percurso nativo."
+    },
+    {
+      "issue": 26,
+      "title": "[RUN-05] Prioridades e justiça entre trabalho manual e rotinas",
+      "state": "pending",
+      "dependsOn": [
+        82
+      ],
+      "decision": "Não foram alteradas prioridades nem ativados objetivos históricos.",
+      "nextStep": "Provar justiça entre regras, pedidos manuais, delegações e dispositivos sem UI."
+    },
+    {
+      "issue": 27,
+      "title": "[EXE-01] Registo/broker de operações tipadas para ferramentas nativas, locais, MCP e desktop",
+      "state": "pending",
+      "dependsOn": [
+        80,
+        82
+      ],
+      "decision": "Nenhuma substituição do broker nem nova execução pública de efeitos.",
+      "nextStep": "Aceitar System62/Grant48, alvos nativos e ferramentas no host Tauri."
+    },
+    {
+      "issue": 28,
+      "title": "[EXE-02] Concessões por objetivo/regra e receitas limitadas; integrar aprovações existentes",
+      "state": "pending",
+      "dependsOn": [
+        77,
+        82
+      ],
+      "decision": "Conteúdo de ferramentas e frames continua a ser dado; o port não concede autoridade.",
+      "nextStep": "Provar revogação, scopes e aprovações nativas com a composição atual."
+    },
+    {
+      "issue": 29,
+      "title": "[EXE-03] Recibos e verificação de pós-condições",
+      "state": "pending",
+      "dependsOn": [
+        82
+      ],
+      "decision": "EOF e conclusão do protocolo são distintos; ambos são insuficientes para verificar um objetivo.",
+      "nextStep": "Provar recibos, pós-condições e reconciliação de Close/ACK incertos."
+    },
+    {
+      "issue": 30,
+      "title": "[EXE-04] Uso do computador e capacidades de observação",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "Testes de HTTP não certificam uso do computador ou sessão externa.",
+      "nextStep": "Provar alvo exato, observação antes/depois e recusa em sessão bloqueada."
+    },
+    {
+      "issue": 31,
+      "title": "[CTX-01] Fechar anexos múltiplos, retenção e recuperação do protótipo de 633 fontes",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "Não foram apagados nem migrados anexos ou referências antigas.",
+      "nextStep": "Fechar janelas de falha e validar migração/backup/rollback dos anexos cumulativos."
+    },
+    {
+      "issue": 32,
+      "title": "[CTX-02] Apresentação por mensagem e seleção de anexos para contexto",
+      "state": "pending",
+      "dependsOn": [
+        31,
+        81
+      ],
+      "decision": "Provas anteriores não foram contadas como nova aceitação instalada.",
+      "nextStep": "Validar os restantes adaptadores e a reversão da biblioteca 8 na composição normal."
+    },
+    {
+      "issue": 33,
+      "title": "[MEM-01] Schema de memória: preferências, contexto de projeto, episódios, derivados e resumos",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "A rotina de projeto já existente é reutilizada; não foi criada memória paralela.",
+      "nextStep": "Validar consulta e pintura após reinício em Wayland e os derivados de memória."
+    },
+    {
+      "issue": 34,
+      "title": "[MEM-02] Recuperação seletiva, correção, exclusão, revogação e retenção",
+      "state": "pending",
+      "dependsOn": [
+        33
+      ],
+      "decision": "Nenhuma alteração de grants ou recuperação de dados pessoais foi executada.",
+      "nextStep": "Validar revogação, correção, derivados/índices e retenção na composição instalada."
+    },
+    {
+      "issue": 53,
+      "title": "[DATA-01] Repositórios, migrações, retenção e backups",
+      "state": "pending",
+      "dependsOn": [
+        82
+      ],
+      "decision": "Fixtures não substituem o backup da instalação pessoal; sem restauro automático.",
+      "nextStep": "Criar backup nativo específico e validar leitores anteriores antes de qualquer adoção."
+    },
+    {
+      "issue": 54,
+      "title": "[DATA-02] Decisão e eventual backend PostgreSQL",
+      "state": "ready_for_review",
+      "dependsOn": [],
+      "decision": "Concluído no âmbito decisório atual: PostgreSQL não é requisito da entrega e não foi introduzido. Estado decidido_sem_necessidade preservado.",
+      "nextStep": "Rever a decisão de manter o backend atual; reavaliar só perante benefício medido."
+    },
+    {
+      "issue": 76,
+      "title": "[Spike S1] Adaptador ACP (Agent Client Protocol) para Codex ou Copilot CLI",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "Sem migração de CLI; preferir Codex no spike e preservar a proibição de quota real Copilot não autorizada.",
+      "nextStep": "Executar spike ACP com sessão, aprovação e cancelamento, sem tocar no Driver."
+    },
+    {
+      "issue": 77,
+      "title": "[Spike S2] Cedar para avaliar 5 grants reais da admissão",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "A autoridade atual é preservada; não foi acrescentada uma segunda política de produção.",
+      "nextStep": "Comparar Cedar com cinco grants reais, revogação e delegação antes de uma ADR de adoção."
+    },
+    {
+      "issue": 78,
+      "title": "[Spike S3] SQLite WAL como Store do pet_runtime com kill -9 por fase",
+      "state": "pending",
+      "dependsOn": [],
+      "decision": "O port Store de blobs não substitui a semântica de Dir do kernel (#101). Nenhuma migração SQLite foi executada.",
+      "nextStep": "Desenhar o store WAL preservando fd, O_NOFOLLOW, fences e durabilidade; executar kill -9 no código real."
+    },
+    {
+      "issue": 80,
+      "title": "[Spike S5] rmcp: expor 3 ferramentas do Guardian como MCP com grants por cima",
+      "state": "pending",
+      "dependsOn": [
+        110
+      ],
+      "decision": "Dependência #110 é da M5; a precedência deve ser resolvida antes da adoção rmcp. Não foi criado processo residente.",
+      "nextStep": "Definir a fronteira de sonda do Guardian e testar três ferramentas MCP com grants."
+    },
+    {
+      "issue": 81,
+      "title": "[F1] Matriz de paridade observada por adaptador (Codex, Gravity, Copilot, Ollama, LM Studio, API)",
+      "state": "in_progress",
+      "dependsOn": [
+        109
+      ],
+      "decision": "Matriz gerada de testes executados em docs/status/adapters.json; apenas quatro capacidades do transporte LM Studio têm fixtures passadas, as restantes ficam not_run.",
+      "nextStep": "Executar a matriz completa por adaptador no host e recolher evidência instalada."
+    },
+    {
+      "issue": 82,
+      "title": "[F2] Percurso de referência de autonomia com crash-tests (kill -9 por fase)",
+      "state": "in_progress",
+      "dependsOn": [
+        109
+      ],
+      "decision": "Runner seleciona testes originais de recuperação/Stop e supervisor SIGKILL; recusa filtros vazios ou fases falhadas. Não executado aqui.",
+      "nextStep": "Executar linux/test-m4-reference.py com o SDK nativo; depois aceitar janela fechada, reboot e candidata RPM."
+    },
+    {
+      "issue": 83,
+      "title": "[Defeito] Memória do renderer das Definições +44 MiB PSS vs .63",
+      "state": "blocked_native",
+      "dependsOn": [],
+      "decision": "Bloqueio observado: sem as RPMs comparáveis, GTK/WebKit do projeto ou desktop Fedora nesta sessão; nenhuma correção por hipótese.",
+      "nextStep": "Medir quatro arranques comparáveis e localizar a retenção no renderer."
+    },
+    {
+      "issue": 84,
+      "title": "[Defeito] Fallback do relay rápido do terminal sem causa demonstrada",
+      "state": "blocked_native",
+      "dependsOn": [],
+      "decision": "Bloqueio observado: sem o peer/terminal/Wayland operacional; não foi introduzida cache nem protocolo por palpite.",
+      "nextStep": "Reproduzir o fallback com o peer vivo e o relay rápido no terminal real."
+    },
+    {
+      "issue": 85,
+      "title": "[Defeito] Cartão de permissão em Xvfb: apresentação por validar",
+      "state": "blocked_native",
+      "dependsOn": [],
+      "decision": "Bloqueio observado: sem app Tauri compilada e compositor nativo do projeto; não há captura fabricada.",
+      "nextStep": "Capturar o cartão real em Xvfb/Hyprland e fixar a regressão visual/estrutural."
+    },
+    {
+      "issue": 86,
+      "title": "[Defeito] Banner do aviso diário por observar no desktop operacional (DMS)",
+      "state": "blocked_native",
+      "dependsOn": [],
+      "decision": "Bloqueio observado: o desktop DMS do utilizador não está ligado a esta sessão; nenhuma notificação real foi enviada.",
+      "nextStep": "Observar o banner no DMS operacional e ausência fora da janela autorizada."
+    },
+    {
+      "issue": 109,
+      "title": "Port de provider para os adaptadores de chat (base de pets-adapters)",
+      "state": "in_progress",
+      "dependsOn": [],
+      "decision": "Port com fake, cancelamento, consumo e erros tipados; transporte real extraído para pets-adapters. 29 testes puros passam, 1 ignorado; testes completos da app não executados.",
+      "nextStep": "Validar o host Tauri com os testes locais/runtime e confirmar a candidata instalada."
+    }
+  ]
+}

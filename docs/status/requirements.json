@@ -45,7 +45,15 @@
    "estado_original": "documentado",
    "lacuna": "Binding por dono resolvido em R6 F1 com compatibilidade e restauro comprovados no âmbito; papéis, mesh comum e lifecycle/aceitação integrais ainda abertos.",
    "proximo_criterio": "Associar cada decisão ao delta de código, migração e prova efetiva.",
-   "issue": 15
+   "issue": 15,
+   "evidencias_m4": [
+    {
+     "issue": 109,
+     "tipo": "sintetica",
+     "prova": "docs/evidence/m4-provider/receipt.json",
+     "ambito": "Port e transporte OpenAI compatível independentes; integração Tauri e aceitação instalada não executadas."
+    }
+   ]
   },
   {
    "id": "ARC-03",
@@ -100,7 +108,15 @@
    "estado_original": "parcial integrado + privado",
    "lacuna": "API HTTP/rotas têm prova sintética; janela própria manual cobre local2/CLI3/Notion. Inline nativo, contas/modelos reais e binding próprio Guardian não aceites.",
    "proximo_criterio": "Fechar retoma/adoção R43 e separar binding lógico/motor na fábrica com migração e testes.",
-   "issue": 20
+   "issue": 20,
+   "evidencias_m4": [
+    {
+     "issue": 109,
+     "tipo": "sintetica",
+     "prova": "docs/evidence/m4-provider/receipt.json",
+     "ambito": "Port e transporte OpenAI compatível independentes; integração Tauri e aceitação instalada não executadas."
+    }
+   ]
   },
   {
    "id": "PET-05",

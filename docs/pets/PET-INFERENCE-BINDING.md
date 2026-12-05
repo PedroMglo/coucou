@@ -12,6 +12,19 @@ e [estado/provas atuais](../archive/PETS-UPSTREAM-PARITY-2026-11-11.md).
 
 # Binding explícito de inferência por pet
 
+## Fronteira de transporte
+
+O port `pets_core::provider` recebe o pedido HTTP já preparado para o destino
+capturado. A admissão, o fence imediatamente antes do envio, as credenciais e
+o commit da conversa permanecem no host. O transporte OpenAI compatível de
+LM Studio usa `pets-adapters`, sem Tauri ou áudio. A extração não concede
+capacidades a outros pets nem altera a seleção de motor.
+
+O cancelamento pode retirar a future/stream ou marcar a flag partilhada; impede
+sucesso tardio. EOF sem marcador final mantém o protocolo incompleto. O ledger
+original observa os frames antes da validação de texto e conserva os contadores
+mesmo numa resposta recusada. Ver [ADR-0007](../adr/0007-provider-port.md).
+
 A revisão `inferenceRevision` pertence ao pet e é emitida pelo backend em cada alteração nativa, incluindo limpar ou reaplicar a mesma escolha. Mantém-se no formato2 após a limpeza; não se herda nem se altera através do editor legado do documento inteiro. A confirmação humana liga pet, revisão original e alteração completa, com a origem nativa ainda válida imediatamente antes da gravação atómica. Capturas que observam uma alteração ou perda da fonte ficam retiradas; restaurar valores anteriores não as reativa. Uma configuração inválida ou incompleta não é convertida numa escolha legada. O perfil autoritativo é revalidado antes de efeitos e a projeção em memória usada na reserva evita IO dentro dos mutexes de chat/fila.
 
 Os metadados são separados por motor, destino, modelo e contexto de autenticação: anónimo, credencial opcional legada ou credencial explicitamente exigida. Uma observação num contexto não confirma outro. A consulta passiva usa apenas configuração e evidência com prazo; a leitura ativa usa a mesma captura de configuração para o pedido e para a chave de cache. O registo aceita configuração2 sem indisponibilizar os restantes pets. O grupo R6 integrado localmente em F1 liga resposta por `taskRuntime`, memória de objetivo e planeamento limitado ao mesmo controlador, autoridade, orçamento, reserva física e transporte. A admissão usa a mesma projeção de configuração para rever o motor/modelo/destino; o transporte resolve a captura original depois de consultar recibos duráveis e nunca o servidor global. A memória mantém o dono lógico e a concessão identifica o adaptador que recebe os dados. Alteração durante IO retira a captura e impede sucesso tardio. A prova sintética cobre os dois sentidos Ollama/LM Studio, corpo real antes do hash/reserva, recibo sem novo efeito, revogação, receita aprovada/verificada e recusa sem efeitos; não substitui aceitação humana/nativa instalada. Ferramentas de outro dono e percursos de voz incompatíveis conservam a barreira de integração. [Checkpoint de integração R6 F1](../../.build/pet-goal-execution-next-r1/integration1034-inference-binding-r6f1/CHECKPOINT.json): 48 ficheiros de código integrados a partir das fontes exatas comprovadas; instalação .32 inalterada. O restauro aceita estritamente os campos novos, preserva escolhas/revisões como dados e aplica apenas os grants da nova decisão de ativação. O leitor C4 anterior recusa formato2 sem sobrescrever os bytes. Provas nativas319/320/322 usam GTK/WebKit, protocolos e perfis privados sintéticos; não são aceitação humana/instalada.

@@ -130,6 +130,7 @@ Conectores em falta → issue em `PedroMglo/PIF`; sem extratores paralelos.
 | Área | Local | Notas |
 |---|---|---|
 | Runtime autónomo | `windows/src-tauri/src/pet_runtime/` | ~333 ficheiros; autoridade (`authority_*`), admissão, store, leases, driver. Alvo: crate `pets-core` ([#72](https://github.com/PedroMglo/coucou/issues/72)) |
+| Ports e transporte | `windows/crates/pets-core/`, `windows/crates/pets-adapters/` | Port de provider e primeiro transporte OpenAI compatível sem Tauri/áudio; admissão e ledger permanecem no host ([ADR-0007](adr/0007-provider-port.md)) |
 | Módulos de pets | `windows/src-tauri/src/pet_*.rs` | calendário, fontes, saúde, inventário, fábrica, chat, helper |
 | Memória | `assistant_memory.rs`, `pet_memory` | com proveniência |
 | Comandos/UI | `windows/src-tauri/src/lib.rs`, `windows/src/` | TS: ilha, hub, definições, vistas |

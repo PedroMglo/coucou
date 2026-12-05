@@ -483,6 +483,9 @@ test("no known user-facing English literal outside t() in the views and settings
         }
         if (!translated.has(value) || NOT_TEXT.has(value)) continue;
         const before = text.slice(Math.max(0, m.index - 400), m.index);
+        // CSS class tokens can coincide with translated words (e.g. "failed").
+        // Exclude the DOM operation, not the word everywhere in user-facing code.
+        if (/\.classList\.(?:add|remove|toggle|contains)\(\s*$/.test(before)) continue;
         if (/\b(?:t|tl|N_)\(\s*$/.test(before)) continue;
         if (/\btn\(\s*"(?:[^"\\]|\\.)*"\s*,\s*$/.test(before) || /\btn\(\s*$/.test(before)) continue;
         offenders.push(`${relative(WINDOWS, path)}: ${JSON.stringify(value)}`);

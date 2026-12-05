@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "method": "lexical-direct-crate-references-including-tests",
+  "candidates": [
+    {
+      "path": "windows/src-tauri/src/local_chat.rs",
+      "files": 1,
+      "lines": 1143,
+      "directCrateModules": [
+        "attachment_history",
+        "chat",
+        "document_text",
+        "i18n",
+        "local_tasks",
+        "net",
+        "pet_activity",
+        "pet_calendar",
+        "pet_config",
+        "pet_documents",
+        "pet_inference",
+        "pet_memory",
+        "pet_observability",
+        "pet_runtime",
+        "pet_usage",
+        "settings"
+      ]
+    },
+    {
+      "path": "windows/src-tauri/src/openai_compat.rs",
+      "files": 1,
+      "lines": 601,
+      "directCrateModules": [
+        "attachment_history",
+        "chat",
+        "claude",
+        "i18n",
+        "local_chat",
+        "net",
+        "pet_calendar",
+        "pet_documents",
+        "pet_memory",
+        "secrets"
+      ]
+    }
+  ],
+  "extracted": [
+    {
+      "path": "windows/crates/pets-core",
+      "files": 5,
+      "lines": 648,
+      "directCrateModules": []
+    },
+    {
+      "path": "windows/crates/pets-adapters",
+      "files": 3,
+      "lines": 662,
+      "directCrateModules": []
+    }
+  ]
+}

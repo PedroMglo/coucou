@@ -1,0 +1,16 @@
+[package]
+name = "pets-adapters"
+description = "Device-free provider transports for Coucou pets; authorization stays in the host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pets-core = { path = "../pets-core" }
+# Already used by the app. No new HTTP stack, runtime, GUI, or resident service.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["time", "rt", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["net", "io-util", "sync"] }
