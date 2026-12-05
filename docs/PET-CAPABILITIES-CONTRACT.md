@@ -581,16 +581,16 @@ Ainda faltam o produtor inline, resolução funcional de importação divergente
 `pet_draft_read/write/import` são IPC do utilizador nas superfícies autorizadas; não são ferramentas de `providerModel` ou `taskRuntime`. O backend valida a admissão dos dados antes de ler e imediatamente antes de publicar. Rascunho não concede acesso ao conteúdo ao modelo, não partilha memória e não envia mensagem. O armazenamento nativo conserva identidades UTF16 exatas, revisões u64 e tombstones, limita tamanho e faz CAS por destino. `pet_draft_mode` declara explicitamente o backend suportado; erro nativo não seleciona outro armazenamento. A API IndexedDB antiga fica retida/fenced, não apagada. [Contrato privado](../.build/pet-goal-execution-next-r1/NATIVE-DRAFTS-CONTRACT-R43F6A.md). Estado: em implementação, provas pendentes, inline/reconciliação/restauro ainda abertos.
 
 
-**R43F5D validado em privado — 26/10:** SDK858 acrescenta revisão/confirmação/inspeção de backup dos dois payloads nativos admitidos e corrige a conclusão sob locks transitórios, conservando prova/aprovação e prioridade de Stop. Passaram2655 Rust/21 ignorados,23 dirigidos/1 ignorado,check-tests/build e composição nativa151;149 cobre as recusas e integridade do arquivo. São perfis, motores e escolhas sintéticos. **Rascunhos IndexedDB/inline ainda ficam fora desta cobertura**: segue persistência nativa/migração dos rascunhos, depois restauro/adoção. Raiz834 e instalação .30 preservadas; os49 critérios integrais continuam abertos. [Provas e limites](PETS-VALIDATION.md#backup-payload-conclusao-r43f5) · [Uso e cobertura](PETS-DATA-BACKUP.md).
+**R43F5D validado em privado — 26/10:** SDK858 acrescenta revisão/confirmação/inspeção de backup dos dois payloads nativos admitidos e corrige a conclusão sob locks transitórios, conservando prova/aprovação e prioridade de Stop. Passaram2655 Rust/21 ignorados,23 dirigidos/1 ignorado,check-tests/build e composição nativa151;149 cobre as recusas e integridade do arquivo. São perfis, motores e escolhas sintéticos. **Rascunhos IndexedDB/inline ainda ficam fora desta cobertura**: segue persistência nativa/migração dos rascunhos, depois restauro/adoção. Raiz834 e instalação .30 preservadas; os49 critérios integrais continuam abertos. [Provas e limites](archive/PETS-VALIDATION.md#backup-payload-conclusao-r43f5) · [Uso e cobertura](PETS-DATA-BACKUP.md).
 
-**R43F3/F4 validado em privado — 25/10:** a composição854/F4 conserva a memória selecionada ao continuar objetivos com novo consentimento e orçamento adicional explícitos. Tauri146/147 provam duas rondas, aprovações separadas, revogação durante IO e preservação por reinício/leitor antigo, com motores sintéticos. A importação legada passa a recusar proveniência nova escondida em formato antigo e catálogos de runtime que seriam omitidos. Passaram2641 Rust/21 ignorados,check/build e a composição nativa147. O timeout145 permanece sem causa exata confirmada; não é uma regressão dada como corrigida. [Provas e limites](PETS-VALIDATION.md#retoma-memoria-importacao-r43f4). Seguem backup/restauro coerente do perfil atual e adoção; raiz834 e instalação .30 preservadas. Sem novos commits ou aceitação integral dos49 requisitos.
+**R43F3/F4 validado em privado — 25/10:** a composição854/F4 conserva a memória selecionada ao continuar objetivos com novo consentimento e orçamento adicional explícitos. Tauri146/147 provam duas rondas, aprovações separadas, revogação durante IO e preservação por reinício/leitor antigo, com motores sintéticos. A importação legada passa a recusar proveniência nova escondida em formato antigo e catálogos de runtime que seriam omitidos. Passaram2641 Rust/21 ignorados,check/build e a composição nativa147. O timeout145 permanece sem causa exata confirmada; não é uma regressão dada como corrigida. [Provas e limites](archive/PETS-VALIDATION.md#retoma-memoria-importacao-r43f4). Seguem backup/restauro coerente do perfil atual e adoção; raiz834 e instalação .30 preservadas. Sem novos commits ou aceitação integral dos49 requisitos.
 
-**R43F2E2 validado em privado — 25/10:** SDK854 liga a seleção/revisão de memória aos chats manuais, vincula anexos/contexto ao token e apresenta destinos API conhecidos sem prometer contenção do fornecedor. Passaram2638 Rust/21 ignorados,1212 JS/TSC/Vite/check/build e Tauri143/144. A janela de conversa passou nos dois motores locais, três CLI e Notion/Codex; o inline tem provas de controller/unidade, com aceitação nativa pendente após falha de ativação em Xvfb. São escolhas automatizadas e providers sintéticos. [Alcance e limites](PETS-VALIDATION.md#memoria-chat-contexto-r43f2e2). Raiz834/instalação .30 preservadas; seguem retoma com memória e migração/adoção.
+**R43F2E2 validado em privado — 25/10:** SDK854 liga a seleção/revisão de memória aos chats manuais, vincula anexos/contexto ao token e apresenta destinos API conhecidos sem prometer contenção do fornecedor. Passaram2638 Rust/21 ignorados,1212 JS/TSC/Vite/check/build e Tauri143/144. A janela de conversa passou nos dois motores locais, três CLI e Notion/Codex; o inline tem provas de controller/unidade, com aceitação nativa pendente após falha de ativação em Xvfb. São escolhas automatizadas e providers sintéticos. [Alcance e limites](archive/PETS-VALIDATION.md#memoria-chat-contexto-r43f2e2). Raiz834/instalação .30 preservadas; seguem retoma com memória e migração/adoção.
 
 O consentimento manual distingue `thisRequest` (o turno/pedido lógico, que pode conter rondas do protocolo suportado) de `nativeSessionContext` (dados que a sessão nativa pode conservar). Nenhum equivale a `boundedGoalContext` ou a uma concessão de ferramentas/Sistema. A preparação nativa vincula pergunta, dono/CID, destino/modelo/credencial, referências/revisões e hash do contexto tipado/`documentSequence`; trocar esse contexto não consome a revisão original. O conjunto de endpoints API é projetado pela mesma escolha de rota usada no despacho, incluindo Responses OpenAI para calendário. A base não é apresentada como prova de um único POST, e o routing/conta/ferramentas internos não observados continuam explícitos. A descoberta de um terminal externo não autoriza a ligação de memória da conversa Mochi.
 
 
-**Histórico R43F2E1 — 25/10:** SDK850 acrescenta catálogo/seleção por revisão e revisão completa com consentimento próprio nos controlos reais de objetivos Ollama/LMStudio, além da projeção de memória por caller. Reutiliza CRUD/CAS, admissão, concessão e writer existentes. Passaram2634 Rust/21 ignorados (487 inputs nativos iguais entre E1a/E1b),1200 JS/TSC/Vite/check/build e Tauri139. Os cliques/consentimentos foram automatizados e os motores sintéticos: não é aceitação humana ou instalada. Seguem revisão manual de chat, retoma com memória e adoção/migração/entrega; os49 requisitos continuam abertos nos critérios integrais. [Provas e limites](PETS-VALIDATION.md#memoria-controlos-objetivos-r43f2e1). Raiz834 e instalação .30 preservadas.
+**Histórico R43F2E1 — 25/10:** SDK850 acrescenta catálogo/seleção por revisão e revisão completa com consentimento próprio nos controlos reais de objetivos Ollama/LMStudio, além da projeção de memória por caller. Reutiliza CRUD/CAS, admissão, concessão e writer existentes. Passaram2634 Rust/21 ignorados (487 inputs nativos iguais entre E1a/E1b),1200 JS/TSC/Vite/check/build e Tauri139. Os cliques/consentimentos foram automatizados e os motores sintéticos: não é aceitação humana ou instalada. Seguem revisão manual de chat, retoma com memória e adoção/migração/entrega; os49 requisitos continuam abertos nos critérios integrais. [Provas e limites](archive/PETS-VALIDATION.md#memoria-controlos-objetivos-r43f2e1). Raiz834 e instalação .30 preservadas.
 
 Projeção R43 no SDK850: `memory.manage` permite apenas gestão por `nativeUser` (incluindo pet inativo configurado); não é ferramenta de modelo. `memory.contextReview` admite preparação humana nas rotas nativas realmente configuradas e permanece desconhecida até resolver o alvo. `memory.goalContext` admite `nativeUser`/`taskRuntime` somente nos dois motores locais associados, com revisão, concessão e writer originais. `memory.retrieve` continua não suportado para `providerModel`. A consulta passiva não resolve credenciais, autentica contas, carrega modelos ou faz inferência. Suporte não implica disponibilidade nem autoridade; a melhoria comum não concede acesso novo.
 
@@ -610,7 +610,7 @@ integrados na composição759, com sessões/decisões nativas, primeira origem p
 de receitas em chat/voz e entrada funcional de objetivos em Tarefas, ainda sem
 entrega desta composição.** Complementa a
 [arquitetura](PETS-ARCHITECTURE.md) e orienta o primeiro incremento do
-[roadmap](PETS-ROADMAP.md). Este ficheiro não é uma descrição de um endpoint já
+[roadmap](archive/PETS-ROADMAP.md). Este ficheiro não é uma descrição de um endpoint já
 instalado nem concede autoridade de execução. O comando de leitura e a bridge
 tipada já existem nas fontes integradas. Há produtores a partir de histórico nativo e
 adoção inicial pelo chat comum, preparação da voz e observabilidade da gestão;
@@ -624,7 +624,7 @@ prompt. Não anuncia uma nova sessão como continuação da anterior nem interpr
 bypass; Copilot mantém ACP. A comparação nativa privada cobre três adaptadores
 e um pet de serviço assistido por Codex; não acrescenta execução autónoma limitada
 às CLI ou adoção de terminais externos. Os descritores continuam sujeitos aos
-limites reais de cada provider. [Provas](PETS-VALIDATION.md#continuidade-local830).
+limites reais de cada provider. [Provas](archive/PETS-VALIDATION.md#continuidade-local830).
 
 **Composição corrente834 — gestão humana de memória:** as APIs nativas
 `pet_memory_list` e `pet_memory_mutate` usam identidade da fábrica, âmbito do
@@ -634,14 +634,14 @@ conversa vazia conserva o CID/arquivo sem fabricar mensagens. Esta API de gestã
 não é ferramenta de modelo nem inclusão automática de memória nos pedidos.
 `memory.retrieve/manage` nos motores e a sua projeção por caller exigem adoção
 comum de contexto/consentimento ainda pendente em R43; não promover essa capacidade
-apenas porque existe armazenamento. [Provas](PETS-VALIDATION.md#memoria-local834).
+apenas porque existe armazenamento. [Provas](archive/PETS-VALIDATION.md#memoria-local834).
 O protótipo privado840/E1 tem contexto selecionado por decisão humana nos dois
 motores locais e nas três CLI/serviços, incluindo revogação durante decisões e
 IO próprio. Os testes das contas CLI são protocolos sintéticos; a revisão declara
 que a conta real não foi observada e conserva a autoridade do agente original.
 Ainda não promove `memory.retrieve/manage` nos motores: faltam aceitação HTTP API,
 admissão autónoma, confirmação humana funcional e projeção exata por caller.
-[Âmbito em validação](PETS-VALIDATION.md#contexto-memoria-r43).
+[Âmbito em validação](archive/PETS-VALIDATION.md#contexto-memoria-r43).
 
 
 Correção em curso R43F6C: os rascunhos Mochi novos retêm o CID existente pelo mecanismo de `Chat`, depois de validar fábrica/destino/CAS e antes de publicar. O arquivo posterior consulta referências de rascunhos sem obter locks de escrita; desconhecido conserva. Não cria conversa, mensagem ou consentimento. Rascunhos legados órfãos permanecem dados e exigem recuperação explícita ainda pendente. O limite físico é64MiB para representar os limites lógicos anteriores, sem aumentar estes últimos. Provas finais em execução.
@@ -950,7 +950,7 @@ incertos; não ativa o executor de outro provider. O objetivo passa a schema10,
 com histórico/limites/modelos anteriores vinculados. A prova de execução da
 continuação é limitada a Ollama local/Spotify; `goals.run` geral permanece
 unsupported. Serviços/observadores e adaptadores sem esse suporte não o herdam.
-[Âmbito verificado](PETS-VALIDATION.md#continuacao-local815).
+[Âmbito verificado](archive/PETS-VALIDATION.md#continuacao-local815).
 
 No incremento822, `goals.retirementReview` permite revisão nativa com alvo e
 aprovação para reduzir um grant canónico sem admissão, nunca reclamado e sem IO.
@@ -958,7 +958,7 @@ Os quatro adaptadores nativos usam o mesmo contrato de proveniência; a fábrica
 não recria aprovação/execução. A assinatura de retirada permanece no grant
 schema8, conservando consentimento e consumo anteriores. Não altera o objetivo
 nem concede limites adicionais; qualquer continuação exige outra autorização.
-Serviços/observadores não herdam esta capacidade. [Âmbito verificado](PETS-VALIDATION.md#retirada-local822).
+Serviços/observadores não herdam esta capacidade. [Âmbito verificado](archive/PETS-VALIDATION.md#retirada-local822).
 
 No incremento823, a recuperação e as consultas de passo/receita distinguem
 contabilização congelada por uma continuação autenticada. `accountingFrozen`
@@ -966,7 +966,7 @@ e `recordedResult` são projeções de leitura; não constituem uma capacidade n
 de execução ou uma liquidação retroativa. A origem, grants e encargos anteriores
 permanecem exatos; resultados ausentes não viram sucesso pelo estado atual do
 Sistema. A execução verificada continua limitada ao adaptador Ollama local e ao
-leitor privado, sem anunciar paridade nos restantes pets. [Âmbito verificado](PETS-VALIDATION.md#recuperacao-local823).
+leitor privado, sem anunciar paridade nos restantes pets. [Âmbito verificado](archive/PETS-VALIDATION.md#recuperacao-local823).
 
 No incremento825, a revisão de continuação existente recebe uma opção explícita
 para preparar trabalho novo mantendo efeitos históricos desconhecidos. Não é
@@ -976,7 +976,7 @@ Ollama com receitas individualmente aprovadas é aceite. Outras operações,
 origens ausentes e modos sem esse catálogo mantêm recusa. O manifesto schema2
 e o consumo conservam-se no histórico, sem tornar sucesso um efeito desconhecido.
 Os descritores dos restantes pets conservam os limites reais de execução.
-[Âmbito verificado](PETS-VALIDATION.md#incerteza-local825).
+[Âmbito verificado](archive/PETS-VALIDATION.md#incerteza-local825).
 
 ## 5. Condições por grupo de pets
 
@@ -1000,7 +1000,7 @@ consentimento e claim e verificada antes de inferir. Reutilizar streaming não
 concede voz, shell ou gestão de modelos. As APIs ainda sem adaptador mantêm o
 seu estado anterior. Dez percursos nativos privados passaram; motor/cofre reais,
 restante paridade e entrega mantêm aceitação própria.
-[Provas](PETS-VALIDATION.md#paridade-local828).
+[Provas](archive/PETS-VALIDATION.md#paridade-local828).
 
 ## 6. Concorrência, atualizações e exposição
 
@@ -1107,7 +1107,7 @@ Próximo: R9C2C2B2, concessão de divulgação própria e sucessor determinísti
 
 ### R9C2C2B2D1 — revisão exata da origem e dependências integrada1133 (2026-11-04T08:11:33.669573+00:00)
 
-A superfície nativa de revisão de resultado apresenta agora motor/adaptador/modelo e destino original autenticados, input hash, tempos, excerto UTF-8 e cobertura, destinatário/configuração e referências exatas das fontes. Capturas próprias da memória, delegação e destinatário são invalidadas de forma permanente ao observarem alterações; há revalidação no writer de publicação. Reutiliza NativePlanReview/Authority/Target/Capture; sem formato persistente ou ledger novos. A confirmação continua DATA-only: divulgação e execução dependem de D2, ainda aberto. Evidência detalhada em `docs/PETS-VALIDATION.md` e `.build/pet-goal-execution-next-r1/RESULT-DISCLOSURE-R9C2C2B2D1-FINAL-VERIFICATION-F1.json`. Os43+6 critérios integrais continuam abertos. Sem commits, publicação ou instalação.
+A superfície nativa de revisão de resultado apresenta agora motor/adaptador/modelo e destino original autenticados, input hash, tempos, excerto UTF-8 e cobertura, destinatário/configuração e referências exatas das fontes. Capturas próprias da memória, delegação e destinatário são invalidadas de forma permanente ao observarem alterações; há revalidação no writer de publicação. Reutiliza NativePlanReview/Authority/Target/Capture; sem formato persistente ou ledger novos. A confirmação continua DATA-only: divulgação e execução dependem de D2, ainda aberto. Evidência detalhada em `docs/archive/PETS-VALIDATION.md` e `.build/pet-goal-execution-next-r1/RESULT-DISCLOSURE-R9C2C2B2D1-FINAL-VERIFICATION-F1.json`. Os43+6 critérios integrais continuam abertos. Sem commits, publicação ou instalação.
 
 
 ### R9C2C2B2D2 — entrega autorizada integrada1138 (2026-11-04T09:52:11.346927+00:00)

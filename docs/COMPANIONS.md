@@ -32,8 +32,8 @@ Prioridade atual: arquitetura primeiro, desenvolvimento dos pets a seguir;
 Sistema segue os contratos dos pets e frontend/UX continua adiado salvo bloqueadores.
 O objetivo integral continua ativo. Arquitetura em
 [PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md), plano em
-[PETS-ROADMAP.md](PETS-ROADMAP.md) e estado/aceitação em
-[PETS-IMPLEMENTATION-STATUS.md](PETS-IMPLEMENTATION-STATUS.md); avaliação de
+[PETS-ROADMAP.md](archive/PETS-ROADMAP.md) e estado/aceitação em
+[PETS-IMPLEMENTATION-STATUS.md](archive/PETS-IMPLEMENTATION-STATUS.md); avaliação de
 reaproveitamento em [AI-LOCAL-REUSE.md](AI-LOCAL-REUSE.md).
 
 # Living companions on Linux

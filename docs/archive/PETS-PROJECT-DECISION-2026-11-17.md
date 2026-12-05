@@ -116,7 +116,7 @@ confirmação pendente de outro uso e uma preparação nova foram recusadas.
 O RPM 60 repetiu o percurso com o próprio executável. O ensaio de
 restauro abriu o recibo em histórico após novo reinício. O rascunho
 do destinatário mantém a sua própria admissão por fazer.
-[Resultado no pacote](../PETS-VALIDATION.md#rpm60-correspondencia-2111).
+[Resultado no pacote](PETS-VALIDATION.md#rpm60-correspondencia-2111).
 
 O primeiro binário chegou à proposta, mas a conversa pública de origem
 não coincidia com a sessão privada do recibo. A comparação passou com
@@ -341,7 +341,7 @@ no RPM privado .77, mediante uma autorização distinta para a revisão exata
 da nota. Uso prolongado, qualidade semântica, experiência instalada e os
 restantes critérios AUTO-04 mantêm-se em aberto. Guardar uma escolha regista
 dados. Autorizar ferramentas ou ações do Guardian exige uma decisão própria.
-[Ensaio nativo](../PETS-VALIDATION.md#resposta-revista-em-rotina-futura-2211).
+[Ensaio nativo](PETS-VALIDATION.md#resposta-revista-em-rotina-futura-2211).
 
 ## Verificação no pacote normal50
 

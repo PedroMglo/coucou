@@ -26,7 +26,7 @@ automática do modelo de chat na migração. Até confirmar uma escolha, o perfi
 com a opção antiga cola a transcrição local com aviso. Perfis com escolha já
 guardada no Flow conservam-na. A revisão foi recuperada como escolha opcional
 de destino e modelo, com migração intencional em relação ao oficial.
-[Provas e limites](../PETS-VALIDATION.md#flow-escolha-independente-2311).
+[Provas e limites](PETS-VALIDATION.md#flow-escolha-independente-2311).
 
 **23/11 — anexar por arrasto preservado na .105.** No oficial `841a81ce`, o
 ficheiro abre uma ação de análise. A .105 liga o ficheiro à conversa do pet
@@ -56,7 +56,7 @@ O oficial 0.5.0 abriu o predefinido sem perguntar. O RPM 56 conservou
 a escolha explícita e recusou gravar com outra fonte. A correção
 na fonte atual assinala a opção indisponível e abre o seletor a partir
 do aviso. Depois de escolher uma fonte disponível, passaram ditado,
-colagem e reinício no binário privado. [Comparação e provas](../PETS-VALIDATION.md#ditado-microfone-indisponivel-2011).
+colagem e reinício no binário privado. [Comparação e provas](PETS-VALIDATION.md#ditado-microfone-indisponivel-2011).
 
 **20/11 — reduzido o custo de arranque com os pets de desktop desligados.**
 O fork evita alocar a janela até à primeira ativação nesta configuração.
@@ -64,13 +64,13 @@ O ensaio privado retirou um processo WebKit e mediu menos 27 a 41 MiB
 de PSS. A ativação, a ocultação e o reinício passaram no binário
 corrigido. O pacote 55 congelado conserva o comportamento medido
 na comparação abaixo.
-[Resultados do arranque e limites](../PETS-VALIDATION.md#arranque-pets-desligados-2011).
+[Resultados do arranque e limites](PETS-VALIDATION.md#arranque-pets-desligados-2011).
 
 A ativação e ocultação também passaram em Wayland num perfil privado.
 O centro ficou aberto, o mesmo pedido Codex sintético continuou acessível
 e o Stop encerrou-o sem reaparecer após reinício. No modo de barra, os pets
 só foram mostrados depois de chegar a geometria do compositor.
-[Percurso Wayland e limites](../PETS-VALIDATION.md#wayland-pets-centro-2011).
+[Percurso Wayland e limites](PETS-VALIDATION.md#wayland-pets-centro-2011).
 
 O próprio RPM 56 confirmou o modo de barra e o ciclo dos pets em
 Wayland privado. No mesmo pacote passaram anexos nos chats Ollama e
@@ -78,7 +78,7 @@ Anthropic, o restauro das conversas e a revisão/sucessão de regras 6/7.
 Os ensaios usaram perfis gerados. A instalação 44 continua a ser a
 composição operacional. O novo formato da biblioteca requer um
 backup anterior compatível para reabrir as conversas numa reversão
-para a 44. [Pacote, evidência e limites](../PETS-VALIDATION.md#rpm56-percursos-2011).
+para a 44. [Pacote, evidência e limites](PETS-VALIDATION.md#rpm56-percursos-2011).
 
 **20/11 — recursos e resposta durante dois percursos ativos.**
 No Hub com a mesma geometria, o RPM 55 teve mediana de 64 ms até
@@ -87,7 +87,7 @@ O 55 usou menos CPU e mais memória. No cartão Vercel, a mediana
 ficou em 15 ms no 55 e 24 ms no oficial, com alturas diferentes
 e maior PSS no fork. A 44 e a 55 tiveram valores próximos no Hub.
 Os resultados descrevem a navegação ensaiada em X11 privado.
-[Método, resultados e limites](../PETS-VALIDATION.md#recursos-ativos-2011).
+[Método, resultados e limites](PETS-VALIDATION.md#recursos-ativos-2011).
 
 **18/11 — Vercel com atualização nativa e detalhe estável.**
 
@@ -96,7 +96,7 @@ Os resultados descrevem a navegação ensaiada em X11 privado.
 | Atualizar, listar, abrir detalhe e recuperar de 401 | Preservado no ensaio nativo | Oficial e fork consultaram o mesmo caminho do servidor sintético e mostraram os estados, commit, branch e ligação. |
 | Manter o detalhe aberto durante atualização | Limitação herdada, corrigida | Oficial e fork anterior trocavam o deploy pelo mais recente. A correção mantém o ID escolhido e indica se esse deploy sair da lista atual. |
 
-[Comparação, composição e limites](../PETS-VALIDATION.md#vercel-1811).
+[Comparação, composição e limites](PETS-VALIDATION.md#vercel-1811).
 
 **22/11 — cartão Vercel na composição do PR #2.**
 O cartão conservou o deploy selecionado quando chegou um mais recente.
@@ -119,7 +119,7 @@ local sintético, resposta e reinício. Os adaptadores API passam a
 mostrar o resultado observado da preparação junto de cada cópia.
 OpenAI e Google AI abriram conversas distintas com as rotas esperadas.
 A validação ponta a ponta desta entrega cobre Anthropic em perfil privado.
-[Prova e limites](../PETS-VALIDATION.md#anexos-api-1811).
+[Prova e limites](PETS-VALIDATION.md#anexos-api-1811).
 
 **18/11 — preparação textual por cópia visível no histórico local.**
 O arrasto de ficheiros para a conversa mantém o percurso comparado
@@ -128,7 +128,7 @@ proveniência. Num binário de desenvolvimento, o resultado parcial
 identifica a cópia afetada e persiste após reinício. A comparação de
 cobertura aplica-se ao chat local ensaiado. A instalada 44 continua
 operacional e a correção está fora do RPM 55 já verificado.
-[Comparação e provas](../PETS-VALIDATION.md#cobertura-anexos-1811).
+[Comparação e provas](PETS-VALIDATION.md#cobertura-anexos-1811).
 
 **18/11 — correções de anexos e sucessão reunidas no RPM 55.**
 O pacote confirmou a retirada de anexos e o histórico após reinício.
@@ -155,7 +155,7 @@ a seleção visível e o pedido atual, mas deixava os bytes preparados
 na mensagem anterior que o Coucou reenviava. A correção validada em
 binário privado conserva o diálogo e valida a seleção para cada novo
 envio dos ficheiros. A proposta 53 fica suspensa.
-[Comparação do percurso e prova](../PETS-VALIDATION.md#retirada-anexos-1811).
+[Comparação do percurso e prova](PETS-VALIDATION.md#retirada-anexos-1811).
 
 **18/11 — anexos múltiplos com proveniência visível por pedido.**
 A comparação com o oficial 0.5.0 mantém a prova anterior de arrastar
@@ -166,7 +166,7 @@ A fonte posterior mostra esses IDs e a fase num resumo recolhido.
 O executável de desenvolvimento leu os mesmos dados após reiniciar
 em X11 privado. Um novo pedido sem anexos conservou a história
 e não voltou a enviar o conteúdo dos ficheiros.
-[Comparação dos dois binários e limites](../PETS-VALIDATION.md#anexos-por-pedido-1811).
+[Comparação dos dois binários e limites](PETS-VALIDATION.md#anexos-por-pedido-1811).
 
 **18/11 — recursos em repouso do RPM 53 comparados com a 44 e o oficial.**
 Seis arranques nativos em perfis privados no Hyprland, com ordem
@@ -448,7 +448,7 @@ de certificados ou alteração instalada. [Recibos e delta de teste](../../.buil
 O próprio RPM 59 confirmou a indicação de falha de ligação nos quatro
 cartões com os destinos originais. O ensaio de recuperação conserva o
 âmbito do binário de desenvolvimento.
-[Verificação do RPM](../PETS-VALIDATION.md#rpm59-servicos-2111).
+[Verificação do RPM](PETS-VALIDATION.md#rpm59-servicos-2111).
 
 **22/11 — composição do PR #2.** O executável intacto voltou a
 publicar um aviso em cada cartão após a recusa dos quatro túneis.
@@ -467,7 +467,7 @@ O ensaio nativo da correção confirmou zero GETs nos dois casos.
 A atualização pelo cartão e a agendada mantiveram a leitura de
 workflows da instância escolhida após reativação.
 Este comportamento de pausa ainda não foi comparado no oficial.
-[Reprodução e âmbito](../PETS-VALIDATION.md#integracoes-pausa-2111).
+[Reprodução e âmbito](PETS-VALIDATION.md#integracoes-pausa-2111).
 
 <a id="n8n-instancia-2111"></a>
 ## 21/11 — mudança de instância n8n com IDs de execução iguais
@@ -491,7 +491,7 @@ As provas usam dois servidores locais gerados, HTTP de leitura, cofre
 privado e X11. O RPM 59 confirmou a mudança com ID igual, a resposta
 atrasada de A e o detalhe de erro.
 [Comparação e recibos](../../.build/n8n-instance-switch-20261121-r2/VERIFIED.json) ·
-[Verificação do RPM](../PETS-VALIDATION.md#rpm59-servicos-2111).
+[Verificação do RPM](PETS-VALIDATION.md#rpm59-servicos-2111).
 
 <a id="flow-portal-wayland-2111"></a>
 ## 21/11 — colagem do ditado por portal em Wayland privado
@@ -520,7 +520,7 @@ descartável. O portal expôs teclado, `NotifyKeyboardKeysym` e
 `ConnectToEIS`. Nessa sessão foi consultada apenas a disponibilidade.
 Falta o percurso com consentimento humano e inserção através do portal
 real. O Hyprland operacional continua com a alternativa manual no
-âmbito da consulta anterior. [Provas](../PETS-VALIDATION.md#rpm59-flow-portal-2111).
+âmbito da consulta anterior. [Provas](PETS-VALIDATION.md#rpm59-flow-portal-2111).
 
 <a id="flow-copia-wayland-2011"></a>
 ## 20/11 — histórico de ditado e alternativa à colagem automática em Wayland
@@ -701,7 +701,7 @@ A .68 reuniu essa correção com as de decisões e cópia de código.
 O próprio RPM passou o arrasto de PDF e texto, a retirada do PDF
 antes do envio seguinte e a recuperação do histórico após
 reinício. O rótulo também foi observado ao reabrir o histórico
-gerado na .53. [Validação .68](../PETS-VALIDATION.md#rpm68-paridade-2211).
+gerado na .53. [Validação .68](PETS-VALIDATION.md#rpm68-paridade-2211).
 
 <a id="recursos-instalada-62-2111"></a>
 ## 21/11 — consumo da sessão instalada .62
@@ -751,8 +751,8 @@ determinar. [Amostra operacional](../../.build/installed63-observation-20261123/
 | Reconexão no oficial e no fork após perda breve | Melhorado no fork no ensaio nativo | Com a escuta estável, o oficial 0.5.0 ficou oito segundos sem ligação após voltar a mesma origem com outro número de série. Desligar e voltar a ligar recuperou a captura. A .66 e a compilação de desenvolvimento retomaram automaticamente em menos de um segundo. Tanto o oficial como o fork libertaram o microfone ao desligar. |
 | Microfone físico e Bluetooth | Ainda não verificado | O ensaio usou duas origens PipeWire virtuais e uma política de ligação ao dispositivo explicitamente escolhido. |
 
-[Reconexão e continuidade](../PETS-VALIDATION.md#voz-reconexao-2111) ·
-[Estado da captura](../PETS-VALIDATION.md#hotword-estado-2111) ·
+[Reconexão e continuidade](PETS-VALIDATION.md#voz-reconexao-2111) ·
+[Estado da captura](PETS-VALIDATION.md#hotword-estado-2111) ·
 [Comparação nativa com o oficial](../../.build/upstream-hotword-replug-20261121/VERIFIED.json).
 
 ## 21/11 — animação do Hub em repouso
@@ -764,7 +764,7 @@ determinar. [Amostra operacional](../../.build/installed63-observation-20261123/
 | CPU do Hub visível | Degradada no cenário original do issue, corrigida nos RPMs .63 e .64 | Três rondas curtas, com os RPMs exatos .62 e .63 e Sway privado por software, mediram uma redução mediana de 71,4%. As medianas com Hub oculto foram 28,10% e 26,85% de um núcleo. A .64 conserva o mesmo código de renderização. |
 | CPU e memória na sessão operacional | Amostradas na .63 após o novo arranque | A amostra passiva observou a versão lançada pelo serviço de login. A comparação controlada com a .62 na estação continua em aberto. |
 
-[Medições, comportamento e limites](../PETS-VALIDATION.md#hub-cpu-issue1-2111).
+[Medições, comportamento e limites](PETS-VALIDATION.md#hub-cpu-issue1-2111).
 
 ## 21/11 — navegação espaçada no oficial e na .62
 
@@ -977,7 +977,7 @@ janela certa para cada backend. O botão «Abrir o terminal desta sessão»
 do chat flutuante focou o WezTerm Codex. Depois de o fechar, o comando
 original continuou a abrir só a pasta. A prova da interface começou
 pela abertura nativa do chat com a sessão externa escolhida.
-[Provas e limites](../PETS-VALIDATION.md#hyprland-foco-2111).
+[Provas e limites](PETS-VALIDATION.md#hyprland-foco-2111).
 
 A correção seguinte cobre também a saída imediata do relay. O
 mesmo ensaio com Codex e Copilot passou três vezes no desenvolvimento
@@ -987,7 +987,7 @@ se o seu PID foi entretanto reutilizado.
 O executável do RPM 61 repetiu os três ensaios com sucesso no Hyprland
 isolado. No X11 privado, a terceira tentativa de cada série ficou
 sem confirmação do foco ou abertura da pasta.
-[Provas do pacote](../PETS-VALIDATION.md#rpm61-nativo-2111).
+[Provas do pacote](PETS-VALIDATION.md#rpm61-nativo-2111).
 
 <a id="relay-lifecycle-1711"></a>
 ## 17/11 — fronteira de vida do processo que liga o relay
@@ -1543,11 +1543,11 @@ passaram no teste dirigido do controlo. O RPM continua privado.
 | Contexto do residente por domínio no centro | **Degradado no contrato do fork48; corrigido e validado no próprio RPM49** | Oficial0.5.0 oferece o widget n8n (prova30), sem este centro.48 encaminhava o botão direito n8n para Sessões/contagens CLI.49 consome contextAction/metrics da fábrica: clique a partir do Codex abre o widget n8n, sem contagem CLI/chat; inverso conserva Sessões Codex. Duas imagens atuais observadas em X11 privado, zero inferências. Widget sem chave neste caso; backend/HTTP anterior48 mantêm seu âmbito. Sem entrega instalada ou menu flutuante certificado. [Prova49](PETS-INSTALLED-DELIVERY-49.md). |
 | Chat e modelos em pets de aplicações/serviços | **Retirada intencional por domínio40/42; validada no RPM48** | Os widgets de ferramenta do oficial são o valor a preservar. O fork até39 associava assistentes Codex genéricos aos serviços. A regra do proprietário retira conversa/modelos/métricas/sessões de inferência desses pets, sem apagar preferências ou história. A política pertence aos moldes llm/application, nunca à base, conta ou preferência individual. O RPM48 mostrou n8n com workflow e sem controlos LLM, recusou chat/modelos/envio e conservou dados após reinício; conversa sintética só no Codex. Outros serviços conservam contratos/fixtures; não há nova aceitação nativa integral de todos eles. Não é regressão a recuperar nem entrega instalada. [Âmbito48](PETS-INSTALLED-DELIVERY-48.md). |
 | Chat integral e outros motores de inferência | **Ainda não verificado quanto à paridade integral** | As provas de código/anexos usam uma inferência sintética por execução, sem autenticação ou quota real. Os percursos equivalentes dos outros providers e das suas ferramentas continuam abertos. Preservar destinos/modelos escolhidos e ausência de fallback. |
-| Chat quando um objetivo ocupa o mesmo motor | **Degradado na .74 do fork. Corrigido e validado na .75 privada.** | A .74 recusava o envio antes do HTTP, retirava o rascunho do campo e deixava o botão desativado após a libertação do motor. A .75 conserva o rascunho na conversa e permite repetir com um clique explícito. Uma falha depois do envio conserva a revisão do pedido. [Comparação nativa](../PETS-VALIDATION.md#chat-fila-recurso-2211). |
-| Retoma das conversas CLI geridas pelo Coucou | **Sessão e pasta verificadas na .69 privada. Troca de conta Codex corrigida.** | Este percurso pertence ao fork. A .68 enviava à segunda conta sintética um pedido da sessão anterior. A .69 recusa o envio, retoma com a conta original e permite começar outra conversa com a conta atual. O histórico anterior permanece acessível. A verificação de troca de conta abrange Codex. [Ensaios](../PETS-VALIDATION.md#cli-retoma-conta-2211). |
+| Chat quando um objetivo ocupa o mesmo motor | **Degradado na .74 do fork. Corrigido e validado na .75 privada.** | A .74 recusava o envio antes do HTTP, retirava o rascunho do campo e deixava o botão desativado após a libertação do motor. A .75 conserva o rascunho na conversa e permite repetir com um clique explícito. Uma falha depois do envio conserva a revisão do pedido. [Comparação nativa](PETS-VALIDATION.md#chat-fila-recurso-2211). |
+| Retoma das conversas CLI geridas pelo Coucou | **Sessão e pasta verificadas na .69 privada. Troca de conta Codex corrigida.** | Este percurso pertence ao fork. A .68 enviava à segunda conta sintética um pedido da sessão anterior. A .69 recusa o envio, retoma com a conta original e permite começar outra conversa com a conta atual. O histórico anterior permanece acessível. A verificação de troca de conta abrange Codex. [Ensaios](PETS-VALIDATION.md#cli-retoma-conta-2211). |
 | Spotify/MPRIS: reprodução e controlos | **Preservado no âmbito nativo comparado** | RPM oficial0.5.0 e RPM normal44/Source10 passaram abrir sem efeito, reprodução/pausa, anterior/seguinte, shuffle, repetição, volume, posição ligada à faixa exata, sinal externo de metadados, reinício sem repetição de comandos e desaparecimento do leitor. Foram clicados controlos reais; o serviço MPRIS sintético registou as chamadas D-Bus efetivas. Capturas de ambos inspecionadas e legíveis. No fork, uma recusa sintética de Next foi mostrada sem retry automático. Não certifica Spotify real, dispositivos, pesquisa externa ou qualidade sonora. |
 | Resumo semanal e partilha | **Preservados nos percursos nativos ensaiados; apresentação atual observada no compositor real** | Oficial0.5.0 e Source10 exportaram PNGs iguais no mesmo X11 privado. O RPM normal Source29 mostrou resumo e partilha completos no Hyprland, exportou PNGs1080×1920 com/sem projeto, registou atividade sintética pelo socket e conservou ocultação/histórico/imagem após reinício. As exportações atuais Wayland e anteriores X11 diferem nos pixels/fontes, com mesmos dados/layout/privacidade observados; não se alega igualdade entre backends. Semana anterior semeada explicitamente; não prova disparo automático de segunda-feira, clipboard de imagem ou uso instalado. |
-| Copiar imagem do resumo semanal | **Preservado em X11 privado** | O oficial 0.5.0 e a .80 copiaram um PNG de 1080 × 1920 com os mesmos píxeis do respetivo ficheiro exportado. Com e sem nomes de projeto, o hash da exportação coincidiu entre os dois executáveis e mudou quando se alterou a opção de privacidade. No Sway privado, o gesto automatizado manteve o PNG de controlo em ambos e o teclado não focou a vista; a cópia com gesto nativo continua por verificar. [Comparação](../PETS-VALIDATION.md#resumo-imagem-clipboard-2211) |
+| Copiar imagem do resumo semanal | **Preservado em X11 privado** | O oficial 0.5.0 e a .80 copiaram um PNG de 1080 × 1920 com os mesmos píxeis do respetivo ficheiro exportado. Com e sem nomes de projeto, o hash da exportação coincidiu entre os dois executáveis e mudou quando se alterou a opção de privacidade. No Sway privado, o gesto automatizado manteve o PNG de controlo em ambos e o teclado não focou a vista; a cópia com gesto nativo continua por verificar. [Comparação](PETS-VALIDATION.md#resumo-imagem-clipboard-2211) |
 | Guarda-roupa: escolha e persistência existentes | **Preservado no âmbito nativo comparado** | Escolher Crown pela UI mostra a coroa e guarda a preferência, mantida após reinício nos dois RPMs. O oficial grava settings.json; o fork grava o payload canónico da fábrica e preserva o ficheiro legado. Não foi necessário alterar o produto. Captura atual legível. Não prova escolhas individuais de todos os pets ou todas as roupas/animações. |
 | Atalhos globais X11: editor, mute, guarda-roupa e chat | **Preservado no âmbito nativo comparado; revisão alterada intencionalmente** | RPM oficial0.5.0 e RPM atual44/Source10 registaram três atalhos num X11 privado. O editor recebeu teclas reais e mudou mute para Ctrl+Alt+Shift+S; a tecla anterior deixou de executar, a nova alternou duas vezes e os outros atalhos mantiveram-se após essa alteração de preferências. Ctrl+Alt+G abriu o guarda-roupa e Ctrl+Alt+Space abriu o chat do pet Ollama, com foco e escrita real de qakeytext, sem envio. A configuração persistiu após reinício. Perfis novos válidos registaram inicialmente em ambos; após edição/revisão nativa, o fork exige nova revisão no reinício e não regista implicitamente. A revisão foi clicada apenas num perfil sintético, sem representar aprovação humana. Não prova todos os atalhos, layouts, conflitos entre apps, portal Wayland ou sessão instalada. |
 | Atalhos next/previous e retorno a permissões/perguntas | **Preservado no âmbito nativo comparado** | Oficial0.5.0/841a81ce e privada71e4889d: mesmo ciclo completo e inverso, com workspace Claude legítimo, e retorno ao pedido original ainda sem resposta. XTest/socket nativos privados; sem aceitação Wayland/instalada. [Provas](#atalhos-pedidos-cli-1711). |
@@ -1555,14 +1555,14 @@ passaram no teste dirigido do controlo. O RPM continua privado.
 | Abrir/fechar a ilha no modo atual de pets | **Degradado no RPM51; corrigido e validado na privada7d274c3c** | Oficial alterna abrir/fechar;51 abre sempre. A correção usa contexto nativo e collapse existente; chamadas sem toggle conservam abertura explícita. Mesmo protocolo de teclas e estado antes de agir. Falta pacote sucessor e compositor real. [Provas](#ilha-terminal-1711). |
 | Centro dos pets durante a configuração da barra | **Degradado no 52 em Wayland. Corrigido e verificado em binário privado posterior.** | O centro chegava a expandir e a atualização em segundo plano podia ocultá-lo. O backend preserva agora a navegação existente enquanto reconcilia a barra compacta. Confirmado no Hyprland com primeira abertura, atualização em segundo plano e fecho explícito. [Provas](PETS-INSTALLED-DELIVERY-52.md). |
 | Mostrar/ocultar os pets no desktop | **Degradado no fork anterior; adaptado intencionalmente e recuperado na privada12230fac** | Oficial faz sair/voltar o singleton; o fork anterior recebia a tecla sem efeito. Agora alterna a apresentação dos pets configurados, sem mudar pausa/roster/modelos. Atalho, controlo Geral, janela real, reinício e pedido pendente intacto passaram em X11 privado. Falta pacote sucessor, compositor real e entrega. [Provas e limites](#desktop-pets-1711). |
-| Abrir janela/pasta da sessão | **Limitação corrigida e verificada no RPM 62.** | Oficial e RPM 60 abriram só a pasta no Hyprland isolado. A .62 focou o WezTerm certo, incluindo pelo botão do chat. A .61 teve perdas de efeito em X11. A .62 passou duas séries de cinco sessões no X11 privado e abriu a pasta quando a ligação perdeu a origem. [Provas e âmbito](../PETS-VALIDATION.md#rpm62-nativo-2111). |
-| Ajustar o volume do Spotify durante uma resposta pendente | **Degradado na .69. Corrigido e validado no RPM privado .70.** | Com o primeiro pedido em espera, o gesto começou em 61%, passou por 34% e terminou em 61%. O oficial terminou em 61%. A .69 ficou nos 34% após soltar o cursor. A .70 conservou 61% com um único envio. Um gesto que terminou nos 50% confirmou que a fila mantém uma última escolha diferente. [Comparação nativa](../PETS-VALIDATION.md#spotify-volume-retoma-2211). |
+| Abrir janela/pasta da sessão | **Limitação corrigida e verificada no RPM 62.** | Oficial e RPM 60 abriram só a pasta no Hyprland isolado. A .62 focou o WezTerm certo, incluindo pelo botão do chat. A .61 teve perdas de efeito em X11. A .62 passou duas séries de cinco sessões no X11 privado e abriu a pasta quando a ligação perdeu a origem. [Provas e âmbito](PETS-VALIDATION.md#rpm62-nativo-2111). |
+| Ajustar o volume do Spotify durante uma resposta pendente | **Degradado na .69. Corrigido e validado no RPM privado .70.** | Com o primeiro pedido em espera, o gesto começou em 61%, passou por 34% e terminou em 61%. O oficial terminou em 61%. A .69 ficou nos 34% após soltar o cursor. A .70 conservou 61% com um único envio. Um gesto que terminou nos 50% confirmou que a fila mantém uma última escolha diferente. [Comparação nativa](PETS-VALIDATION.md#spotify-volume-retoma-2211). |
 | Multimédia adicional e outros atalhos | **Ainda não verificado de ponta a ponta nesta comparação** | Permanecem efeitos fora dos percursos documentados, incluindo dispositivos e volume do anfitrião, outros layouts e conflitos de atalhos, portal Wayland e outras ações globais. |
-| Atalho ocupado por outra aplicação em X11 | **Preservado no âmbito verificado** | O oficial 0.5.0, a .69 e a .70 mostraram o conflito de Ctrl+Alt+S. A aplicação que reservou a combinação recebeu a tecla e o Coucou manteve o estado de som. Abrir o guarda-roupa por outro atalho continuou a funcionar. Após libertação e reinício, o atalho voltou a alternar o som. [Comparação nativa](../PETS-VALIDATION.md#atalho-x11-ocupado-2211). |
-| Atalhos do compositor em Wayland sem portal | **Preservados com a aplicação aberta. Limitação de arranque herdada corrigida na .71 privada.** | O oficial 0.5.0 e a .70 perderam o primeiro pedido quando o Coucou estava fechado. A .71 alternou o som logo no arranque pelo compositor, abriu o guarda-roupa e apresentou o chat do Codex com esse pet principal. [Comparação](../PETS-VALIDATION.md#atalhos-wayland-arranque-2211). |
-| Atalho para conversar com Ollama como pet principal | **Degradado na .71. Seleção corrigida na .72 e escrita validada na .74 privada.** | Na .71, o perfil guardou Ollama como principal e o atalho abriu o cartão Claude Code. A .72 permite selecionar Ollama nas definições e abre a sua conversa após reinício. A elegibilidade usa os domínios da fábrica. A .74 encaminha o atalho do n8n para a vista de serviço. [Seleção](../PETS-VALIDATION.md#atalhos-wayland-arranque-2211) · [Escrita](../PETS-VALIDATION.md#foco-chat-wayland-2211). |
-| Foco do editor ao abrir o chat por comando em Wayland | **Limitação herdada. Corrigida e validada no RPM privado .74.** | No oficial 0.5.0 e na .72, as teclas chegavam à janela anterior mesmo com o editor visível. A .74 reutiliza a janela de conversa do pet para que o compositor lhe possa atribuir o teclado. Sway privado confirmou escrita no arranque e com o Coucou aberto, Esc e troca de foco por clique. Hyprland privado confirmou o comando, a escrita e Esc. A sessão operacional e o portal real continuam pendentes. [Comparação](../PETS-VALIDATION.md#foco-chat-wayland-2211). |
-| Atalhos registados através de GlobalShortcuts | **Preservados no ensaio nativo com um portal sintético** | O oficial 0.5.0 e a .72 aceitaram registo parcial e executaram o atalho atribuído. A .72 também refletiu a retirada e a perda do dono do portal v1, mantendo a via explícita de comando. A sessão operacional ainda requer prova própria. [Comparação](../PETS-VALIDATION.md#atalhos-wayland-arranque-2211). |
+| Atalho ocupado por outra aplicação em X11 | **Preservado no âmbito verificado** | O oficial 0.5.0, a .69 e a .70 mostraram o conflito de Ctrl+Alt+S. A aplicação que reservou a combinação recebeu a tecla e o Coucou manteve o estado de som. Abrir o guarda-roupa por outro atalho continuou a funcionar. Após libertação e reinício, o atalho voltou a alternar o som. [Comparação nativa](PETS-VALIDATION.md#atalho-x11-ocupado-2211). |
+| Atalhos do compositor em Wayland sem portal | **Preservados com a aplicação aberta. Limitação de arranque herdada corrigida na .71 privada.** | O oficial 0.5.0 e a .70 perderam o primeiro pedido quando o Coucou estava fechado. A .71 alternou o som logo no arranque pelo compositor, abriu o guarda-roupa e apresentou o chat do Codex com esse pet principal. [Comparação](PETS-VALIDATION.md#atalhos-wayland-arranque-2211). |
+| Atalho para conversar com Ollama como pet principal | **Degradado na .71. Seleção corrigida na .72 e escrita validada na .74 privada.** | Na .71, o perfil guardou Ollama como principal e o atalho abriu o cartão Claude Code. A .72 permite selecionar Ollama nas definições e abre a sua conversa após reinício. A elegibilidade usa os domínios da fábrica. A .74 encaminha o atalho do n8n para a vista de serviço. [Seleção](PETS-VALIDATION.md#atalhos-wayland-arranque-2211) · [Escrita](PETS-VALIDATION.md#foco-chat-wayland-2211). |
+| Foco do editor ao abrir o chat por comando em Wayland | **Limitação herdada. Corrigida e validada no RPM privado .74.** | No oficial 0.5.0 e na .72, as teclas chegavam à janela anterior mesmo com o editor visível. A .74 reutiliza a janela de conversa do pet para que o compositor lhe possa atribuir o teclado. Sway privado confirmou escrita no arranque e com o Coucou aberto, Esc e troca de foco por clique. Hyprland privado confirmou o comando, a escrita e Esc. A sessão operacional e o portal real continuam pendentes. [Comparação](PETS-VALIDATION.md#foco-chat-wayland-2211). |
+| Atalhos registados através de GlobalShortcuts | **Preservados no ensaio nativo com um portal sintético** | O oficial 0.5.0 e a .72 aceitaram registo parcial e executaram o atalho atribuído. A .72 também refletiu a retirada e a perda do dono do portal v1, mantendo a via explícita de comando. A sessão operacional ainda requer prova própria. [Comparação](PETS-VALIDATION.md#atalhos-wayland-arranque-2211). |
 | Acessos de ditado/notetaker e feedback Flow | **Degradado; recuperado no âmbito nativo ensaiado** | O original oferece ditar, gravar chamada e abrir Coucou na barra Flow. O fork oculta essa barra no modo de pets, só oferece ditado no Ollama e ancora todo o feedback nesse pet. Na62, um perfil só com Codex não tem esses acessos/feedback. A correção oferece as três ações existentes em qualquer menu de pet e acesso à página de ditado pelo centro; o feedback global dispensa Ollama, incluindo catálogo vazio sintético. Gravação ativa apresenta Terminar. A63 abria o Hub na última página; a65/66 corrigiu o destino explicitamente para ditado. Os ensaios de feedback usam eventos sintéticos; não captam áudio. |
 | Workers de reconhecimento e síntese escolhidos | **Validados com áudio/texto sintéticos; paridade de qualidade ainda não verificada** | A configuração existente resolve `auto` para Whisper e escolhe Edge/Raquel. O worker atual transcreveu7,10s de áudio sintético local em CUDA; o Edge produziu MP3 válido de7,34s. Sem download de modelo, reprodução ou mudança de preferências. Houve uma substituição de palavra (`voz`→`vós`), sem amostra original comparável: não se atribui regressão nem se certifica precisão. São workers reais; não é um teste integrado da sessão nativa de voz. |
 | Entrada de voz no dashboard LLM atual | **Acesso direto ausente no49; corrigido e validado nativamente após49, sem instalação** | O oficial já oferecia voz global e pelo pet; esses mecanismos estavam preservados. O novo dashboard não tinha entrada direta sem os pets flutuantes. O botão reutiliza a rota explícita da fábrica e o backend existente. Ollama selecionado/global Codex, ambos os modos de apresentação desativados: clique real→áudio virtual→resposta/TTS→Stop pelo Hub→mesmo CID após reinício, sem replay. n8n permanece sem chat/voz genéricos. Outros LLMs têm prova dirigida de routing, sem chamadas reais. RPM49 e instalada44 não contêm esta alteração. [Âmbito e falhas retidas](../../.build/voice-card-entry-20261116/VERIFIED.json). |
@@ -1571,17 +1571,17 @@ passaram no teste dirigido do controlo. O RPM continua privado.
 | Notetaker: dois canais, transcrição, intervenientes, exportação e preservação | **Preservado no âmbito nativo comparado** | Oficial0.5.0 e candidata68 passaram gravação/Stop pela UI, microfone e som do computador exclusivamente virtuais, dois intervenientes, Markdown igual à nota guardado em Documentos privados, remoção dos WAV após transcrever e nota idêntica após reinício. Foram usados os mesmos áudios sintéticos naturais e os seis ficheiros originais de Parakeet/diarização, já instalados e verificados contra os hashes pinned. Sem alterar os modelos da estação. As transcrições diferem numa palavra final; não se certifica equivalência de precisão, idioma ou desempenho a partir destes dois casos. O resumo por Claude permaneceu desligado e sem aceitação própria. |
 | Ditado, colagem X11, dicionário, snippets e estilos | **Preservado no âmbito nativo comparado** | Oficial0.5.0 e candidata68 passaram manter/libertar RightCtrl, captura virtual, Parakeet real, transformações, inserção confirmada num campo de destino e reposição do clipboard anterior. Palavra personalizada, substituição e snippet multilinha preservado foram aplicados; configuração de estilos e histórico sobreviveram ao reinício. X11/clipboard/teclas inteiramente privados; nenhum dado, áudio ou aplicação pessoal. A transformação paga por Claude permaneceu desligada: guardar estilos não prova esse efeito. Não certifica colagem Wayland/Hyprland ou hardware. |
 | Histórico e colagem do ditado em Wayland | **Preservados no âmbito nativo comparado.** | Oficial e RPM 57 copiaram as entradas selecionadas. Oficial e RPM 59 inseriram o texto num editor GTK em Sway privado, repuseram o clipboard e retomaram o percurso após reinício com portal sintético. Perante recusa, ambos deixaram o ditado no clipboard. A 59 mostrou a alternativa manual. Falta consentimento e inserção através de um portal real. [Cópia](#flow-copia-wayland-2011) · [Colagem](#flow-portal-wayland-2111). |
-| Exportação Markdown de uma nota com título longo | **Limitação herdada corrigida e verificada no RPM 58.** | No oficial e no fork anterior, um título longo fazia a escrita falhar sem aviso. O 58 preserva o título e a transcrição, escolhe um nome de ficheiro livre e mostra falhas de escrita. Passaram pela janela nativa dois Markdown e dois PNG de controlo. [Provas](../PETS-VALIDATION.md#rpm58-markdown-2011). |
-| Resumo de chamadas e escolha do modelo | **Limitação herdada, corrigida na fonte atual.** | O oficial e o RPM 56 repetem a transcrição noutro modelo quando o selecionado falha. A correção usa apenas a configuração atual, mostra a falha e preserva a transcrição e o resumo anterior. Passaram os percursos manual e automático com gateway sintético. [Provas](../PETS-VALIDATION.md#notetaker-modelo-exato-2011). |
-| Notetaker com voz só no microfone | **Limitação herdada, corrigida na fonte atual.** | O oficial e o RPM 56 concluem a nota a partir do sinal disponível, mas omitem a cobertura. A correção indica a faixa do computador vazia ou silenciosa no aviso, na nota e no Markdown. Passaram áudio virtual, dois canais de controlo e leitura compatível de uma nota anterior. [Provas](../PETS-VALIDATION.md#notetaker-so-microfone-2011). |
-| Microfone escolhido indisponível | **Alterado intencionalmente na seleção. Recuperação melhorada na fonte atual.** | O oficial 0.5.0 abre a fonte predefinida. O RPM 56 mantém a escolha e recusa a troca. O aviso corrigido abre o seletor com a opção ausente identificada. O ditado volta a funcionar após escolha explícita, com colagem e reinício verificados em X11 privado. [Prova](../PETS-VALIDATION.md#ditado-microfone-indisponivel-2011). |
+| Exportação Markdown de uma nota com título longo | **Limitação herdada corrigida e verificada no RPM 58.** | No oficial e no fork anterior, um título longo fazia a escrita falhar sem aviso. O 58 preserva o título e a transcrição, escolhe um nome de ficheiro livre e mostra falhas de escrita. Passaram pela janela nativa dois Markdown e dois PNG de controlo. [Provas](PETS-VALIDATION.md#rpm58-markdown-2011). |
+| Resumo de chamadas e escolha do modelo | **Limitação herdada, corrigida na fonte atual.** | O oficial e o RPM 56 repetem a transcrição noutro modelo quando o selecionado falha. A correção usa apenas a configuração atual, mostra a falha e preserva a transcrição e o resumo anterior. Passaram os percursos manual e automático com gateway sintético. [Provas](PETS-VALIDATION.md#notetaker-modelo-exato-2011). |
+| Notetaker com voz só no microfone | **Limitação herdada, corrigida na fonte atual.** | O oficial e o RPM 56 concluem a nota a partir do sinal disponível, mas omitem a cobertura. A correção indica a faixa do computador vazia ou silenciosa no aviso, na nota e no Markdown. Passaram áudio virtual, dois canais de controlo e leitura compatível de uma nota anterior. [Provas](PETS-VALIDATION.md#notetaker-so-microfone-2011). |
+| Microfone escolhido indisponível | **Alterado intencionalmente na seleção. Recuperação melhorada na fonte atual.** | O oficial 0.5.0 abre a fonte predefinida. O RPM 56 mantém a escolha e recusa a troca. O aviso corrigido abre o seletor com a opção ausente identificada. O ditado volta a funcionar após escolha explícita, com colagem e reinício verificados em X11 privado. [Prova](PETS-VALIDATION.md#ditado-microfone-indisponivel-2011). |
 | Escuta contínua “OK Coucou” | **Degradado no fork; corrigido e validado nativamente em Source21/22, incluindo modelo local real na22** | No RPM normal Source19, a opção persistiu ligada e o log anunciou escuta, mas não houve captura. Na79, o diagnóstico revelou uma falsa indicação de gravação de preferências: pré-carga e escuta capturavam a origem em paralelo. A80 captura uma única origem e reutiliza-a na pré-carga, compara as opções após obter o mutex e só anuncia escuta quando a captura abriu. Passou áudio negativo sem chamada, chamada real transcrita por Whisper, uma inferência HTTP sintética, resposta no pet, sinal Edge virtual, desligar e reinício sem replay. Três ciclos adicionais com72 leituras nativas também passaram, sem inferência. O oficial mantém o gate Parakeet+chave Claude: preferência/gate/reinício ensaiados, percurso pago integral não ensaiado. Na Source22, a UI/Whisper, uma resposta do Gemma3:4b real, resposta do pet, Edge registado na saída virtual e reinício sem replay passaram; pico0,9634. Duas gerações reais gratuitas nesta unidade, incluindo uma tentativa anterior que o QA interrompeu antes da síntese. Hardware/qualidade/instalação não certificados. |
 | Ligação Android: UI, sessões, diffs, recusa e privacidade | **Preservado no âmbito nativo comparado com telefone sintético** | Oficial0.5.0 e RPM normal Source22 passaram ativação/QR, TLS com pin do certificado gerado pelo backend, token errado recusado, hooks/sessão e diff exato incluindo ID0, recusa devolvida ao socket original, retirada de diffs com desconexão e nova negociação, rotação com token antigo recusado, desligar sem listener e reinício da app conservando identidade/token/opção. Cofre Secret Service real, HOME/D-Bus/X11 privados e rede só de loopback. Sem inferência, aprovação humana ou alteração de produção. Não certifica Android físico, relay, chat/modelos, serviços, quotas ou cópia do link. Perguntas têm prova própria37 na linha seguinte. Recibo `PHONE-NATIVE-VERIFIED-COMPARISON.json`. |
 | Saldos Stripe com várias moedas | **Limitação herdada corrigida e validada em desenvolvimento.** | A função oficial juntava disponíveis e pendentes e rotulava o total com a primeira moeda. O cartão corrigido separa moeda e disponibilidade, preserva precisão e lida com erros e saldo vazio. A projeção móvel usa o saldo disponível. [Provas e âmbito](#stripe-saldos-2111). |
-| Estado da leitura dos cartões Vercel, Resend, Notion e Cal.com | **Falha de ligação corrigida e verificada no RPM 59.** | Oficial e RPM 58 não publicaram erro perante a recusa de ligação. O 59 mostrou a falha nos quatro cartões. A resposta inválida, a lista vazia e a recuperação passaram na variante de desenvolvimento com HTTP privado. [Prova do pacote](../PETS-VALIDATION.md#rpm59-servicos-2111). |
+| Estado da leitura dos cartões Vercel, Resend, Notion e Cal.com | **Falha de ligação corrigida e verificada no RPM 59.** | Oficial e RPM 58 não publicaram erro perante a recusa de ligação. O 59 mostrou a falha nos quatro cartões. A resposta inválida, a lista vazia e a recuperação passaram na variante de desenvolvimento com HTTP privado. [Prova do pacote](PETS-VALIDATION.md#rpm59-servicos-2111). |
 | Próximas reservas Cal.com | **Limitação herdada, corrigida em desenvolvimento.** | A primeira página passou a ser pedida por ordem de início. As datas inválidas, os campos de início em falta e um estado de erro na resposta têm aviso próprio. A agenda vazia e a recuperação passaram na janela nativa e o cartão voltou ao telefone sintético por TLS. [Comparação e limites](#calcom-agenda-2111). |
 | Títulos compostos do Notion | **Limitação herdada, corrigida em desenvolvimento.** | O parser do oficial e o do fork apresentavam só o primeiro segmento. A janela corrigida distingue página e base de dados com nomes semelhantes, conserva os destinos de abertura e envia os títulos completos ao telefone sintético. [Comparação e limites](#notion-titulos-2111). |
-| Troca de instância n8n com IDs iguais | **Limitação herdada corrigida e verificada no RPM 59.** | Oficial e RPM 58 mantinham o cartão da ligação anterior quando a nova devolvia o mesmo ID. O 59 distinguiu as ligações e descartou uma resposta atrasada de A depois de selecionar B. [Prova do pacote](../PETS-VALIDATION.md#rpm59-servicos-2111). |
+| Troca de instância n8n com IDs iguais | **Limitação herdada corrigida e verificada no RPM 59.** | Oficial e RPM 58 mantinham o cartão da ligação anterior quando a nova devolvia o mesmo ID. O 59 distinguiu as ligações e descartou uma resposta atrasada de A depois de selecionar B. [Prova do pacote](PETS-VALIDATION.md#rpm59-servicos-2111). |
 | Cartão móvel n8n e conversas históricas | **Regressão histórica37 corrigida38; o domínio atual não admite novas conversas LLM no n8n** | Fixtures mostraram estado/texto do assistente como workflow ou cartão sem evento. No RPM45, conversa flutuante preservou o cartão; selecionar a sessão realmente criada retirou o cartão da nova ligação TLS apesar de pong e workflow no desktop.38 usa a atividade nativa existente, com o mesmo lifetime/guard de pet.37 testes, build87 e percurso nativo completo: workflow/erro, conversa sintética/seleção, dados mínimos nos serviços, retirada, reinício/evento104 sem repetir turno. Oficial confirmou base/erro/retirada; falhas de reinício mantidas sem causa exata. Captura tardia não certifica cartão visível; sem exposição pessoal, quota real, Android físico ou instalada. PHONE-N8N-SOURCE38-VERIFIED.json mantém o âmbito histórico. A política40+ conserva os dados antigos e o widget de workflows, recusando nova inferência no serviço; não se pretende recuperar chat LLM no n8n. |
 | Perguntas respondidas pelo telefone | **Preservadas no percurso nativo comparado oficial/normal45; rota Coucou explícita** | Dois AskUserQuestion sintéticos por composição atravessaram socket nativo/renderer/TLS com pin, com os mesmos textos/opções e respostas Unicode simples/múltiplas ao socket original. Dez fronteiras por composição: sem capacidade não recebe/responde; rótulo inválido, fingerprint antiga e duplicação não resolvem; desligar desconecta/recusa, reativar conserva a pergunta e reiniciar não repete concluídas. Mesma fixture, duas falhas do observador oficial conservadas e qualificadas; zero modelo/IDE real. A rota Decidir no Coucou foi escolhida/verificada apenas no perfil privado; preservar a escolha operacional é intencional. Não comprova Android físico/biometria/humano ou instalada. Nenhuma alteração de produto necessária. `PHONE-QUESTIONS-SOURCE37-VERIFIED-COMPARISON.json`. |
 | Validação de inferência sob contenção de leitura | **Degradada na verificação síncrona; corrigida e validada com fixtures; integração nativa saudável85/RPM29 passada** | Antes, observação `Busy` produzia erro de destino alterado. A regressão determinística26 falhou; Source29 distingue Busy/Changed e aguarda leitura antes do chat interativo simples, com prazo monotónico/Stop e captura/reserva originais. HTTP da fixture ficou em zero durante a espera e foi exatamente um após libertar; Stop e troca de destino enviaram zero, sem redirecionamento ou reativação da captura retirada. A fence continua de uso único. O telefone usa `busy` sanitizado em vez de falha de rede. Isto não identifica nem encerra o episódio nativo intermitente anterior. |
@@ -1920,7 +1920,7 @@ de arquitetura é uma regressão nem abrir infraestrutura nova para a mascarar.
    e abertura do histórico restaurado passaram no próprio RPM 62 em
    perfil privado. A .62 foi instalada e a página Pets abriu no perfil
    operacional. A aceitação humana do percurso 6/7 continua pendente.
-   [Provas do RPM 62](../PETS-VALIDATION.md#rpm62-nativo-2111).
+   [Provas do RPM 62](PETS-VALIDATION.md#rpm62-nativo-2111).
 
 Sem commits, pushes, merges, alterações globais, substituição instalada, quota
 Copilot/GitHub ou inferência paga. O objetivo integral permanece aberto.

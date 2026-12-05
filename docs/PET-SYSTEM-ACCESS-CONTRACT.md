@@ -410,7 +410,7 @@ arquiteturas observadas, a origem, o hash da saída e o tempo. Uma
 versão por confirmar deixa o critério por verificar. O verificador
 usa o recibo assinado original. O arranque manual e o arranque pedido
 usam os controlos de objetivos existentes.
-[Provas da tarefa RPM](PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
+[Provas da tarefa RPM](archive/PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
 
 ## Inventário no runtime comum — privada35,09/11/2026
 

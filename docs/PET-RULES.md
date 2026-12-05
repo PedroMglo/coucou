@@ -3,7 +3,7 @@ O próprio executável completou três respostas HTTP sintéticas, uma
 renovação agendada, Stop, reinício e leitura no perfil restaurado.
 Os dados assinados conservaram os bytes. O histórico abriu com
 execução recusada. A .62 foi depois instalada no âmbito autorizado.
-[Percurso e recibos](PETS-VALIDATION.md#rpm62-nativo-2111).
+[Percurso e recibos](archive/PETS-VALIDATION.md#rpm62-nativo-2111).
 
 **21/11 — revisão e restauro 6/7 verificados no próprio RPM 61.**
 O executável passou revisão, sucessão, renovação agendada, três respostas
@@ -11,13 +11,13 @@ HTTP sintéticas, proteção do saldo cumulativo, Stop e reinício. O widget
 de recuperação e a janela restaurada passaram. O histórico abriu com os
 formatos e respostas preservados e com execução recusada. O âmbito é QA
 nativo privado. A instalação operacional continua na 44.
-[Percurso e recibos](PETS-VALIDATION.md#rpm61-nativo-2111).
+[Percurso e recibos](archive/PETS-VALIDATION.md#rpm61-nativo-2111).
 
 **20/11 — revisão 6/7 revalidada no próprio RPM 57.**
 Passaram a segunda sucessão, renovação, recuperação, três respostas
 sintéticas e restauro da regra e das respostas. O histórico abriu com
 execução recusada e sem repetir pedidos. O âmbito é técnico em X11
-privado. [Percurso e recibos](PETS-VALIDATION.md#rpm57-percursos-2011).
+privado. [Percurso e recibos](archive/PETS-VALIDATION.md#rpm57-percursos-2011).
 
 **20/11 — revisão, sucessão e restauro de regras 6/7 no RPM 56.**
 Passaram a segunda sucessão na mesma vista, a revisão com saldo
@@ -26,7 +26,7 @@ O executável confirmou três respostas HTTP sintéticas, persistência,
 restauro inativo e recusa de repetir a execução do histórico.
 A validação tem âmbito técnico em X11 privado. A instalação
 operacional e a aceitação humana continuam pendentes.
-[Percurso e recibos](PETS-VALIDATION.md#rpm56-regra67-2011).
+[Percurso e recibos](archive/PETS-VALIDATION.md#rpm56-regra67-2011).
 
 **Candidata48 preparada16/11 — ainda não instalada.** O RPM normal atual passou
 n8n sem chat/modelos genéricos, conversa Codex sintética, calendários/reinício/
@@ -524,13 +524,13 @@ A consulta mantém o saldo e a validade originais. O estado perde precedência
 se a autorização estiver revogada ou expirada, a configuração tiver mudado,
 o relógio for incerto ou a prontidão exigir recuperação. O controlo apresenta
 o motivo e conserva desativada a admissão de uma ocorrência vencida.
-[Ensaio nativo no RPM .76](PETS-VALIDATION.md#rotinas-decisao-horario-2211).
+[Ensaio nativo no RPM .76](archive/PETS-VALIDATION.md#rotinas-decisao-horario-2211).
 
 Uma revisão limitada a ocorrências futuras só considera atrasos posteriores ao
 seu limite autenticado. A consulta, o agendador e a reserva partilham essa regra.
 As datas anteriores permanecem no calendário autenticado. A ocorrência futura
 usa o prazo que corresponde ao seu horário e o saldo da alocação vigente.
-[Ensaio nativo no RPM .77](PETS-VALIDATION.md#rotina-futura-rpm77-2211).
+[Ensaio nativo no RPM .77](archive/PETS-VALIDATION.md#rotina-futura-rpm77-2211).
 
 ## Recuperação de prontidão,10/11/2026 — aceitação parcial
 

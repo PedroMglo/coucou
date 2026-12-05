@@ -464,7 +464,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 | RUN-02 | parcial integrado + privado; incremento privado910 | Admissão, reservas físicas, posse e conversa isolada de background. D4C2: preflight comum só de leitura antes de metadata e reserva/inferência, sem reparar namespace nem consumir orçamento na recusa. Falha após dispatch conserva reconciliação sem replay.18dirigidos/2841Rust21ignorados/build531/native191 com providers sintéticos; recusa funcional/ledger intacto/reinício/backup. | Admissão/continuação, conclusão sob concorrência e backup provados em privado; lifecycle integral, restauro/adoção e aceitação instalada pendentes. | Recuperação explícita de geração incerta/seed inválido/pre-manifest/staging; migrações/revalidações/B3/adoção e aceitação integral permanecem. |
 | RUN-03 | parcial integrado + privado; incremento privado910 | Planeamento/receitas limitados com critérios e orçamento comum em motores locais. Distingue Unknown/Changed na conclusão e espera até1s apenas por controlo antes da publicação, com prova original e sem efeitos repetidos. D4C2: preflight comum só de leitura antes de metadata e reserva/inferência, sem reparar namespace nem consumir orçamento na recusa. Falha após dispatch conserva reconciliação sem replay.18dirigidos/2841Rust21ignorados/build531/native191 com providers sintéticos; recusa funcional/ledger intacto/reinício/backup. | Native150 mostrou Busy concreto;D tem testes reais de locks/Stop/limite e composição151. Execução geral, CLI/autonomia e critérios de todos os adaptadores ainda abertos. | Recuperação explícita de geração incerta/seed inválido/pre-manifest/staging; migrações/revalidações/B3/adoção e aceitação integral permanecem. |
 | RUN-04 | parcial integrado; incremento privado910 | Reconciliação, continuação explícita e recuperação de resultados sem reinferência. Retoma com memória selecionada e cobrança cumulativa provadas por146/147. Stop conserva prioridade durante a espera de conclusão; publicação incerta não é reclassificada como Busy. D4C2: preflight comum só de leitura antes de metadata e reserva/inferência, sem reparar namespace nem consumir orçamento na recusa. Falha após dispatch conserva reconciliação sem replay.18dirigidos/2841Rust21ignorados/build531/native191 com providers sintéticos; recusa funcional/ledger intacto/reinício/backup. D4D1a: parser estrito comum/keyInvalid/manualRequired e recusa de apply antes de escrever, sem regenerar.11dirigidos/2844Rust21ignorados/build531/native192,0modelos/quota/CLIagents; controlo negativo leitorC2,8chaves inválidas,retoma válida e ready/missing recusados. D4D2A2: CLI nativo retém preparação opaca/cadeia8 com intent antes de rename NOREPLACE, mesmo inode/bytes, fresh review/ready/ACK; sem nova chave/grants, pending normal-reader/P1 bloqueados.11dirigidos/2855Rust21ignorados/build534/native193,0modelos/quota/CLIagents/efeitos. Porta conteúdo emfixture;adoçãooperacionalpendente. D4D2B1: Intent2/generation2 sob OUTRA aprovação/Custody2 Binding1/receipt4 por head preserva1/3/4; Activation/Bound/runtime/backup2 comuns,opened ACK offline/época seguinte fixture.7dirigidos/2864Rust21ignorados/build535/native195 com2HTTP+1CLI sintéticos/0quota. Raiz834 e instalação30 preservadas. B3A2: prova negativa de falsozero com grant histórico desligado; histórico2/origemHMAC exata/consumo desconhecido sem autoridade,mesmoStore/Authority/UI.2870Rust21ignorados/1256web/TSC/Vite/build536/native196 sintético,0quota. Trabalho novo mantém resposta1;originais preservados. B3F2A7: novoGoal/Spec13 origem selada só para dados; contexto/admissão/limites próprios,mesmo runtime/driver/Stop/verificação. Histórico concluído é dado,controlo antigo recusado.32dirigidos/2886Rust21ignorados/1262web/build542/native199 UI e HTTP2CLI1/DBus sintéticos,0quota; leitor915 real recusa13 sem destruir. Época13 seguinte é fixture. | Resta lifecycle/entrega e cobertura de todos os efeitos, Guardian e mesh.145 permanece sem causa exata;150 confirmou Busy e foi corrigido emD. | Fronteiras conjuntas4096/64MiB, migrações/revalidações/adoção local de fontes exatas; lifecycle e aceitação integral/provider antes de TEAM/Guardian e entrega. |
-| RUN-05 | parcial integrado com prova nativa no RPM .75 | O chat conservou o rascunho numa recusa antes de enviar. Enquanto o chat ocupou o motor, um objetivo expirou sem envio e o seguinte avançou com a admissão original. | Limite de ultrapassagens interativas e justiça entre várias rotinas/delegações ainda sem aceitação nativa integral. | Verificar decisões e Stop sob tráfego misto, preservando a posse e o prazo. [Chat e fila](PETS-VALIDATION.md#chat-fila-recurso-2211). |
+| RUN-05 | parcial integrado com prova nativa no RPM .75 | O chat conservou o rascunho numa recusa antes de enviar. Enquanto o chat ocupou o motor, um objetivo expirou sem envio e o seguinte avançou com a admissão original. | Limite de ultrapassagens interativas e justiça entre várias rotinas/delegações ainda sem aceitação nativa integral. | Verificar decisões e Stop sob tráfego misto, preservando a posse e o prazo. [Chat e fila](archive/PETS-VALIDATION.md#chat-fila-recurso-2211). |
 | EXE-01 | parcial integrado | Broker de decisões e operações/receitas tipadas em percursos suportados. | Catálogo geral de ferramentas/Sistema e executores adicionais incompletos. | Uma ferramenta descoberta não fica autorizada; alvo/argumentos/versão e efeito exatos. |
 | EXE-02 | parcial integrado + privado | Decisões únicas e concessões limitadas; consentimento de dados ligado à concessão/destino assinados e corpo real no SDK850. D4D1a: parser estrito comum/keyInvalid/manualRequired e recusa de apply antes de escrever, sem regenerar.11dirigidos/2844Rust21ignorados/build531/native192,0modelos/quota/CLIagents; controlo negativo leitorC2,8chaves inválidas,retoma válida e ready/missing recusados. D4D2A2: CLI nativo retém preparação opaca/cadeia8 com intent antes de rename NOREPLACE, mesmo inode/bytes, fresh review/ready/ACK; sem nova chave/grants, pending normal-reader/P1 bloqueados.11dirigidos/2855Rust21ignorados/build534/native193,0modelos/quota/CLIagents/efeitos. Porta conteúdo emfixture;adoçãooperacionalpendente. D4D2B1: Intent2/generation2 sob OUTRA aprovação/Custody2 Binding1/receipt4 por head preserva1/3/4; Activation/Bound/runtime/backup2 comuns,opened ACK offline/época seguinte fixture.7dirigidos/2864Rust21ignorados/build535/native195 com2HTTP+1CLI sintéticos/0quota. Raiz834 e instalação30 preservadas. B3A2: prova negativa de falsozero com grant histórico desligado; histórico2/origemHMAC exata/consumo desconhecido sem autoridade,mesmoStore/Authority/UI.2870Rust21ignorados/1256web/TSC/Vite/build536/native196 sintético,0quota. Trabalho novo mantém resposta1;originais preservados. B3F2A7: novoGoal/Spec13 origem selada só para dados; contexto/admissão/limites próprios,mesmo runtime/driver/Stop/verificação. Histórico concluído é dado,controlo antigo recusado.32dirigidos/2886Rust21ignorados/1262web/build542/native199 UI e HTTP2CLI1/DBus sintéticos,0quota; leitor915 real recusa13 sem destruir. Época13 seguinte é fixture. | Controlos Tauri e scopes manuais/objetivo distintos com escolhas automatizadas; inline nativo, adoção/aceitação humana e restantes caminhos ainda abertos. | Fronteiras conjuntas4096/64MiB, migrações/revalidações/adoção local de fontes exatas; lifecycle e aceitação integral/provider antes de TEAM/Guardian e entrega. |
 | EXE-03 | parcial integrado; incremento privado910 | Recibos e observação independente das operações Spotify; incerteza e recuperação. D4C2: preflight comum só de leitura antes de metadata e reserva/inferência, sem reparar namespace nem consumir orçamento na recusa. Falha após dispatch conserva reconciliação sem replay.18dirigidos/2841Rust21ignorados/build531/native191 com providers sintéticos; recusa funcional/ledger intacto/reinício/backup. | Outros efeitos/serviços e estação operacional não universalmente aceites. | Recuperação explícita de geração incerta/seed inválido/pre-manifest/staging; migrações/revalidações/B3/adoção e aceitação integral permanecem. |
@@ -474,15 +474,15 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 | MEM-01 | parcial integrado + privado | Notas/preferências com dono/origem/validade/revisões em834; seleção/revisão humana de dois âmbitos e contexto nativo em854. | Projetos, episódios, derivados, resumos e partilha explícita por implementar. | Concluir R43 e evoluir classes com dependências/invalidação sem memória global. |
 | MEM-02 | parcial integrado + privado | CRUD/CAS, pesquisa/captura/revogação e dados por destino; SDK854 acrescenta revisão manual e hash de contexto antes de consumir o token. Retoma selecionada nativa146/147 conserva referências e consumo e exige novo consentimento próprio; duas rondas e revogação em IO com motores sintéticos. Backup atual conserva ficheiros de memória e contexto como dados. | Inline/aceitação humana e contas reais, derivados/índices, restauro/adoção pendentes.150 teve Busy de conclusão corrigido emD;145 não tem diagnóstico causal exato. | Fechar restauro/migração da composição coerente e preservar revisão/destino/autoridade sem renovação. |
 | CTX-03 | parcial integrado | Catálogo/consulta ICS e seleção por pet/CID existentes. | Gestão/consentimento e aceitação de todas as superfícies ainda incompletos. | Fonte selecionada e cobertura/frescura explícitas; não anunciar sincronização/escrita. |
-| CTX-04 | parcial integrado, verificado no RPM privado .72 | A coleção ICS do ensaio alimentou respostas, revisão, sucessão, renovação finita e restauro inativo. | Restantes coleções e cenários, entrega instalada e aceitação humana pendentes. | Verificar os âmbitos em falta com origem e cobertura explícitas. [Prova .72](PETS-VALIDATION.md#rpm72-revisao-67-2211). |
+| CTX-04 | parcial integrado, verificado no RPM privado .72 | A coleção ICS do ensaio alimentou respostas, revisão, sucessão, renovação finita e restauro inativo. | Restantes coleções e cenários, entrega instalada e aceitação humana pendentes. | Verificar os âmbitos em falta com origem e cobertura explícitas. [Prova .72](archive/PETS-VALIDATION.md#rpm72-revisao-67-2211). |
 | CTX-05 | pendente | Avaliação de reutilização identifica limites TLS/bytes/redirects/IMAP; não é adaptador operacional. | RSS/IMAP limitados ainda por implementar/aceitar. | Limites antes de materializar, pastas/destinos explícitos e nenhuma escrita/envio implícitos. |
-| AUTO-01 | parcial integrado, verificado no RPM privado .77 | Regra ICS finita com revisão vinculada, sucessão, renovação limitada e Stop. O restauro preservou os registos em modo inativo. | Restantes fontes e gatilhos, entrega instalada e aceitação humana pendentes. | Verificar os casos restantes preservando dono, validade, âmbito e limites. [Prova .77](PETS-VALIDATION.md#rotina-futura-rpm77-2211). |
-| AUTO-02 | parcial integrado, verificado nos RPMs privados .76 e .77 | A .76 mostrou horário, fuso, causa e prazo original. Agrupar executou uma vez na retoma. Ignorar e pedir decisão ficaram sem envio. A .77 executou a ocorrência futura dentro da tolerância, mesmo com data anterior no calendário, e preservou o prazo e o saldo originais. | Decisão sobre uma ocorrência individual, execução na transição de fuso e paragem com várias ocorrências autorizadas perdidas. | Prosseguir o acompanhamento de projeto e verificar os restantes casos de horários quando forem necessários. [Estado na .76](PETS-VALIDATION.md#rotinas-decisao-horario-2211) · [Retoma revista na .77](PETS-VALIDATION.md#rotina-futura-rpm77-2211). |
-| AUTO-03 | parcial integrado, verificado no executável exato da .107 em perfil privado | Execução manual e agendada via HTTP sintético, três estados de cobertura, evento criado depois da revisão, reinício sem repetição e supressão do aviso fora do horário. | Percurso no perfil operacional, banner real, aceitação humana e inferência real com dados novos. | Verificar a apresentação no desktop e a qualidade semântica com dados novos. [Prova .107](PETS-VALIDATION.md#rpm107-calendario-multifonte-2411). |
-| AUTO-04 | parcial integrado e verificado em perfis privados | A .59 acompanhou duas ocorrências com estados distintos. Na .77, uma resposta revista passou a nota de projeto e foi usada numa ocorrência futura com autorização própria. Editar a revisão fixada bloqueou o envio e preservou o saldo. O reinício preservou o recibo sem repetir efeitos. | Utilidade semântica prolongada, comunicação sem spam em todos os contextos aplicáveis, cenários restantes e entrega instalada. | Verificar as restantes rotinas e decisões com contexto, origem e orçamento explícitos. [Recorrência na .59](PETS-VALIDATION.md#rpm59-projeto-recorrencia-2111) · [Resposta revista na .77](PETS-VALIDATION.md#resposta-revista-em-rotina-futura-2211). |
+| AUTO-01 | parcial integrado, verificado no RPM privado .77 | Regra ICS finita com revisão vinculada, sucessão, renovação limitada e Stop. O restauro preservou os registos em modo inativo. | Restantes fontes e gatilhos, entrega instalada e aceitação humana pendentes. | Verificar os casos restantes preservando dono, validade, âmbito e limites. [Prova .77](archive/PETS-VALIDATION.md#rotina-futura-rpm77-2211). |
+| AUTO-02 | parcial integrado, verificado nos RPMs privados .76 e .77 | A .76 mostrou horário, fuso, causa e prazo original. Agrupar executou uma vez na retoma. Ignorar e pedir decisão ficaram sem envio. A .77 executou a ocorrência futura dentro da tolerância, mesmo com data anterior no calendário, e preservou o prazo e o saldo originais. | Decisão sobre uma ocorrência individual, execução na transição de fuso e paragem com várias ocorrências autorizadas perdidas. | Prosseguir o acompanhamento de projeto e verificar os restantes casos de horários quando forem necessários. [Estado na .76](archive/PETS-VALIDATION.md#rotinas-decisao-horario-2211) · [Retoma revista na .77](archive/PETS-VALIDATION.md#rotina-futura-rpm77-2211). |
+| AUTO-03 | parcial integrado, verificado no executável exato da .107 em perfil privado | Execução manual e agendada via HTTP sintético, três estados de cobertura, evento criado depois da revisão, reinício sem repetição e supressão do aviso fora do horário. | Percurso no perfil operacional, banner real, aceitação humana e inferência real com dados novos. | Verificar a apresentação no desktop e a qualidade semântica com dados novos. [Prova .107](archive/PETS-VALIDATION.md#rpm107-calendario-multifonte-2411). |
+| AUTO-04 | parcial integrado e verificado em perfis privados | A .59 acompanhou duas ocorrências com estados distintos. Na .77, uma resposta revista passou a nota de projeto e foi usada numa ocorrência futura com autorização própria. Editar a revisão fixada bloqueou o envio e preservou o saldo. O reinício preservou o recibo sem repetir efeitos. | Utilidade semântica prolongada, comunicação sem spam em todos os contextos aplicáveis, cenários restantes e entrega instalada. | Verificar as restantes rotinas e decisões com contexto, origem e orçamento explícitos. [Recorrência na .59](archive/PETS-VALIDATION.md#rpm59-projeto-recorrencia-2111) · [Resposta revista na .77](archive/PETS-VALIDATION.md#resposta-revista-em-rotina-futura-2211). |
 | AUTO-05 | aviso diário limitado integrado/verificado | Tentativa única silenciosa/baixa prioridade, metadados, janela original e sem replay/fallback. | D-Bus privado; banner, quiet hours e escalada geral pendentes. | Aceitar aviso operacional e os restantes cenários aplicáveis. |
-| TEAM-01 | parcial integrado, com prova nativa no RPM .73 | Codex e Antigravity trocaram uma mensagem e uma resposta no runtime comum, com autorização própria e recibo correlacionado após reinício. O perfil continha só os dois pets e fez zero chamadas a motores. | Descoberta e comunicação direta nos restantes domínios, aceitação humana e instalada. | Verificar as restantes rotas e manter a autoridade própria do destinatário. [Prova .73](PETS-VALIDATION.md#cooperacao-direta-pets-2211). |
-| TEAM-02 | parcial integrado, com provas nativas nas .73 e .74 | Cancelar Antigravity conservou o ramo Copilot. Um HTTP 503 pausou o ramo Ollama e conservou a reserva Copilot até à resposta local. No mesmo recurso de inferência, três pedidos esperaram sem sessão reservada e os restantes mantiveram a ordem quando um foi cancelado. | Prioridade e justiça com tráfego interativo, primeira observação de fila inconclusiva, demais conflitos e ciclos, verificação de resultados e aceitação instalada. | Ensaiar a arbitragem entre trabalho interativo e trabalho em fila. [Cancelamento](PETS-VALIDATION.md#cooperacao-direta-pets-2211) · [Falha e fila](PETS-VALIDATION.md#falha-inferencia-ramos-2211). |
+| TEAM-01 | parcial integrado, com prova nativa no RPM .73 | Codex e Antigravity trocaram uma mensagem e uma resposta no runtime comum, com autorização própria e recibo correlacionado após reinício. O perfil continha só os dois pets e fez zero chamadas a motores. | Descoberta e comunicação direta nos restantes domínios, aceitação humana e instalada. | Verificar as restantes rotas e manter a autoridade própria do destinatário. [Prova .73](archive/PETS-VALIDATION.md#cooperacao-direta-pets-2211). |
+| TEAM-02 | parcial integrado, com provas nativas nas .73 e .74 | Cancelar Antigravity conservou o ramo Copilot. Um HTTP 503 pausou o ramo Ollama e conservou a reserva Copilot até à resposta local. No mesmo recurso de inferência, três pedidos esperaram sem sessão reservada e os restantes mantiveram a ordem quando um foi cancelado. | Prioridade e justiça com tráfego interativo, primeira observação de fila inconclusiva, demais conflitos e ciclos, verificação de resultados e aceitação instalada. | Ensaiar a arbitragem entre trabalho interativo e trabalho em fila. [Cancelamento](archive/PETS-VALIDATION.md#cooperacao-direta-pets-2211) · [Falha e fila](archive/PETS-VALIDATION.md#falha-inferencia-ramos-2211). |
 | SYS-01 | pendente + bases parciais | Controlos/executores e política nativa de janela existem; não são matriz por pet. | Matriz pet×subplugin×operação×recurso ainda por ligar a executores/pets. | Sistema principal sem grant global; Som Spotify/Ollama com revogação isolada. |
 | SYS-02 | privado + pendente | Protótipos de transporte/estado/rede e contratos históricos; grupo Rede/Bluetooth definido. | Paridade dos handlers, alvos, prompts, dispositivos e efeito real não concluída. | Unidade completa com grants separados, ACK distinto de efeito; sem alterar rádios em QA. |
 | SYS-03 | parcial + pendente | Som/multimédia e controlos de acesso existentes em percursos declarados. | Streams/perfis/microfone e Ecrã/Energia/Sessão/matriz ainda sem aceitação integral. | Mesmos executores com autoridades distintas, alvos exatos, concorrência e indicadores preservados. |
@@ -495,7 +495,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 | DATA-02 | opcional, não adotado | Persistência existente preservada; nenhum backend PostgreSQL demonstrado. | Sem necessidade/benefício medidos; atalhos/Settings não provam este ID. | Só avaliar adoção se justificada, mantendo os critérios originais de migração/recuperação. |
 | REL-01 | parcial integrado + privado; incremento privado910 | Checkpoints, pré-imagens e migrações limitadas; protocolo de preservação documentado. F4 recusa memória entregue oculta em formato antigo e qualquer catálogo pet-runtime-* na importação legada; v7 recusado sem escrita. SDK858/F5 acrescenta revisão/confirmação/inspeção CLI de backup completo dos payloads atuais, sob o mesmo dono offline, com proveniência da admissão. Nativo149 prova81ficheiros/adversariais;151 compõe arranque normal, retoma e backup do perfil recém-criado. F6D usa repositório nativo/CAS e migração IndexedDB conhecida para a janela, preserva UTF16/u64/tombstones e retém CID vazio antes de gravar, sem inferência; nativo154 prova migração, conflito, reinício/reset e inclusão no backup. F7A acrescenta produtor inline, slot unbound nativo sem autoridade e cópia explícita conservando origem, controlos comuns, catálogo2 lê1 e leitor antigo recusa2. Nativo158 nos cartões autorizados prova dados de três pets, ponte inline/flutuante, reinício e backup, sem modelos/quota. F8A entrega listagem nativa por dono/revisão, classificação observada, revisão com bytes/destino/prazo/hash e cópia explícita preservando original, sem mensagens/grants. Nativo160 prova controlos inline/flutuante, recusa de replay/conflito/troca de dono, reinício/leitor anterior e backup. F8B2: revisão de ambas as origens/política/revisões/prazo/hash, original completo imutável antes do catálogo3/CAS/recibo; apenas destinos ausentes podem ser juntos. Origens pendentes recuperáveis, reconhecimento transacional/lostACK sem replay, arquivos na UI/backup e leitor2 recusa3. Nativo162 real/scriptado;2700Rust/21ignorados,1255JS/TSC/Vite, produção B1/B2 byte idêntica. F9A: revisão nativa de arquivo/target vazio e retoma, cabeçalhos2/origem/intenção antes dos payloads, subset/prefixo/CAS físico, par/completions/dataRestoredInactive sem .admitted.2713Rust/21ignorados/check/build506;163CLI/IPC real, crash próprio recolhido/retoma, leitores recusam e bytes/originais preservados. Web1255 já validada com fontes idênticas. F9B1C: índice HMAC/protocolo2 sobre o mesmo Authority, negação de decisões/goals históricos, leitura sem permit/owner absence; novo consentimento/claim/budget independente em fixture.2725Rust/21ignorados/12novos/build509 e nativo165 HMAC/CLI/IPC real com0inferência/quota. B2A5: revisão tipada de settings/pets, resolvedor puro comum, diferenças/defaults explícitos e recibo inspectionOnly;2737Rust/21ignorados/12novos/build511/nativo168 real/HMAC sem inferência/quota. B2B1B: referências CID/SID/tarefa antes do codec, guardas comuns de reserva/início/retoma/currentness/publicação, histórico legível e novos contextos em fixtures.2754Rust/21ignorados/17novos/build514;169 é regressão Root1/B1/B2A, sem inferência/quota. B2B2C1: plano nativo/recibo B2A/originais integrais antes de transformar a configuração canónica; Admission2 selada/hash histórico e índice real carregado por Storage antes de Chat.2764Rust/21ignorados/10novos/build518;173 IPC real com HTTP/CLI sintéticos e MPRIS privado: SID novo, objetivo/decisão/Stop/reinício/ACK, IDs antigos recusados.0quota/modelos reais.170 fixture sem workspace e171 erro real de leitura de selo corrigidos;172 chegou ao ACK mas faltou esperar o driver no harness;173 passa, com originais conservados. B2C1A1: backup/inspeção Root2 em formato2 com ambos roots completos, trabalho novo e metadados/originais. Validação comum inicial/HMAC/índices/links sem conceder execução;2770Rust/21ignorados/6novos/build519 e174 nativo com HTTP/CLI sintéticos/MPRIS privado: backup após novo objetivo/Stop/reinício, origem offline, tamper e leitor897/restauro1 recusam2 sem publicar payload. B2C2A4: arquivo2 dos roots completos publicado/revisto/retomado num Header3 inativo, dados antigos byte exatos e admissão2 aninhada como dados. Source1/fence/recibo conservados; restauração de dados e ativação executável projetadas separadamente. Entradas completas reutilizadas também fsync antes da completion.2776Rust/21ignorados/6novos/build519 e177 nativo com copy-worker próprio morto/recolhido e mesmo par retomado, ACK, recibo anterior898 inalterado e recusa de controlo3. B2C3A6: mesma Authority/HMAC/ledger com cadeia limitada autenticada/união de negações, raw grants/consumo desconhecido preservados, revisão nativa Header3/originais completos antes do delta e recuperação de prefixos temporários revistos sem renovar consentimento.2795Rust/21ignorados/19novos/build522/native179 com providers sintéticos e resíduo de staging sintético explicitamente rotulado; A4/178 conservados. B2D1A1: revisão nativa Header3 exige custody C3 completa; recibo2/inspectionOnly liga modelos/endpoints/manifest/ready/histórico e união atual+anterior de CID/SID/tarefa/proveniência limitada. Índice1/recibo1 conservados; Admission2 lê só1.2804Rust/21ignorados/9novos/build522/native180 com hash composto independentemente a partir de bytes reais, providers sintéticos e nenhum efeito adicional. B2D2A4: mesma Activation/Storage com manifest/admission3/job próprio/Scope D1 e mesmos originais C3, History2 antes de Chat e paths2, contexto antigo/atual negado;2811Rust/21ignorados/7novos/build523/native182 com novosSID/objetivo/decisão/Stop/reinício/ACK e arquivo externo ausente, providers sintéticos. Grants/consumo antigos conservados. D3A5: backup3/arquivo2 completo e novo Header3/depth3/C3/D1/D2 com quartoSID e objetivo/decisão próprios, histórico/grants/consumo intactos e reinício/ACK/source offline.2822Rust/21ignorados/11novos/build525/native184 privados. Cópia C3 usa revisões imutáveis+Claim por entrada e hashes integrais antes dos efeitos;183 timeout e A3/A4 erros de expectativa das fixtures conservados. D4A5: preparação nativa para ausência real original, mesmo HMAC/negação, intenção antes de RNG e geração única; sem grants/payload/ativação.2830Rust/21ignorados/8novos/build528/native185,0modelos/quota; A3 prova negativa de regeneração corrigida e conservada. D4B5: mesma chave preparada admitida via manifest/admission4/Header2 e recibo3 separado; adição tipada/prefixos exatos, mesmos originais/ledger/negações, Blobs locais após opened, novosgoals não reclassificados.2837Rust/21ignorados/7novos/build530/native188 com CLI/HTTP sintéticos e0quota/modelos reais,novoSID/objetivo/decisão/Stop/reinício/ACK/backup4; nova épocaAdmission4 emfixtures. D4C2: preflight comum só de leitura antes de metadata e reserva/inferência, sem reparar namespace nem consumir orçamento na recusa. Falha após dispatch conserva reconciliação sem replay.18dirigidos/2841Rust21ignorados/build531/native191 com providers sintéticos; recusa funcional/ledger intacto/reinício/backup. D4D1a: parser estrito comum/keyInvalid/manualRequired e recusa de apply antes de escrever, sem regenerar.11dirigidos/2844Rust21ignorados/build531/native192,0modelos/quota/CLIagents; controlo negativo leitorC2,8chaves inválidas,retoma válida e ready/missing recusados. D4D2A2: CLI nativo retém preparação opaca/cadeia8 com intent antes de rename NOREPLACE, mesmo inode/bytes, fresh review/ready/ACK; sem nova chave/grants, pending normal-reader/P1 bloqueados.11dirigidos/2855Rust21ignorados/build534/native193,0modelos/quota/CLIagents/efeitos. Porta conteúdo emfixture;adoçãooperacionalpendente. D4D2B1: Intent2/generation2 sob OUTRA aprovação/Custody2 Binding1/receipt4 por head preserva1/3/4; Activation/Bound/runtime/backup2 comuns,opened ACK offline/época seguinte fixture.7dirigidos/2864Rust21ignorados/build535/native195 com2HTTP+1CLI sintéticos/0quota. Raiz834 e instalação30 preservadas. B3A2: prova negativa de falsozero com grant histórico desligado; histórico2/origemHMAC exata/consumo desconhecido sem autoridade,mesmoStore/Authority/UI.2870Rust21ignorados/1256web/TSC/Vite/build536/native196 sintético,0quota. Trabalho novo mantém resposta1;originais preservados. B3F2A7: novoGoal/Spec13 origem selada só para dados; contexto/admissão/limites próprios,mesmo runtime/driver/Stop/verificação. Histórico concluído é dado,controlo antigo recusado.32dirigidos/2886Rust21ignorados/1262web/build542/native199 UI e HTTP2CLI1/DBus sintéticos,0quota; leitor915 real recusa13 sem destruir. Época13 seguinte é fixture. B4A1:3dirigidos no RetentionReview real comprovam4096/4097 entradas e64MiB/+1 conjuntos entre originais,8MiB/+1 por ficheiro,bytes/inodes preservados e sem autoridade nova. Só testes mudaram; produção/web iguaisA7 e respetiva prova2886/native199 não repetida. F10A4: prova negativa200 antes da correção; admissão antes da gravação/publicação no escritor comum,0600 exclusivo,temporário estranho conservado,erro final de registo explícito e controlo com readback sem retry.81dirigidos/2892Rust21ignorados/1266web/build542/native201,2HTTP1CLI sintéticos/0quota;UI recusa/memória/bytes/eventos/gravação/restart/backup. Voice/mobile/autostart continuam bloqueados,sem conceder revalidação. F10B1A1: intenção apenas enabled/Settings nativa, snapshots gerais preservam campo, gate impede sobreposição sem segurar mutexglobal no executor. No-op conserva erro anterior sem replay; recibo distingue confirmação de dados e executor.6dirigidos/2898Rust21ignorados/1268web/build544/native202;duasjanelas reais,registo criado/removido sóHOMEprivado,2HTTP1CLI sintéticos/0quota. F10B2A3: campos do telefone, nomes porvoz e indicadores dehooks só entram no Settings/evento após persistência; erros propagados sem falso rollback. Erro telefone para ligação;Stop chat antes da escrita. Reutiliza transação comum, sem novo formato/autoridade.931/547,2905Rust21ignorados/native203; web1268/TSC/Vite reutilizados sem alteração.9comandos nativos sobfalha,0quota/modelos reais. F10B2B1/Linux934: leitores normal/estrito capturam revisão nativa não serializada;writer comum verifica pai/alvo/alias/inode/stamp antes de substituir. Snapshot de janela não renova a origem.12novos/124selecionados1ignorado/2917full21ignorados/check/build550/native204; edição externa recusada antesdeguardar/autostart,reinício privado ebackup.0quota/modelos reais;web1268reutilizado. | NoAuthority normal operacional privado comprovado; geração incerta/seed inválido/pre-manifest/staging anónimo ainda conservados/recusados até reconciliação explícita. Migrações/revalidações voz/mobile/autostart/B3-aceitação-integral/adoção e aceitação integral continuam abertas. F10A não implementa revalidação: faltam intenção por campo/CAS e confirmação após publicação/fsync diretório antes de a conceder. Consumidores não fecham escritor: CAS/fsyncdiretório/resultado incerto tipado/reconciliação/reinício pendentes. Listener ainda antes da gravação e chaves com efeitos próprios; não revalidados/entregues. Isto é verificação otimista para writers cooperantes, não CAS atómico/sandbox deoutros processos do mesmoUID. Incerteza pós-publicação tem classe/recusa de nova escrita,mas barreira global deefeitos/reconciliação durável/reinício/fsyncdiretório eparidade Mac/Windows ainda pendentes. | F10B2C: cercar todos novos efeitos com estado de IO do Shared atual, sem invalidar turnos capturados por simples mudança legítima de outro campo;barreira durável/reconciliação sem replay/fsyncdiretório e intenção do listener/chaves;depois revalidação/adoção/aceitação integral. |
 | REL-02 | pendente de entrega | Instalação operacional .30 preservada; builds privadas posteriores não ativadas. | Autostart/login/hotplug/lifecycle/áudio e aceitação integrada da nova composição pendentes. | Entregar somente no âmbito autorizado, provar comportamento real e preservar legados. |
-| GUA-01 | parcial integrado e com prova privada | Distribuição e kernel têm percurso finito no runtime comum. A .79 tem consulta manual de pacotes RPM escolhidos. A .81 passou a tarefa de um pacote, incluindo arranque pedido, resultado indisponível, reinício e restauro inativo. | Faltam serviços, processos, exposição, recursos, logs selecionados, comparação com estado desejado e entrega instalada. | Continuar o inventário seletivo pelos serviços. [Objetivo RPM](PETS-VALIDATION.md#guardian-rpm-objetivo-2211) |
+| GUA-01 | parcial integrado e com prova privada | Distribuição e kernel têm percurso finito no runtime comum. A .79 tem consulta manual de pacotes RPM escolhidos. A .81 passou a tarefa de um pacote, incluindo arranque pedido, resultado indisponível, reinício e restauro inativo. | Faltam serviços, processos, exposição, recursos, logs selecionados, comparação com estado desejado e entrega instalada. | Continuar o inventário seletivo pelos serviços. [Objetivo RPM](archive/PETS-VALIDATION.md#guardian-rpm-objetivo-2211) |
 | GUA-02 | desenhado, com findings e advisories pendentes | O contrato distingue confirmação, correspondência candidata e configuração suspeita. O inventário elementar fornece parte da identidade do componente. | Faltam findings estruturados e a consulta ou fixture governada de advisories da distribuição. O inventário disponível não avalia vulnerabilidades. | GUA-01, CTX-05, EXE-02/03, DATA-01. Componente/versão, evidência/origem/data, severidade/confiança/estado/recomendação; distinguir confirmação/candidata/suspeita, conferir advisories da distribuição e pacote; não inventar CVE, inferir vulnerabilidade só por upstream ou executar exploração/scans intrusivos |
 | GUA-03 | parcial integrado com baseline nativo no RPM .63 | Consulta Saúde e medição de CPU e memória pela interface existente. CPU, memória e uptime dependem da concessão Saúde própria. | Faltam IO, GPU suportada, arranque, falhas, conflitos e validação de otimizações. Permanecem os três cenários exigidos no contrato. | GUA-01, OBS-01/02, SYS-03. CPU/memória/IO/GPU suportada/arranque/falhas/conflitos, hipótese/métrica/impacto/custos e validação; fixtures de consumo, dock Thunderbolt e VPN/Tailscale/firewall sem mutações reais, tuning genérico, limpeza destrutiva ou desativação de proteções |
 | GUA-04 | desenhado, com adaptador sysworkspace pendente | O contrato remete para os gestores reais do sysworkspace. As observações do Guardian têm o estado desejado por determinar. | Falta o adaptador que distingue recursos geridos e excluídos e preserva as transações reais de plano, validação, backup, aplicação e recuperação. | GUA-01, EXE-01/02/03, DATA-01, REL-01. Contratos reais de plano/validação/backup/aplicação/recuperação, estado desejado efetivamente gerido e exclusões Coucou/Mochi/projetos preservados; integração de excluído é proposta separada, sem comandos ou fonte de verdade inventados |
@@ -511,7 +511,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 **Responsabilidade observada / bases a reutilizar:**
 
 - [docs/PETS-ARCHITECTURE.md](PETS-ARCHITECTURE.md) — `Arquitetura dos pets autónomos de AI`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
-- [docs/PETS-ROADMAP.md](PETS-ROADMAP.md) — `Plano de desenvolvimento dos pets autónomos`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/archive/PETS-ROADMAP.md](archive/PETS-ROADMAP.md) — `Plano de desenvolvimento dos pets autónomos`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
 
 **Prova disponível e alcance:**
 
@@ -544,8 +544,8 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Responsabilidade observada / bases a reutilizar:**
 
-- [docs/PETS-ROADMAP.md](PETS-ROADMAP.md) — `Plano de desenvolvimento dos pets autónomos`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
-- [docs/PETS-IMPLEMENTATION-STATUS.md](PETS-IMPLEMENTATION-STATUS.md) — `Estado de implementação dos pets`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/archive/PETS-ROADMAP.md](archive/PETS-ROADMAP.md) — `Plano de desenvolvimento dos pets autónomos`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/archive/PETS-IMPLEMENTATION-STATUS.md](archive/PETS-IMPLEMENTATION-STATUS.md) — `Estado de implementação dos pets`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
 
 **Prova disponível e alcance:**
 
@@ -580,7 +580,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [HUMAN-GOAL-MEMORY-PARTIAL-CHECKPOINT-R43F2E1.json](../.build/pet-goal-execution-next-r1/HUMAN-GOAL-MEMORY-PARTIAL-CHECKPOINT-R43F2E1.json) — SDK850:2634 Rust/21 ignorados (487 inputs nativos idênticos A/B),1200 JS/TSC/Vite/check/build e Tauri139. Controlos reais de catálogo/seleção/revisão/consentimento e resposta Ollama/LMStudio, revogação antes da confirmação e leitor antigo. Escolhas automatizadas e motores sintéticos, não aceitação humana/instalada ou revisão manual de chat.
 - [MANUAL-MEMORY-PARTIAL-CHECKPOINT-R43F2E2.json](../.build/pet-goal-execution-next-r1/MANUAL-MEMORY-PARTIAL-CHECKPOINT-R43F2E2.json) — SDK854/E2b:2638 Rust/21 ignorados (488 inputs nativos idênticos A/B),1212 JS/TSC/Vite/check/build. Tauri143 janela própria local2/CLI3/Notion com30 hit-tests, contexto vinculado/reinício (3HTTP/4CLI);144 preservação13HTTP/17CLI. Escolhas/protocolos sintéticos; inline nativo falhou ativação em140 e permanece pendente. Sem aceitação humana/instalada.
 - [INLINE-DRAFTS-PARTIAL-CHECKPOINT-R43F7.json](../.build/pet-goal-execution-next-r1/INLINE-DRAFTS-PARTIAL-CHECKPOINT-R43F7.json) — SDK869/F7A:2674Rust/21ignorados/check/build,1230JS/types/bundle e nativo158 de cartões autorizados. Inline/unbound/CAS/cópia explícita, leitor antigo/backup;0modelos/quota. Digitação nativa inicial, pre-CID não nativo, órfãos/divergência/restauro/entrega ainda abertos.
@@ -675,7 +675,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 - [APP-NATIVE-NATIVE-MEMORY-R43E1B.json](../.build/pet-goal-execution-next-r1/APP-NATIVE-NATIVE-MEMORY-R43E1B.json) — IPC Tauri nativo com CLI sintéticas; não conta operacional ou áudio.
 
-- [Retoma após reinício e conta Codex](PETS-VALIDATION.md#cli-retoma-conta-2211) — o RPM privado .69 retomou sessões e pastas de Codex, Copilot e Gravity. O Codex recusou a troca de conta sintética reproduzida na .68. O arquivo e a janela do pet preservaram o histórico antigo. A identidade de conta foi verificada apenas para Codex.
+- [Retoma após reinício e conta Codex](archive/PETS-VALIDATION.md#cli-retoma-conta-2211) — o RPM privado .69 retomou sessões e pastas de Codex, Copilot e Gravity. O Codex recusou a troca de conta sintética reproduzida na .68. O arquivo e a janela do pet preservaram o histórico antigo. A identidade de conta foi verificada apenas para Codex.
 
 **Limite / pendência:** Quota real Copilot vedada; Gravity/canais e limites de autonomia CLI não são universais.
 
@@ -702,7 +702,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [MANUAL-MEMORY-PARTIAL-CHECKPOINT-R43F2E2.json](../.build/pet-goal-execution-next-r1/MANUAL-MEMORY-PARTIAL-CHECKPOINT-R43F2E2.json) — SDK854/E2b:2638 Rust/21 ignorados (488 inputs nativos idênticos A/B),1212 JS/TSC/Vite/check/build. Tauri143 janela própria local2/CLI3/Notion com30 hit-tests, contexto vinculado/reinício (3HTTP/4CLI);144 preservação13HTTP/17CLI. Escolhas/protocolos sintéticos; inline nativo falhou ativação em140 e permanece pendente. Sem aceitação humana/instalada.
 
 **Limite / pendência:** API HTTP/rotas têm prova sintética; janela própria manual cobre local2/CLI3/Notion. Inline nativo, contas/modelos reais e binding próprio Guardian não aceites.
@@ -734,7 +734,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Catálogo não comprova operações nativas de todos os serviços ou novos especialistas.
 
@@ -761,7 +761,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Migração/aceitação integral e dados de regras/delegações não concluídos.
 
@@ -835,7 +835,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [CURRENT-PROFILE-BACKUP-PARTIAL-CHECKPOINT-R43F5.json](../.build/pet-goal-execution-next-r1/CURRENT-PROFILE-BACKUP-PARTIAL-CHECKPOINT-R43F5.json) — SDK858/F5D:2655Rust/21ignorados,23dirigidos/1ignorado,check-tests/build e composição151.149 prova CLI81ficheiros/integridade/owner/consentimento/recusas;151 arranque normal/continuação7HTTP sintéticos e backup do mesmo perfil.150 Busy anterior retido;D repete só controlo anterior à escrita, nunca IO físico/modelo, com Stop e limite. Sem restauro/instalação/aceitação humana ou quota real.
 - [MODEL-RESULT-SINK-PREFLIGHT-PARTIAL-CHECKPOINT-R43F9B2D4C.json](../.build/pet-goal-execution-next-r1/MODEL-RESULT-SINK-PREFLIGHT-PARTIAL-CHECKPOINT-R43F9B2D4C.json) — 910/C2:18dirigidos/2841Rust21ignorados/build531/native191; preflight sem envio/reserva, alteração durante metadata e falha posterior com reconciliação. Providers sintéticos,0quota/modelos reais, sem entrega/aceitação humana.
 
@@ -882,7 +882,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [MEMORY-MIGRATION-PARTIAL-CHECKPOINT-R43F4.json](../.build/pet-goal-execution-next-r1/MEMORY-MIGRATION-PARTIAL-CHECKPOINT-R43F4.json) — SDK854/F4:3 fontes nativas alteradas; baseline antes da correção1passa/2falham; depois2641 Rust/21 ignorados,check/build e Tauri147. Native146/147 prova retoma selecionada,2rondas com2aprovações,7HTTP sintéticos,revogação/reinício e recusa do leitor844. Não certifica backup completo, integração/instalação ou aceitação humana. Timeout145 preservado com causa desconhecida.
 - [CURRENT-PROFILE-BACKUP-PARTIAL-CHECKPOINT-R43F5.json](../.build/pet-goal-execution-next-r1/CURRENT-PROFILE-BACKUP-PARTIAL-CHECKPOINT-R43F5.json) — SDK858/F5D:2655Rust/21ignorados,23dirigidos/1ignorado,check-tests/build e composição151.149 prova CLI81ficheiros/integridade/owner/consentimento/recusas;151 arranque normal/continuação7HTTP sintéticos e backup do mesmo perfil.150 Busy anterior retido;D repete só controlo anterior à escrita, nunca IO físico/modelo, com Stop e limite. Sem restauro/instalação/aceitação humana ou quota real.
 - [MODEL-RESULT-SINK-PREFLIGHT-PARTIAL-CHECKPOINT-R43F9B2D4C.json](../.build/pet-goal-execution-next-r1/MODEL-RESULT-SINK-PREFLIGHT-PARTIAL-CHECKPOINT-R43F9B2D4C.json) — 910/C2:18dirigidos/2841Rust21ignorados/build531/native191; preflight sem envio/reserva, alteração durante metadata e falha posterior com reconciliação. Providers sintéticos,0quota/modelos reais, sem entrega/aceitação humana.
@@ -926,7 +926,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Justiça entre rotinas/delegações ainda sem aceitação integral.
 
@@ -943,7 +943,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Catálogo geral de ferramentas/Sistema e executores adicionais incompletos.
 
@@ -1023,7 +1023,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [MODEL-RESULT-SINK-PREFLIGHT-PARTIAL-CHECKPOINT-R43F9B2D4C.json](../.build/pet-goal-execution-next-r1/MODEL-RESULT-SINK-PREFLIGHT-PARTIAL-CHECKPOINT-R43F9B2D4C.json) — 910/C2:18dirigidos/2841Rust21ignorados/build531/native191; preflight sem envio/reserva, alteração durante metadata e falha posterior com reconciliação. Providers sintéticos,0quota/modelos reais, sem entrega/aceitação humana.
 
 **Limite / pendência:** Outros efeitos/serviços e estação operacional não universalmente aceites.
@@ -1041,7 +1041,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** A existência da ferramenta não certifica automação visual ou sessão externa.
 
@@ -1059,7 +1059,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Fecho da limpeza, composição e migração/backup/rollback ainda bloqueiam entrega do conjunto.
 
@@ -1076,7 +1076,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** UI/integração da coleção múltipla e cobertura por mensagem não integralmente entregues.
 
@@ -1165,7 +1165,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Gestão/consentimento e aceitação de todas as superfícies ainda incompletos.
 
@@ -1182,7 +1182,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Coleções multicalendário e principais de objetivo/regra/ocorrência não concluídos.
 
@@ -1199,7 +1199,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Apenas bases/histórico; não há aceitação integral específica deste requisito.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Apenas bases/histórico; não há aceitação integral específica deste requisito.
 
 **Limite / pendência:** RSS/IMAP limitados ainda por implementar/aceitar.
 
@@ -1216,7 +1216,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- Revisão, sucessão, renovação e Stop da regra ICS finita no RPM .70, com registos assinados preservados no restauro inativo. [Validação nativa](PETS-VALIDATION.md#rpm70-revisao-67-2211).
+- Revisão, sucessão, renovação e Stop da regra ICS finita no RPM .70, com registos assinados preservados no restauro inativo. [Validação nativa](archive/PETS-VALIDATION.md#rpm70-revisao-67-2211).
 
 **Limite / pendência:** Restantes fontes e gatilhos, entrega instalada e aceitação humana.
 
@@ -1233,7 +1233,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- O agendador executou a sucessão e renovação nos horários do ensaio .70. A recuperação e Stop impediram nova utilização da decisão anterior. [Validação nativa](PETS-VALIDATION.md#rpm70-revisao-67-2211).
+- O agendador executou a sucessão e renovação nos horários do ensaio .70. A recuperação e Stop impediram nova utilização da decisão anterior. [Validação nativa](archive/PETS-VALIDATION.md#rpm70-revisao-67-2211).
 
 **Limite / pendência:** Aceitação de mudança de hora, suspensão e períodos offline, restantes políticas de ocorrência e entrega.
 
@@ -1250,9 +1250,9 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- O RPM .70 produziu três respostas HTTP sintéticas em regras finitas de calendário. O perfil restaurado consultou a resposta histórica com a execução suspensa. [Validação nativa](PETS-VALIDATION.md#rpm70-revisao-67-2211).
-- O próprio RPM .70 ensaiou três calendários ICS sintéticos com cobertura completa, parcial e indisponível. A execução manual e a agendada enviaram uma chamada HTTP cada. O serviço D-Bus privado aceitou um aviso. Quando o serviço recebeu outro aviso e ficou sem responder, a ocorrência correspondente conservou a única tentativa sem a repetir. [Validação nativa](PETS-VALIDATION.md#rpm70-calendario-multifonte-2211).
-- O executável exato da .107 recebeu uma alteração a um calendário gerado depois da revisão da regra. A tarefa agendada usou o evento novo. Após reiniciar, conservou a resposta e a tentativa de aviso. Um ensaio separado produziu a resposta fora da janela do aviso, sem chamada ao desktop. [Validação nativa](PETS-VALIDATION.md#rpm107-calendario-multifonte-2411).
+- O RPM .70 produziu três respostas HTTP sintéticas em regras finitas de calendário. O perfil restaurado consultou a resposta histórica com a execução suspensa. [Validação nativa](archive/PETS-VALIDATION.md#rpm70-revisao-67-2211).
+- O próprio RPM .70 ensaiou três calendários ICS sintéticos com cobertura completa, parcial e indisponível. A execução manual e a agendada enviaram uma chamada HTTP cada. O serviço D-Bus privado aceitou um aviso. Quando o serviço recebeu outro aviso e ficou sem responder, a ocorrência correspondente conservou a única tentativa sem a repetir. [Validação nativa](archive/PETS-VALIDATION.md#rpm70-calendario-multifonte-2211).
+- O executável exato da .107 recebeu uma alteração a um calendário gerado depois da revisão da regra. A tarefa agendada usou o evento novo. Após reiniciar, conservou a resposta e a tentativa de aviso. Um ensaio separado produziu a resposta fora da janela do aviso, sem chamada ao desktop. [Validação nativa](archive/PETS-VALIDATION.md#rpm107-calendario-multifonte-2411).
 
 **Limite / pendência:** Notificação operacional visível, aceitação instalada e inferência real com dados novos.
 
@@ -1288,7 +1288,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Apenas bases/histórico; não há aceitação integral específica deste requisito.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Apenas bases/histórico; não há aceitação integral específica deste requisito.
 
 **Limite / pendência:** Silêncio, escalada e deduplicação por ocorrência/canal por completar.
 
@@ -1307,7 +1307,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 **Prova disponível e alcance:**
 
 - A execução determinística financiada já passou envio, aceitação de dados e admissão própria pelo destinatário, uma vinculação, resposta correlacionada e ACK preservado após reinício. Foi um ensaio no executável privado da integração 1120. [Prova](../.build/pet-goal-execution-next-r1/FUNDED-DELEGATION-R9C2A-FINAL-VERIFICATION-F1.json).
-- O RPM .72 confirmou a troca direta Codex–Antigravity, decisão de resposta própria, correlação, um único débito local na resposta e leitura do mesmo recibo após reiniciar. [Prova .72](PETS-VALIDATION.md#cooperacao-direta-pets-2211).
+- O RPM .72 confirmou a troca direta Codex–Antigravity, decisão de resposta própria, correlação, um único débito local na resposta e leitura do mesmo recibo após reiniciar. [Prova .72](archive/PETS-VALIDATION.md#cooperacao-direta-pets-2211).
 
 **Limite / pendência:** Descoberta e comunicação direta nos restantes domínios, aceitação humana e instalada.
 
@@ -1325,7 +1325,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 **Prova disponível e alcance:**
 
 - O ramo com executor nativo passou Stop, drenagem, preservação de consumo observado ou desconhecido e reinício no executável privado da integração 1123. [Prova](../.build/pet-goal-execution-next-r1/DELEGATION-BRANCH-R9C2B-FINAL-VERIFICATION-F1.json).
-- O RPM .72 confirmou a reserva e a resposta financiada de um ramo e, num ensaio separado, cancelamento com drenagem e reconciliação. Ambos preservaram as observações após reiniciar, num perfil com Codex e Antigravity. [Prova .72](PETS-VALIDATION.md#cooperacao-direta-pets-2211).
+- O RPM .72 confirmou a reserva e a resposta financiada de um ramo e, num ensaio separado, cancelamento com drenagem e reconciliação. Ambos preservaram as observações após reiniciar, num perfil com Codex e Antigravity. [Prova .72](archive/PETS-VALIDATION.md#cooperacao-direta-pets-2211).
 - O RPM .72 executou dois ramos com reservas simultâneas para Antigravity e Copilot. O cancelamento dirigiu-se apenas ao primeiro ramo e o segundo respondeu. A contabilidade sobreviveu ao reinício. [Dois ramos na .72](../.build/direct-peer-20261122/rpm72-siblings/control/result.json).
 
 **Limite / pendência:** Falhas de inferência isoladas, pressão da fila, conflitos/ciclos, verificação de resultados e aceitação instalada.
@@ -1343,7 +1343,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Matriz pet×subplugin×operação×recurso ainda por ligar a executores/pets.
 
@@ -1371,7 +1371,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Paridade dos handlers, alvos, prompts, dispositivos e efeito real não concluída.
 
@@ -1400,7 +1400,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Streams/perfis/microfone e Ecrã/Energia/Sessão/matriz ainda sem aceitação integral.
 
@@ -1441,7 +1441,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [RESTORED-FEATURE-PARTIAL-CHECKPOINT-R43F10A4.json](../.build/pet-goal-execution-next-r1/RESTORED-FEATURE-PARTIAL-CHECKPOINT-R43F10A4.json) — 925/A4:200 negativo/201 positivo;81dirigidos/2892Rust21ignorados/1266web/build542. Recusa anteswrite/eventos,0600/restart/backup/erro executor eUI readback;HTTP2CLI1/DBus/HOME sintéticos/0quota;nenhuma revalidação concedida ou aceitação humana/instalada.
 - [AUTOSTART-INTENT-PARTIAL-CHECKPOINT-R43F10B1A1.json](../.build/pet-goal-execution-next-r1/AUTOSTART-INTENT-PARTIAL-CHECKPOINT-R43F10B1A1.json) — 928/A1:6dirigidos/2898Rust21ignorados/1268web/build544/native202; intenção porcampo,duasjanelas e no-op/erro semreplay. HOME/HTTP/CLI/DBus privados;0quota. F10B2/revalidação/adoção/49integrais abertos.
 - [SETTINGS-CONSUMERS-PARTIAL-CHECKPOINT-R43F10B2A3.json](../.build/pet-goal-execution-next-r1/SETTINGS-CONSUMERS-PARTIAL-CHECKPOINT-R43F10B2A3.json) — 931/A3:2905Rust21ignorados/build547/native203. Novecomandos Tauri sobfalha privada sem alteração em memória/evento;7novasfixtures deconsumidores/nomes. Web1268/TSC/Vite anterior reutilizado com inputs exatos.0quota. CAS/durabilidade/reconciliação/efeito listener e aceitação integral abertos.
@@ -1480,7 +1480,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [RESTORED-FEATURE-PARTIAL-CHECKPOINT-R43F10A4.json](../.build/pet-goal-execution-next-r1/RESTORED-FEATURE-PARTIAL-CHECKPOINT-R43F10A4.json) — 925/A4:200 negativo/201 positivo;81dirigidos/2892Rust21ignorados/1266web/build542. Recusa anteswrite/eventos,0600/restart/backup/erro executor eUI readback;HTTP2CLI1/DBus/HOME sintéticos/0quota;nenhuma revalidação concedida ou aceitação humana/instalada.
 - [AUTOSTART-INTENT-PARTIAL-CHECKPOINT-R43F10B1A1.json](../.build/pet-goal-execution-next-r1/AUTOSTART-INTENT-PARTIAL-CHECKPOINT-R43F10B1A1.json) — 928/A1:6dirigidos/2898Rust21ignorados/1268web/build544/native202; intenção porcampo,duasjanelas e no-op/erro semreplay. HOME/HTTP/CLI/DBus privados;0quota. F10B2/revalidação/adoção/49integrais abertos.
 - [SETTINGS-CONSUMERS-PARTIAL-CHECKPOINT-R43F10B2A3.json](../.build/pet-goal-execution-next-r1/SETTINGS-CONSUMERS-PARTIAL-CHECKPOINT-R43F10B2A3.json) — 931/A3:2905Rust21ignorados/build547/native203. Novecomandos Tauri sobfalha privada sem alteração em memória/evento;7novasfixtures deconsumidores/nomes. Web1268/TSC/Vite anterior reutilizado com inputs exatos.0quota. CAS/durabilidade/reconciliação/efeito listener e aceitação integral abertos.
@@ -1524,9 +1524,9 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
-- Na fonte posterior à .63, o executável de desenvolvimento retomou a escuta no mesmo microfone virtual. Recusou outro identificador com o mesmo nome, recebeu o contexto da resposta anterior e conservou Stop e histórico após reinício. [Prova e âmbito](PETS-VALIDATION.md#voz-reconexao-2111).
-- O próprio RPM .63 interrompeu síntese local em reprodução na escuta contínua e numa sessão explícita. O ensaio mediu áudio virtual antes do Stop e silêncio depois da paragem e do reinício. [Prova e âmbito](PETS-VALIDATION.md#voz-tts-stop-2111).
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- Na fonte posterior à .63, o executável de desenvolvimento retomou a escuta no mesmo microfone virtual. Recusou outro identificador com o mesmo nome, recebeu o contexto da resposta anterior e conservou Stop e histórico após reinício. [Prova e âmbito](archive/PETS-VALIDATION.md#voz-reconexao-2111).
+- O próprio RPM .63 interrompeu síntese local em reprodução na escuta contínua e numa sessão explícita. O ensaio mediu áudio virtual antes do Stop e silêncio depois da paragem e do reinício. [Prova e âmbito](archive/PETS-VALIDATION.md#voz-tts-stop-2111).
 
 **Limite / pendência:** Microfone/Bluetooth/TTS PT/EN/misto/latência/diálogo humanos pendentes.
 
@@ -1552,7 +1552,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [RESTORED-HISTORY-PARTIAL-CHECKPOINT-R43F9B3A.json](../.build/pet-goal-execution-next-r1/RESTORED-HISTORY-PARTIAL-CHECKPOINT-R43F9B3A.json) — 915/B3A2: prova negativa,2870Rust21ignorados/1256web/TSC/Vite/build536/native196,2HTTP1CLI sintéticos/0quota. História2/origemexata/totaldesconhecido/read-only antesIO,novoGoalhistória1. B3F2/adoção/entrega/humana/49integrais abertos.
 - [RESTORED-FUTURE-PARTIAL-CHECKPOINT-R43F9B3F2A7.json](../.build/pet-goal-execution-next-r1/RESTORED-FUTURE-PARTIAL-CHECKPOINT-R43F9B3F2A7.json) — 923/A7:32dirigidos/2886Rust21ignorados/1262web/build542/native199; origem13 só dados + runtime comum/consentimento/Stop/reinício/backup; UI automatizada e2HTTP1CLI sintéticos/0quota,leitor915 real preserva13. Época seguinte fixture;49integrais/adoção/entrega abertos.
 
@@ -1571,7 +1571,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Cobertura/rotação por conta/thread/provider e reinícios não integralmente aceite.
 
@@ -1678,7 +1678,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [MEMORY-MIGRATION-PARTIAL-CHECKPOINT-R43F4.json](../.build/pet-goal-execution-next-r1/MEMORY-MIGRATION-PARTIAL-CHECKPOINT-R43F4.json) — SDK854/F4:3 fontes nativas alteradas; baseline antes da correção1passa/2falham; depois2641 Rust/21 ignorados,check/build e Tauri147. Native146/147 prova retoma selecionada,2rondas com2aprovações,7HTTP sintéticos,revogação/reinício e recusa do leitor844. Não certifica backup completo, integração/instalação ou aceitação humana. Timeout145 preservado com causa desconhecida.
 - [CURRENT-PROFILE-BACKUP-PARTIAL-CHECKPOINT-R43F5.json](../.build/pet-goal-execution-next-r1/CURRENT-PROFILE-BACKUP-PARTIAL-CHECKPOINT-R43F5.json) — SDK858/F5D:2655Rust/21ignorados,23dirigidos/1ignorado,check-tests/build e composição151.149 prova CLI81ficheiros/integridade/owner/consentimento/recusas;151 arranque normal/continuação7HTTP sintéticos e backup do mesmo perfil.150 Busy anterior retido;D repete só controlo anterior à escrita, nunca IO físico/modelo, com Stop e limite. Sem restauro/instalação/aceitação humana ou quota real.
 - [NATIVE-DRAFTS-PARTIAL-CHECKPOINT-R43F6.json](../.build/pet-goal-execution-next-r1/NATIVE-DRAFTS-PARTIAL-CHECKPOINT-R43F6.json) — SDK865/F6D: native draft repository/UTF16/u64/CAS, known IndexedDB migration and retained empty CID; full Rust,1219JS/types/build and native154 with0models/quota. Inline/divergence/orphan UI/restore/adoption/human/installed acceptance remain open.
@@ -1751,7 +1751,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Apenas bases/histórico; não há aceitação integral específica deste requisito.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Apenas bases/histórico; não há aceitação integral específica deste requisito.
 
 **Limite / pendência:** Não há medição que justifique adoção ou migração.
 
@@ -1858,7 +1858,7 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 - [MEMORY-MIGRATION-PARTIAL-CHECKPOINT-R43F4.json](../.build/pet-goal-execution-next-r1/MEMORY-MIGRATION-PARTIAL-CHECKPOINT-R43F4.json) — SDK854/F4:3 fontes nativas alteradas; baseline antes da correção1passa/2falham; depois2641 Rust/21 ignorados,check/build e Tauri147. Native146/147 prova retoma selecionada,2rondas com2aprovações,7HTTP sintéticos,revogação/reinício e recusa do leitor844. Não certifica backup completo, integração/instalação ou aceitação humana. Timeout145 preservado com causa desconhecida.
 - [CURRENT-PROFILE-BACKUP-PARTIAL-CHECKPOINT-R43F5.json](../.build/pet-goal-execution-next-r1/CURRENT-PROFILE-BACKUP-PARTIAL-CHECKPOINT-R43F5.json) — SDK858/F5D:2655Rust/21ignorados,23dirigidos/1ignorado,check-tests/build e composição151.149 prova CLI81ficheiros/integridade/owner/consentimento/recusas;151 arranque normal/continuação7HTTP sintéticos e backup do mesmo perfil.150 Busy anterior retido;D repete só controlo anterior à escrita, nunca IO físico/modelo, com Stop e limite. Sem restauro/instalação/aceitação humana ou quota real.
 - [NATIVE-DRAFTS-PARTIAL-CHECKPOINT-R43F6.json](../.build/pet-goal-execution-next-r1/NATIVE-DRAFTS-PARTIAL-CHECKPOINT-R43F6.json) — SDK865/F6D: native draft repository/UTF16/u64/CAS, known IndexedDB migration and retained empty CID; full Rust,1219JS/types/build and native154 with0models/quota. Inline/divergence/orphan UI/restore/adoption/human/installed acceptance remain open.
@@ -1924,11 +1924,11 @@ A branch documental publicada avançou do commit consultado `eeee1b5` para `0abb
 **Responsabilidade observada / bases a reutilizar:**
 
 - [linux/tauri.fork.conf.json](../linux/tauri.fork.conf.json) — `definição declarativa; sem inferência de prontidão`
-- [docs/PETS-IMPLEMENTATION-STATUS.md](PETS-IMPLEMENTATION-STATUS.md) — `Estado de implementação dos pets`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
+- [docs/archive/PETS-IMPLEMENTATION-STATUS.md](archive/PETS-IMPLEMENTATION-STATUS.md) — `Estado de implementação dos pets`, `R43F10B2B1 — revisão carregada antes de substituir preferências`
 
 **Prova disponível e alcance:**
 
-- [PETS-VALIDATION.md](PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
+- [PETS-VALIDATION.md](archive/PETS-VALIDATION.md) — Relatos/checkpoints por composição; as provas parciais não cobrem todos os critérios deste ID.
 
 **Limite / pendência:** Autostart/login/hotplug/lifecycle/áudio e aceitação integrada da nova composição pendentes.
 

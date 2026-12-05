@@ -629,13 +629,13 @@ Nativo154 usa IPC e janela reais em perfil privado: origem858/F5D com três rasc
 Ainda faltam o produtor inline, resolução funcional de importação divergente e recuperação dos destinos legados órfãos; estes dados não são apagados nem redirecionados. Faltam restauro/adoção e aceitação humana/instalada. A raiz834 e instalação .30 continuam preservadas;43 IDs originais+6 Guardian permanecem abertos integralmente. O objetivo completo continua ativo, sem novos commits ou publicação.
 
 
-**R43F5D validado em privado — 26/10:** SDK858 acrescenta revisão/confirmação/inspeção de backup dos dois payloads nativos admitidos e corrige a conclusão sob locks transitórios, conservando prova/aprovação e prioridade de Stop. Passaram2655 Rust/21 ignorados,23 dirigidos/1 ignorado,check-tests/build e composição nativa151;149 cobre as recusas e integridade do arquivo. São perfis, motores e escolhas sintéticos. **Rascunhos IndexedDB/inline ainda ficam fora desta cobertura**: segue persistência nativa/migração dos rascunhos, depois restauro/adoção. Raiz834 e instalação .30 preservadas; os49 critérios integrais continuam abertos. [Provas e limites](PETS-VALIDATION.md#backup-payload-conclusao-r43f5) · [Uso e cobertura](PETS-DATA-BACKUP.md).
+**R43F5D validado em privado — 26/10:** SDK858 acrescenta revisão/confirmação/inspeção de backup dos dois payloads nativos admitidos e corrige a conclusão sob locks transitórios, conservando prova/aprovação e prioridade de Stop. Passaram2655 Rust/21 ignorados,23 dirigidos/1 ignorado,check-tests/build e composição nativa151;149 cobre as recusas e integridade do arquivo. São perfis, motores e escolhas sintéticos. **Rascunhos IndexedDB/inline ainda ficam fora desta cobertura**: segue persistência nativa/migração dos rascunhos, depois restauro/adoção. Raiz834 e instalação .30 preservadas; os49 critérios integrais continuam abertos. [Provas e limites](archive/PETS-VALIDATION.md#backup-payload-conclusao-r43f5) · [Uso e cobertura](PETS-DATA-BACKUP.md).
 
-**R43F3/F4 validado em privado — 25/10:** a composição854/F4 conserva a memória selecionada ao continuar objetivos com novo consentimento e orçamento adicional explícitos. Tauri146/147 provam duas rondas, aprovações separadas, revogação durante IO e preservação por reinício/leitor antigo, com motores sintéticos. A importação legada passa a recusar proveniência nova escondida em formato antigo e catálogos de runtime que seriam omitidos. Passaram2641 Rust/21 ignorados,check/build e a composição nativa147. O timeout145 permanece sem causa exata confirmada; não é uma regressão dada como corrigida. [Provas e limites](PETS-VALIDATION.md#retoma-memoria-importacao-r43f4). Seguem backup/restauro coerente do perfil atual e adoção; raiz834 e instalação .30 preservadas. Sem novos commits ou aceitação integral dos49 requisitos.
+**R43F3/F4 validado em privado — 25/10:** a composição854/F4 conserva a memória selecionada ao continuar objetivos com novo consentimento e orçamento adicional explícitos. Tauri146/147 provam duas rondas, aprovações separadas, revogação durante IO e preservação por reinício/leitor antigo, com motores sintéticos. A importação legada passa a recusar proveniência nova escondida em formato antigo e catálogos de runtime que seriam omitidos. Passaram2641 Rust/21 ignorados,check/build e a composição nativa147. O timeout145 permanece sem causa exata confirmada; não é uma regressão dada como corrigida. [Provas e limites](archive/PETS-VALIDATION.md#retoma-memoria-importacao-r43f4). Seguem backup/restauro coerente do perfil atual e adoção; raiz834 e instalação .30 preservadas. Sem novos commits ou aceitação integral dos49 requisitos.
 
-**R43F2E2 validado em privado — 25/10:** SDK854 liga a seleção/revisão de memória aos chats manuais, vincula anexos/contexto ao token e apresenta destinos API conhecidos sem prometer contenção do fornecedor. Passaram2638 Rust/21 ignorados,1212 JS/TSC/Vite/check/build e Tauri143/144. A janela de conversa passou nos dois motores locais, três CLI e Notion/Codex; o inline tem provas de controller/unidade, com aceitação nativa pendente após falha de ativação em Xvfb. São escolhas automatizadas e providers sintéticos. [Alcance e limites](PETS-VALIDATION.md#memoria-chat-contexto-r43f2e2). Raiz834/instalação .30 preservadas; seguem retoma com memória e migração/adoção.
+**R43F2E2 validado em privado — 25/10:** SDK854 liga a seleção/revisão de memória aos chats manuais, vincula anexos/contexto ao token e apresenta destinos API conhecidos sem prometer contenção do fornecedor. Passaram2638 Rust/21 ignorados,1212 JS/TSC/Vite/check/build e Tauri143/144. A janela de conversa passou nos dois motores locais, três CLI e Notion/Codex; o inline tem provas de controller/unidade, com aceitação nativa pendente após falha de ativação em Xvfb. São escolhas automatizadas e providers sintéticos. [Alcance e limites](archive/PETS-VALIDATION.md#memoria-chat-contexto-r43f2e2). Raiz834/instalação .30 preservadas; seguem retoma com memória e migração/adoção.
 
-**Histórico R43F2E1 — 25/10:** SDK850 acrescenta catálogo/seleção por revisão e revisão completa com consentimento próprio nos controlos reais de objetivos Ollama/LMStudio, além da projeção de memória por caller. Reutiliza CRUD/CAS, admissão, concessão e writer existentes. Passaram2634 Rust/21 ignorados (487 inputs nativos iguais entre E1a/E1b),1200 JS/TSC/Vite/check/build e Tauri139. Os cliques/consentimentos foram automatizados e os motores sintéticos: não é aceitação humana ou instalada. Seguem revisão manual de chat, retoma com memória e adoção/migração/entrega; os49 requisitos continuam abertos nos critérios integrais. [Provas e limites](PETS-VALIDATION.md#memoria-controlos-objetivos-r43f2e1). Raiz834 e instalação .30 preservadas.
+**Histórico R43F2E1 — 25/10:** SDK850 acrescenta catálogo/seleção por revisão e revisão completa com consentimento próprio nos controlos reais de objetivos Ollama/LMStudio, além da projeção de memória por caller. Reutiliza CRUD/CAS, admissão, concessão e writer existentes. Passaram2634 Rust/21 ignorados (487 inputs nativos iguais entre E1a/E1b),1200 JS/TSC/Vite/check/build e Tauri139. Os cliques/consentimentos foram automatizados e os motores sintéticos: não é aceitação humana ou instalada. Seguem revisão manual de chat, retoma com memória e adoção/migração/entrega; os49 requisitos continuam abertos nos critérios integrais. [Provas e limites](archive/PETS-VALIDATION.md#memoria-controlos-objetivos-r43f2e1). Raiz834 e instalação .30 preservadas.
 
 Revisão normativa: **24/10/2026**, a partir do objetivo atualizado fornecido pelo
 utilizador e lido integralmente nesta sessão. A referência atual do goal aponta
@@ -646,7 +646,7 @@ repositório. Guardar este ficheiro não altera os controlos de Goals da aplica�
 
 Concluir o sistema completo de Pets do fork Coucou como assistentes digitais de IA persistentes, autónomos, cooperativos e sempre disponíveis enquanto a infraestrutura permitir, capazes de trabalhar de forma proativa e autorizada no dia a dia.
 
-PRIORIDADE PRINCIPAL: concluir a arquitetura coerente, robusta, verificável e extensível já em desenvolvimento. Preservar os 43 requisitos originais, todos os pedidos posteriores, as decisões existentes e o trabalho realizado. Seguir docs/PETS-ARCHITECTURE.md, docs/PETS-ROADMAP.md, docs/PET-CAPABILITIES-CONTRACT.md e a restante documentação vigente. Não reiniciar, substituir ou reestruturar componentes funcionais sem necessidade demonstrada.
+PRIORIDADE PRINCIPAL: concluir a arquitetura coerente, robusta, verificável e extensível já em desenvolvimento. Preservar os 43 requisitos originais, todos os pedidos posteriores, as decisões existentes e o trabalho realizado. Seguir docs/PETS-ARCHITECTURE.md, docs/archive/PETS-ROADMAP.md, docs/PET-CAPABILITIES-CONTRACT.md e a restante documentação vigente. Não reiniciar, substituir ou reestruturar componentes funcionais sem necessidade demonstrada.
 
 ARQUITETURA MULTIAGENTE: todos os Pets existentes e futuros devem ser entidades autónomas de primeira classe, incluindo Codex, Gravity, Copilot CLI, Ollama e outros adaptadores configuráveis. Cada Pet deve poder ser chamado diretamente pelo utilizador, manter identidade, capacidades, contexto, sessões, memória e objetivos, receber e executar tarefas, desenvolver iniciativas autorizadas e colaborar com outros Pets, respeitando as capacidades reais do respetivo fornecedor.
 
@@ -677,7 +677,7 @@ recolha dos CLI e preservação de proveniência incerta. A regressão dos dois
 motores locais também passou na mesma fonte, sem quota real. A raiz aceite
 continua834. Seguem memória na admissão/hash/recibos dos objetivos e os três
 caminhos API com HTTP sintético, depois confirmação humana e descritores.
-[Provas e pendências](PETS-VALIDATION.md#contexto-memoria-r43).
+[Provas e pendências](archive/PETS-VALIDATION.md#contexto-memoria-r43).
 
 A prioridade é consolidar a arquitetura, completar a autonomia e execução
 individual dos pets, depois comunicação/cooperação/coordenação resilientes e as
@@ -685,7 +685,7 @@ integrações pendentes, segundo as dependências reais. Preservar os 43 requisi
 identidades, dados e componentes existentes. Ollama é coordenador opcional;
 os restantes pets continuam diretamente acessíveis sem esse motor/coordenador.
 
-O estado aceite é [local834](PETS-VALIDATION.md#memoria-local834):2582 Rust/21
+O estado aceite é [local834](archive/PETS-VALIDATION.md#memoria-local834):2582 Rust/21
 ignorados, check/build, 751 ensaios privados no anfitrião e 1186 JS/TSC/Vite.
 Memória explícita por pet/conversa reutiliza armazenamento privado, com pesquisa,
 revisões, validade e exclusão. O percurso nativo cobre 24 pets não retirados,
@@ -706,8 +706,8 @@ A app instalada continua .30. Trabalhar como único agente de desenvolvimento;
 commits, pushes e merges continuam suspensos. Cooperação dos pets do produto
 continua no âmbito. Não consumir quota real Copilot/GitHub CLI nem modificar
 perfis pessoais, Wi-Fi ou a instalação nos ensaios privados. Consultar a
-[arquitetura](PETS-ARCHITECTURE.md), o [roadmap](PETS-ROADMAP.md) e o
-[estado](PETS-IMPLEMENTATION-STATUS.md).
+[arquitetura](PETS-ARCHITECTURE.md), o [roadmap](archive/PETS-ROADMAP.md) e o
+[estado](archive/PETS-IMPLEMENTATION-STATUS.md).
 
 **Atualização de estado R43F1A — 25/10/2026:** no SDK privado841 passou a preparação durável de memória selecionada para objetivos: referências exatas por pet/conversa de origem, contexto versão2 e objetivo versão11 apenas quando há seleção, sem copiar os dados brutos para o diálogo inicial. Passaram 2612 testes Rust/21 ignorados, check/build e o percurso Tauri privado130, incluindo reinício, revogação e recusa do leitor840 sem alterar os ficheiros. Não houve chamadas a modelos ou quota. A admissão autónoma com memória permanece deliberadamente recusada até R43F2 ligar revisão humana dos dados/destino, consentimento próprio do objetivo e mensagem anterior ao hash/reserva canónicos. A raiz aceite permanece834; a app instalada permanece .30. R43 e os 43 requisitos continuam abertos.
 
@@ -743,8 +743,8 @@ terminais. A inspeção de metadados locais é explícita, limitada e sem infer�
 São 400 inputs nativos/774 web exatos, 2373 Rust/20 ignorados, 1153 JS, check/TSC/
 Vite e 277 ensaios privados no anfitrião. Vinte ficheiros aplicados, 15 pré-imagens,
 cinco fontes novas, sem novos avisos/modelos/quota. A app instalada continua .30.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
-[Aceitação e limites](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
+[Aceitação e limites](archive/PETS-VALIDATION.md#evidencia-local).
 
 **Correção da confirmação após atualizar metadados — 24/10:** a revisão pública
 das capacidades inclui os instantes de observação. Atualizar o Ollama antes de
@@ -757,7 +757,7 @@ e orçamento originais. Uma capacidade ou política efetivamente diferente exige
 nova revisão. Três regressões incluem o produtor real de revisões e confirmação
 após expirar a observação inicial. A composição passou 2373 Rust/20 ignorados,
 1153 JS, check/TSC/Vite e 277 ensaios privados; sem inferência/quota real.
-[Validação versionada](PETS-VALIDATION.md).
+[Validação versionada](archive/PETS-VALIDATION.md).
 
 Guardar ou atualizar a vista não inicia trabalho. Uma gravação incerta interrompe
 a sequência; a autorização é revista pelo utilizador, e um controlador nativo
@@ -775,8 +775,8 @@ exige contrato de proposta/ack nativo, orçamento comum e transação autenticad
 Não remover a guarda de pedidos internos das CLI sem limites comprovados. Nem
 JSON, prova antes da primeira publicação ou lease guardado criam controlador.
 Migração/backup/rollback do schema7 e aceitação de entrega continuam obrigatórios.
-[Contrato seguinte](PETS-VALIDATION.md#evidencia-local).
-[Continuação](PETS-VALIDATION.md#evidencia-local).
+[Contrato seguinte](archive/PETS-VALIDATION.md#evidencia-local).
+[Continuação](archive/PETS-VALIDATION.md#evidencia-local).
 
 Todos os 43 critérios permanecem no âmbito: memória/fontes, regras, cooperação,
 voz integral, matriz de Sistema e preservação/entrega. A estimativa global de
@@ -805,33 +805,33 @@ check/TSC/Vite aprovados: contextos próprios por objetivo, reservas físicas
 partilhadas, origem original dos callbacks e correção do censo CLI. Está por
 integrar/instalar e não executa objetivos. O goal foi novamente confirmado
 `active`; o progresso detalhado está no
-[checkpoint de contextos](PETS-VALIDATION.md#evidencia-local)
-e no [checkpoint atual da fábrica](PETS-VALIDATION.md#evidencia-local).
+[checkpoint de contextos](archive/PETS-VALIDATION.md#evidencia-local)
+e no [checkpoint atual da fábrica](archive/PETS-VALIDATION.md#evidencia-local).
 A unidade657 seguinte passou 1833 Rust/12 ignorados, 1084 JS e check/TSC/Vite:
 revisão nativa exata e entradas de fila/histórico em schema3, sem dispatch ou
 permit de execução após reabertura. A continuação é proveniência autenticada de
 consentimento, leases/recuperação, integração dos produtores de prontidão e
 writer com orçamento aplicado. Ver o
-[checkpoint de admissão](PETS-VALIDATION.md#evidencia-local).
+[checkpoint de admissão](archive/PETS-VALIDATION.md#evidencia-local).
 A unidade660 passou 1854 Rust/12 ignorados, 1085 JS e check/TSC/Vite: prova de
 consentimento nativo e ledger independente de revogação. O endpoint de proveniência
 continua sem permitir execução. A continuação imediata é claim/posse durável de
 workers com condições frescas e reconciliação, seguida de orçamento no writer e
 dispatch. Ver o
-[checkpoint de proveniência](PETS-VALIDATION.md#evidencia-local).
+[checkpoint de proveniência](archive/PETS-VALIDATION.md#evidencia-local).
 A unidade664 passou 1872 Rust/12 ignorados, 1087 JS e check/TSC/Vite: claim/
 controlador autenticado, slots físicos partilhados, `stopping` e drenagem sem
 conclusão indevida. Continua sem dispatcher ou permit de efeito. O passo seguinte
 é reserva/enforcement do orçamento no writer e handoff do hold ao chat privado,
 seguido de integração/aceitação nativa e recuperação. Ver o
-[checkpoint de leases](PETS-VALIDATION.md#evidencia-local).
+[checkpoint de leases](archive/PETS-VALIDATION.md#evidencia-local).
 O bloqueador CTX-01 permanece pendente antes da ativação da composição. Nenhuma
 destas provas privadas fecha RUN-01/PET-01 ou reduz o âmbito integral acima.
 
 A correção funcional OBS-01 pedida no relato dos três terminais foi ampliada
 na unidade666: distinguir TTY, cliente/suspensão e conversa carregada do pet,
 sem inferir atividade de IA. Passaram 1887 Rust/12 ignorados, 1101 JS e
-check/TSC/Vite; [checkpoint](PETS-VALIDATION.md#evidencia-local).
+check/TSC/Vite; [checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A app instalada continua na .30. O writer/orçamento e handoff do hold prosseguem
 sobre esta base666; os 43 requisitos e a entrega continuam por concluir.
 
@@ -839,7 +839,7 @@ A unidade671 acrescenta orçamento persistente e permit de uso único na frontei
 HTTP real, handoff do mesmo recurso ao chat privado e primeira resposta textual
 Ollama ao intento original. Passaram 1916 Rust/12 ignorados, 1101 JS e
 check/TSC/Vite, incluindo cancelamento de stream já recebido, sem chamadas de
-modelos reais. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
+modelos reais. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A continuação imediata separa prontidão antes do efeito de validade durante IO
 longo e integra produtores/controlo nativos; planos/ferramentas/verificação,
 recuperação e entrega permanecem pendentes.
@@ -856,7 +856,7 @@ A unidade673 corrigiu a validade das chamadas longas: 1928 Rust/12 ignorados,
 1101 JS e check/TSC/Vite, com HTTP simulado para prontidão envelhecida versus
 política revogada e novas chamadas bloqueadas sem frescura. Descriptor e revisão
 de política usam uma captura coerente de configuração; metadados nativos
-capturados renovam a cache exata. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
+capturados renovam a cache exata. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A continuação é o bloqueador CTX-01 de preservação/recuperação da conclusão e
 limpeza terminal antes de integrar/entregar a composição. Os 43 requisitos,
 voz integral, permissões nativas, restantes executores e aceitação permanecem
@@ -867,7 +867,7 @@ após apagar o WAL final: envelope durável fora da pasta, descoberta/reap mesmo
 sem WAL/pasta e revisão nativa só de metadados, preservando ID/dono/CID/revisão.
 Passaram 1946 Rust/12 ignorados, 1101 JS e check/TSC/Vite, incluindo 18 regressões
 novas de falhas/namespace/identidades e consentimento nativo, sem modelos reais.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A continuação reproduz e completa aceitação de restauro parcial/nomes reutilizados,
 limpeza interrompida, razões exatas e backup/migração/rollback antes de integração.
 O objetivo integral, os 43 requisitos com voz/permissões nativas e a entrega
@@ -877,41 +877,41 @@ O incremento de recuperação nativa mantém 675 fontes e passou 1954 Rust/12
 ignorados, 1101 JS e check/TSC/Vite, incluindo 8 regressões novas. Restauro
 multi-item interrompido/destinos ocupados/manifesto publicado e cleanup parcial
 preservam dados/IDs/ausência de concessões; recusas agora distinguem motivos
-verificados sem detalhes internos. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
+verificados sem detalhes internos. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A unidade seguinte,683 fontes, passou 1966 Rust/12 ignorados, 1101 JS e
 check/TSC/Vite sem avisos novos. Os trechos exatos do leitor/sweep .30
 confirmaram em dados sintéticos que recusar JSON v5 não protege a quarentena
 na inbox antiga; a pasta irmã protegida sobrevive. A revisão nativa de migração
 é só de leitura, limitada a dados conhecidos, com identidade/hash/revalidação,
 e recusa estado novo/autoridade/provas que exigem outro protocolo.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A cópia privada seguinte,686 fontes, passou 1980 Rust/12 ignorados, 1101 JS e
 check/TSC/Vite sem avisos novos. São 14 regressões novas: copiar apenas os dados
 admitidos, conservar bytes/nomes/pastas, revalidar origem e destino antes de
 concluir, conservar cópias parciais e recusar adulterações/aliases de montagem.
 Inspecionar uma cópia após reinício não reconstrói a preparação nativa nem
-concede publicação/execução. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
+concede publicação/execução. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 O componente de posse nativa seguinte,688 fontes, passou 1992 Rust/13 ignorados
 (12 de host e1 helper executado pelo teste de outro processo), 1101 JS e
 check/TSC/Vite sem avisos novos. Verifica nome/dono único/PID/utilizador no bus
 privado real e mantém flock/identidade corrente do perfil, sem conceder
-execução aos pets. [Checkpoint](PETS-VALIDATION.md#evidencia-local).
+execução aos pets. [Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A publicação privada dos dois destinos,690 fontes, passou 2009 Rust/13
 ignorados, 1101 JS e check/TSC/Vite sem avisos novos. Os17 novos ensaios
 comprovam cópia/admissão, falhas nos dois destinos, recuperação de dados
 completamente copiados, payload mutável após reinício e dois filesystems reais.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A ligação efetiva ao arranque/caminhos da fonte privada,693 fontes, passou
 2026 Rust/13 ignorados, 1101 JS e check/TSC/Vite, sem avisos novos. Settings,
 Chat e Recap são construídos após admissão; dados mutáveis usam o payload,
 assets estáveis conservam o caminho e pedidos precoces usam uma fila limitada.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A retoma nativa seguinte,695 fontes, passou2040 Rust/13 ignorados,1101 JS e
 check/TSC/Vite, sem avisos novos. A intenção anterior e a revisão atual
 condicionam a cópia, que preserva prefixos/inodes e staging de metadados
 limitado. Meias pastas apenas vazias podem completar; dados divergentes ou
 anteriormente admitidos não são reconstruídos da origem antiga.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A aceitação de perfis já começou com inventário só de metadados da .30, sem
 modificar os dados nem ler conversas/anexos. Referências tipadas, configuração,
 escritores, backup/restauro/rollback, sons/composição e aceitação nativa
@@ -922,7 +922,7 @@ integrais, incluindo voz/permissões nativas, continuam ativos/incompletos.
 A biblioteca comum697 passou2054 Rust/13 ignorados,1101 JS e check/TSC/Vite:
 conserva histórico de donos indisponíveis/campos da raiz em formato6 inativo,
 sem adoção por modelos/objetivos e sem eliminar anexos com referências incertas.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 A aceitação seguinte verifica normalização dos leitores nativos numa cópia
 privada dos JSON atuais; referências externas conservam o caminho e o perfil
 original permanece intacto. Backup/rollback, aceitação nativa e o objetivo
@@ -933,7 +933,7 @@ sem avisos novos. Os leitores reais preservaram todos os campos guardados
 dos três JSON copiados. O reset encontrado no Spotify foi corrigido através
 da fábrica: controlos nativos coexistem com assistência de AI explicitamente
 configurada, sem alterar modelos/grants ou adotar contexto de outro pet.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 Segue cópia consistente de todos os dados mutáveis conhecidos e restauro
 privado verificado, reutilizando LegacyReview/staging. Instalação, rollback
 de aplicação, aceitação nativa e os43 requisitos continuam por concluir.
@@ -942,7 +942,7 @@ O incremento698 de backup passou2063 Rust/15 ignorados,1103 JS e check/TSC/Vite:
 a captura/restauro nativos verificaram13 ficheiros e7 pastas do perfil legado
 real, sem modificar originais nem adotar autoridade de metadados. Backups
 históricos são conservados e o lock ativo das métricas permanece no sítio.
-[Checkpoint](PETS-VALIDATION.md#evidencia-local).
+[Checkpoint](archive/PETS-VALIDATION.md#evidencia-local).
 Continua para reconciliação da composição com o checkout e preparação da
 entrega, mantendo drafts/rollback/host/GUI e os43 requisitos integrais ativos.
 
@@ -973,7 +973,7 @@ Próximo: R9C2C2B2, concessão de divulgação própria e sucessor determinísti
 
 ### R9C2C2B2D1 — revisão exata da origem e dependências integrada1133 (2026-11-04T08:11:33.669573+00:00)
 
-A superfície nativa de revisão de resultado apresenta agora motor/adaptador/modelo e destino original autenticados, input hash, tempos, excerto UTF-8 e cobertura, destinatário/configuração e referências exatas das fontes. Capturas próprias da memória, delegação e destinatário são invalidadas de forma permanente ao observarem alterações; há revalidação no writer de publicação. Reutiliza NativePlanReview/Authority/Target/Capture; sem formato persistente ou ledger novos. A confirmação continua DATA-only: divulgação e execução dependem de D2, ainda aberto. Evidência detalhada em `docs/PETS-VALIDATION.md` e `.build/pet-goal-execution-next-r1/RESULT-DISCLOSURE-R9C2C2B2D1-FINAL-VERIFICATION-F1.json`. Os43+6 critérios integrais continuam abertos. Sem commits, publicação ou instalação.
+A superfície nativa de revisão de resultado apresenta agora motor/adaptador/modelo e destino original autenticados, input hash, tempos, excerto UTF-8 e cobertura, destinatário/configuração e referências exatas das fontes. Capturas próprias da memória, delegação e destinatário são invalidadas de forma permanente ao observarem alterações; há revalidação no writer de publicação. Reutiliza NativePlanReview/Authority/Target/Capture; sem formato persistente ou ledger novos. A confirmação continua DATA-only: divulgação e execução dependem de D2, ainda aberto. Evidência detalhada em `docs/archive/PETS-VALIDATION.md` e `.build/pet-goal-execution-next-r1/RESULT-DISCLOSURE-R9C2C2B2D1-FINAL-VERIFICATION-F1.json`. Os43+6 critérios integrais continuam abertos. Sem commits, publicação ou instalação.
 
 
 ### R9C2C2B2D2 — entrega autorizada integrada1138 (2026-11-04T09:52:11.346927+00:00)

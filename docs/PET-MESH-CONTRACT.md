@@ -213,7 +213,7 @@ Goal23/Envelope2/Ledger2/Grant15 recusam leitura incompatível; os campos omitid
 A primeira consulta de um perfil sem entradas do runtime devolve uma caixa de entrada
 vazia e não cria armazenamento nem autoridade. Uma publicação em preparação ou
 entradas do runtime com autoridade em falta mantêm a consulta indisponível. O leitor
-autentica as entradas do runtime inicializado pelo percurso existente. [Prova .73](PETS-VALIDATION.md#cooperacao-direta-pets-2211).
+autentica as entradas do runtime inicializado pelo percurso existente. [Prova .73](archive/PETS-VALIDATION.md#cooperacao-direta-pets-2211).
 
 A inbox só projeta endereços de resposta quando o utilizador pede includeReplySources. O rascunho funcional cria um objetivo/contexto próprios e mantém dados/identificador perante criação incerta; orçamento, reserva e entrega exata têm decisões separadas. Os sete donos nativos abrangidos usam o mesmo caminho sem modelo carregado. `goals.messageReply` admite nativeUser/taskRuntime nos seus scopes próprios e não expõe uma ferramenta de aprovação a providerModel. Consulta passiva não autentica contas, carrega modelos ou consome quota.
 
@@ -322,7 +322,7 @@ D1 integra esta captura e a apresentação no controlo nativo existente de revis
 
 ### R9C2C2B2D1 — revisão exata da origem e dependências integrada1133 (2026-11-04T08:11:33.669573+00:00)
 
-A superfície nativa de revisão de resultado apresenta agora motor/adaptador/modelo e destino original autenticados, input hash, tempos, excerto UTF-8 e cobertura, destinatário/configuração e referências exatas das fontes. Capturas próprias da memória, delegação e destinatário são invalidadas de forma permanente ao observarem alterações; há revalidação no writer de publicação. Reutiliza NativePlanReview/Authority/Target/Capture; sem formato persistente ou ledger novos. A confirmação continua DATA-only: divulgação e execução dependem de D2, ainda aberto. Evidência detalhada em `docs/PETS-VALIDATION.md` e `.build/pet-goal-execution-next-r1/RESULT-DISCLOSURE-R9C2C2B2D1-FINAL-VERIFICATION-F1.json`. Os43+6 critérios integrais continuam abertos. Sem commits, publicação ou instalação.
+A superfície nativa de revisão de resultado apresenta agora motor/adaptador/modelo e destino original autenticados, input hash, tempos, excerto UTF-8 e cobertura, destinatário/configuração e referências exatas das fontes. Capturas próprias da memória, delegação e destinatário são invalidadas de forma permanente ao observarem alterações; há revalidação no writer de publicação. Reutiliza NativePlanReview/Authority/Target/Capture; sem formato persistente ou ledger novos. A confirmação continua DATA-only: divulgação e execução dependem de D2, ainda aberto. Evidência detalhada em `docs/archive/PETS-VALIDATION.md` e `.build/pet-goal-execution-next-r1/RESULT-DISCLOSURE-R9C2C2B2D1-FINAL-VERIFICATION-F1.json`. Os43+6 critérios integrais continuam abertos. Sem commits, publicação ou instalação.
 
 
 ### R9C2C2B2D2 — concessão e entrega derivada (em implementação, 04/11/2026)

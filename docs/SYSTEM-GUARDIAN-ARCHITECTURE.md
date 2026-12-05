@@ -215,7 +215,7 @@ No próprio RPM .79 passaram revisão, consulta, recusa fora do âmbito,
 reinício e revogação independente, com uma base de teste só para leitura.
 O arquivo reproduziu a configuração em modo inativo e o leitor .77
 preservou os dados ao recusar a nova variante.
-[Provas e limites](PETS-VALIDATION.md#guardian-rpm-selecionados-2211).
+[Provas e limites](archive/PETS-VALIDATION.md#guardian-rpm-selecionados-2211).
 
 Na gestão de objetivos, a tarefa finita de RPM usa um nome da concessão
 do pet. A admissão vincula o pet, o nome, a revisão da concessão, o
@@ -225,7 +225,7 @@ A verificação final usa o recibo original e exige pelo menos uma versão
 válida do nome revisto. Uma resposta indisponível conserva a evidência
 da tentativa e deixa o critério por verificar. A consulta de distribuição
 e kernel mantém a sua operação e concessão próprias.
-[Validação da tarefa RPM](PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
+[Validação da tarefa RPM](archive/PETS-VALIDATION.md#guardian-rpm-objetivo-2211).
 
 ## Arranque pedido de um plano finito de Sistema — contrato09/11/2026
 

@@ -36,7 +36,7 @@ face à .62 nas três rondas privadas com um companion ocupado.
 O código de renderização foi conservado da .63.
 O cliente Android em JVM recebeu um diff do Codex por TLS da .64
 e deixou de poder pedi-lo depois da revogação.
-[Validação do issue](../PETS-VALIDATION.md#hub-cpu-issue1-2111) ·
+[Validação do issue](PETS-VALIDATION.md#hub-cpu-issue1-2111) ·
 [Ensaio do cliente Android](../ANDROID_LINK.md#android-client-against-rpm-64).
 
 ## Ativação proposta

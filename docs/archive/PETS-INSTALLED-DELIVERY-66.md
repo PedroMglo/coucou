@@ -23,7 +23,7 @@ própria. [Observação da estação](../../.build/station-boot-bd97006a-issue1/
   chave aconteceu durante uma leitura. O cartão, o agendamento,
   a rota compatível da instância ativa e o detalhe de erro
   continuaram funcionais. A execução pendente pôde ser retomada
-  e apareceu uma vez. [Ensaios](../PETS-VALIDATION.md#integracoes-pausa-2111).
+  e apareceu uma vez. [Ensaios](PETS-VALIDATION.md#integracoes-pausa-2111).
 - **Guardian.** Inventário de distribuição e kernel, objetivo
   finito sem inferência e baseline de CPU e memória pela
   interface. O ensaio confirmou concessões próprias por pet e

@@ -24,7 +24,7 @@ confirmaram foco X11 e Hyprland, o caminho exato do ficheiro aberto
 pelo diff, a falha de transporte Cal.com e o ciclo de revisão e restauro
 6/7. O teste bem-sucedido de agenda e telefone usou respostas sintéticas
 na variante de desenvolvimento. A correção posterior dos títulos do
-Notion fica na fonte de desenvolvimento. [Validação e limites](../PETS-VALIDATION.md#rpm62-nativo-2111).
+Notion fica na fonte de desenvolvimento. [Validação e limites](PETS-VALIDATION.md#rpm62-nativo-2111).
 
 ## Ativação e recuperação
 
