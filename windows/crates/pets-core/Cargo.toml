@@ -1,0 +1,9 @@
+[package]
+name = "pets-core"
+description = "Ports and pure kernel pieces of the Coucou pet runtime (no Tauri, no GUI, no audio)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Deliberately empty: this crate must build and test without graphical or audio libraries.
+[dependencies]
