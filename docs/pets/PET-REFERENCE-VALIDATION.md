@@ -43,3 +43,26 @@ preservados, Pause/Cancel, efeito confirmado não repetido e efeito incerto
 reconciliado. Registar versão/hash, commit ou manifesto exato, plataforma,
 âmbito e limitações no recibo da entrega. Copilot real só com autorização de
 quota. Nenhum destes scripts instala uma RPM, ativa grants ou fecha issues.
+
+## Cartões e âmbito da autorização
+
+Os cartões de chat apresentam apenas as escolhas nativas capturadas para o
+pedido. Uma autorização Codex `acceptForSession` tem âmbito de sessão;
+`allow_always`/`reject_always` de ACP são decisões memorizadas pelo agente,
+não uma autorização limitada à sessão. As escolhas são apresentadas
+individualmente, com o âmbito nativo; quando não há autorização de sessão ou
+memorização anunciada, o cartão explicita a ausência sem criar uma opção.
+
+O cartão da ilha proveniente do hook é outro percurso: o relay transporta
+apenas autorização ou recusa pontual. O botão indica «Allow once» e permite
+responder no terminal em todos os agentes desse percurso. A passagem ao
+terminal não autoriza nada, conserva o pedido exato e bloqueia cliques
+concorrentes. Uma falha de confirmação mantém o cartão e apresenta o erro,
+sem afetar um pedido que o tenha substituído.
+
+Uma fixture no browser e os testes dos construtores reais verificam
+apresentação/encaminhamento, não a candidata Tauri. A opção de sessão no hook
+continua dependente de um protocolo nativo que a transporte ou de grants
+explícitos com identidade, âmbito, expiração e revogação. Não há conversão
+de `allow_once` em decisão persistente nem aprovação global; efeitos
+destrutivos/externos conservam a sua aprovação explícita.

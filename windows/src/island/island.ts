@@ -779,8 +779,16 @@ export class Island {
   }
 
   private async handoffApproval(context:ApprovalContext){
+    const request=sameApproval(context,State.pendingApproval)?State.pendingApproval:null;
+    if(request?.answering)return;
+    if(request){request.answering=true;request.feedback='';State.notify();}
     try{await Bridge.approvalHandoff(context.requestId);}
-    catch(error){console.error('Não foi possível confirmar a entrega do pedido ao terminal.',error);}
+    catch(error){
+      if(request&&sameApproval(context,State.pendingApproval)){
+        request.answering=false;request.feedback=`Não foi possível confirmar a entrega ao terminal: ${String(error).replace(/^Error:\s*/,'')}`;State.notify();
+      }
+      return;
+    }
     handoffPendingApproval(this,{requestId:context.requestId,sessionId:context.sessionId,reason:'presentation-unavailable'});
   }
 
