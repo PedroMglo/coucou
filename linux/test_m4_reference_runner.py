@@ -1,4 +1,5 @@
 import importlib.util
+import re
 from pathlib import Path
 import unittest
 
@@ -21,21 +22,19 @@ class ReferenceReceiptTests(unittest.TestCase):
         self.assertEqual(reference.test_summary('test result: ok. 3 passed; 0 failed;', 0),
                          {'passed': 3, 'failed': 0, 'ok': True})
 
-    def test_filters_refer_to_existing_original_tests(self):
-        for test_filter in [*reference.CASES.values(), reference.CRASH]:
-            parts = test_filter.rstrip(':').split('::')
-            if parts[-1] == 'tests' and parts[0] == 'local_chat':
-                path = reference.ROOT / 'windows/src-tauri/src/local_chat.rs'
-                self.assertIn('mod tests', path.read_text())
-            elif 'runtime_ollama' in parts:
-                path = reference.ROOT / 'windows/src-tauri/src/local_chat_runtime_ollama.rs'
-                self.assertIn('mod tests', path.read_text())
-            else:
-                path = reference.ROOT / 'windows/src-tauri/src/pet_runtime' / (parts[1] + '.rs')
-                text = path.read_text()
-                if len(parts) == 3:
-                    self.assertIn('fn ' + parts[2] + '(', text)
-
+    def test_filters_follow_declared_module_paths(self):
+        # A file name is not a module path: each segment must be a declared module.
+        source = '\n'.join(path.read_text() for path in (reference.ROOT / 'windows/src-tauri/src').rglob('*.rs'))
+        for test_filter in [*reference.CASES.values(), reference.CRASH,
+                            *(skip for skips in reference.SKIPS.values() for skip in skips)]:
+            parts = [part for part in test_filter.split('::') if part]
+            last = parts[-1] if not test_filter.endswith('::') else None
+            for module in parts[:-1] if last else parts:
+                declared = re.search(r'\bmod ' + module + r'\s*[;{]', source)
+                self.assertTrue(declared, f'{test_filter}: no `mod {module}`')
+            if last:
+                self.assertTrue('fn ' + last + '(' in source, f'{test_filter}: no `fn {last}`')
+        self.assertTrue(set(reference.SKIPS) <= set(reference.CASES))
 
 if __name__ == '__main__':
     unittest.main()

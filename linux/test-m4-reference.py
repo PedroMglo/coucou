@@ -10,13 +10,23 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+# Real test paths: several files are mounted with #[path] under nested modules,
+# so the filter follows the module tree, not the file name.
+PROCESS = ('pet_runtime::lease_controller::message_controller::tests::delegation_tests::funding_tests::'
+           'funded_inference_tests::peer_iteration_driver_tests::peer_publication_recovery_tests::process_tests::')
+MEMORY = PROCESS + 'selected_memory_process_recovery_tests::'
 CASES = {
     'local-chat': 'local_chat::tests::',
     'ollama-native': 'local_chat::runtime_ollama::tests::',
-    'funded-recovery': 'pet_runtime::funded_planning_process_recovery_tests::funded_planning_real_process_handoff_preserves_original_escrow_and_late_revocation',
-    'peer-recovery': 'pet_runtime::peer_process_recovery_tests::',
-    'memory-recovery': 'pet_runtime::selected_memory_process_recovery_tests::',
-    'stop-closure': 'pet_runtime::driver_closure_tests::',
+    'funded-recovery': MEMORY + 'funded_planning_recovery::funded_planning_real_process_handoff_preserves_original_escrow_and_late_revocation',
+    'peer-recovery': PROCESS,
+    'memory-recovery': MEMORY,
+    'stop-closure': 'pet_runtime::lease_controller::dispatcher::closure::tests::',
+}
+# Nested cases run once, in their own phase.
+SKIPS = {
+    'peer-recovery': ['selected_memory_process_recovery_tests::'],
+    'memory-recovery': ['funded_planning_recovery::'],
 }
 CRASH = 'pet_runtime::system_effect_crash_tests::native_system_effect_crash_preserves_unknown_budget_and_refuses_replay_before_and_after_real_effect'
 
@@ -65,6 +75,8 @@ def main(argv=None):
             private.mkdir(mode=0o700)
             env['COUCOU_SYSTEM_EFFECT_CRASH_EXPORT'] = str(private)
             command += ['--exact', '--ignored']
+        for skip in SKIPS.get(name, []):
+            command += ['--skip', skip]
         command += ['--nocapture', '--test-threads=1']
         logfile = export / (name + '.log')
         with logfile.open('w') as stream:
