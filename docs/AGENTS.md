@@ -181,8 +181,13 @@ relay forwards gets no card.
 Coucou supports Copilot CLI out of the box via **Settings → GitHub Copilot CLI Hooks → Install hooks**.
 The installer writes to `~/.copilot/hooks/coucou.json` and uses `--agent copilot`.
 Copilot CLI uses camelCase event names and `{"bash":"…","timeoutSec":N}` entries.
-Copilot CLI is fail-closed on `permissionRequest`: the relay always outputs valid JSON
-and returns `{"permissionDecision":"ask"}` on timeout so Copilot re-prompts in the terminal.
+Copilot CLI is fail-closed on `permissionRequest`: the relay always outputs valid JSON.
+The `permissionRequest` reply is a bare `behavior` — `{"behavior":"allow"}` or
+`{"behavior":"deny","message":"…"}` — and `{}` with no click, so Copilot re-prompts in the
+terminal. `permissionDecision` is only read on `preToolUse`; Copilot ignores it on
+`permissionRequest` (verified with Copilot CLI 1.0.121 on Linux; the Mac relay
+`HookServer.swift` still has to follow). The `permissionRequest` payload carries the call
+in `toolInput` (not `toolArgs`) plus `permissionSuggestions`.
 Coucou shows a real Allow / Deny card for Copilot approval requests.
 
 | Copilot CLI event | Canonical event |

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "baseRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "issues": [19, 85],
+  "scope": "Relay stdout contract for Copilot CLI permissionRequest (bare behavior) and Copilot toolInput normalisation. Cross-agent permission matrix observed with real agents against an isolated Coucou instance.",
+  "platform": "Linux Fedora, Hyprland. Coucou binary from the shared release target launched with a private XDG_RUNTIME_DIR (/tmp/coucou-qa-rt) so only probe sessions reached it; no RPM installed.",
+  "sources": {
+    "windows/hook/src/reply.rs": "sha256:28ed91b94dccf4212c77ff9ce00c1c550c5335198437bf2008a8652ee972833d",
+    "windows/hook/src/normalize.rs": "sha256:5b4c20d92778082208f7b4d46d7ca0e6dd24610a4452a9d6c591d9ba670b340c"
+  },
+  "validation": {
+    "rust": {
+      "command": "storage-governance build-run ... -- cargo test --offline --locked -p coucou-hook",
+      "passed": 39,
+      "failed": 0
+    },
+    "relayBinary": "sha256:4b5bee45a6f0f5fd92b688235756fe3fca49629e78941e813b925a7ccbcce933"
+  },
+  "findings": [
+    "Copilot CLI 1.0.121 ignores {\"permissionDecision\":\"allow\"} on permissionRequest: the old relay reply made every island Allow fall back to Copilot's terminal prompt.",
+    "Copilot permissionRequest accepts {\"behavior\":\"allow\"} and {\"behavior\":\"deny\",\"message\":...}; {}, {\"permissionDecision\":\"ask\"}, {\"decision\":...} and Claude's hookSpecificOutput do not grant.",
+    "The Copilot permissionRequest payload carries toolInput (not toolArgs) and permissionSuggestions; cards showed only the tool name before the fix.",
+    "Any agent session whose hook reaches the shared $XDG_RUNTIME_DIR/coucou.sock (including the developer's own assistant) is gated by the island; QA must isolate the runtime directory.",
+    "A first click on the island after the pointer enters it was occasionally not delivered (1 of 6 clicks); a second click worked."
+  ],
+  "agents": {
+    "copilot": {
+      "version": "1.0.121",
+      "contract": "allow/deny shapes probed with an isolated COPILOT_HOME and a scripted hook (copilot -p, gpt-6-luna)",
+      "endToEnd": "island Allow once created the file; island Deny returned 'Permission denied by a PermissionRequest hook: Denied from Coucou' (new relay)"
+    },
+    "codex": {
+      "version": "0.174.0",
+      "endToEnd": "island Allow once ran touch (exit 0); island Deny returned Rejected(\"Denied from Coucou\") (installed relay, codex exec, gpt-5.6-luna)"
+    },
+    "antigravity": {
+      "endToEnd": "not island-approvable for external CLI sessions by design: the --gravity-pre-tool wrapper prints {\"decision\":\"ask\"} unless COUCOU_ASSISTANT_GATE=1 (app-owned Gravity). agy -p ran the command without any permission request, so no card was expected."
+    },
+    "claude": {"version": "2.1.293", "endToEnd": "untested: not logged in"},
+    "muse": {"endToEnd": "untested: not installed; permissionDecision reply unchanged"},
+    "opencode": {"endToEnd": "untested: not installed"},
+    "claude-desktop": {"endToEnd": "untested on Linux"},
+    "ollama": {"endToEnd": "not applicable: no tool-permission hook"}
+  },
+  "notVerified": [
+    "Mac relay (HookServer.swift) still emits permissionDecision for Copilot; not in this sparse checkout.",
+    "Installed RPM still ships the old relay until the next build.",
+    "Session-scoped approval (#19/#85) remains unimplemented; permissionSuggestions is a candidate input, not a grant."
+  ]
+}
