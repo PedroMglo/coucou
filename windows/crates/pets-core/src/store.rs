@@ -113,23 +113,31 @@ impl Store for MemStore {
 mod tests {
     use super::*;
 
-    fn exercise(store: &dyn Store) {
+    fn exercise(store: &dyn Store) -> Receipt {
         assert_eq!(store.read("a").unwrap(), None);
-        assert!(store.write_atomic("a", b"one").unwrap().durable);
+        let receipt = store.write_atomic("a", b"one").unwrap();
         assert_eq!(store.read("a").unwrap().unwrap(), b"one");
         store.write_atomic("a", b"two").unwrap();
         assert_eq!(store.read("a").unwrap().unwrap(), b"two");
         for bad in ["", "../x", ".hidden", "a/b", "a b"] {
             assert!(store.read(bad).is_err() && store.write_atomic(bad, b"x").is_err(), "{bad:?}");
         }
+        receipt
     }
 
     #[test]
     fn fs_and_mem_stores_obey_the_same_contract() {
         let dir = std::env::temp_dir().join(format!("pets-core-store-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
-        exercise(&FsStore::new(&dir));
-        exercise(&MemStore::new());
+        let receipt = exercise(&FsStore::new(&dir));
+        // The common port permits a successful write without a directory-sync
+        // guarantee. In particular, std::fs cannot open a directory for sync
+        // on Windows. Do not turn that honest receipt into a test failure.
+        #[cfg(unix)]
+        assert!(receipt.durable, "the Unix temp filesystem supports directory sync");
+        #[cfg(not(unix))]
+        let _ = receipt;
+        assert!(exercise(&MemStore::new()).durable);
         assert!(!dir.join(".a.tmp").exists(), "no temp file left behind");
         let _ = fs::remove_dir_all(&dir);
     }

@@ -5,53 +5,12 @@ use ring::rand::{SecureRandom,SystemRandom};
 use std::sync::atomic::{AtomicBool,Ordering};
 use tauri::Manager;
 
-#[derive(Clone,Copy,Debug,PartialEq,Eq,PartialOrd,Ord,Serialize,Deserialize)]
-#[serde(rename_all="camelCase")]
-pub enum Subplugin{Sound,Health,Inventory}
-#[derive(Clone,Copy,Debug,PartialEq,Eq,PartialOrd,Ord,Serialize,Deserialize)]
-#[serde(rename_all="camelCase")]
-pub enum Operation{Observe,Volume,Mute}
-#[derive(Clone,Debug,PartialEq,Eq,PartialOrd,Ord,Serialize,Deserialize)]
-#[serde(tag="kind",rename_all="camelCase",deny_unknown_fields)]
-pub enum Resource{AudioOutputs{},AudioOutput{key:String},HostHealth{},HostComponents{},RpmPackage{name:String}}
-pub(crate)fn output_key(key:&str)->bool{key.strip_prefix("audio-").is_some_and(|s|s.len()==16&&s.bytes().all(|b|b.is_ascii_digit()||matches!(b,b'a'..=b'f')))}
-pub(crate) const MAX_RPM_PACKAGES: usize = 8;
-pub(crate) fn rpm_package_name(name: &str) -> bool {
-    name.len() <= 96 && name.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
-        && name.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'+' | b'-'))
-}
-impl Resource{
- fn valid(&self)->bool{match self{Self::AudioOutputs{}|Self::HostHealth{}|Self::HostComponents{}=>true,Self::AudioOutput{key}=>output_key(key),Self::RpmPackage{name}=>rpm_package_name(name)}}
- fn contains(&self,key:&str)->bool{output_key(key)&&match self{Self::AudioOutputs{}=>true,Self::AudioOutput{key:expected}=>key==expected,_=>false}}
-}
-#[derive(Clone,Debug,PartialEq,Eq,PartialOrd,Ord,Serialize,Deserialize)]
-#[serde(rename_all="camelCase",deny_unknown_fields)]
-pub struct Grant{pub subplugin:Subplugin,pub operation:Operation,pub resource:Resource}
-#[derive(Clone,Debug,PartialEq,Eq,Serialize,Deserialize)]
-#[serde(rename_all="camelCase",deny_unknown_fields)]
-pub struct Policy{pub schema_version:u32,pub enabled:bool,pub revision:String,pub grants:Vec<Grant>}
-fn grants_valid(grants:&[Grant])->bool{
- let mut unique=std::collections::BTreeSet::new();grants.len()<=32&&grants.iter().filter(|g|matches!(g.resource,Resource::RpmPackage{..})).count()<=MAX_RPM_PACKAGES&&grants.iter().all(|g|
-  g.resource.valid()&&unique.insert(g)&&
-  match (&g.subplugin,&g.resource,g.operation){(Subplugin::Sound,Resource::AudioOutputs{}|Resource::AudioOutput{..},_)=>true,(Subplugin::Health,Resource::HostHealth{},Operation::Observe)|(Subplugin::Inventory,Resource::HostComponents{}|Resource::RpmPackage{..},Operation::Observe)=>true,_=>false}&&
-  (g.operation==Operation::Observe||grants.iter().any(|r|r.subplugin==g.subplugin&&r.operation==Operation::Observe&&r.resource==g.resource)))
-}
-impl Policy{
- pub(crate)fn permits_inventory(&self)->bool{self.permits_inventory_resource(None)}
- pub(crate)fn permits_inventory_resource(&self, package: Option<&str>) -> bool {
-    self.enabled && self.valid() && self.grants.iter().any(|grant| {
-        grant.subplugin == Subplugin::Inventory && grant.operation == Operation::Observe
-            && match (&grant.resource, package) {
-                (Resource::HostComponents{}, None) => true,
-                (Resource::RpmPackage{name}, Some(package)) => name == package,
-                _ => false,
-            }
-    })
- }
- pub(crate)fn permits_health(&self)->bool{self.enabled&&self.valid()&&self.grants.iter().any(|g|g.subplugin==Subplugin::Health&&g.operation==Operation::Observe&&matches!(g.resource,Resource::HostHealth{}))}
- pub(super)fn valid(&self)->bool{self.schema_version==1&&crate::pet_inference::revision_key(&self.revision)&&grants_valid(&self.grants)}
- pub(crate)fn permits(&self,op:Operation,key:Option<&str>)->bool{self.enabled&&self.valid()&&self.grants.iter().any(|g|g.subplugin==Subplugin::Sound&&g.operation==op&&key.is_none_or(|key|g.resource.contains(key)))}
-}
+// Preserve the existing schema and module paths; only pure policy data/matching
+// move out of the host. Native capture and mutation remain below.
+pub use pets_core::system_access::{Grant, Operation, Policy, Resource, Subplugin,
+    MAX_RPM_PACKAGES, output_key, rpm_package_name};
+use pets_core::system_access::grants_valid;
+
 #[derive(Clone,Deserialize)]
 #[serde(rename_all="camelCase",deny_unknown_fields)]
 pub struct Change{pub pet_id:String,pub expected_revision:String,pub grants:Vec<Grant>}

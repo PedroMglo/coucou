@@ -29,5 +29,8 @@ Cada épico lista os seus requisitos (`#14`–`#61`, `#3` = GUA-04).
 6. Spikes **#79** (barato) → **#78** → **#77** → **#76** → **#80**.
 7. **#81/#82** só depois da base estável.
 
-Regras: uma tarefa por PR; PR fecha o issue; atualizar o JSON de estado no mesmo PR;
-ver `AGENTS.md`.
+Regras: uma tarefa por PR; atualizar o JSON de estado no mesmo PR; registar trabalho,
+decisões, provas e limites em cada issue afetada. Na M4, assinalar «concluído para
+revisão» apenas depois de cumprir o âmbito; manter as issues e a milestone abertas
+até à revisão do proprietário, sem palavras de fecho automático no PR.
+Ver `AGENTS.md`.

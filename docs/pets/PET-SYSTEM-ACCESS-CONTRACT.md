@@ -2,11 +2,21 @@
 
 # Concessões de Sistema por pet
 
+## Fronteira dos dados de política
+
+Os valores e o matching de Policy1 vivem em `pets_core::system_access`,
+reexportados pelo módulo original. O formato persistido e os limites mantêm-se.
+Origem nativa, escolha do perfil do pet, revisão, captura, retirada irreversível
+da captura e fence anterior ao efeito pertencem ao host. Um valor `Policy`
+ou um resultado de avaliação não é prova de consentimento nem autorização de
+execução. Cedar permanece exclusivamente no spike; não decide efeitos na app.
+Ver [ADR-0008](../adr/0008-system-policy-cedar-spike.md).
+
 Estado de09/11/2026: raiz1261/composição privada42 com execução nativa de tarefas literais de volume/silêncio pelo runtime comum. Build25 passou Tauri de admissão→claim→receita→verificação→conclusão assinada, replay, revogação por pet e Stop. Transportes, preservação62/48 e reserva física herdada têm provas próprias. Instalada38/pacote41 preservados; atualização instalada autorizada. Preserva os43+6 critérios integrais.
 
 ## Autoridade e âmbito implementado
 
-O campo opcional `pets.json → pets[PetId].systemAccess` pertence ao writer nativo específico. Configuração2, Policy1, `enabled`, revisão aleatória nativa e lista fechada de grants. Cada grant identifica `subplugin=sound`, operação e recurso. A unidade atual suporta observar, volume0–100% e silêncio das saídas; recurso é a saída física exata ou todas as saídas explicitamente revistas. Entradas, streams, perfis, portas, Rede/Bluetooth e outras componentes não são concedidos por este formato.
+O campo opcional `pets.json → pets[PetId].systemAccess` pertence ao writer nativo específico. Configuração2, Policy1, `enabled`, revisão aleatória nativa e lista fechada de grants. Cada grant identifica subplugin, operação e recurso: Som admite observação, volume0–100% e silêncio de saídas exatas ou de todas as saídas explicitamente revistas; Saúde admite apenas observação do host; Inventário admite apenas observação das componentes ou de pacotes RPM nomeados, com limite de oito pacotes. Mutação de Som exige também observação do mesmo recurso. As concessões destes domínios não se substituem. Entradas, streams, perfis, portas e Rede/Bluetooth não são concedidos por este formato.
 
 O utilizador revê pet, operações e recursos na gestão existente. Confirmar conserva outras preferências e grants para recursos exatos. Cada confirmação gera outra revisão, mesmo ao reaplicar os mesmos scopes; revogar Spotify não revoga Ollama. Defaults, moldes, extensões e gravações antigas do perfil completo não criam nem substituem este campo. Não há nova fonte de estado desejado ou ledger de execução.
 

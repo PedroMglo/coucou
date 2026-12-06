@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized] target(s) in 0.10s
+     Running unittests src/lib.rs (.build/storage-governance/ffc06b0cf1eb6509e6449e86-shared/target/debug/deps/coucou_cedar_spike-25a76828d1bc685e)
+
+running 5 tests
+test experiment::tests::diagnostics_error_denies_even_when_cedar_itself_returns_allow ... ok
+test experiment::tests::delegated_sender_never_lends_grants_to_a_different_receiver ... ok
+test experiment::tests::native_identifiers_cannot_inject_cedar_policies ... ok
+test experiment::tests::disabled_invalid_or_unknown_schema_policies_cannot_authorize ... ok
+test experiment::tests::five_real_system_grant_shapes_match_under_scope_and_resource_mutations ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running unittests src/main.rs (.build/storage-governance/ffc06b0cf1eb6509e6449e86-shared/target/debug/deps/coucou_cedar_spike-8140305f6fc89944)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests coucou_cedar_spike
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

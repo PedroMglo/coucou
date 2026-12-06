@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cedarVersion": "4.14.0",
+  "productionAdopted": false,
+  "scope": "five existing per-pet System grant shapes; not complete goal admission, native provenance, budget or installed acceptance",
+  "differential": {
+    "fixtures": 5,
+    "cases": 1890,
+    "nativeAllowed": 11,
+    "mismatches": []
+  },
+  "measurement": [
+    {
+      "fixture": "sound-observe",
+      "iterations": 1000,
+      "compilePolicyNs": 1005763,
+      "nativeTotalNs": 811787,
+      "cedarTotalNs": 13948382,
+      "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
+    },
+    {
+      "fixture": "sound-volume",
+      "iterations": 1000,
+      "compilePolicyNs": 1170236,
+      "nativeTotalNs": 1915786,
+      "cedarTotalNs": 20265529,
+      "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
+    },
+    {
+      "fixture": "sound-mute",
+      "iterations": 1000,
+      "compilePolicyNs": 1329942,
+      "nativeTotalNs": 1920072,
+      "cedarTotalNs": 20267041,
+      "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
+    },
+    {
+      "fixture": "health-observe",
+      "iterations": 1000,
+      "compilePolicyNs": 930613,
+      "nativeTotalNs": 785258,
+      "cedarTotalNs": 13616854,
+      "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
+    },
+    {
+      "fixture": "inventory-observe",
+      "iterations": 1000,
+      "compilePolicyNs": 1001577,
+      "nativeTotalNs": 1139131,
+      "cedarTotalNs": 14907967,
+      "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
+    }
+  ],
+  "sourceNormalization": "LF",
+  "sourceFilesSha256": {
+    "windows/crates/pets-core/src/system_access.rs": "725db29aa69d1e5ff56e7e8e689d5f87a50888b9e01e0e0dedfeecaf5a05490b",
+    "windows/crates/pets-core/src/system_access_tests.rs": "093d7181973977d68a84f8467b2c5bf218b5b2211feb9449f06036f284c8f47a",
+    "windows/src-tauri/src/pet_system_access.rs": "f8c1d6bd1af39e1cfb76e3984cf39f61621ab7dafeb2861aacf0a916a71e56f1",
+    "windows/spikes/cedar-policy/Cargo.toml": "bd35a032f4db9de7efe2076470d35546e803c840185e6a0ad13e1b00db7c1f1c",
+    "windows/spikes/cedar-policy/Cargo.lock": "096dbf41ceda21a55462ca33c4db46286361dabbfbc46301807358d73bc3f2c0",
+    "windows/spikes/cedar-policy/scripts/measure.py": "b2226feefc3ed0d5d0b7f6e8b167d37a8604979697df1173877440ae4c113f70",
+    "windows/spikes/cedar-policy/src/experiment.rs": "1ed41c8f5c77f14a9c6a3f6046da10b48d37c432262c69d4b5c418166f7cde3a",
+    "windows/spikes/cedar-policy/src/lib.rs": "09edd440a52cfeddf6efdb8a15bb094ff3fb871ba4797ea3443d8f65a7a71530",
+    "windows/spikes/cedar-policy/src/main.rs": "3345dd6184c4c02718d3218ecce3b25281447da8c226faa77e445b9b7195db8b"
+  },
+  "idleProbe": {
+    "elapsedSeconds": 1,
+    "cpuTicks": 0,
+    "clockTicksPerSecond": 100,
+    "threads": 1,
+    "scope": "one retained policy after an authorization call; not the desktop app"
+  },
+  "binaryBytes": 14372816,
+  "binarySha256": "fba0bf2401094d1e55d25626abfbeb391ad994339e54810fadb165d6ab7ed610"
+}

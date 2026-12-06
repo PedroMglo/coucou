@@ -334,7 +334,7 @@ O âmbito literal é `entireAdmittedPayloadPair`. Models/bin/logs partilhados, c
 
 ## Controlo nativo
 
-A build privada validada está em [coucou-r43f5d-current-backup](../.build/app-webdriver-r19/coucou-r43f5d-current-backup). Os modos abaixo foram verificados em perfis isolados e exigem um perfil nativo já admitido. Para copiar, a aplicação tem de estar encerrada: fechar apenas a conversa ou janela não liberta o backend. O modo de manutenção usa o mesmo nome D-Bus e lock físico, sem substituir o dono, lançar serviços, carregar modelos ou iniciar Chat/workers.
+A build privada validada está em [coucou-r43f5d-current-backup](../../.build/app-webdriver-r19/coucou-r43f5d-current-backup). Os modos abaixo foram verificados em perfis isolados e exigem um perfil nativo já admitido. Para copiar, a aplicação tem de estar encerrada: fechar apenas a conversa ou janela não liberta o backend. O modo de manutenção usa o mesmo nome D-Bus e lock físico, sem substituir o dono, lançar serviços, carregar modelos ou iniciar Chat/workers.
 
 1. `BUILD --pets-profile-backup /pasta/privada` apresenta origem/destino/resumo e um fingerprint exato. Não cria um candidato de backup.
 2. `BUILD --pets-profile-backup /pasta/privada --approve FINGERPRINT` recaptura a revisão e só copia se tudo continuar igual. A pasta de destino deve existir, ser privada e ficar fora das raízes da aplicação.

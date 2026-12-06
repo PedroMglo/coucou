@@ -32,9 +32,14 @@
    "titulo": "Separar arquitetura, estado e histórico; atualizar prioridade para arquitetura e pets",
    "estado": "documentado",
    "estado_original": "documentado",
-   "lacuna": "Cobertura continua a evoluir com implementação.",
-   "proximo_criterio": "Rever ligações,49 IDs e divergências antes de um caminho incompatível.",
-   "issue": 14
+   "lacuna": "Os 49 IDs, títulos e grupos e as ligações a ficheiros dos contratos são verificados no repositório. Recibos privados, âncoras e URLs externas não foram validados; a aceitação global pertence a ARC-03.",
+   "proximo_criterio": "Rever a entrega documental do PR #111; preservar os mesmos 49 IDs e a separação entre arquitetura, estado e histórico nas alterações seguintes.",
+   "issue": 14,
+   "evidencia_documental": {
+    "issue": 14,
+    "prova": "docs/evidence/m4-docs/receipt.json",
+    "ambito": "Verificação do repositório e testes do verificador, sem prova instalada ou validação dos recibos históricos privados."
+   }
   },
   {
    "id": "ARC-02",
@@ -45,7 +50,15 @@
    "estado_original": "documentado",
    "lacuna": "Binding por dono resolvido em R6 F1 com compatibilidade e restauro comprovados no âmbito; papéis, mesh comum e lifecycle/aceitação integrais ainda abertos.",
    "proximo_criterio": "Associar cada decisão ao delta de código, migração e prova efetiva.",
-   "issue": 15
+   "issue": 15,
+   "evidencias_m4": [
+    {
+     "issue": 109,
+     "tipo": "sintetica",
+     "prova": "docs/evidence/m4-provider/receipt.json",
+     "ambito": "Port e transporte OpenAI compatível independentes; integração Tauri e aceitação instalada não executadas."
+    }
+   ]
   },
   {
    "id": "ARC-03",
@@ -100,7 +113,15 @@
    "estado_original": "parcial integrado + privado",
    "lacuna": "API HTTP/rotas têm prova sintética; janela própria manual cobre local2/CLI3/Notion. Inline nativo, contas/modelos reais e binding próprio Guardian não aceites.",
    "proximo_criterio": "Fechar retoma/adoção R43 e separar binding lógico/motor na fábrica com migração e testes.",
-   "issue": 20
+   "issue": 20,
+   "evidencias_m4": [
+    {
+     "issue": 109,
+     "tipo": "sintetica",
+     "prova": "docs/evidence/m4-provider/receipt.json",
+     "ambito": "Port e transporte OpenAI compatível independentes; integração Tauri e aceitação instalada não executadas."
+    }
+   ]
   },
   {
    "id": "PET-05",
@@ -188,7 +209,15 @@
    "estado_original": "parcial integrado1255; retirada System48/Reference3 verificada em fixtures nativas; preservação completa/Tauri/efeitos públicos/entrega e requisito integral pendentes",
    "lacuna": "Controlos Tauri e scopes manuais/objetivo distintos com escolhas automatizadas; inline nativo, adoção/aceitação humana e restantes caminhos ainda abertos.",
    "proximo_criterio": "Verify exact System62/Grant48 preservation through current/old-reader and restore paths, then finish native target caches and own helper family after backend failure; compose actual Tauri target/review/Stop/recovery before public task effects and safe installed update",
-   "issue": 28
+   "issue": 28,
+   "evidencias_m4": [
+    {
+     "issue": 77,
+     "tipo": "sintetica",
+     "prova": "docs/evidence/m4-cedar/receipt.json",
+     "ambito": "Cinco formas de concessão System1 e matching partilhado; não certifica admissão integral, origem nativa ou aceitação instalada."
+    }
+   ]
   },
   {
    "id": "EXE-03",

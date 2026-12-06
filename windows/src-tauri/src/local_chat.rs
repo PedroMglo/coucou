@@ -715,21 +715,6 @@ mod calendar_query_tests {
 
 // ── Streaming ─────────────────────────────────────────────────────────────────
 
-/// One server-sent event line: `Some(Ok(text))` for a content delta,
-/// `Some(Err(message))` for an error event, None for anything else (other
-/// lines, `[DONE]`, a delta without content, such as reasoning-only ones).
-fn parse_sse_line(line: &str) -> Option<Result<String, String>> {
-    let payload = line.strip_prefix("data:")?.trim_start();
-    if payload == "[DONE]" {
-        return None;
-    }
-    let json: Value = serde_json::from_str(payload).ok()?;
-    if let Some(msg) = json.pointer("/error/message").and_then(Value::as_str) {
-        return Some(Err(msg.to_string()));
-    }
-    json.pointer("/choices/0/delta/content")?.as_str().map(|s| Ok(s.to_string()))
-}
-
 /// Removes finished `<think>…</think>` blocks (reasoning models such as DeepSeek-R1).
 fn filter_thinking_blocks(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
@@ -847,57 +832,54 @@ async fn stream_bounded_captured<F:std::future::Future<Output=Result<(),String>>
     crate::settings::effect_allowed()?;
     before_send().await?;
     *capture = Some(Capture::begin(origin, model));
-    let mut reply = client.execute(request).await.map_err(|_| unreachable(base))?;
-
-    let status = reply.status();
-    if status.as_u16() == 404 {
-        return Err(format!("HTTP 404: {}", tf("{model} isn't installed. Pick another model above the chat box.", &[("model", model)])));
-    }
-    if !status.is_success() {
-        let body = net::read_capped(reply, net::MAX_ERROR_BODY).await.unwrap_or_default();
-        // Preserve any counters in the already-read error body, without treating
-        // an HTTP error or its EOF as proof of a completed model response.
-        if let Ok(value) = serde_json::from_slice::<Value>(&body) {
-            if let Some(capture) = capture { capture.observe_oai(&value); }
-        }
-        let detail = net::error_detail(&body);
-        // Keep the actual transport status even when the server supplies text.
-        // The phone classifies this prefix and never forwards the private body.
-        return Err(if detail.is_empty() { format!("HTTP {}", status.as_u16()) } else { format!("HTTP {}: {detail}", status.as_u16()) });
-    }
-
+    use pets_core::provider::{Cancellation, Event, Provider, ProviderStream, Request};
+    let provider = pets_adapters::openai::OpenAiCompatible::new(client);
+    let mut stream = provider.start(Request { model: model.into(), max_output_bytes: max_output, transport: request }, Cancellation::default())
+        .await.map_err(|error| provider_error(error, base, model, capture))?;
     let mut accumulated = String::new();
-    let mut pending = Vec::<u8>::new();
     let mut protocol_ended = false;
     let mut last = Instant::now().checked_sub(DELTA_INTERVAL).unwrap_or_else(Instant::now);
-    while let Some(chunk) = reply.chunk().await.map_err(|_| unreachable(base))? {
-        pending.extend_from_slice(&chunk);
-        // Whole lines only: a chunk may end in the middle of one, or of a character.
-        while let Some(end) = pending.iter().position(|b| *b == b'\n') {
-            let line: Vec<u8> = pending.drain(..=end).collect();
-            observe_stream_usage(&line, &mut usage, capture, &mut protocol_ended);
-            let line = String::from_utf8_lossy(&line);
-            match parse_sse_line(line.trim_end()) {
-                Some(Ok(delta)) => {if protocol_ended{return Err("Conteúdo recebido após o fim do stream.".into());}if delta.len()>max_output.saturating_sub(accumulated.len()){return Err(t("The server's answer is too large."));}accumulated.push_str(&delta);},
-                Some(Err(message)) => return Err(message),
-                None => {}
+    while let Some(event) = stream.next().await.map_err(|error| provider_error(error, base, model, capture))? {
+        let text_changed = matches!(&event, Event::TextDelta(_));
+        match event {
+            // Preserve exact wire evidence in the existing capture/usage ledger.
+            Event::WireFrame(line) => observe_stream_usage(&line, &mut usage, capture, &mut protocol_ended),
+            Event::Usage(tokens) => {
+                usage.input_tokens = tokens.input_tokens;
+                usage.output_tokens = tokens.output_tokens;
+                usage.total_tokens = tokens.total_tokens;
             }
+            Event::TextDelta(delta) => accumulated.push_str(&delta),
         }
-        if pending.len() > MAX_LINE || accumulated.len() > max_output {
-            return Err(t("The server's answer is too large."));
-        }
-        if last.elapsed() >= DELTA_INTERVAL {
+        if text_changed && last.elapsed() >= DELTA_INTERVAL {
             last = Instant::now();
             on_delta(progressive_filter(&accumulated));
         }
     }
-    // A last line without its newline.
-    observe_stream_usage(&pending, &mut usage, capture, &mut protocol_ended);
-    let tail=String::from_utf8_lossy(&pending);
-    match parse_sse_line(tail.trim_end()){Some(Ok(delta))=>{if protocol_ended{return Err("Conteúdo recebido após o fim do stream.".into());}if delta.len()>max_output.saturating_sub(accumulated.len()){return Err(t("The server's answer is too large."));}accumulated.push_str(&delta);},Some(Err(error))=>return Err(error),None=>{}}
-    // The last state always goes out, whatever the throttle skipped.
     on_delta(progressive_filter(&accumulated));
-    Ok(MeasuredReply{protocol_complete:protocol_ended,accepted_output_bytes:accumulated.len() as u64,text:filter_thinking_blocks(&accumulated),usage:usage.finish(model,began.elapsed())})
+    Ok(MeasuredReply { protocol_complete: stream.protocol_complete(), accepted_output_bytes: stream.accepted_output_bytes(),
+        text: filter_thinking_blocks(&accumulated), usage: usage.finish(model, began.elapsed()) })
+}
+
+/// Keep presentation and private ledger handling at the host boundary.
+fn provider_error(error: pets_core::provider::ProviderError, base: &Url, model: &str, capture: &mut Option<Capture>) -> String {
+    use pets_core::provider::ProviderError;
+    match error {
+        ProviderError::InvalidRequest => "Limite de resposta inválido.".into(),
+        ProviderError::Cancelled => crate::net::CANCELLED.into(),
+        ProviderError::Transport => unreachable(base),
+        ProviderError::ResponseTooLarge => t("The server's answer is too large."),
+        ProviderError::Provider(message) => message,
+        ProviderError::ContentAfterEnd => "Conteúdo recebido após o fim do stream.".into(),
+        ProviderError::Http { status: 404, .. } => format!("HTTP 404: {}", tf("{model} isn't installed. Pick another model above the chat box.", &[("model", model)])),
+        ProviderError::Http { status, body } => {
+            if let Ok(value) = serde_json::from_slice::<Value>(&body) {
+                if let Some(capture) = capture { capture.observe_oai(&value); }
+            }
+            let detail = net::error_detail(&body);
+            if detail.is_empty() { format!("HTTP {status}") } else { format!("HTTP {status}: {detail}") }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -917,21 +899,6 @@ mod tests {
 
     fn url(s: &str) -> Url {
         net::normalise_server_url(s).unwrap()
-    }
-
-    #[test]
-    fn only_content_deltas_are_taken_from_the_event_stream() {
-        let line = r#"data: {"choices":[{"delta":{"content":"Hel"}}]}"#;
-        assert_eq!(parse_sse_line(line), Some(Ok("Hel".into())));
-        let line = r#"data:{"choices":[{"delta":{"content":"lo"}}]}"#;
-        assert_eq!(parse_sse_line(line), Some(Ok("lo".into())));
-        assert_eq!(parse_sse_line("data: [DONE]"), None);
-        assert_eq!(parse_sse_line(""), None);
-        assert_eq!(parse_sse_line(": keep-alive"), None);
-        assert_eq!(parse_sse_line(r#"data: {"choices":[{"delta":{"role":"assistant"}}]}"#), None);
-        assert_eq!(parse_sse_line(r#"data: {"choices":[{"delta":{"content":null,"reasoning_content":"x"}}]}"#), None);
-        assert_eq!(parse_sse_line("data: not json"), None);
-        assert_eq!(parse_sse_line(r#"data: {"error":{"message":"out of memory"}}"#), Some(Err("out of memory".into())));
     }
 
     #[test]

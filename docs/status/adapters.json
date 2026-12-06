@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "sourceRevision": "e75149876570bc854a4f91e31d33f3ab46daa62c",
+  "testSource": "windows/crates/pets-adapters/src/openai/tests.rs",
+  "testSourceNormalization": "LF",
+  "testSourceSha256": "c7a09b9938a3f97ccaa1241ab400a3c972022e99e4c31009dbcf6bc28f574c2f",
+  "logSha256": "0771bcc41b33525ad0cb72a39b354dd262c1eca5522f4f4167a86d1201c243eb",
+  "scope": "synthetic HTTP fixtures for the extracted LM Studio/OpenAI-compatible transport; no live provider, host integration or installed acceptance",
+  "adapters": [
+    {
+      "provider": "Codex",
+      "capabilities": {
+        "sessionIdentity": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "tools": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "approvals": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "streaming": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "cancellation": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "usage": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "providerFailure": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        }
+      }
+    },
+    {
+      "provider": "Gravity",
+      "capabilities": {
+        "sessionIdentity": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "tools": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "approvals": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "streaming": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "cancellation": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "usage": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "providerFailure": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        }
+      }
+    },
+    {
+      "provider": "Copilot",
+      "capabilities": {
+        "sessionIdentity": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "tools": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "approvals": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "streaming": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "cancellation": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "usage": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "providerFailure": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        }
+      }
+    },
+    {
+      "provider": "Ollama",
+      "capabilities": {
+        "sessionIdentity": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "tools": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "approvals": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "streaming": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "cancellation": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "usage": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "providerFailure": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        }
+      }
+    },
+    {
+      "provider": "LM Studio",
+      "capabilities": {
+        "sessionIdentity": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "tools": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "approvals": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "streaming": {
+          "state": "passed_transport_fixture",
+          "tests": [
+            "pets_adapters::openai::tests::exact_request_streams_fragmented_unicode_usage_and_tail_without_newline",
+            "pets_adapters::openai::tests::eof_and_finish_reason_do_not_invent_done_or_token_counts"
+          ],
+          "installedAcceptance": false
+        },
+        "cancellation": {
+          "state": "passed_transport_fixture",
+          "tests": [
+            "pets_adapters::openai::tests::cancellation_before_dispatch_never_connects",
+            "pets_adapters::openai::tests::cancellation_interrupts_a_stalled_header_or_body_and_future_drop_closes_transport",
+            "pets_adapters::openai::tests::dropping_a_pending_provider_future_closes_connection_without_retry"
+          ],
+          "installedAcceptance": false
+        },
+        "usage": {
+          "state": "passed_transport_fixture",
+          "tests": [
+            "pets_adapters::openai::tests::exact_request_streams_fragmented_unicode_usage_and_tail_without_newline",
+            "pets_adapters::openai::tests::accounting_frame_precedes_error_and_no_text_is_accepted_after_done"
+          ],
+          "installedAcceptance": false
+        },
+        "providerFailure": {
+          "state": "passed_transport_fixture",
+          "tests": [
+            "pets_adapters::openai::tests::http_error_preserves_status_and_bounded_body_without_redirect_fallback",
+            "pets_adapters::openai::tests::both_terminated_and_unterminated_oversized_lines_are_bounded"
+          ],
+          "installedAcceptance": false
+        }
+      }
+    },
+    {
+      "provider": "API",
+      "capabilities": {
+        "sessionIdentity": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "tools": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "approvals": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "streaming": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "cancellation": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "usage": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        },
+        "providerFailure": {
+          "state": "not_run",
+          "tests": [],
+          "installedAcceptance": false
+        }
+      }
+    }
+  ]
+}

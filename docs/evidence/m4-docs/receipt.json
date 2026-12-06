@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "baseRevision": "5731211932c8ae9401f51d3af1c3d5425fcdb180",
+  "issues": [
+    14,
+    16
+  ],
+  "scope": "Repository documentation and checker tests; not installed acceptance.",
+  "inventory": {
+    "ids": 49,
+    "sameAsOriginalAudit": true,
+    "titlesPreserved": true,
+    "deliveryGroupsPreserved": true,
+    "uniqueRequirementIssues": true
+  },
+  "links": {
+    "files": [
+      "docs/README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/PETS-AUTONOMY-PLAN.md",
+      "docs/status/README.md",
+      "docs/pets/PET-CALENDAR-SOURCES.md",
+      "docs/pets/PET-CAPABILITIES-CONTRACT.md",
+      "docs/pets/PET-DETERMINISTIC-RUNTIME.md",
+      "docs/pets/PET-FACTORY.md",
+      "docs/pets/PET-GOAL-CALENDAR-CONTEXT.md",
+      "docs/pets/PET-INFERENCE-BINDING.md",
+      "docs/pets/PET-MESH-CONTRACT.md",
+      "docs/pets/PET-REFERENCE-VALIDATION.md",
+      "docs/pets/PET-RULES.md",
+      "docs/pets/PET-SCHEDULED-EXECUTION.md",
+      "docs/pets/PET-SYSTEM-ACCESS-CONTRACT.md",
+      "docs/pets/PET-SYSTEM-INTEGRATION.md",
+      "docs/pets/PETS-DATA-BACKUP.md",
+      "docs/pets/PETS-DEVELOPMENT-METHOD.md",
+      "docs/pets/PETS-GOAL.md",
+      "docs/pets/README.md",
+      "docs/pets/SYSTEM-GUARDIAN-ARCHITECTURE.md",
+      "docs/adr/0001-audit-and-consolidation.md",
+      "docs/adr/0002-single-fork-branch.md",
+      "docs/adr/0003-upstream-strategy.md",
+      "docs/adr/0004-pets-core-ports-first.md",
+      "docs/adr/0005-recurrence-keep-own-scheduler.md",
+      "docs/adr/0006-crate-extraction-scope.md",
+      "docs/adr/0007-provider-port.md",
+      "docs/adr/0008-system-policy-cedar-spike.md"
+    ],
+    "checkedRepositoryFileLinks": 253,
+    "missingRepositoryFileLinks": [],
+    "historicalPrivateReferencesNotValidated": 448,
+    "unchecked": [
+      "Heading anchors",
+      "External URLs",
+      "Contents, existence and validity of private .build receipts"
+    ]
+  },
+  "validation": {
+    "command": "node --test windows/tests/status.test.mjs windows/tests/m4-status.test.mjs",
+    "passed": 11,
+    "failed": 0,
+    "log": "docs/evidence/m4-docs/tests.log",
+    "fullWeb": {
+      "command": "npm test --prefix windows",
+      "passed": 1844,
+      "failed": 0
+    },
+    "typecheck": {
+      "command": "cd windows && ./node_modules/.bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    "rustUnchangedSince": "5731211932c8ae9401f51d3af1c3d5425fcdb180"
+  },
+  "completion": {
+    "ARC-01": "ready_for_owner_review_documentation_scope",
+    "ARC-03": "global_acceptance_pending",
+    "issuesClosed": false
+  },
+  "sourceNormalization": "LF",
+  "sourceSha256": {
+    "windows/scripts/check-pets-docs.mjs": "d10ff3fdf52b136b643dea7b2f0cdd42812f8ae5411d59391629df3a4417de0a",
+    "windows/scripts/render-requirements-status.mjs": "70e79e94428a1301bf0570639fbcf2f4042539cadc0224c1a07d887aa184b25a",
+    "windows/tests/status.test.mjs": "17ea833cb6a1b7ecf66ab429bede5d38c66cc8c147678faf735266da2d83719c",
+    "docs/status/requirements.json": "a1160cc2cde3b2763ff29141ae78aa6db9399a523e0de05c7565bd1d2a48ac96",
+    "docs/status/README.md": "775958f9873cc5227a57fb9bc592f650dc677d3e4fd08c620dd5424027dfa608",
+    "docs/status/m4.json": "613b2d882fba2bebeca470f027b24a611db12824e7cae09e578cd850d212650e",
+    "docs/status/M4.md": "239cc7e4f87bfaac31d919a0e31321ed6ca3b143fb038d98d3839cf4051ed00f"
+  }
+}

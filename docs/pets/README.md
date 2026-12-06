@@ -12,6 +12,7 @@ Desenho atual: [../ARCHITECTURE.md](../ARCHITECTURE.md). Plano:
 | Cooperação entre pets (mesh) | [PET-MESH-CONTRACT.md](PET-MESH-CONTRACT.md) |
 | Acesso ao sistema | [PET-SYSTEM-ACCESS-CONTRACT.md](PET-SYSTEM-ACCESS-CONTRACT.md) · [PET-SYSTEM-INTEGRATION.md](PET-SYSTEM-INTEGRATION.md) |
 | Runtime determinístico | [PET-DETERMINISTIC-RUNTIME.md](PET-DETERMINISTIC-RUNTIME.md) |
+| Percurso de referência e aceitação | [PET-REFERENCE-VALIDATION.md](PET-REFERENCE-VALIDATION.md) |
 | Inferência e providers | [PET-INFERENCE-BINDING.md](PET-INFERENCE-BINDING.md) |
 | Fábrica de pets | [PET-FACTORY.md](PET-FACTORY.md) |
 | Calendário e contexto | [PET-CALENDAR-SOURCES.md](PET-CALENDAR-SOURCES.md) · [PET-GOAL-CALENDAR-CONTEXT.md](PET-GOAL-CALENDAR-CONTEXT.md) |
