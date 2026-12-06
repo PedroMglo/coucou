@@ -118,8 +118,8 @@
         76,
         81
       ],
-      "decision": "Nenhuma chamada real ao Copilot ou consumo de quota; o catálogo não prova suporte.",
-      "nextStep": "Obter prova por protocolo de ferramentas, aprovações, sandbox e Stop."
+      "decision": "Nenhuma chamada real ao Copilot nem consumo de quota; a paridade permanece aberta. As opções Copilot allow_always/reject_always só são expostas como nativeRemembered quando anunciadas pelo protocolo; isso não prova âmbito de sessão. O teste impede promover allow_once a autorização persistente.",
+      "nextStep": "Provar capacidades nativas e definir grants de sessão com identidade, âmbito, expiração e revogação; sem allow-all global nem bypass para efeitos destrutivos/externos."
     },
     {
       "issue": 20,
@@ -361,8 +361,8 @@
       "title": "[Defeito] Cartão de permissão em Xvfb: apresentação por validar",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "Binário Tauri 0.5.1-mochi.53 aberto no Hyprland; cartão real Copilot visível e capturado localmente. Inspeção AT-SPI estabilizada expõe os controlos separados Deny N e Allow Y. Pedido deixado pendente; sem clique e sem captura publicada.",
-      "nextStep": "Reproduzir em Xvfb e fixar uma regressão visual/estrutural sem aprovar ou recusar uma permissão real."
+      "decision": "Binário Tauri 0.5.1-mochi.53 aberto no Hyprland; cartão real Copilot visível e capturado localmente. AT-SPI expõe Deny N e Allow Y; o pedido observado só ofereceu escolha pontual. nativeRemembered depende de opção nativa e não garante escopo da sessão. Pedido deixado pendente; sem clique e sem captura publicada.",
+      "nextStep": "Reproduzir em Xvfb e definir a opção explícita limitada à sessão (identidade, âmbito, expiração, revogação), preservando aprovações para efeitos destrutivos/externos."
     },
     {
       "issue": 86,
