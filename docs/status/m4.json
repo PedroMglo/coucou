@@ -359,10 +359,10 @@
     {
       "issue": 85,
       "title": "[Defeito] Cartão de permissão em Xvfb: apresentação por validar",
-      "state": "blocked_native",
+      "state": "in_progress",
       "dependsOn": [],
-      "decision": "Bloqueio observado: sem app Tauri compilada e compositor nativo do projeto; não há captura fabricada.",
-      "nextStep": "Capturar o cartão real em Xvfb/Hyprland e fixar a regressão visual/estrutural."
+      "decision": "Binário Tauri 0.5.1-mochi.53 aberto no Hyprland; cartão real Copilot visível e capturado localmente. Os controlos Allow/Deny não aparecem como controlos separados na árvore AT-SPI. Pedido deixado pendente; sem clique e sem captura publicada.",
+      "nextStep": "Reproduzir em Xvfb e validar controlos visuais/estruturais sem aprovar ou recusar uma permissão real."
     },
     {
       "issue": 86,
