@@ -118,7 +118,7 @@
         76,
         81
       ],
-      "decision": "Nenhuma chamada real ao Copilot nem consumo de quota; a paridade permanece aberta. As opções Copilot allow_always/reject_always só são expostas como nativeRemembered quando anunciadas pelo protocolo; isso não prova âmbito de sessão. O teste impede promover allow_once a autorização persistente.",
+      "decision": "Sondas reais autorizadas confirmaram resposta e cancelamento nativo em Codex, agy e Copilot (docs/evidence/m4-ai-pets/); não passam pela UI do Coucou. Copilot anuncia allow_always e agy apenas allow_once/reject_once neste ensaio; nenhuma opção foi aprovada. allow_always não prova âmbito de sessão.",
       "nextStep": "Provar capacidades nativas e definir grants de sessão com identidade, âmbito, expiração e revogação; sem allow-all global nem bypass para efeitos destrutivos/externos."
     },
     {
@@ -290,8 +290,8 @@
       "title": "[Spike S1] Adaptador ACP (Agent Client Protocol) para Codex ou Copilot CLI",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "Sonda sem quota (#116, windows/spikes/acp-probe): Copilot (--acp --stdio) e agy (acp) falam ACP v1; Codex não tem ACP. copilot_chat/rpc.rs já é cliente ACP; gravity_chat (stream-json) é candidato a ACP. Sem session/prompt.",
-      "nextStep": "Com autorização explícita de quota, testar sessão, aprovação e cancelamento reais (preferência agy), sem tocar no Driver."
+      "decision": "Sessão, resposta e cancelamento confirmados em Copilot/agy por sondas nativas; permissões retiradas, não aprovadas (docs/evidence/m4-ai-pets/). ADR-0009 define direção ACP condicionada: comparar SDK oficial 5.6.1 Apache-2.0 com extração do cliente existente. Sem adoção de dependência, migração ou aceitação UI; contagens incluem testes e não provam código removível.",
+      "nextStep": "Comparar cliente SDK mínimo/extração preservando fences e identidade; auditar transitivas, offline e repouso. Provar aprovação e cancelamento pelo Coucou antes de substituir o protocolo privado Gravity e medir remoção real; não interpretar allow_always como grant da sessão."
     },
     {
       "issue": 77,
@@ -326,8 +326,8 @@
       "dependsOn": [
         109
       ],
-      "decision": "Matriz gerada de testes executados em docs/status/adapters.json; apenas quatro capacidades do transporte LM Studio têm fixtures passadas, as restantes ficam not_run.",
-      "nextStep": "Executar a matriz completa por adaptador no host e recolher evidência instalada."
+      "decision": "Matriz sintética em docs/status/adapters.json preservada. Prova nativa separada em docs/evidence/m4-ai-pets/: os quatro providers responderam; Codex, agy e Copilot confirmaram cancelamento. Ollama usou Qwen3 1.7B existente no SSD num endpoint temporário protegido, sem copiar pesos; o catálogo global vazio não significa modelos ausentes.",
+      "nextStep": "Testar os quatro pets pelo adaptador/UI do Coucou, incluindo ferramentas, consumo, falhas e cancelamento Ollama; resolver a ligação do pet ao modelo existente sem promover o endpoint temporário a configuração global."
     },
     {
       "issue": 82,

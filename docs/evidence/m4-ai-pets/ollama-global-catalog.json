@@ -1,0 +1,18 @@
+{
+  "agent": "ollama",
+  "protocol": "HTTP",
+  "loopbackPort": 11434,
+  "models": [],
+  "blocked": "empty_server_catalog",
+  "schema": 1,
+  "liveRequested": false,
+  "ok": false,
+  "requestedModel": null,
+  "observedAt": "2026-12-06T15:04:19.650601+00:00",
+  "elapsedMs": 6,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "probeSha256": "d22761a40ed196b2796a1dd44cb00c574633588c7732623f6c49ff179bf18614",
+  "scope": "native provider only; not Coucou adapter, UI or installed acceptance",
+  "installedAcceptance": false,
+  "issuesClosed": false
+}

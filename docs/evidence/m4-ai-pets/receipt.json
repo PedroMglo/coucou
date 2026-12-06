@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "issues": [19, 76, 81],
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "probeSource": "windows/spikes/acp-probe/live_probe.py",
+  "probeSourceNormalization": "LF",
+  "probeSha256": "d22761a40ed196b2796a1dd44cb00c574633588c7732623f6c49ff179bf18614",
+  "platform": "Fedora Linux, native host",
+  "scope": "direct native-provider checks; no Coucou adapter, UI, Driver or installed release acceptance",
+  "results": ["codex.json", "agy.json", "copilot.json", "ollama.json"],
+  "versions": {
+    "codex": "0.174.0",
+    "agy": "1.5.25",
+    "copilot": "1.0.121",
+    "ollama": "0.40.13"
+  },
+  "ownerAuthorisedLiveRequests": true,
+  "retainedRunPrompts": 7,
+  "priorExploratoryLiveRuns": 7,
+  "billingMeasured": false,
+  "modelSelection": {
+    "codex": "gpt-6-luna",
+    "copilot": "gpt-6-luna",
+    "agy": "gemini-4-hydrogen-low",
+    "ollama": "coucou-probe-qwen3-1.7b:latest (existing Qwen3-1.7B-Q8_0.gguf)",
+    "policy": "explicit advertised IDs; no auto or silent fallback",
+    "pricingReference": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+    "note": "The owner's cheapest-model restriction was withdrawn. Low-cost/low-effort advertised models were still chosen; agy's catalog does not prove a monetary price."
+  },
+  "observations": {
+    "codex": "completion marker streamed; exact turn acknowledged interruption and completed with interrupted status",
+    "agy": "completion marker streamed; permission advertised allow_once/reject_once; withdrawn, then terminal cancelled",
+    "copilot": "completion marker streamed; permission advertised allow_once/allow_always/reject_once; withdrawn, then terminal cancelled",
+    "ollama": "existing external Qwen3 1.7B GGUF streamed the completion marker and a done frame on a temporary guarded loopback server; no weight download or copy"
+  },
+  "exploratoryFailure": {
+    "agent": "copilot",
+    "description": "Reusing a session after a permission withdrawal produced an end_turn without a new permission request; the cancellation criterion correctly failed.",
+    "resolution": "Use a fresh ACP session for the cancellation probe, protected by a regression test.",
+    "productBugClaimed": false
+  },
+  "permissionsGranted": false,
+  "installedAcceptance": false,
+  "issuesClosed": false,
+  "allFourCompletionPassed": true,
+  "ollamaIsolation": {
+    "globalCatalogEvidence": "ollama-global-catalog.json",
+    "coldStartFailureEvidence": "ollama-cold-attempt.json",
+    "coldStartResolution": "The bounded 30-second request timed out during cold load/first inference. An explicit empty-prompt load with a 120-second limit warmed the same model; the retained inference then passed without changing the model or provider.",
+    "loopbackPort": 11435,
+    "sourceOwner": "AI-Local external model cache",
+    "sourceFile": "Qwen3-1.7B-Q8_0.gguf",
+    "sourceBytes": 1834426016,
+    "sourceSha256BeforeAndAfter": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "weightReuse": "symlink in a temporary project-owned Ollama blob catalog; existing weights not copied",
+    "sourceMtimeTouchedByNativeImport": true,
+    "storageGuard": "storage-governance external-run (existing UUID-checked mount namespace)",
+    "cloudDisabled": true,
+    "globalServiceRestarted": false,
+    "globalConfigurationChanged": false,
+    "temporaryModelUnloaded": true,
+    "temporaryServerStopped": true
+  },
+  "untested": [
+    "Ollama cancellation, tool execution, approvals and global-service model routing",
+    "Coucou adapter and UI routing, account identity and session continuity",
+    "approved tool execution or session-scoped grants; allow_always duration is not inferred",
+    "usage accounting, provider failure injection and native permission expiry",
+    "ACP offline behaviour, idle CPU, licence/SDK decision and removal of the Gravity transport"
+  ]
+}
