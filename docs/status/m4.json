@@ -4,7 +4,7 @@
   "title": "M4 — Percurso de referência de autonomia (F1/F2) e spikes",
   "baseBranch": "fork/main",
   "snapshotRevision": "e75149876570bc854a4f91e31d33f3ab46daa62c",
-  "snapshotOpenIssues": 37,
+  "snapshotOpenIssues": 38,
   "closurePolicy": "keep_open_for_owner_review",
   "states": [
     "pending",
@@ -288,10 +288,10 @@
     {
       "issue": 76,
       "title": "[Spike S1] Adaptador ACP (Agent Client Protocol) para Codex ou Copilot CLI",
-      "state": "pending",
+      "state": "in_progress",
       "dependsOn": [],
-      "decision": "Sem migração de CLI; preferir Codex no spike e preservar a proibição de quota real Copilot não autorizada.",
-      "nextStep": "Executar spike ACP com sessão, aprovação e cancelamento, sem tocar no Driver."
+      "decision": "Sonda sem quota (#116, windows/spikes/acp-probe): Copilot (--acp --stdio) e agy (acp) falam ACP v1; Codex não tem ACP. copilot_chat/rpc.rs já é cliente ACP; gravity_chat (stream-json) é candidato a ACP. Sem session/prompt.",
+      "nextStep": "Com autorização explícita de quota, testar sessão, aprovação e cancelamento reais (preferência agy), sem tocar no Driver."
     },
     {
       "issue": 77,
@@ -334,10 +334,11 @@
       "title": "[F2] Percurso de referência de autonomia com crash-tests (kill -9 por fase)",
       "state": "in_progress",
       "dependsOn": [
-        109
+        109,
+        113
       ],
-      "decision": "Runner seleciona testes originais de recuperação/Stop e supervisor SIGKILL; recusa filtros vazios ou fases falhadas. Não executado aqui.",
-      "nextStep": "Executar linux/test-m4-reference.py com o SDK nativo; depois aceitar janela fechada, reboot e candidata RPM."
+      "decision": "Runner corrigido (#115) para caminhos reais de módulo com recusa de filtros vazios. Execução nativa: local-chat 18, ollama-native 6, funded-recovery 1, memory-recovery 2, stop-closure 7, native-crash 1 passaram; peer-recovery 15/16 com falha rara Conflict (#113).",
+      "nextStep": "Resolver #113 e repetir o percurso; depois aceitar janela fechada, reboot e candidata RPM."
     },
     {
       "issue": 83,
@@ -378,6 +379,14 @@
       "dependsOn": [],
       "decision": "Port com fake, cancelamento, consumo e erros tipados; transporte real extraído para pets-adapters. CI Windows compila a integração Tauri e passa os testes aplicáveis; falta a aceitação nativa Fedora.",
       "nextStep": "Executar testes Unix locais/runtime com o SDK Fedora e confirmar a candidata instalada."
+    },
+    {
+      "issue": 113,
+      "title": "[Defeito] Cancelamento durante IO do filho F2 devolve Conflict (raro) em vez de Busy/Stopped",
+      "state": "in_progress",
+      "dependsOn": [],
+      "decision": "Falha rara sob carga em bound_inference_after_parent_recovery_cancel_during_io; isolado passa 5/5. Sem mudar a semântica por palpite (invariante 3).",
+      "nextStep": "Reproduzir de forma determinística e decidir se Conflict é Busy recuperável ou defeito do driver; ADR se o contrato mudar."
     }
   ]
 }
