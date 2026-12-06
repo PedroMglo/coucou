@@ -4,13 +4,13 @@ Gerado de [requirements.json](requirements.json); não editar a tabela à mão.
 Regenerar com `node windows/scripts/render-requirements-status.mjs` na raiz.
 
 Os estados são dados de acompanhamento. Testes sintéticos, decisões de arquitetura e contagens de testes não constituem aceitação instalada.
-As issues permanecem abertas para revisão do proprietário, incluindo as entregas assinaladas como concluídas para revisão na [M4](M4.md).
+O fecho de uma issue exige prova do seu âmbito e não promove o estado do requisito a instalado ou aceite. As entregas e lacunas da [M4](M4.md) são acompanhadas separadamente.
 
 O inventário original e os critérios preservados estão na [auditoria histórica](../PETS-REQUIREMENTS-AUDIT-2026-10-25.json). O desenho atual está na [arquitetura](../ARCHITECTURE.md) e nos [contratos](../pets/README.md).
 
 | ID | Grupo | Issue | Estado | Próximo critério |
 |---|---|---|---|---|
-| ARC-01 | G1 | [#14](https://github.com/PedroMglo/coucou/issues/14) | documentado | Rever a entrega documental do PR #111; preservar os mesmos 49 IDs e a separação entre arquitetura, estado e histórico nas alterações seguintes. |
+| ARC-01 | G1 | [#14](https://github.com/PedroMglo/coucou/issues/14) | documentado | Preservar os mesmos 49 IDs e a separação entre arquitetura, estado e histórico; entrega documental verificada no PR #111, sem aceitação global do sistema. |
 | ARC-02 | G1 | [#15](https://github.com/PedroMglo/coucou/issues/15) | documentado | Associar cada decisão ao delta de código, migração e prova efetiva. |
 | ARC-03 | G1 | [#16](https://github.com/PedroMglo/coucou/issues/16) | documentado | Aceitar as matrizes e cenários integrais com exceções resolvidas. |
 | PET-01 | G1 | [#17](https://github.com/PedroMglo/coucou/issues/17) | parcial | Adotar projeções e testar scopes/callers em todos os percursos sem promover capacidades indisponíveis. |

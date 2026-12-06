@@ -10,7 +10,7 @@ export function renderRequirements(data) {
     "Regenerar com `node windows/scripts/render-requirements-status.mjs` na raiz.",
     "",
     "Os estados são dados de acompanhamento. Testes sintéticos, decisões de arquitetura e contagens de testes não constituem aceitação instalada.",
-    "As issues permanecem abertas para revisão do proprietário, incluindo as entregas assinaladas como concluídas para revisão na [M4](M4.md).",
+    "O fecho de uma issue exige prova do seu âmbito e não promove o estado do requisito a instalado ou aceite. As entregas e lacunas da [M4](M4.md) são acompanhadas separadamente.",
     "",
     "O inventário original e os critérios preservados estão na [auditoria histórica](../PETS-REQUIREMENTS-AUDIT-2026-10-25.json). O desenho atual está na [arquitetura](../ARCHITECTURE.md) e nos [contratos](../pets/README.md).",
     "",
