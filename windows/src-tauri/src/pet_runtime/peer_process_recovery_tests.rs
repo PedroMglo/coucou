@@ -33,7 +33,7 @@ fn peer_process_owner_child(){
   if mode=="resume-ack-loss"{Arc::get_mut(&mut approved.source.store).unwrap().fault=crate::pet_runtime::store::Fault::BeforePublish;assert!(approved.confirm(crate::assistant_memory::now()).is_err());assert!(approved.published().unwrap());}
   else{let mut writer=Authority::existing(&s.f.path.join("authority")).unwrap();writer.fault=crate::pet_runtime::authority_store::Fault::BeforeGrantPublish;assert!(writer.resume_peer_owner(&mut approved,crate::assistant_memory::now()).is_err());assert!(!approved.published().unwrap());assert!(current_store(&s).retire_lost_peer_owner_preparations(&s.f.path.join("authority"),&g.id,&g.spec.owner.pet_id,&g.revision).is_err());}
   fs::write(&ready,serde_json::to_vec(&json!({"goalId":g.id,"petId":g.spec.owner.pet_id})).unwrap()).unwrap();
-  let until=Instant::now()+Duration::from_secs(20);while Instant::now()<until{claim.current().unwrap();std::thread::sleep(Duration::from_millis(20));}return;
+  let until=Instant::now()+PROCESS_DEADLINE;while Instant::now()<until{claim.current().unwrap();std::thread::sleep(Duration::from_millis(20));}return;
  }
  if mode=="bound"||mode=="bound-inference"{
   let to=if mode=="bound"||provider=="lmstudio"{"ai_lmstudio"}else{"ai_ollama"};let sender=if to=="ai_ollama"{"ai_lmstudio"}else{"ai_ollama"};
@@ -44,7 +44,7 @@ fn peer_process_owner_child(){
    let child=response_draft_from_receipt(&s,to,&receipts[0],true,None);queue(&s,&child,&receipts[0],&server)
   }else{let child=own_draft(&s,&receipts[0]);let a=approved(&s,&child,child_budget(&receipts[0]),nonce().unwrap());let cert=s.a.certify(&a,&child,crate::assistant_memory::now()).unwrap();current_store(&s).enqueue_certified(&cert,crate::assistant_memory::now()).unwrap().record};assert_eq!(queued.state,State::Queued);
   let pending=ready.with_extension("pending");fs::write(&pending,serde_json::to_vec(&json!({"goalId":g.id,"petId":g.spec.owner.pet_id,"childGoalId":queued.id,"childPetId":queued.spec.owner.pet_id,"pendingMessageId":receipts[1].envelope().message_id})).unwrap()).unwrap();fs::rename(pending,ready).unwrap();
-  let until=Instant::now()+Duration::from_secs(20);while Instant::now()<until{claim.current().unwrap();assert!(o.policy_current(crate::assistant_memory::now()));std::thread::sleep(Duration::from_millis(20));}return;
+  let until=Instant::now()+PROCESS_DEADLINE;while Instant::now()<until{claim.current().unwrap();assert!(o.policy_current(crate::assistant_memory::now()));std::thread::sleep(Duration::from_millis(20));}return;
  }
  let r=prepare_in(s,provider,2,true,mode=="uncertain");
  if matches!(mode.as_str(),"partial"|"partial-native"){
@@ -53,7 +53,7 @@ fn peer_process_owner_child(){
  }
  assert_eq!(r.requests.len(),4);assert_eq!(r.o.workers(),0);claim.current().unwrap();
  let pending=ready.with_extension("pending");fs::write(&pending,serde_json::to_vec(&json!({"goalId":r.g.id,"petId":r.g.spec.owner.pet_id})).unwrap()).unwrap();fs::rename(pending,ready).unwrap();
- let until=Instant::now()+Duration::from_secs(20);
+ let until=Instant::now()+PROCESS_DEADLINE;
  while Instant::now()<until{claim.current().unwrap();std::thread::sleep(Duration::from_millis(20));}
 }
 
@@ -61,10 +61,28 @@ struct Process{
  // Reap the owned process before removing its private profile on any panic.
  child:ChildGuard,s:Arc<Setup>,g:Record,store:crate::pet_runtime::store::Store,info:Value,
  connection:dbus::blocking::Connection,bus:Bus,_parent:Fixture,claim:Option<Box<dyn std::any::Any>>,
+ // Dropped last: the child is reaped before the next real-process test may start.
+ _serial:Serial,
 }
+// One real owner process at a time: parallel children starve fixed readiness and
+// local-model deadlines on a slow CPU (#112). Other tests still run in parallel.
+static REAL_PROCESS:Mutex<()>=Mutex::new(());
+thread_local!{static SERIAL_HELD:std::cell::Cell<bool>=const{std::cell::Cell::new(false)};}
+// Re-entrant on the holding thread: a test that arms a synthetic server takes
+// the lock first, so the server's IO deadline never includes the queue wait.
+struct Serial(Option<std::sync::MutexGuard<'static,()>>);
+impl Drop for Serial{fn drop(&mut self){if self.0.is_some(){SERIAL_HELD.with(|h|h.set(false));}}}
+fn serial()->Serial{
+ if SERIAL_HELD.with(|h|h.get()){return Serial(None);}
+ let guard=REAL_PROCESS.lock().unwrap_or_else(|poisoned|poisoned.into_inner());SERIAL_HELD.with(|h|h.set(true));Serial(Some(guard))
+}
+// Test-only bound for child readiness and owner liveness; the guard kills the
+// child earlier, so a generous bound only matters on a slow or loaded host.
+const PROCESS_DEADLINE:Duration=Duration::from_secs(120);
 impl Process{
  fn new(provider:&str,mode:&str)->Self{Self::with_endpoint(provider,mode,None)}
  fn with_endpoint(provider:&str,mode:&str,server:Option<&crate::local_chat::Server>)->Self{
+  let serial=serial();
   let parent=if mode=="partial-native"{
    use std::os::unix::fs::DirBuilderExt;
    let output=PathBuf::from(std::env::var("COUCOU_H3D2_NATIVE_PROFILE").expect("explicit native profile"));assert!(output.is_absolute());let path=output.parent().unwrap().join(format!("native-source-{}",nonce().unwrap()));fs::DirBuilder::new().mode(0o700).create(&path).unwrap();Fixture{path}
@@ -75,12 +93,12 @@ impl Process{
    .env("COUCOU_PEER_RECOVERY_PROFILE",&profile).env("COUCOU_PEER_RECOVERY_BUS",&bus.address).env("COUCOU_PEER_RECOVERY_READY",&ready).env("COUCOU_PEER_RECOVERY_PROVIDER",provider).env("COUCOU_PEER_RECOVERY_MODE",mode)
    .env("COUCOU_PEER_RECOVERY_ENDPOINT",server.map(|s|s.url.as_str()).unwrap_or(""))
    .stdout(Stdio::from(fs::OpenOptions::new().create(true).append(true).open(&log).unwrap())).stderr(Stdio::from(fs::OpenOptions::new().append(true).open(&log).unwrap())).spawn().unwrap());
-  let until=Instant::now()+Duration::from_secs(20);
+  let until=Instant::now()+PROCESS_DEADLINE;
   while !ready.exists(){assert!(Instant::now()<until&&child.0.try_wait().unwrap().is_none(),"private peer owner readiness: {}",fs::read_to_string(&log).unwrap_or_default());std::thread::sleep(Duration::from_millis(10));}
   let info:Value=serde_json::from_slice(&fs::read(&ready).unwrap()).unwrap();
   // Setup only opens existing authority/profile; it does not mint a lease.
   let s=Arc::new(Setup::with_fixture(Fixture{path:profile}));let store=current_store(&s);let g=store.read(info["goalId"].as_str().unwrap(),info["petId"].as_str().unwrap()).unwrap();
-  let connection=dbus::blocking::Connection::new_address(&bus.address).unwrap();Self{child,s,g,store,info,connection,bus,_parent:parent,claim:None}
+  let connection=dbus::blocking::Connection::new_address(&bus.address).unwrap();Self{child,s,g,store,info,connection,bus,_parent:parent,claim:None,_serial:serial}
  }
  fn observation(&self)->OwnerState{let a=&self.g.admissions[0];self.s.a.owner_observation(&a.spec,a.proof.as_ref().unwrap()).unwrap().state}
  fn crash(&mut self){
@@ -285,7 +303,7 @@ fn completion_path(provider:&str)->&'static str{
  let child=ChildGuard(Command::new(std::env::current_exe().unwrap()).args(["--exact",helper,"--ignored","--nocapture"])
   .env("COUCOU_PEER_RECOVERY_PROFILE",&env.s.f.path).env("COUCOU_PEER_RECOVERY_BUS",&env.bus.address).env("COUCOU_PEER_RECOVERY_READY",&ready).env("COUCOU_PEER_RECOVERY_PROVIDER","ollama").env("COUCOU_PEER_RECOVERY_MODE",phase).env("COUCOU_PEER_RECOVERY_EXISTING_GOAL",&closed.id).env("COUCOU_PEER_RECOVERY_EXISTING_PET",&closed.spec.owner.pet_id)
   .stdout(Stdio::from(fs::OpenOptions::new().create(true).append(true).open(&log).unwrap())).stderr(Stdio::from(fs::OpenOptions::new().append(true).open(&log).unwrap())).spawn().unwrap());
- env.child=child;let until=Instant::now()+Duration::from_secs(20);while !ready.exists(){assert!(Instant::now()<until&&env.child.0.try_wait().unwrap().is_none(),"resumed process readiness: {}",fs::read_to_string(&log).unwrap());std::thread::sleep(Duration::from_millis(10));}
+ env.child=child;let until=Instant::now()+PROCESS_DEADLINE;while !ready.exists(){assert!(Instant::now()<until&&env.child.0.try_wait().unwrap().is_none(),"resumed process readiness: {}",fs::read_to_string(&log).unwrap());std::thread::sleep(Duration::from_millis(10));}
  let second_closed=if phase=="resume-ack-loss"{
   assert_ne!(body(&env.s,&closed)["runtimeOwner"]["process"]["pid"],std::process::id());assert_eq!(env.observation(),OwnerState::OriginalProcessLive);
   env.crash();let ack=env.store.ack_peer_owner_resumption(&env.s.f.path.join("authority"),&closed.id,&closed.spec.owner.pet_id,&closed.revision).unwrap().unwrap();assert_ne!(ack.status,model::CommitStatus::Uncertain);env.g=ack.record;assert_eq!(env.g.state,State::Leased);env.close()
@@ -400,6 +418,7 @@ fn resume_review_from_current(env:&Process,goal:&Record)->model::Result<crate::p
 
 #[test]fn bound_inference_after_parent_loss_keeps_original_f2_endpoint_budget_and_canonical_result_on_both_protocols(){
  for provider in["ollama","lmstudio"]{
+  let _serial=serial();
   let meta=if provider=="lmstudio"{lm_metadata()}else{metadata()};
   let(mut server,http)=http_fixture(vec![("application/json",meta.to_string()),("text/event-stream",stream("Independent bounded result; never an approval or completed criterion",true))],|_|{});server.id=provider;
   let mut env=Process::with_endpoint(provider,"bound-inference",Some(&server));
@@ -425,6 +444,7 @@ fn resume_review_from_current(env:&Process,goal:&Record)->model::Result<crate::p
 #[test]fn bound_inference_after_parent_recovery_cancel_during_io_retains_unknown_charge_without_success_or_replay(){
  for provider in["ollama","lmstudio"]{
   let cancel:Arc<Mutex<Option<(PathBuf,Record)>>>=Arc::new(Mutex::new(None));let captured=cancel.clone();let partial=Arc::new(AtomicBool::new(false));let pending=partial.clone();let meta=if provider=="lmstudio"{lm_metadata()}else{metadata()};
+  let _serial=serial();
   let(mut server,http)=crate::pet_runtime::lease_controller::memory_test_http_fixture_allow_disconnect(vec![("application/json",meta.to_string()),("text/event-stream",stream("This cancelled output must not become an accepted result",true))],move|url|{
    if url==completion_path(provider){
     let(path,parent)=captured.lock().unwrap().clone().unwrap();let store=crate::pet_runtime::store::Store::existing_verified(&path.join("goals"),&path.join("authority")).unwrap().unwrap();
