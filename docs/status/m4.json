@@ -361,8 +361,8 @@
       "title": "[Defeito] Cartão de permissão em Xvfb: apresentação por validar",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "Binário Tauri 0.5.1-mochi.53 aberto no Hyprland; cartão real Copilot visível e capturado localmente. Os controlos Allow/Deny não aparecem como controlos separados na árvore AT-SPI. Pedido deixado pendente; sem clique e sem captura publicada.",
-      "nextStep": "Reproduzir em Xvfb e validar controlos visuais/estruturais sem aprovar ou recusar uma permissão real."
+      "decision": "Binário Tauri 0.5.1-mochi.53 aberto no Hyprland; cartão real Copilot visível e capturado localmente. Inspeção AT-SPI estabilizada expõe os controlos separados Deny N e Allow Y. Pedido deixado pendente; sem clique e sem captura publicada.",
+      "nextStep": "Reproduzir em Xvfb e fixar uma regressão visual/estrutural sem aprovar ou recusar uma permissão real."
     },
     {
       "issue": 86,
