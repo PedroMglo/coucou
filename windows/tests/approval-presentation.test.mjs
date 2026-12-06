@@ -4,6 +4,7 @@ import {Tracked} from '../src/core/anim.ts';
 import {State} from '../src/core/state.ts';
 import {Island} from '../src/island/island.ts';
 import {internals} from './tauri.mjs';
+import {Bridge} from '../src/core/bridge.ts';
 const candidate=(id='A')=>({requestId:id,sessionId:'session-'+id,pillId:'agent_codex',presentationReady:false});
 const deferred=()=>{let resolve;return {promise:new Promise(r=>resolve=r),finish:v=>resolve(v)};};
 const flush=()=>new Promise(r=>setTimeout(r,0));
@@ -31,6 +32,28 @@ test('an answer needs its captured request, visible surface and confirmed presen
 });
 test('captured IDs are immutable and never rebind when the source object changes',()=>{
  const a=candidate(),context=approvalContext(a,'question');a.requestId='B';assert.equal(context.requestId,'A');assert.equal(Object.isFrozen(context),true);assert.equal(sameApproval(context,a),false);
+});
+
+test('a failed terminal handoff keeps the exact card retryable without sending a permission',async t=>{
+ const previous=State.pendingApproval,request={...candidate(),pillId:'agent_copilot'};
+ State.pendingApproval=request;t.after(()=>{State.pendingApproval=previous;});
+ let reject;const calls=[];
+ t.mock.method(Bridge,'approvalHandoff',id=>{calls.push(id);return new Promise((_,no)=>reject=no);});
+ const card=Object.create(Island.prototype),context=approvalContext(request,'approval');
+ const pending=card.handoffApproval(context);
+ assert.equal(request.answering,true);
+ await card.handoffApproval(context);assert.deepEqual(calls,['A']);
+ reject(Error('relay unavailable'));await pending;
+ assert.equal(State.pendingApproval,request);assert.equal(request.answering,false);
+ assert.match(request.feedback,/relay unavailable/);
+});
+test('a late failed handoff never changes the replacement card',async t=>{
+ const previous=State.pendingApproval,request=candidate();State.pendingApproval=request;
+ t.after(()=>{State.pendingApproval=previous;});let reject;
+ t.mock.method(Bridge,'approvalHandoff',()=>new Promise((_,no)=>reject=no));
+ const card=Object.create(Island.prototype),pending=card.handoffApproval(approvalContext(request,'approval'));
+ const replacement=candidate('B');State.pendingApproval=replacement;reject(Error('old handoff failed'));await pending;
+ assert.equal(State.pendingApproval,replacement);assert.equal(replacement.feedback,undefined);assert.equal(replacement.answering,undefined);
 });
 
 test('the first decision lays out and prepares the complete surface with animation frames stalled', async (test) => {
