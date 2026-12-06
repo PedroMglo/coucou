@@ -14,7 +14,10 @@ pub(crate)fn acquire()->Result<Arc<Guard>,String>{acquire_at(&runtime())}
  impl Drop for Fixture{fn drop(&mut self){let _=fs::remove_dir_all(&self.0);}}
  fn private(path:&Path,bytes:&[u8]){use std::io::Write;let mut f=fs::OpenOptions::new().create_new(true).write(true).mode(0o600).open(path).unwrap();f.write_all(bytes).unwrap();}
  #[test]fn inherited_audio_lock_is_exclusive_per_runtime_and_parent_descriptor_stays_cloexec(){
-  let a=Fixture::new();let b=Fixture::new();let guard=acquire_at(&a.0).unwrap();assert!(guard.current());assert!(acquire_at(&a.0).is_err());let other=acquire_at(&b.0).unwrap();let file=guard.file();assert_ne!(unsafe{libc::fcntl(file.as_raw_fd(),libc::F_GETFD)}&libc::FD_CLOEXEC,0);drop(guard);assert!(acquire_at(&a.0).is_err(),"Last descriptor, not Arc guard object, owns kernel lock");drop(file);assert!(acquire_at(&a.0).is_ok());assert!(other.current());
+  let a=Fixture::new();let b=Fixture::new();let guard=acquire_at(&a.0).unwrap();assert!(guard.current());assert!(acquire_at(&a.0).is_err());let other=acquire_at(&b.0).unwrap();let file=guard.file();assert_ne!(unsafe{libc::fcntl(file.as_raw_fd(),libc::F_GETFD)}&libc::FD_CLOEXEC,0);drop(guard);assert!(acquire_at(&a.0).is_err(),"Last descriptor, not Arc guard object, owns kernel lock");drop(file);
+  // A concurrent fork in another test keeps a copy of the descriptor until its exec closes it.
+  let until=Instant::now()+Duration::from_secs(2);while acquire_at(&a.0).is_err()&&Instant::now()<until{std::thread::sleep(Duration::from_millis(10));}
+  assert!(acquire_at(&a.0).is_ok());assert!(other.current());
  }
  #[test]fn inherited_audio_lock_rejects_symlink_hardlink_nonempty_and_public_nodes(){
   for mode in["symlink","hardlink","nonempty","public","fifo"]{let f=Fixture::new();let outside=f.0.join("outside");private(&outside,b"");let node=f.0.join(NAME);match mode{"symlink"=>symlink(&outside,&node).unwrap(),"hardlink"=>fs::hard_link(&outside,&node).unwrap(),"nonempty"=>private(&node,b"unknown"),"public"=>{private(&node,b"");fs::set_permissions(&node,fs::Permissions::from_mode(0o644)).unwrap();},_=>{use std::os::unix::ffi::OsStrExt;let c=std::ffi::CString::new(node.as_os_str().as_bytes()).unwrap();assert_eq!(unsafe{libc::mkfifo(c.as_ptr(),0o600)},0);}}assert!(acquire_at(&f.0).is_err(),"{mode}");assert_eq!(fs::read(&outside).unwrap(),b"");}
