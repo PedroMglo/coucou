@@ -2,16 +2,22 @@
   "schema": 1,
   "baseRevision": "744f2429f92926e14079582201be7beed806b0b3",
   "issues": [19, 85],
-  "scope": "Relay stdout contract for Copilot CLI permissionRequest (bare behavior) and Copilot toolInput normalisation. Cross-agent permission matrix observed with real agents against an isolated Coucou instance.",
+  "scope": "Relay stdout contract for Copilot CLI permissionRequest (bare behavior) and Copilot toolInput normalisation across Windows/Linux and both embedded macOS relay variants. Cross-agent permission matrix observed with real agents against an isolated Coucou instance.",
   "platform": "Linux Fedora, Hyprland. Coucou binary from the shared release target launched with a private XDG_RUNTIME_DIR (/tmp/coucou-qa-rt) so only probe sessions reached it; no RPM installed.",
   "sources": {
     "windows/hook/src/reply.rs": "sha256:28ed91b94dccf4212c77ff9ce00c1c550c5335198437bf2008a8652ee972833d",
-    "windows/hook/src/normalize.rs": "sha256:5b4c20d92778082208f7b4d46d7ca0e6dd24610a4452a9d6c591d9ba670b340c"
+    "windows/hook/src/normalize.rs": "sha256:5b4c20d92778082208f7b4d46d7ca0e6dd24610a4452a9d6c591d9ba670b340c",
+    "NotchBuddy/Sources/App/HookServer.swift": "sha256:a713218f9c0c2ddb14d9401d358e0839229c559225361bcd6dd098c9c2a84505"
   },
   "validation": {
     "rust": {
       "command": "storage-governance build-run ... -- cargo test --offline --locked -p coucou-hook",
       "passed": 39,
+      "failed": 0
+    },
+    "macRelaySourceContract": {
+      "command": "node --test windows/tests/mac-hook-contract.test.mjs",
+      "passed": 3,
       "failed": 0
     },
     "relayBinary": "sha256:4b5bee45a6f0f5fd92b688235756fe3fca49629e78941e813b925a7ccbcce933"
@@ -43,7 +49,7 @@
     "ollama": {"endToEnd": "not applicable: no tool-permission hook"}
   },
   "notVerified": [
-    "Mac relay (HookServer.swift) still emits permissionDecision for Copilot; not in this sparse checkout.",
+    "Mac relay response changes are source-checked for both GitHub and App Store variants but have not been built or exercised on macOS.",
     "Installed RPM still ships the old relay until the next build.",
     "Session-scoped approval (#19/#85) remains unimplemented; permissionSuggestions is a candidate input, not a grant."
   ]

@@ -185,8 +185,9 @@ Copilot CLI is fail-closed on `permissionRequest`: the relay always outputs vali
 The `permissionRequest` reply is a bare `behavior` — `{"behavior":"allow"}` or
 `{"behavior":"deny","message":"…"}` — and `{}` with no click, so Copilot re-prompts in the
 terminal. `permissionDecision` is only read on `preToolUse`; Copilot ignores it on
-`permissionRequest` (verified with Copilot CLI 1.0.121 on Linux; the Mac relay
-`HookServer.swift` still has to follow). The `permissionRequest` payload carries the call
+`permissionRequest` (verified with Copilot CLI 1.0.121 on Linux; both embedded Mac relay
+variants now emit the same response shape, though they have not been exercised on macOS).
+The `permissionRequest` payload carries the call
 in `toolInput` (not `toolArgs`) plus `permissionSuggestions`.
 Coucou shows a real Allow / Deny card for Copilot approval requests.
 
