@@ -24,6 +24,8 @@ function fixture(t, pet) {
     answerInTerminal: context => handoffs.push(context),
     foldApproval() {},
   });
+  assert.ok(view.el.querySelector('.approval-stack'));
+  assert.ok(view.el.querySelector('.approval-feedback'));
   view.el.isConnected = true;
   view.el.classList.add('on');
   view.sync();

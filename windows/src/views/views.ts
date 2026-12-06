@@ -629,8 +629,12 @@ export function buildApproval(actions: Pick<ViewActions,'decide'|'answerInTermin
   const code = h("div", { class: "code" });
   const row = h("div", { class: "actions" });
   const feedback=h('p',{class:'approval-feedback',role:'status'});
+  const body = stack(116, 16, who, code, row, feedback);
+  body.classList.add("approval-stack");
+  body.style.paddingTop = "0";
+  body.style.paddingBottom = "0";
   const el = h("div", { class: "view" },
-    card("amber", stack(116, 16, who, code, row,feedback), foldButton(actions)));
+    card("amber", body, foldButton(actions)));
   let rowKey = "";
   // The card pops up under a cursor that was busy with something else: a click
   // meant for the window underneath must not land on Allow. Clicks in the first
