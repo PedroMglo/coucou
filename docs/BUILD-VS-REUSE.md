@@ -6,15 +6,16 @@ projetos mantidos, desde que respeite as restrições do projeto: local-first,
 offline, sem telemetria, 0 % CPU em repouso, sem daemon obrigatório novo
 (`PETS-AUTONOMY-PLAN.md` §3.1), sem segredos fora do Keychain.
 
-> Esta tabela é uma **hipótese de trabalho** baseada em conhecimento dos
-> projetos; versões, licenças e estado de manutenção têm de ser confirmados num
-> *spike* de 1–2 dias antes de qualquer adoção (ver critérios no fim).
+> As recomendações sem ADR são **hipóteses de trabalho**; versões, licenças e
+> estado de manutenção têm de ser confirmados num *spike* de 1–2 dias antes de
+> qualquer adoção (ver critérios no fim). As ADRs distinguem a direção escolhida
+> de uma dependência ou migração efetivamente aceite.
 
 ## Mapa
 
 | Necessidade (no código atual) | Reimplementado hoje | Candidatos open source | Recomendação |
 |---|---|---|---|
-| Protocolo cliente↔agente de código (sessões, aprovações, streaming) | adaptadores Codex app-server, Gravity, Copilot (`codex_chat/`, `gravity_*`, `copilot_*`) | **ACP — Agent Client Protocol** (Zed, JSON-RPC) | **Avaliar já.** Um adaptador ACP substitui vários adaptadores por-CLI quando o agente o suporta. Manter adaptadores nativos só onde não há ACP. |
+| Protocolo cliente↔agente de código (sessões, aprovações, streaming) | Copilot já usa ACP; Gravity usa stream-json privado; Codex usa app-server | **ACP — Agent Client Protocol**, SDK Rust oficial ou extração do cliente existente | **Direção ACP para Copilot/agy; adoção condicionada** ([ADR-0009](adr/0009-acp-reuse-boundary.md)). SDK 5.6.1 Apache-2.0 avaliado documentalmente, não instalado. Preservar fences e identidade; provar substituição no produto. Codex app-server e Ollama HTTP mantêm-se. |
 | Ferramentas/capacidades expostas a agentes e modelos | `pet_capabilities/`, `pet_system_access`, plugins MCP internos (`pet_mcp_form`) | **MCP** (Model Context Protocol), SDK Rust `rmcp` | **Adotar** como formato de ferramentas. O que é próprio fica na camada de *grants* por cima. |
 | Comunicação pet↔pet (mesh) | `messages.rs`, `plan_publication`, `PET-MESH-CONTRACT.md` (808 linhas) | **A2A** (Agent2Agent, Linux Foundation) | **Acompanhar, não adotar** ainda: o mesh é local, no mesmo processo; usar A2A só se pets saírem do processo/máquina. Alinhar nomes de conceitos (task, artifact) para migração futura. |
 | Durable execution (retoma após crash, reconciliação, efeitos exatamente-uma-vez) | `pet_runtime/` Store versionado, leases, reconciliação (~28 k linhas) | **Temporal**, **Restate**, **DBOS**; biblioteca embutida: **apalis**, **sqlx + SQLite** | Temporal/Restate exigem servidor — **conflita** com "sem daemon". Opção realista: **SQLite (WAL) como único store** + a máquina de estados atual, ou DBOS/Restate só se o spike mostrar modo embutido. Não reescrever; **reduzir** o Store a esquema SQL + testes de crash. |
@@ -54,7 +55,7 @@ offline, sem telemetria, 0 % CPU em repouso, sem daemon obrigatório novo
 
 | # | Spike | Resultado esperado | Decide |
 |---|---|---|---|
-| S1 | Adaptador **ACP** para um agente (Codex ou Copilot CLI) | Sessão + aprovação + cancelamento a atravessar ACP sem tocar no Driver | Substituir adaptadores por-CLI? |
+| S1 | Cliente **ACP** partilhável para Copilot/agy ([ADR-0009](adr/0009-acp-reuse-boundary.md)) | Aprovação + cancelamento pelo Coucou, comparação SDK/extração e remoção medida apenas do protocolo privado; sem tocar no Driver | SDK oficial ou extração do cliente Copilot existente? |
 | S2 | **Cedar** avaliando 5 grants reais da admissão | Mesma decisão que `admission.rs` nos testes existentes | Migrar autoridade? |
 | S3 | **SQLite WAL** como Store do `pet_runtime` com `kill -9` por fase | Retoma sem duplicar efeito | Simplificar Store? |
 | S4 | `croner` + `chrono-tz` em `rules/scheduled.rs` com DST simulado | F4 IANA/DST sem código próprio | Reutilizar recorrência |

@@ -1,0 +1,79 @@
+{
+  "agent": "codex",
+  "protocol": "app-server",
+  "models": [
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2-Sol"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2-Astra"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra"
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1-Sol"
+    },
+    {
+      "id": "gpt-6-astra",
+      "name": "GPT-6-Astra"
+    },
+    {
+      "id": "gpt-6-sol",
+      "name": "GPT-6-Sol"
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6-Luna"
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "name": "GPT-5.6-Sol"
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "name": "GPT-5.6-Terra"
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "name": "GPT-5.6-Luna"
+    },
+    {
+      "id": "gpt-daybreak-blue-latest",
+      "name": "Daybreak Blue"
+    }
+  ],
+  "sessionCreated": true,
+  "selectedModel": "gpt-6-luna",
+  "completion": {
+    "terminalReason": "completed",
+    "textChunks": 7,
+    "markerObserved": true,
+    "cancelSent": false,
+    "interruptAcknowledged": false,
+    "cancelConfirmed": false
+  },
+  "cancellation": {
+    "terminalReason": "interrupted",
+    "textChunks": 0,
+    "markerObserved": false,
+    "cancelSent": true,
+    "interruptAcknowledged": true,
+    "cancelConfirmed": true
+  },
+  "schema": 1,
+  "liveRequested": true,
+  "ok": true,
+  "requestedModel": "gpt-6-luna",
+  "observedAt": "2026-12-06T15:04:27.474478+00:00",
+  "elapsedMs": 6088,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "probeSha256": "d22761a40ed196b2796a1dd44cb00c574633588c7732623f6c49ff179bf18614",
+  "scope": "native provider only; not Coucou adapter, UI or installed acceptance",
+  "installedAcceptance": false,
+  "issuesClosed": false
+}

@@ -1,0 +1,55 @@
+{
+  "agent": "agy",
+  "protocol": "ACP",
+  "protocolVersion": 1,
+  "sessionCreated": true,
+  "selectedModel": "gemini-4-hydrogen-low",
+  "models": [
+    {
+      "id": "gemini-4-hydrogen-high",
+      "name": "Gemini 4 Hydrogen (High)"
+    },
+    {
+      "id": "gemini-4-hydrogen-xhigh",
+      "name": "Gemini 4 Hydrogen (XHigh)"
+    },
+    {
+      "id": "gemini-4-hydrogen-medium",
+      "name": "Gemini 4 Hydrogen (Medium)"
+    },
+    {
+      "id": "gemini-4-hydrogen-low",
+      "name": "Gemini 4 Hydrogen (Low)"
+    }
+  ],
+  "completion": {
+    "terminalReason": "end_turn",
+    "textChunks": 1,
+    "markerObserved": true,
+    "permissionOptionKinds": [],
+    "cancelSent": false,
+    "cancelConfirmed": false
+  },
+  "cancellation": {
+    "terminalReason": "cancelled",
+    "textChunks": 0,
+    "markerObserved": false,
+    "permissionOptionKinds": [
+      "allow_once",
+      "reject_once"
+    ],
+    "cancelSent": true,
+    "cancelConfirmed": true
+  },
+  "schema": 1,
+  "liveRequested": true,
+  "ok": true,
+  "requestedModel": "gemini-4-hydrogen-low",
+  "observedAt": "2026-12-06T15:04:24.968650+00:00",
+  "elapsedMs": 5509,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "probeSha256": "d22761a40ed196b2796a1dd44cb00c574633588c7732623f6c49ff179bf18614",
+  "scope": "native provider only; not Coucou adapter, UI or installed acceptance",
+  "installedAcceptance": false,
+  "issuesClosed": false
+}

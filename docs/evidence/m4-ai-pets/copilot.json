@@ -1,0 +1,84 @@
+{
+  "agent": "copilot",
+  "protocol": "ACP",
+  "protocolVersion": 1,
+  "sessionCreated": true,
+  "selectedModel": "gpt-6-luna",
+  "models": [
+    {
+      "id": "auto",
+      "name": "Auto"
+    },
+    {
+      "id": "auto",
+      "name": "Auto"
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5"
+    },
+    {
+      "id": "claude-opus-5.5",
+      "name": "Claude Opus 5.5"
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "name": "Claude Haiku 5.5"
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol"
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna"
+    },
+    {
+      "id": "gpt-5.3-codex",
+      "name": "GPT-5.3-Codex"
+    },
+    {
+      "id": "mai-code-1.1-flash",
+      "name": "MAI-Code-1.1-Flash"
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3"
+    }
+  ],
+  "completion": {
+    "terminalReason": "end_turn",
+    "textChunks": 7,
+    "markerObserved": true,
+    "permissionOptionKinds": [
+      "allow_once",
+      "allow_always",
+      "reject_once"
+    ],
+    "cancelSent": false,
+    "cancelConfirmed": false
+  },
+  "cancellation": {
+    "terminalReason": "cancelled",
+    "textChunks": 0,
+    "markerObserved": false,
+    "permissionOptionKinds": [
+      "allow_once",
+      "allow_always",
+      "reject_once"
+    ],
+    "cancelSent": true,
+    "cancelConfirmed": true
+  },
+  "schema": 1,
+  "liveRequested": true,
+  "ok": true,
+  "requestedModel": "gpt-6-luna",
+  "observedAt": "2026-12-06T15:04:26.480011+00:00",
+  "elapsedMs": 7020,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "probeSha256": "d22761a40ed196b2796a1dd44cb00c574633588c7732623f6c49ff179bf18614",
+  "scope": "native provider only; not Coucou adapter, UI or installed acceptance",
+  "installedAcceptance": false,
+  "issuesClosed": false
+}

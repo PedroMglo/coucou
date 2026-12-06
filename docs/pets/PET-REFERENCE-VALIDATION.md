@@ -5,6 +5,21 @@ fixture não é aceitação instalada. A matriz em `../status/adapters.json` é 
 de testes efetivamente executados com `windows/scripts/provider-parity.mjs`;
 `not_run` nunca equivale a capacidade suportada.
 
+Para os quatro pets com AI (Codex, agy, Copilot e Ollama), a sonda em
+`../../windows/spikes/acp-probe/README.md` distingue catálogo, resposta real,
+pedido de permissão retirado e cancelamento confirmado pelo protocolo. São
+provas diretas dos providers: não promovem a matriz de fixtures nem substituem
+o percurso pelo adaptador/UI do Coucou. Catálogo vazio no endpoint Ollama é um
+bloqueio desse endpoint, não prova de ausência de ficheiros nem autorização para
+descarregar modelos. O teste de um GGUF existente num servidor temporário também
+não prova que o serviço global ou o pet tenham acesso ao modelo.
+
+Para ACP, `allow_always`/`reject_always` deixam a persistência ao agente e não
+provam âmbito de sessão. Aceitar uma opção limitada à sessão exige semântica
+nativa explícita, identidade, expiração e revogação verificadas; nunca inferir
+isso do rótulo nem selecionar um modo permissivo automaticamente. A migração
+segue os gates da [ADR-0009](../adr/0009-acp-reuse-boundary.md).
+
 ## Execução no ambiente nativo
 
 Carregar primeiro o ambiente de projeto fixado em `AGENTS.md`/`STORAGE.md`, sem

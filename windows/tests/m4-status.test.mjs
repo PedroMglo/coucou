@@ -43,3 +43,33 @@ test("generated parity evidence belongs to the tested source and never claims li
     if (cell.state === "passed_transport_fixture") assert.ok(cell.tests.length > 0);
   }
 });
+
+test("native AI-pet evidence is source-bound and distinguishes the isolated Ollama endpoint", () => {
+  const base = "docs/evidence/m4-ai-pets/";
+  const receipt = JSON.parse(read(base + "receipt.json"));
+  assert.equal(receipt.probeSha256, canonicalSourceHash(read(receipt.probeSource)));
+  assert.equal(receipt.installedAcceptance, false);
+  assert.equal(receipt.allFourCompletionPassed, true);
+  const rows = receipt.results.map((file) => JSON.parse(read(base + file)));
+  assert.deepEqual(rows.map((row) => row.agent).sort(), ["agy", "codex", "copilot", "ollama"]);
+  for (const row of rows) {
+    assert.equal(row.probeSha256, receipt.probeSha256);
+    assert.equal(row.installedAcceptance, false);
+    assert.equal(row.issuesClosed, false);
+    assert.equal(row.ok, true);
+    assert.equal(row.requestedModel, row.selectedModel);
+    assert.equal(row.completion.markerObserved, true);
+    if (row.agent !== "ollama") {
+      assert.equal(row.cancellation.cancelConfirmed, true);
+      assert.ok(["cancelled", "interrupted"].includes(row.cancellation.terminalReason));
+    } else {
+      assert.equal(row.completion.done, true);
+      assert.equal(row.loopbackPort, receipt.ollamaIsolation.loopbackPort);
+      assert.equal(row.cancellation, undefined);
+    }
+  }
+  const global = JSON.parse(read(base + receipt.ollamaIsolation.globalCatalogEvidence));
+  assert.equal(global.ok, false);
+  assert.equal(global.blocked, "empty_server_catalog");
+  assert.equal(global.loopbackPort, 11434);
+});

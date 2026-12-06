@@ -1,0 +1,28 @@
+{
+  "agent": "ollama",
+  "protocol": "HTTP",
+  "loopbackPort": 11435,
+  "models": [
+    {
+      "id": "coucou-probe-qwen3-1.7b:latest",
+      "digest": "373370952e7984e2984c142bc277913bf9a02b869da6f8b080c0b2c7221917d0"
+    }
+  ],
+  "selectedModel": "coucou-probe-qwen3-1.7b:latest",
+  "completion": {
+    "done": true,
+    "textChunks": 7,
+    "markerObserved": true
+  },
+  "schema": 1,
+  "liveRequested": true,
+  "ok": true,
+  "requestedModel": "coucou-probe-qwen3-1.7b:latest",
+  "observedAt": "2026-12-06T15:05:50.911690+00:00",
+  "elapsedMs": 11284,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "probeSha256": "d22761a40ed196b2796a1dd44cb00c574633588c7732623f6c49ff179bf18614",
+  "scope": "native provider only; not Coucou adapter, UI or installed acceptance",
+  "installedAcceptance": false,
+  "issuesClosed": false
+}
