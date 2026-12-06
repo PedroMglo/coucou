@@ -337,8 +337,8 @@
         109,
         113
       ],
-      "decision": "Runner corrigido (#115) para caminhos reais de módulo com recusa de filtros vazios. Execução nativa: local-chat 18, ollama-native 6, funded-recovery 1, memory-recovery 2, stop-closure 7, native-crash 1 passaram; peer-recovery 15/16 com falha rara Conflict (#113).",
-      "nextStep": "Resolver #113 e repetir o percurso; depois aceitar janela fechada, reboot e candidata RPM."
+      "decision": "Runner corrigido (#115) e reexecutado no sourceRevision a7ccae0f84e6389e781ca7efd8a2e3f2d05c3aaf: local-chat 18, ollama-native 6, funded-recovery 1, peer-recovery 16, memory-recovery 2 e stop-closure 7 passaram (50/50). native-crash 1 passou na execução anterior. #113 não foi reproduzida; nenhum issue foi fechado nem a aceitação instalada afirmada.",
+      "nextStep": "Obter prova determinística/decisão para #113; depois validar janela fechada, reboot e candidata RPM."
     },
     {
       "issue": 83,
@@ -385,8 +385,8 @@
       "title": "[Defeito] Cancelamento durante IO do filho F2 devolve Conflict (raro) em vez de Busy/Stopped",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "Falha rara sob carga em bound_inference_after_parent_recovery_cancel_during_io; isolado passa 5/5. Sem mudar a semântica por palpite (invariante 3).",
-      "nextStep": "Reproduzir de forma determinística e decidir se Conflict é Busy recuperável ou defeito do driver; ADR se o contrato mudar."
+      "decision": "Falha rara previamente observada em bound_inference_after_parent_recovery_cancel_during_io; não reproduzida em 20/20 execuções isoladas nem no peer-recovery F2 16/16. Não prova correção; sem alterar a semântica por palpite (invariante 3).",
+      "nextStep": "Adicionar sincronização determinística em torno do cancelamento do pai/fecho do filho e decidir a semântica com a ordem observada; não converter Conflict globalmente em Busy."
     }
   ]
 }
