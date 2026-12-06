@@ -30,7 +30,9 @@ Cada épico lista os seus requisitos (`#14`–`#61`, `#3` = GUA-04).
 7. **#81/#82** só depois da base estável.
 
 Regras: uma tarefa por PR; atualizar o JSON de estado no mesmo PR; registar trabalho,
-decisões, provas e limites em cada issue afetada. Na M4, assinalar «concluído para
-revisão» apenas depois de cumprir o âmbito; manter as issues e a milestone abertas
-até à revisão do proprietário, sem palavras de fecho automático no PR.
+decisões, provas e limites em cada issue afetada. Na M4, fechar uma issue apenas
+depois de cumprir e verificar o seu âmbito, conforme autorização do proprietário.
+Registar a entrega e a prova; uma decisão ou entrega documental não equivale a
+aceitação instalada. Manter a milestone aberta enquanto restarem critérios por
+cumprir; não reduzir nem transferir critérios apenas para a esvaziar.
 Ver `AGENTS.md`.

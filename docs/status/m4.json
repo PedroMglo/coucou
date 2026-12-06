@@ -5,12 +5,13 @@
   "baseBranch": "fork/main",
   "snapshotRevision": "e75149876570bc854a4f91e31d33f3ab46daa62c",
   "snapshotOpenIssues": 38,
-  "closurePolicy": "keep_open_for_owner_review",
+  "closurePolicy": "close_only_verified_scope",
   "states": [
     "pending",
     "in_progress",
     "blocked_native",
-    "ready_for_review"
+    "ready_for_review",
+    "closed"
   ],
   "issues": [
     {
@@ -69,10 +70,15 @@
     {
       "issue": 14,
       "title": "[ARC-01] Separar arquitetura, estado e histórico; atualizar prioridade para arquitetura e pets",
-      "state": "ready_for_review",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Concluído para revisão no âmbito documental: os mesmos 49 IDs, títulos e grupos; vista de estado gerada; 253 ligações a ficheiros verificadas e 448 referências privadas separadas, sem promover aceitação.",
-      "nextStep": "Rever o PR #111 e manter a proteção contra divergências; ARC-03 conserva a aceitação integral do sistema."
+      "decision": "Fechada no âmbito documental entregue no PR #111: os mesmos 49 IDs, títulos e grupos; vista de estado gerada; 253 ligações a ficheiros verificadas e 448 referências privadas separadas, sem promover aceitação instalada.",
+      "nextStep": "Manter a proteção contra divergências; ARC-03 conserva a aceitação integral do sistema.",
+      "closure": {
+        "scope": "Repository documentation and checker regressions; not installed system acceptance.",
+        "deliveredRevision": "28b55adddb00387ae733bfa72f39c76497a133cd",
+        "evidence": "docs/evidence/m4-docs/receipt.json"
+      }
     },
     {
       "issue": 15,
@@ -280,10 +286,15 @@
     {
       "issue": 54,
       "title": "[DATA-02] Decisão e eventual backend PostgreSQL",
-      "state": "ready_for_review",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Concluído no âmbito decisório atual: PostgreSQL não é requisito da entrega e não foi introduzido. Estado decidido_sem_necessidade preservado.",
-      "nextStep": "Rever a decisão de manter o backend atual; reavaliar só perante benefício medido."
+      "decision": "Fechada no âmbito decisório entregue no PR #111: manter o backend atual, sem necessidade medida de PostgreSQL. Estado decidido_sem_necessidade preservado; não foi introduzido serviço nem migração.",
+      "nextStep": "Reavaliar a adoção só perante necessidade e benefício medidos, com critérios próprios de migração, restauro e rollback.",
+      "closure": {
+        "scope": "Decision to retain existing persistence; no PostgreSQL implementation or installed acceptance claimed.",
+        "deliveredRevision": "ad712814da28eec6bbc850cf3c16c0ba1888a750",
+        "evidence": "docs/evidence/m4-provider/receipt.json"
+      }
     },
     {
       "issue": 76,
