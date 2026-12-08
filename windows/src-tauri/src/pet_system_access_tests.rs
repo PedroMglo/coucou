@@ -94,3 +94,6 @@ fn rpm_package_grants_do_not_inherit_from_host_components_or_other_pets() {
     invalid.operation = Operation::Mute;
     assert!(!grants_valid(&[invalid]));
 }
+
+#[path = "pet_guardian_mcp_spike_tests.rs"]
+mod guardian_mcp_spike;

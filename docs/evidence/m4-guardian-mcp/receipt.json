@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "issue": 80,
+  "relatedIssues": [
+    27,
+    28,
+    110
+  ],
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "sourceFileSha256": {
+    "windows/Cargo.lock": "fde7beecdea5f348a9728480a24970850a6f80fd751b74c7323c93434ec892dd",
+    "windows/src-tauri/Cargo.toml": "5af92924ef05ffdb58f9e4fee6faafd3c43181a14aa023edb9fb7e03ece83002",
+    "windows/src-tauri/src/pet_guardian_mcp_spike_tests.rs": "6a0cac1989130c50ff92c8ff422ebbf2bc3ca7748b15650958bd2781fc037118",
+    "windows/src-tauri/src/pet_system_access.rs": "f8c1d6bd1af39e1cfb76e3984cf39f61621ab7dafeb2861aacf0a916a71e56f1",
+    "windows/src-tauri/src/pet_system_access_tests.rs": "af804c831dee4a36b5ead9fb822c8bf3309356a0ccade4990808241053660d8d",
+    "windows/src-tauri/src/pet_health_task.rs": "8797de475cf505ffa428560e251f0bc7641e274d179d3768fb7a12f0211ae34b",
+    "windows/src-tauri/src/pet_host_inventory.rs": "fb1abea70af5e979731ae1f15e5725f28d17ac23fd112e9e885c38b3beddca8d",
+    "windows/src-tauri/src/pet_host_packages.rs": "b810131dbbff0be6838f0b2552c833cda51566e2c8c25fab5d3beffc8a39f5ca"
+  },
+  "platform": "Fedora Linux 44 x86_64, private generated pet configuration",
+  "toolchain": "rustc 1.96.1",
+  "sdkId": "e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6",
+  "rmcpVersion": "3.12.1",
+  "nativeTestBinarySha256": "1f97f59fbcaad602de342f0abc8159ed1a52272b18b659daf702982f55e11b36",
+  "transport": "Tokio memory duplex; both rmcp endpoints joined from the same test process.",
+  "spikePass": {
+    "test": "pet_config::system_access::tests::guardian_mcp_spike::guardian_mcp_native_probes_keep_exact_grants_and_stop_with_the_session",
+    "tools": [
+      "guardian_health",
+      "guardian_host_inventory",
+      "guardian_rpm_package"
+    ],
+    "scopes": [
+      "Guardian System health",
+      "Guardian System host components",
+      "Guardian exact RPM package rpm"
+    ],
+    "assertions": [
+      "Tool discovery lists exactly the three authorized tools.",
+      "All three calls return typed observations matching the captured pet and grant revision.",
+      "A different package, caller-selected pet and unknown tool are refused.",
+      "Revocation removes discovery and denies all three calls in the original session.",
+      "The separate Ollama health scope survives, and regranting Guardian cannot revive the old session.",
+      "The client and server tasks finish after cancellation."
+    ],
+    "passed": 1,
+    "failed": 0
+  },
+  "scopeRegression": {
+    "passed": 19,
+    "failed": 0,
+    "ignored": 0
+  },
+  "productionDependencyGraph": {
+    "rmcpDirectOrTransitive": false,
+    "linuxDevDependency": true
+  },
+  "privateArtifactSha256": {
+    "native-mcp-test.log": "2b9e217a79b87762a6f7904e1ea8ce683e1ce5366ea89c2f1a884cb0f264abac",
+    "native-scope-regression.log": "b24e92dc44e3315c0a2bb4668d7a8ed9fa846307d87fb3beb0116a0265041906",
+    "normal-deps.txt": "577f17a8b85b6a4114371eff29adf9c531aceab5dae137947a7533ad81c8112c",
+    "dev-deps.txt": "5bb47469520c5d039c30f9c9a18fc2162f5ba44c51df3b219fae603362903d46"
+  },
+  "reproduce": [
+    "Build the native library tests under the reviewed SDK using storage-governance build-run and cargo test --offline --locked --lib -p coucou --no-run.",
+    "On Fedora run the emitted test binary with --ignored --exact and the spikePass.test name."
+  ],
+  "limits": [
+    "The MCP session and the private profile exist only in the opt-in Fedora test. There is no listener or resident MCP process. The existing RPM observation uses a bounded nonresident query helper.",
+    "The test exercises native probes with test grants. It does not expose host results to model, runtime or network clients.",
+    "Production adoption depends on #110 and a trusted caller binding. No installed acceptance or host configuration change."
+  ],
+  "installedAcceptance": false,
+  "productionAdopted": false,
+  "issueClosed": false
+}

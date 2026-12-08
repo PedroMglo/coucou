@@ -120,3 +120,7 @@ x11rb = { version = "0.13", default-features = false, features = ["xinput", "xte
 cpal = { version = "0.18", features = ["pipewire", "pulseaudio"] }
 # The clipboard for Flow dictation (X11, and Wayland's data-control protocol).
 arboard = { version = "3.6", default-features = false, features = ["wayland-data-control"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# #80 in-process MCP experiment. This dependency is absent from the app build.
+rmcp = { version = "=3.12.1", default-features = false, features = ["client", "server"] }
