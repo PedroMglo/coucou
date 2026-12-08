@@ -9,7 +9,7 @@ import { t, onLanguageChange } from "../i18n/i18n";
 import { Bridge, onEvent } from "../core/bridge";
 import {createHubNavigation} from "./navigation";
 import { FlowBridge, type FlowPrefs, type FlowStatus, type ModelsStatus, flowKeyId } from "../core/flow";
-import { hero, liveMochi, setVoiceLevel, setWindowShown } from "./hero";
+import { hero, liveMochi, setVoiceLevel, setWindowShown, watchCanvases } from "./hero";
 import {labelControls} from './control-labels';
 import { icon, keyLabel } from "./ui";
 import { searchSettings, type SettingsSearchHit } from "./search";
@@ -334,6 +334,7 @@ export async function startHub(root: HTMLElement, opts: HubOptions) {
   side.append(h("div", { class: "spacer" }), statusLine, h("div", { class: "hub-version", text: `Coucou ${opts.version}` }));
 
   clear(root);
+  watchCanvases(root);
   root.append(side, h("main", { class: "hub-panel" }, scroll));
   drawStatus();
   const nativeNavigation=createHubNavigation(()=>Bridge.hubRequestedPage(),()=>rendering,async(page)=>{

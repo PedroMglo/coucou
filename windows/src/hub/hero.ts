@@ -16,11 +16,11 @@ import type { Outfit } from "../mochi/wardrobe";
 interface Animated {
   el: HTMLCanvasElement;
   draw(dt: number, t: number): void;
-  /** Pages are built before they are put in the window: dropped only once gone. */
-  shown?: boolean;
-  born?: number;
+  onRelease?(): void;
 }
 
+// Drafts may be replaced before mounting, including while Settings is hidden.
+const registered = new WeakMap<HTMLCanvasElement, Animated>();
 const live = new Set<Animated>();
 const windowsWebview = IS_TAURI && navigator.userAgent.includes("Windows");
 const IDLE_DELAY_MS = 80;
@@ -33,6 +33,46 @@ let fallback: number | null = null;
 let starved = false;
 let last = start;
 let interactiveUntil = start + INTERACTION_MS;
+
+function release(item: Animated) {
+  if (live.delete(item)) item.onRelease?.();
+  // Release the backing store even when the renderer has suspended frames.
+  if (item.el.width !== 0) item.el.width = 0;
+  if (item.el.height !== 0) item.el.height = 0;
+}
+
+/** Track Hub canvases, including those created by an already mounted page. */
+export function watchCanvases(root: HTMLElement) {
+  if (typeof MutationObserver !== "function") return;
+  const observer = new MutationObserver((records) => {
+    const changed = new Set<HTMLCanvasElement>();
+    const collect = (node: Node) => {
+      if (!(node instanceof Element)) return;
+      if (node instanceof HTMLCanvasElement) changed.add(node);
+      for (const canvas of node.querySelectorAll("canvas")) changed.add(canvas);
+    };
+    for (const record of records) {
+      record.removedNodes.forEach(collect);
+      record.addedNodes.forEach(collect);
+    }
+    let mounted = false;
+    // Read the final DOM once so a move within the Hub retains its bitmap.
+    for (const canvas of changed) {
+      const item = registered.get(canvas);
+      if (!item) continue;
+      if (canvas.isConnected && root.contains(canvas)) {
+        if (!live.has(item)) {
+          live.add(item);
+          mounted = true;
+        }
+      } else {
+        release(item);
+      }
+    }
+    if (mounted) interact();
+  });
+  observer.observe(root, { childList: true, subtree: true });
+}
 
 function running(): boolean {
   // WebView2 can retain a hidden visibility state even while it has focus.
@@ -50,10 +90,9 @@ function loop(now: number) {
   stepVoice(dt, now);
   for (const item of live) {
     if (!item.el.isConnected) {
-      if (item.shown || now - (item.born ??= now) > 5000) live.delete(item);
+      release(item);
       continue;
     }
-    item.shown = true;
     if (onScreen(item.el.getBoundingClientRect(), window.innerWidth, window.innerHeight)) {
       item.draw(dt, (now - start) / 1000);
     }
@@ -148,6 +187,8 @@ function stepVoice(dt: number, now: number) {
 }
 
 function add(a: Animated) {
+  registered.set(a.el, a);
+  if (!a.el.isConnected) return;
   live.add(a);
   interact();
 }
@@ -427,13 +468,23 @@ export function liveMochi(canvas: HTMLCanvasElement, color = "#F5F6F8", state: B
   engine.setState(state, true);
   canvas.addEventListener("click", () => engine.slap());
   let mouse: { x: number; y: number } | null = null;
-  window.addEventListener("pointermove", (e) => {
+  let following = false;
+  const followPointer = (e: PointerEvent) => {
     const r = canvas.getBoundingClientRect();
     mouse = { x: e.clientX - (r.left + r.width / 2), y: e.clientY - (r.top + r.height / 2) };
-  });
+  };
   add({
     el: canvas,
+    onRelease() {
+      if (following) window.removeEventListener("pointermove", followPointer);
+      following = false;
+      mouse = null;
+    },
     draw(dt) {
+      if (!following) {
+        window.addEventListener("pointermove", followPointer);
+        following = true;
+      }
       const { w, h, ctx } = fit(canvas);
       if (!ctx || w === 0) return;
       if (mouse) {
