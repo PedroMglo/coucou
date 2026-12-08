@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "delivery": "m4-dms-notification-r1",
+  "issue": 86,
+  "scope": "One owner-authorized synthetic daily-result notification from the native .107 workflow, through a method-filtered bridge to the operational DMS notification server.",
+  "candidate": {
+    "version": "0.5.1-mochi.107",
+    "binarySha256": "255abbfbd9b98f268c688d7002bb49e25086195f3bee9f8602c8feb068789a0d",
+    "rpmSha256": "9a413e94e5e3cd3a5ac8037e4104673dcd079e3cf72f60af890cc1f4094afdc3",
+    "installed": false,
+    "installedChanged": false
+  },
+  "isolation": {
+    "generatedHomeAndXdg": true,
+    "privateX11": true,
+    "loopbackOnlyNetworkNamespace": true,
+    "privateSessionAndSystemBusForApp": true,
+    "hostBusAddressPassedToQa": false,
+    "proxyAndBridgeAddressesPassedToAppEnvironment": false,
+    "proxy": "xdg-dbus-proxy --filter with only org.freedesktop.Notifications.Notify@/org/freedesktop/Notifications; no --talk rule",
+    "privateMockCheck": {
+      "notifyPassed": true,
+      "getServerInformationDenied": true,
+      "unexpectedMethodsReachedMock": 0
+    },
+    "oneShotBrokerValidatedExactPayload": true
+  },
+  "dms": {
+    "serverInformation": [
+      "quickshell",
+      "quickshell",
+      "",
+      "1.2"
+    ],
+    "notifyCallsAccepted": 1,
+    "notificationId": 28,
+    "payload": {
+      "application": "Coucou",
+      "summary": "Resposta pronta",
+      "body": "A resposta da preparação diária está disponível nos objetivos do pet no Coucou.",
+      "actions": [],
+      "urgency": 0,
+      "suppressSound": true,
+      "timeoutMs": 10000
+    }
+  },
+  "nativeRun": {
+    "exitCode": 0,
+    "exactVersionVerified": true,
+    "nativeIpcMocked": false,
+    "syntheticModelRequests": 2,
+    "realModelCalls": 0,
+    "paidProviderCalls": 0,
+    "privateNotificationBusCalls": 2,
+    "forwardedToDms": 1,
+    "scheduledNoReplyCallForwarded": false,
+    "knownOwnedProcessesLive": []
+  },
+  "visualObservation": {
+    "beforeCaptureSha256": "e2d4a1799cd2eb5e54e14b37370243195b6be4666607615ed8b345e0f505c0c8",
+    "afterCaptureSha256": "ee0f50b5be951fb3416a999061fc3541b60c0900386bc51ec1b2db18e6680a04",
+    "followUpCaptureSha256": "008f8e4838d81cfc4c1f4566bd1778ef108f24dabef71f4198ee6e947ce743a2",
+    "capturesPublished": false,
+    "observation": "The pre-existing PostgreSQL indisponível notification was visible before and after the test. The expected Resposta pronta banner was not observed.",
+    "bannerVerified": false
+  },
+  "decision": "The operational DMS server accepted the exact Notify call, but protocol acceptance did not establish visible banner delivery. Keep #86 in progress.",
+  "limitations": [
+    "No Coucou installation or host notification preference changed.",
+    "The earlier outside-window suppression remains private-bus evidence; it was not repeated through the DMS bridge.",
+    "No issue was closed, committed, pushed, or published."
+  ],
+  "followUp": {
+    "delivery": "m4-dms-notification-r2",
+    "version": "0.5.1-mochi.107",
+    "publishedPackageBase": "3f24f2921d40f25d2aa07ec4e4a5350476019235",
+    "nativeIpcMocked": false,
+    "qaIsolation": "Generated profiles, private X11, loopback-only network and a private notification bus. A method-filtered observer forwarded the checked synthetic payload on the host.",
+    "inWindowPrivateNotifyCalls": 1,
+    "hostNotifyDelivered": 1,
+    "hostNotifyId": 45,
+    "hostNotifySecondsAfterWindowStart": 197.857,
+    "hostNotifyWindowSeconds": 300,
+    "outsideWindowActualResponseProduced": true,
+    "outsideWindowPrivateNotifyCalls": 0,
+    "outsideWindowHostNotifyCalls": 0,
+    "outsideWindowReceiptSha256": "d8c36575441160bd4755992f0bc7734967fec611f7421ada8bb794f6e10ed36e",
+    "inWindowReceiptSha256": "013a3f556b427d8188489253524279535c7b3bdf1f0dab458ce78d1148c07c1b",
+    "firstForwardingAttempt": "The untyped D-Bus client used a mismatched signature. The method-filtered private control rejected it with InvalidArgs and its notification handler received zero calls. The explicitly typed control delivered exactly one call.",
+    "visualObservation": {
+      "before": "d8b3837a1b34963507687ce19316d77ce420514401e4b2e609a87b278796a677",
+      "bannerAt815Ms": "7dc8c73be265422ed971687162d1ffe86bd3b24e7956846c4a71aa5a2e5b5ad3",
+      "bannerAbsentAt11115Ms": "37ffec78b657b0f9fdb8cf8e9660b625a3ec7f7d58e8b29b4bb5d352759220c7",
+      "observation": "The Coucou banner read Resposta pronta above the existing notifications. The follow-up frame shows the previous notifications after the Coucou banner had expired.",
+      "capturesPublished": false
+    },
+    "realModelCalls": 0,
+    "installedChanged": false,
+    "issueClosed": true
+  }
+}

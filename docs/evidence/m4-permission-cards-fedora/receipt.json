@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "issue": 85,
+  "platform": "Fedora, private Xvfb with authenticated X11 and WebKitGTK",
+  "version": "0.5.1-mochi.53",
+  "layoutSource": "e4b4c436b0f4651efca06f14fff552df119b9017",
+  "relaySource": "800a3b649a6d34cb29e3c636e62b529e4b6cfd89",
+  "build": {
+    "command": "cargo build --offline --locked --release -p coucou --bin coucou --features tauri/custom-protocol",
+    "governance": "Reviewed Fedora SDK and reused target through storage-governance build-run with compatibility lock.",
+    "candidateSha256": "76ebd48d5a0f80d90d2fe3b34e23ef9eb852aa1f57859216b8dd254de7296f6a",
+    "relaySha256": "4b5bee45a6f0f5fd92b688235756fe3fca49629e78941e813b925a7ccbcce933",
+    "observedEmbeddedStylesheet": "chat-BY3MmA_1.css",
+    "stylesheetSha256": "638ca34c378275ffbd3ead36a0d7265ce1eddc34a998c75bad7677820dd5782c",
+    "logSha256": "03bba2b238abb993d610a6d4c809eb6584cc9a7072973c53a69e1a36519eb155",
+    "bundleInstalled": false
+  },
+  "baseline": {
+    "binarySha256": "fb4138733cd4cf957436e78c298a5d9d0dbdc7f9ae2a58ae7e8a842216de91e0",
+    "copilotScopeParagraphHeightCssPx": 3.15625,
+    "candidateCopilotScopeParagraphHeightCssPx": 11.59375,
+    "qualification": "Both measurements sent the hook after app initialisation. Earlier unacknowledged calls during boot are excluded from the layout comparison."
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "vite": "passed",
+    "passed": 1855,
+    "failed": 0,
+    "testLogSha256": "d37b5bc84b6512f80f0d5909b84d408f08a1392ee5be07fd463b21fc448f91fc"
+  },
+  "native": [
+    {
+      "agent": "muse",
+      "action": "Deny",
+      "relayReply": {
+        "permissionDecision": "deny"
+      },
+      "cardBoundsCssPx": [
+        40,
+        0,
+        680,
+        184
+      ],
+      "scopeBoundsCssPx": [
+        167,
+        161.40625,
+        653,
+        173
+      ],
+      "screenshotSha256": "e1297fe2c2e8d1951d58e3ecd4c6ef5e86d9580dfadfd5f128c8673fde4dd9b4",
+      "privateResultSha256": "0d847961f92925836bddd70192369513b4e3f21877432a361cacf10b88c46d44"
+    },
+    {
+      "agent": "claude-desktop",
+      "action": "Deny",
+      "relayReply": {
+        "hookSpecificOutput": {
+          "hookEventName": "PermissionRequest",
+          "decision": {
+            "behavior": "deny",
+            "message": "Denied from Coucou"
+          }
+        }
+      },
+      "cardBoundsCssPx": [
+        40,
+        0,
+        680,
+        184
+      ],
+      "scopeBoundsCssPx": [
+        167,
+        161.40625,
+        653,
+        173
+      ],
+      "screenshotSha256": "0bc537c1a1c24577fccae5889dc7dce526f0f9d12fda713d8f3b1abc4d4cec44",
+      "privateResultSha256": "5c64c7d5315aea10ceb443ba509a130f72ea2e88a2d69a09c2a098429803e12c"
+    },
+    {
+      "agent": "claude-code",
+      "action": "Deny",
+      "relayReply": {
+        "hookSpecificOutput": {
+          "hookEventName": "PermissionRequest",
+          "decision": {
+            "behavior": "deny",
+            "message": "Denied from Coucou"
+          }
+        }
+      },
+      "cardBoundsCssPx": [
+        40,
+        0,
+        680,
+        184
+      ],
+      "scopeBoundsCssPx": [
+        167,
+        161.40625,
+        653,
+        173
+      ],
+      "screenshotSha256": "b240549cd9f726319ce49a728bf58c0644a70b3087ff37c543d94697ffb2916e",
+      "privateResultSha256": "d2aab2b4234b21b764b527c96202656b35147be2595ac81cee6ef99e0042a23d"
+    },
+    {
+      "agent": "copilot",
+      "action": "Reply in terminal",
+      "relayReply": {},
+      "cardBoundsCssPx": [
+        40,
+        0,
+        680,
+        184
+      ],
+      "scopeBoundsCssPx": [
+        167,
+        161.40625,
+        653,
+        173
+      ],
+      "screenshotSha256": "2ff4b5a9a675d7878e7cfe844ea0c5bfd60d864577a99426f3c7c10cf6812845",
+      "privateResultSha256": "cca184b3182da931e99a44efadb49742d2a7e5db92c7e6c2d31bb69d3ee04a5f"
+    },
+    {
+      "agent": "copilot",
+      "action": "Deny",
+      "relayReply": {
+        "behavior": "deny",
+        "message": "Denied from Coucou"
+      },
+      "cardBoundsCssPx": [
+        40,
+        0,
+        680,
+        184
+      ],
+      "scopeBoundsCssPx": [
+        167,
+        161.40625,
+        653,
+        173
+      ],
+      "screenshotSha256": "ac7a01d8737bff6d4a2df3a5d7de4f17ebc0d2cb62982ba4c4f63cafa6808141",
+      "privateResultSha256": "001697a967c1ed11f7eec5a83de24c4ed8a0667a6c54adf8b02b12ee325ded0d"
+    },
+    {
+      "agent": "codex",
+      "action": "Deny",
+      "relayReply": {
+        "hookSpecificOutput": {
+          "hookEventName": "PermissionRequest",
+          "decision": {
+            "behavior": "deny",
+            "message": "Denied from Coucou"
+          }
+        }
+      },
+      "cardBoundsCssPx": [
+        40,
+        0,
+        680,
+        184
+      ],
+      "scopeBoundsCssPx": [
+        167,
+        161.40625,
+        653,
+        173
+      ],
+      "screenshotSha256": "d5558c62a4fce285fad1b61dc641f801caebe936bc6eab70588f9849d1c2d311",
+      "privateResultSha256": "001697a967c1ed11f7eec5a83de24c4ed8a0667a6c54adf8b02b12ee325ded0d"
+    },
+    {
+      "agent": "opencode",
+      "action": "Deny",
+      "relayReply": {
+        "hookSpecificOutput": {
+          "hookEventName": "PermissionRequest",
+          "decision": {
+            "behavior": "deny",
+            "message": "Denied from Coucou"
+          }
+        }
+      },
+      "cardBoundsCssPx": [
+        40,
+        0,
+        680,
+        184
+      ],
+      "scopeBoundsCssPx": [
+        167,
+        161.40625,
+        653,
+        173
+      ],
+      "screenshotSha256": "2648d9fe8f39c1d0983ebbe0c1f99d00de2d90882e70a775130fedb3e8e71f3b",
+      "privateResultSha256": "6aadd49e975b54780fc8474126c86fc3b61f365c065a8b485a606696b953346d"
+    }
+  ],
+  "decision": "The exact candidate renders the common hook card, prints the expected relay denial per fixture and hands off a Copilot request without approval.",
+  "limits": [
+    "Fixture payloads used the shipped Linux relay path and private native Tauri. No providers, quota or real permissions were used.",
+    "No installed acceptance, live-agent rerun, managed Gravity, or real macOS execution.",
+    "No PR or issue state changed for #85 in this delivery."
+  ]
+}
