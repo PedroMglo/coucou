@@ -104,6 +104,14 @@ impl Controller{
     pub(super)fn prepare_memory_fixture(&self,goal:&Record,authority_path:&Path,context_path:&Path,memory_path:&Path,main:&Chat,evidence:&Evidence,request:String,now:u64,fence:Fence)->model::Result<Pending>{
         self.prepare_open(goal,authority_path,main,evidence,request,now,fence,None,||context::open_data_fixture(context_path,goal,main,memory_path,authority_path))
     }
+    #[cfg(test)]
+    pub(super) fn prepare_requested_memory_fixture(&self, goal: &Record, authority_path: &Path,
+        context_path: &Path, memory_path: &Path, main: &Chat, evidence: &Evidence,
+        request: String, now: u64, fence: Fence, hold: Arc<Hold>,
+    ) -> model::Result<Pending> {
+        self.prepare_open(goal, authority_path, main, evidence, request, now, fence, Some(hold),
+            || context::open_data_fixture(context_path, goal, main, memory_path, authority_path))
+    }
     fn prepare_open(&self,goal:&Record,authority_path:&Path,main:&Chat,evidence:&Evidence,request:String,now:u64,fence:Fence,resource:Option<Arc<Hold>>,open:impl FnOnce()->model::Result<(model::ContextBinding,Chat)>)->model::Result<Pending>{
         if goal.state!=model::State::Queued||!model::key(&request)||goal.events.iter().any(|e|e.request_id==request){return Err(model::Error::Conflict);}
         let(capability_revision,policy_revision)=evidence.for_claim(goal,now).map_err(|_|model::Error::Conflict)?;

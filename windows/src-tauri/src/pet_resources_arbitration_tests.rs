@@ -31,3 +31,53 @@ fn request(h:&Arc<Hold>)->Result<(),Failure>{h.coordinator.state.lock().unwrap()
 #[test]fn expiry_and_wrong_generation_cannot_acquire_or_renew_original_hold(){
  let c=Arc::new(Coordinator::default());let expired=Arc::new(Hold{coordinator:c.clone(),provider:"ollama".into(),resource:"ollama".into(),captured:None,cancel:Arc::default(),deadline:Some(Instant::now()),generation:AtomicU64::new(1)});assert_eq!(request(&expired),Err(Failure::Expired));let h=waiting(&c,"ollama");let end=h.deadline;assert_eq!(c.state.lock().unwrap().reacquire(&h,2,3,Instant::now()),Err(Failure::Invalid));assert!(!h.occupies_slot());request(&h).unwrap();request(&h).unwrap();assert_eq!(h.generation(),2);assert_eq!(h.deadline,end);assert!(h.waiting_info().is_none());assert_eq!(c.busy().unwrap().len(),1);
 }
+
+#[test]
+fn one_provider_keeps_fifo_across_interactive_inference_and_deterministic_resources() {
+    let coordinator = Arc::new(Coordinator::default());
+    let holder = coordinator.acquire("ollama", Arc::default(), None).unwrap();
+    let end = Instant::now() + Duration::from_secs(60);
+    let deterministic = coordinator.request_runtime_goal("ollama", Arc::default(), end).unwrap();
+    let inference = coordinator.request_goal("ollama", Arc::default(), end).unwrap();
+    assert_eq!(deterministic.waiting_info().unwrap().position, 1);
+    assert_eq!(inference.waiting_info().unwrap().position, 2);
+    drop(holder);
+
+    assert!(matches!(inference.poll(), Err(Failure::Busy)));
+    assert!(matches!(coordinator.acquire_goal("ollama", Arc::default(), None), Err(Failure::Busy)));
+    for count in 1..=MAX_INTERACTIVE_BYPASSES {
+        drop(coordinator.acquire("ollama", Arc::default(), None).unwrap());
+        assert_eq!(deterministic.waiting_info().unwrap().interactive_bypasses, count);
+    }
+    assert!(matches!(coordinator.acquire("ollama", Arc::default(), None), Err(Failure::Busy)));
+
+    let independent = coordinator.acquire("copilot", Arc::default(), None).unwrap();
+    assert!(deterministic.poll().unwrap().current());
+    assert!(matches!(inference.poll(), Err(Failure::Busy)));
+    drop(deterministic);
+    assert!(inference.poll().unwrap().current());
+    assert!(independent.current());
+}
+
+#[test]
+fn an_interactive_start_spends_the_budget_of_both_conflicting_queue_heads_once() {
+    let coordinator = Arc::new(Coordinator::default());
+    let interactive = || coordinator.acquire_resolved(
+        "copilot", Arc::default(), None, true, "ollama".into(), None,
+    );
+    let holder = interactive().unwrap();
+    let end = Instant::now() + Duration::from_secs(60);
+    let by_provider = coordinator.request_runtime_goal("copilot", Arc::default(), end).unwrap();
+    let by_resource = coordinator.request_goal("ollama", Arc::default(), end).unwrap();
+    drop(holder);
+    for count in 1..=MAX_INTERACTIVE_BYPASSES {
+        drop(interactive().unwrap());
+        assert_eq!(by_provider.waiting_info().unwrap().interactive_bypasses, count);
+        assert_eq!(by_resource.waiting_info().unwrap().interactive_bypasses, count);
+    }
+
+    assert!(matches!(interactive(), Err(Failure::Busy)));
+    by_provider.cancel();
+    assert!(matches!(interactive(), Err(Failure::Busy)));
+    assert!(by_resource.poll().unwrap().current());
+}

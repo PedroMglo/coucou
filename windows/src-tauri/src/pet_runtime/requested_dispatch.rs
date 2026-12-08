@@ -114,6 +114,20 @@ async fn advance(app:&AppHandle,store:&Store,wait:&Waiting)->model::Result<bool>
  Ok(true)
 }
 
+fn select_scan_batch(service: &mut Service, rows: &[model::Summary]) -> Vec<(String, String)> {
+    let pivot = service.dispatch_after.as_ref().map_or(0, |after| {
+        rows.partition_point(|goal| &goal.id <= after)
+    });
+    let batch: Vec<_> = rows[pivot..].iter().chain(rows[..pivot].iter()).take(8)
+        .map(|goal| (goal.id.clone(), goal.pet_id.clone())).collect();
+    // Reserve scan progress in the same service lock as selection. Later
+    // eligibility checks can skip every entry before taking that lock again.
+    if let Some((id, _)) = batch.last() {
+        service.dispatch_after = Some(id.clone());
+    }
+    batch
+}
+
 pub(super)async fn tick(app:&AppHandle,root:&std::path::Path,authority:&std::path::Path){
  housekeep();
  let Ok(Some(store))=Store::existing_verified(root,authority)else{return;};
@@ -127,16 +141,13 @@ pub(super)async fn tick(app:&AppHandle,root:&std::path::Path,authority:&std::pat
    if !keep{if let Some(resource)=&w.resource{resource.cancel();}}keep
   });
   rows.retain(|g|matches!(g.state,State::Queued|State::Leased));
-  let pivot=service.dispatch_after.as_ref().map_or(0,|after|rows.partition_point(|g|&g.id<=after));
-  rows[pivot..].iter().chain(rows[..pivot].iter()).take(8).map(|g|(g.id.clone(),g.pet_id.clone())).collect::<Vec<_>>()
+  select_scan_batch(&mut service, &rows)
  };
  for(id,pet)in keys{
   let wait={
    let Ok(current)=store.read_control(&id,&pet)else{continue;};
    if current.admissions.last().is_some_and(|a|!a.spec.execution_due(crate::assistant_memory::now())){
     // No resource ticket, owner, readiness/model IO or attempt is created.
-    // Advance the existing fair scan cursor so future goals cannot starve due work.
-    if let Ok(mutex)=service(){if let Ok(mut service)=mutex.try_lock(){service.dispatch_after=Some(id.clone());}}
     continue;
    }
    if current.state==State::Queued&&current.admissions.last().is_some_and(|a|a.spec.work_disclosure.is_some()){
@@ -145,7 +156,7 @@ pub(super)async fn tick(app:&AppHandle,root:&std::path::Path,authority:&std::pat
     if !super::super::work_disclosure::ready(root,authority,&source,now).unwrap_or(false){continue;}
    }
 
-   let Ok(mutex)=service()else{return;};let Ok(mut service)=mutex.try_lock()else{continue;};service.dispatch_after=Some(id.clone());
+   let Ok(mutex)=service()else{return;};let Ok(mut service)=mutex.try_lock()else{continue;};
    if !requested(&current){continue;}
    if !service.waiting.contains_key(&id){
     if current.state!=State::Queued||service.entries.contains_key(&id){continue;}

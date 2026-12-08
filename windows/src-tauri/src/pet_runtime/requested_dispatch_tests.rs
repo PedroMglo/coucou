@@ -77,3 +77,36 @@ fn record_bytes(f:&Fixture,g:&Record)->(Vec<u8>,Vec<u8>){(std::fs::read(f.path.j
 }
 
 #[path="requested_finite_tests.rs"]mod finite;
+
+#[test]
+fn skipped_rows_cannot_hide_a_later_signed_execution_request() {
+    let mut fixtures = Vec::new();
+    let mut rows = Vec::new();
+    for index in 0..10 {
+        let (fixture, authority, goal) =
+            setup_named(Some(Start::WhenAvailable), &format!("scan-{index}"));
+        rows.extend(native(&fixture).list(None).unwrap().goals);
+        fixtures.push((fixture, authority, goal));
+    }
+    rows.sort_by(|left, right| left.id.cmp(&right.id));
+
+    let mut service = empty_service();
+    let first = select_scan_batch(&mut service, &rows);
+    assert_eq!(first.len(), 8);
+
+    // Every selected goal can exit before the claim path, for example when
+    // a report's subject is not ready or a native reread is temporarily busy.
+    let second = select_scan_batch(&mut service, &rows);
+    assert_eq!(second[0].0, rows[8].id);
+    assert_eq!(second[1].0, rows[9].id);
+    assert_eq!(second[2], first[0]);
+
+    let (fixture, _, goal) = fixtures.iter().find(|(_, _, goal)| goal.id == second[0].0).unwrap();
+    let now = crate::assistant_memory::now();
+    let bytes = record_bytes(fixture, goal);
+    let source = native(fixture)
+        .acknowledge_requested(&goal.id, &goal.spec.owner.pet_id, &goal.revision, now)
+        .unwrap();
+    assert_eq!(source.revision, goal.revision);
+    assert_eq!(record_bytes(fixture, goal), bytes);
+}

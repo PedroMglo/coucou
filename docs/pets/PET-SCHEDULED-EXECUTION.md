@@ -4,6 +4,20 @@ Integrado localmente e validado nativamente em privado —09/11/2026, dependênc
 
 ExecutionStart2 e Goal66 distinguem o contrato; a ausência do campo conserva o formato1. O hash assinado da admissão existente inclui a hora exata. A espera não adquire recurso físico nem pede carregamento ou inferência. A data não renova consentimento, orçamento ou prazo; mudanças de dados/destino e revogação continuam a bloquear uso. Retoma mantém a data original.
 
+A varredura de execução pedida avança o cursor ao selecionar cada lote. Se
+um objetivo aguardar o estado do sujeito, estiver fora da hora ou falhar uma
+releitura transitória, o lote seguinte chega aos objetivos posteriores. A
+espera por recurso respeita a ordem dos pedidos que partilham o fornecedor ou
+o recurso físico. O trabalho interativo pode ultrapassar no máximo três vezes
+cada cabeça de fila afetada. Uma ultrapassagem que cruza as duas filas conta
+uma vez por cabeça distinta. A admissão e a reserva do efeito continuam a
+exigir a autoridade original.
+
+Quando a ocorrência assinada precisa de uma sondagem antes da admissão, a
+espera conserva o lugar na fila entre rondas, com a mesma concessão e prazo.
+A manutenção só atualiza a presença na fila. O scheduler volta a validar a
+ocorrência antes de iniciar a sondagem e mantém o recurso enquanto houver IO.
+
 Uma data passada significa que a barreira temporal já está satisfeita e exige a mesma aprovação; uma data igual ou posterior ao prazo é recusada. A interface deve apresentar UTC exato, sem confundir fuso da sessão com o contrato.
 
 Este é um objetivo de uma execução. Regras, concessões próprias de dados futuros, ocorrências únicas, IANA/DST, skip/coalesce/decisão e notificações deduplicadas continuam a fazer parte do objetivo integral. Não se reutiliza consentimento manual para recorrência. O backend comum tem de estar disponível; não se ativa um serviço do anfitrião. [Contrato e aceitação](../../.build/pet-goal-execution-next-r1/scheduled-goal-start/CONTRACT.json).

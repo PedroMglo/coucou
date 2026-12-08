@@ -108,14 +108,16 @@ pub async fn pet_runtime_rule_authority_revoke(window:tauri::WebviewWindow,input
   cancel_reviews(&input.pet_id,&input.rule_id)?;
   let a=match Authority::existing(&super::super::admission_review::authority_root()){Err(Failure::Missing)=>return Ok(no_authority(&input.rule_id)),Err(e)=>return Err(format!("ruleAuthority:{e:?}")),Ok(a)=>a};
   let id=match input.decision_id{Some(id)=>Some(id),None=>a.rule_decision_for(&input.pet_id,&input.rule_id).map_err(|e|format!("ruleAuthority:{e:?}"))?};let Some(id)=id else{return Ok(no_authority(&input.rule_id));};
-  let grant=a.revoke_rule(&input.pet_id,&input.rule_id,&id,crate::assistant_memory::now()).map_err(|e|format!("ruleAuthority:{e:?}"))?;a.rule_status(&grant.policy.rule,false).map_err(|e|format!("ruleAuthority:{e:?}"))
+  let result=a.revoke_rule(&input.pet_id,&input.rule_id,&id,crate::assistant_memory::now());
+  if result.is_ok() || matches!(result,Err(Failure::Uncertain)){super::scheduled::cancel_decision_wait(&input.rule_id,&id);}
+  let grant=result.map_err(|e|format!("ruleAuthority:{e:?}"))?;a.rule_status(&grant.policy.rule,false).map_err(|e|format!("ruleAuthority:{e:?}"))
  }).await.map_err(|_|"ruleAuthorityUnavailable".to_string())?}
 }
 #[cfg(target_os="linux")]
 pub(super)fn before_edit(old:&Rule)->Result<(),&'static str>{
  cancel_reviews(&old.owner.pet_id,&old.id).map_err(|_|"ruleReviewUnavailable")?;
  match Authority::existing(&super::super::admission_review::authority_root()){
-  Err(Failure::Missing)=>Ok(()),Err(_)=>Err("ruleAuthorityUnavailable"),Ok(a)=>{let status=a.rule_status(old,false).map_err(|_|"ruleAuthorityUnavailable")?;if !status.snapshot_only{if let Some(id)=a.rule_decision_for(&old.owner.pet_id,&old.id).map_err(|_|"ruleAuthorityUnavailable")?{a.revoke_rule(&old.owner.pet_id,&old.id,&id,crate::assistant_memory::now()).map_err(|_|"ruleAuthorityRevokeRequired")?;}}Ok(())}
+  Err(Failure::Missing)=>Ok(()),Err(_)=>Err("ruleAuthorityUnavailable"),Ok(a)=>{let status=a.rule_status(old,false).map_err(|_|"ruleAuthorityUnavailable")?;if !status.snapshot_only{if let Some(id)=a.rule_decision_for(&old.owner.pet_id,&old.id).map_err(|_|"ruleAuthorityUnavailable")?{let result=a.revoke_rule(&old.owner.pet_id,&old.id,&id,crate::assistant_memory::now());if result.is_ok()||matches!(result,Err(Failure::Uncertain)){super::scheduled::cancel_decision_wait(&old.id,&id);}result.map_err(|_|"ruleAuthorityRevokeRequired")?;}}Ok(())}
  }
 }
 

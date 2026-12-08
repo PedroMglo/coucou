@@ -70,7 +70,9 @@ pub(super)fn start(app:AppHandle,root:PathBuf,authority:PathBuf){
         super::super::rules::succession_api::expire_reviews();
         super::super::rules::revision_api::expire_reviews();
         crate::pet_runtime::recovery_api::sweep_peer_resumptions();
-        if crate::pet_data::bootstrap::write_allowed().is_err(){continue;}
+        let runtime_available=crate::pet_data::bootstrap::write_allowed().is_ok();
+        super::super::rules::scheduled::housekeep(runtime_available);
+        if !runtime_available{continue;}
         {
             let Ok(mutex)=service()else{continue;};let Ok(mut service)=mutex.try_lock()else{continue;};
             if !service.entries.is_empty(){

@@ -93,3 +93,6 @@ fn reconcile(s:&Setup,p:&Record,r:&crate::pet_runtime::messages::Receipt)->crate
 #[path="peer_round_data_tests.rs"]mod peer_round_data_tests;
 
 #[path="funded_planning_tests.rs"]mod funded_planning;
+
+#[path = "mixed_fairness_tests.rs"]
+mod mixed_fairness_tests;

@@ -8,8 +8,9 @@ const WAITER_FRESHNESS:Duration=Duration::from_secs(2);
 pub(crate) enum Failure{Busy,Expired,Invalid,Unavailable}
 #[derive(Clone,Debug,PartialEq,Eq,serde::Serialize)]#[serde(rename_all="camelCase")]
 pub(crate)struct WaitInfo{pub position:u16,pub interactive_bypasses:u8,pub max_interactive_bypasses:u8}
-struct Waiter{hold:Weak<Hold>,resource:String,generation:u64,cancel:Arc<AtomicBool>,deadline:Option<Instant>,last_poll:Instant,bypasses:u8}
+struct Waiter{hold:Weak<Hold>,provider:String,resource:String,generation:u64,cancel:Arc<AtomicBool>,deadline:Option<Instant>,last_poll:Instant,bypasses:u8}
 impl Waiter{
+ fn conflicts(&self,provider:&str,resource:&str)->bool{self.provider==provider||self.resource==resource}
  fn valid(&self,now:Instant)->bool{self.hold.strong_count()>0&&!self.cancel.load(Ordering::Acquire)&&self.deadline.is_none_or(|d|now<d)&&now.checked_duration_since(self.last_poll).is_some_and(|age|age<WAITER_FRESHNESS)}
  fn matches(&self,hold:&Hold,generation:u64)->bool{std::ptr::eq(self.hold.as_ptr(),hold)&&self.generation==generation}
 }
@@ -17,12 +18,18 @@ struct Occupied{hold:Weak<Hold>,provider:String}
 #[derive(Default)]struct State{holds:HashMap<String,Occupied>,waiters:VecDeque<Waiter>}
 impl State{
  fn prune(&mut self,now:Instant){self.holds.retain(|_,h|h.hold.strong_count()>0);self.waiters.retain(|w|w.valid(now));}
- fn head(&self,resource:&str)->Option<usize>{self.waiters.iter().position(|w|w.resource==resource)}
+ // The same exclusions apply to occupied slots and live waiters. An
+ // interactive start that crosses two distinct heads spends both budgets.
+ fn heads(&self,provider:&str,resource:&str)->[Option<usize>;2]{
+  let provider_head=self.waiters.iter().position(|w|w.provider==provider);
+  let resource_head=self.waiters.iter().position(|w|w.resource==resource);
+  [provider_head,resource_head.filter(|index|Some(*index)!=provider_head)]
+ }
  fn conflicts(&self,provider:&str,resource:&str)->bool{self.holds.contains_key(resource)||self.holds.values().any(|h|h.provider==provider)}
  fn owns(&self,hold:&Hold)->bool{self.holds.get(&hold.resource).is_some_and(|h|std::ptr::eq(h.hold.as_ptr(),hold))}
  fn insert(&mut self,hold:&Arc<Hold>){self.holds.insert(hold.resource.clone(),Occupied{hold:Arc::downgrade(hold),provider:hold.provider.clone()});}
  fn wait_info(&self,hold:&Hold,now:Instant)->Option<WaitInfo>{
-  let mut position=0;for w in &self.waiters{if w.resource==hold.resource&&w.valid(now){position+=1;if w.matches(hold,hold.generation()){return Some(WaitInfo{position,interactive_bypasses:w.bypasses,max_interactive_bypasses:MAX_INTERACTIVE_BYPASSES});}}}None
+  let mut position=0;for w in &self.waiters{if w.conflicts(&hold.provider,&hold.resource)&&w.valid(now){position+=1;if w.matches(hold,hold.generation()){return Some(WaitInfo{position,interactive_bypasses:w.bypasses,max_interactive_bypasses:MAX_INTERACTIVE_BYPASSES});}}}None
  }
  // Private mechanical transition. Production enters only after validating the
  // original opaque NativeYieldProof, not from JSON or a renderer priority.
@@ -34,9 +41,10 @@ impl State{
   if hold.generation()!=generation||generation.checked_add(1)!=Some(next){return Err(Failure::Invalid);}
   let index=if let Some(i)=self.waiters.iter().position(|w|w.matches(hold,generation)){self.waiters[i].last_poll=now;i}else{
    if self.waiters.len()>=MAX_WAITERS{return Err(Failure::Unavailable);}
-   self.waiters.push_back(Waiter{hold:Arc::downgrade(hold),resource:hold.resource.clone(),generation,cancel:hold.cancel.clone(),deadline:hold.deadline,last_poll:now,bypasses:0});self.waiters.len()-1
+   self.waiters.push_back(Waiter{hold:Arc::downgrade(hold),provider:hold.provider.clone(),resource:hold.resource.clone(),generation,cancel:hold.cancel.clone(),deadline:hold.deadline,last_poll:now,bypasses:0});self.waiters.len()-1
   };
-  if self.conflicts(&hold.provider,&hold.resource)||self.head(&hold.resource)!=Some(index){return Err(Failure::Busy);}
+  let head=self.heads(&hold.provider,&hold.resource).into_iter().flatten().min();
+  if self.conflicts(&hold.provider,&hold.resource)||head!=Some(index){return Err(Failure::Busy);}
   if self.holds.len()>=MAX_HOLDS{return Err(Failure::Unavailable);}
   self.waiters.remove(index);hold.generation.store(next,Ordering::Release);self.insert(hold);Ok(())
  }
@@ -48,6 +56,18 @@ pub(crate)struct Hold{coordinator:Arc<Coordinator>,provider:String,resource:Stri
 #[cfg(target_os="linux")]impl GoalRequest{
  pub(crate)fn poll(&self)->Result<Arc<Hold>,Failure>{
   {let mut state=self.hold.coordinator.state.lock().map_err(|_|Failure::Unavailable)?;state.reacquire(&self.hold,0,1,Instant::now())?;}Ok(self.hold.clone())
+ }
+ /// Maintain an existing queue position without acquiring a slot. The
+ /// original monotonic deadline and the bypass counter do not change.
+ pub(crate)fn refresh_wait(&self)->Result<bool,Failure>{
+  let now=Instant::now();
+  let hold=&self.hold;
+  let mut state=hold.coordinator.state.lock().map_err(|_|Failure::Unavailable)?;
+  state.prune(now);
+  let index=state.waiters.iter().position(|wait|wait.matches(hold,0)).ok_or(Failure::Expired)?;
+  state.waiters[index].last_poll=now;
+  let head=state.heads(&hold.provider,&hold.resource).into_iter().flatten().min();
+  Ok(head==Some(index)&&!state.conflicts(&hold.provider,&hold.resource)&&state.holds.len()<MAX_HOLDS)
  }
  pub(crate)fn cancel(&self){self.hold.cancel();}
  pub(crate)fn stopped(&self)->bool{self.hold.stopped()}
@@ -101,10 +121,13 @@ impl Coordinator{
   let mut state=self.state.lock().map_err(|_|Failure::Unavailable)?;state.prune(now);
   // Never upgrade/drop the last Arc<Hold> under this mutex: Drop also locks it.
   if state.conflicts(provider,&resource){return Err(Failure::Busy);}
-  if let Some(i)=state.head(&resource){if !interactive||state.waiters[i].bypasses>=MAX_INTERACTIVE_BYPASSES{return Err(Failure::Busy);}}
+  let heads=state.heads(provider,&resource);
+  if heads.into_iter().flatten().any(|i|!interactive||state.waiters[i].bypasses>=MAX_INTERACTIVE_BYPASSES){
+   return Err(Failure::Busy);
+  }
   if state.holds.len()>=MAX_HOLDS{return Err(Failure::Unavailable);}
   let hold=Arc::new(Hold{coordinator:self.clone(),provider:provider.into(),resource,captured,cancel,deadline,generation:AtomicU64::new(1)});
-  if let Some(i)=state.head(&hold.resource){state.waiters[i].bypasses+=1;}
+  for i in heads.into_iter().flatten(){state.waiters[i].bypasses+=1;}
   state.insert(&hold);Ok(hold)
  }
  pub(crate)fn busy(&self)->Result<BTreeSet<String>,Failure>{let state=self.state.lock().map_err(|_|Failure::Unavailable)?;Ok(state.holds.values().filter(|h|h.hold.strong_count()>0).map(|h|h.provider.clone()).collect())}

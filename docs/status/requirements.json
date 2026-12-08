@@ -185,9 +185,17 @@
    "titulo": "Prioridades e justiça entre trabalho manual e rotinas",
    "estado": "parcial",
    "estado_original": "parcial integrado",
-   "lacuna": "Housekeeping R5C sem dependência do catálogo, preferências de arbitragem, justiça integral entre regras/delegações/modelos/dispositivos e aceitação instalada.",
-   "proximo_criterio": "Pedido explícito de execução aguarda recurso e progride sem UI, preservando autoridade/limites/reconciliação; sem ativar objetivos antigos ou repetir efeitos.",
-   "issue": 26
+   "lacuna": "Preferências de arbitragem, concorrência entre modelos e dispositivos e aceitação instalada.",
+   "proximo_criterio": "Repetir na candidata sem UI o ensaio sobre o mesmo recurso e validar a concorrência entre modelos e dispositivos físicos.",
+   "issue": 26,
+   "evidencias_m4": [
+    {
+     "issue": 26,
+     "tipo": "sintetica",
+     "prova": "docs/evidence/m4-resource-fairness/receipt.json",
+     "ambito": "Provas Rust Fedora da varredura e da arbitragem. Um ensaio com Ollama sintético no loopback exerceu a espera da rotina assinada, o pedido explícito e a delegação financiada com o mesmo recurso, mantendo a ordem, os recibos e os limites originais."
+    }
+   ]
   },
   {
    "id": "EXE-01",

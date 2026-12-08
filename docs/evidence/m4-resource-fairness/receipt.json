@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "issue": 26,
+  "requirement": "RUN-05",
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "sourceFileSha256": {
+    "windows/src-tauri/src/pet_resources.rs": "13456f14cf0ea5b618c37c7f740ff597dde0af01151d169e3544e34bc256ce5c",
+    "windows/src-tauri/src/pet_resources_arbitration_tests.rs": "7746686f0049edd17235d29968ec1b9024f545a93f3243a79c0fafa5d9dc703d",
+    "windows/src-tauri/src/pet_runtime/requested_dispatch.rs": "1324dfb0958e1cadbd577aaf1d93eaf564336d8eb93130549c6a5b95ca2fd6dc",
+    "windows/src-tauri/src/pet_runtime/requested_dispatch_tests.rs": "129b47c37c85fabe068861db53cc25ffbd4079b601cc40418fee656c132764e4",
+    "windows/src-tauri/src/pet_runtime/rules/scheduled.rs": "85e27f607d02a5f21c84352650cbfc5c819415aa9c610ee13289e02c0ff855b8",
+    "windows/src-tauri/src/pet_runtime/lease_maintenance.rs": "9cbf01400850ecc3983c61cb887588e797dd9ad27feaa2e07c91e2568e106d70",
+    "windows/src-tauri/src/pet_runtime/rules/authority_api.rs": "21f0cb479f00921203f3fdead5fca031276a8844266c6aa5fbd2ee45ec5ae0dc"
+  },
+  "platform": "Fedora Linux 44 x86_64, generated private profiles",
+  "sdkId": "e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6",
+  "nativeBuildProtocol": "storage-governance build-run; reviewed project target and compatibility lock; cargo test --offline --locked --lib -p coucou --no-run",
+  "baseline": {
+    "binarySha256": "2b8a210ae14e1dde595d9fd0a9ea15d0e8655b824baad6cd6f3656024e87992a",
+    "note": "The three new tests were compiled against the prior arbitration and cursor behavior. Selection was factored into a helper without changing its prior handling of the cursor.",
+    "tests": {
+      "passed": 0,
+      "failed": 3,
+      "ignored": 0
+    },
+    "failureReasons": [
+      "An interactive start incremented only one of its two conflicting heads.",
+      "A later inference request was shown at position one despite an earlier deterministic wait for the same provider.",
+      "The same first eight rows were selected when all skipped the follow-up claim."
+    ],
+    "ruleScheduleReproduction": {
+      "method": "Reproduction of the prior cursor and preparation limit with 16 continuously due fixture rules, using literals from the base source.",
+      "baselineBatchSize": 8,
+      "baselinePreparationLimit": 2,
+      "candidatesPreparedPerTick": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ]
+      ]
+    }
+  },
+  "verified": {
+    "binarySha256": "4e15daf93a66b2a8746bbdec1b139f58739df57c24c03330c0121372eb53ca5d",
+    "tests": {
+      "passed": 74,
+      "failed": 0,
+      "ignored": 1
+    },
+    "regressionsPassed": [
+      "an_interactive_start_spends_the_budget_of_both_conflicting_queue_heads_once",
+      "one_provider_keeps_fifo_across_interactive_inference_and_deterministic_resources",
+      "skipped_rows_cannot_hide_a_later_signed_execution_request",
+      "rule_scan_resumes_at_first_unvisited_rule_after_preparation_limit",
+      "expired_rewound_or_suspended_routine_wait_never_claims_an_idle_resource",
+      "signed_routine_waits_across_scans_without_a_slot_or_a_second_reservation"
+    ],
+    "filters": [
+      "pet_resources::",
+      "pet_runtime::lease_api::requested::tests",
+      "pet_runtime::rules::scheduled::",
+      "resource_wait_controller::tests",
+      "system_requested_execution_",
+      "rule_contract_",
+      "rule_probe_recovery_core_"
+    ],
+    "note": "The native tests use the shared resource coordinator and a signed Goal/Grant store. The prior rule scan result is a reproduction from the base source and the new traversal is exercised through the production selector.",
+    "productionLibraryCheck": {
+      "command": "cargo check --offline --locked --lib -p coucou",
+      "passed": true,
+      "scope": "Native Linux library with production cfg under the reviewed SDK."
+    }
+  },
+  "limits": [
+    "The private Linux library fixture uses a single loopback Ollama endpoint and synthetic responses. Validation of the application dispatcher in an installed candidate and contention across models and physical devices remains open.",
+    "The opt-in private audio test is outside this run. No provider account, installed update or new visible notification was used."
+  ],
+  "privateArtifactSha256": {
+    "native-red-tests.log": "d4ed0effcb3e3411ade51dd5e184141f0df0a920895535c81029fc130cec45f7",
+    "native-green-tests.log": "af8fb8e0121202b863cc97fd6c76f49a2140c949717e67103347a6483b8db63c",
+    "prior-rule-scan.json": "c7da756393d0bf2d748c07288396642688362c4257685cb78153c3a59ac059e5",
+    "native-production-check.log": "c99b970a8aa18e16a4c74eaa06f5916ad9d83a0e1d3cda15d53ef593f75bf353",
+    "native-readiness-tests.log": "c22be2fd59f19396719d9e9b582ac60c19a283205ce42d548c5a0505ed368f3b",
+    "native-readiness-production.log": "e66f0769d15171f1813177e99cdd618d3ece7457c1e57d82cc448034f19b1a00"
+  },
+  "decision": "Preserve the authority, scheduler and bounds. Apply the same exclusions in resource waiting as in occupancy, and advance scans only according to the work each scan budget actually considers.",
+  "installedAcceptance": false,
+  "issueClosed": false,
+  "priorFairnessRun": {
+    "tests": {
+      "passed": 67,
+      "failed": 0,
+      "ignored": 1
+    },
+    "binarySha256": "2e88167a872a3af2eb155ad59c1a9ff64879bbbc13703a46f8b253c0c249c41b"
+  },
+  "ruleReadinessWait": {
+    "scope": "Before child admission, use the existing resource queue only after an original signed occurrence allocation exists.",
+    "boundaries": [
+      "Original rule decision and readiness scope",
+      "Original wall and monotonic deadline",
+      "Queue refresh without acquisition",
+      "Physical slot transferred only to the current probe and held until its IO ends"
+    ],
+    "observations": [
+      "A signed routine retained the same queue position across 2250 ms of contention.",
+      "The original signed allocation remained byte-identical until the resource became available.",
+      "The original request progressed after the bounded interactive burst and recorded one metadata probe under the same reservation.",
+      "Expiry, rollback, revocation and runtime suspension retired the passive wait without claiming an idle slot."
+    ]
+  },
+  "mixedWorkload": {
+    "test": "interactive_work_bypasses_a_retained_rule_probe_then_original_finite_requests_finish_in_order",
+    "binarySha256": "50e15587158c1f1ba24627b58f3b481dddffeaaa05764b0847a6f23e6c267a94",
+    "sourceFileSha256": {
+      "windows/src-tauri/src/pet_runtime/funded_inference_tests.rs": "6de6718db922b50474e486523e83668ebe5658e4cc8ba3493f6c75a3059fab85",
+      "windows/src-tauri/src/pet_runtime/mixed_fairness_tests.rs": "5124eea7a5b7215467c3e6c532927ed4f7252e19b56015adc488891109f4a99d",
+      "windows/src-tauri/src/pet_runtime/lease_controller.rs": "54458d8034207e5a0c0bd55d428ae6eda23234ef813e436cb4c3fb25bdf76d31",
+      "windows/src-tauri/src/pet_runtime/rules/scheduled.rs": "8bb322b81898e0d67f162c6844e63509aa6e37752c9fcb66cbf3b14b72101db8"
+    },
+    "tests": {
+      "passed": 76,
+      "failed": 0,
+      "ignored": 1
+    },
+    "filters": [
+      "pet_resources::",
+      "pet_runtime::lease_api::requested::tests",
+      "pet_runtime::rules::scheduled::",
+      "resource_wait_controller::tests",
+      "system_requested_execution_",
+      "rule_contract_",
+      "rule_probe_recovery_core_",
+      "funded_inference_tests::mixed_fairness_tests",
+      "funded_inference_tests::funded_model_driver"
+    ],
+    "scope": "Shared resource coordinator, signed local stores, original leases and response Driver. Interactive pressure uses the same slot. A private loopback server returns only synthetic metadata and text.",
+    "observations": [
+      "After the bounded interactive burst the retained rule probe acquired the slot ahead of the funded response and explicit request. The admitted rule child then waited behind both earlier requests.",
+      "The provider recorded exactly three metadata requests and three model requests. The automatic occurrence reused its original signed metadata probe without a second probe.",
+      "Each Goal retained its original admission, paused for verification with one settled model attempt, and kept its own response in its dedicated context. Only the funded request received the delegated DATA and the original allowance settled once.",
+      "The routine kept one original reservation and deadline. Repeating occurrence admission returned the same Goal and original admission without another observation or effect."
+    ],
+    "privateArtifactSha256": {
+      "native-mixed-test.log": "0e89320be7437f282588db03eff6cdb493728eba7b7d807756cc89a225bf568e",
+      "native-mixed-full-regressions.log": "e070b3a6407fc77a99ddfc4f84fef8a2971dc692d224c35d0bf7e7c4a036e7f1"
+    }
+  }
+}
