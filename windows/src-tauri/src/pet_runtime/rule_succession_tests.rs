@@ -1,6 +1,8 @@
 use super::*;
 use crate::pet_runtime::{rules::{RulePolicy,RuleScope,RuleKind,Rule,DispatchPolicy,Missed,occurrences,scheduled},store::Store};
 use std::{fs,os::unix::fs::PermissionsExt,path::PathBuf};use serde_json::json;
+#[path = "admission_cedar_rule_tests.rs"]
+mod cedar_rule_tests;
 struct F{path:PathBuf,policy:RulePolicy}impl F{
  fn new()->Self{
   let path=std::env::temp_dir().join(format!("coucou-rule-succession-{}",nonce().unwrap()));fs::create_dir(&path).unwrap();fs::set_permissions(&path,fs::Permissions::from_mode(0o700)).unwrap();

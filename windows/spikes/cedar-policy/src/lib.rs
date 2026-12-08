@@ -1,5 +1,6 @@
 //! Offline differential spike, never linked to production authorization.
 
+pub mod admission;
 pub mod experiment;
 
 use cedar_policy::{Authorizer, Context, Decision, Entities, EntityUid, PolicySet, Request};

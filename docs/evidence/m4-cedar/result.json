@@ -13,41 +13,41 @@
     {
       "fixture": "sound-observe",
       "iterations": 1000,
-      "compilePolicyNs": 1005763,
-      "nativeTotalNs": 811787,
-      "cedarTotalNs": 13948382,
+      "compilePolicyNs": 1509184,
+      "nativeTotalNs": 1137914,
+      "cedarTotalNs": 17630240,
       "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
     },
     {
       "fixture": "sound-volume",
       "iterations": 1000,
-      "compilePolicyNs": 1170236,
-      "nativeTotalNs": 1915786,
-      "cedarTotalNs": 20265529,
+      "compilePolicyNs": 1784813,
+      "nativeTotalNs": 2669380,
+      "cedarTotalNs": 25469471,
       "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
     },
     {
       "fixture": "sound-mute",
       "iterations": 1000,
-      "compilePolicyNs": 1329942,
-      "nativeTotalNs": 1920072,
-      "cedarTotalNs": 20267041,
+      "compilePolicyNs": 1791215,
+      "nativeTotalNs": 2671764,
+      "cedarTotalNs": 25596350,
       "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
     },
     {
       "fixture": "health-observe",
       "iterations": 1000,
-      "compilePolicyNs": 930613,
-      "nativeTotalNs": 785258,
-      "cedarTotalNs": 13616854,
+      "compilePolicyNs": 1416038,
+      "nativeTotalNs": 1130370,
+      "cedarTotalNs": 17229455,
       "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
     },
     {
       "fixture": "inventory-observe",
       "iterations": 1000,
-      "compilePolicyNs": 1001577,
-      "nativeTotalNs": 1139131,
-      "cedarTotalNs": 14907967,
+      "compilePolicyNs": 1417611,
+      "nativeTotalNs": 1443981,
+      "cedarTotalNs": 18766661,
       "scope": "development build, prebuilt Cedar request, warmed evaluator; not production latency"
     }
   ],
@@ -59,9 +59,10 @@
     "windows/spikes/cedar-policy/Cargo.toml": "bd35a032f4db9de7efe2076470d35546e803c840185e6a0ad13e1b00db7c1f1c",
     "windows/spikes/cedar-policy/Cargo.lock": "096dbf41ceda21a55462ca33c4db46286361dabbfbc46301807358d73bc3f2c0",
     "windows/spikes/cedar-policy/scripts/measure.py": "b2226feefc3ed0d5d0b7f6e8b167d37a8604979697df1173877440ae4c113f70",
+    "windows/spikes/cedar-policy/src/admission.rs": "fd01594d38688da7ddf8898d65493d029896febe57f2f974c5312ad214667f0b",
     "windows/spikes/cedar-policy/src/experiment.rs": "1ed41c8f5c77f14a9c6a3f6046da10b48d37c432262c69d4b5c418166f7cde3a",
-    "windows/spikes/cedar-policy/src/lib.rs": "09edd440a52cfeddf6efdb8a15bb094ff3fb871ba4797ea3443d8f65a7a71530",
-    "windows/spikes/cedar-policy/src/main.rs": "3345dd6184c4c02718d3218ecce3b25281447da8c226faa77e445b9b7195db8b"
+    "windows/spikes/cedar-policy/src/lib.rs": "48df3f717b00a3cd0e0214e3b5e1526540daf6cc2cc280103dbbe70cc0ea2c23",
+    "windows/spikes/cedar-policy/src/main.rs": "f506b3223a43b362f38ea8ac45d51071d85e6fb7f7ddd4461895f8bb84930573"
   },
   "idleProbe": {
     "elapsedSeconds": 1,
@@ -70,6 +71,6 @@
     "threads": 1,
     "scope": "one retained policy after an authorization call; not the desktop app"
   },
-  "binaryBytes": 14372816,
-  "binarySha256": "fba0bf2401094d1e55d25626abfbeb391ad994339e54810fadb165d6ab7ed610"
+  "binaryBytes": 14701760,
+  "binarySha256": "1992578d732ceef666b90c0a2025f1019f85a6f02063366b8e738ac376784508"
 }

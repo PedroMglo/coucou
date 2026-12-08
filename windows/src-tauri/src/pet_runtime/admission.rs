@@ -544,3 +544,7 @@ impl Evidence{
   }}
  }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "admission_cedar_spike_tests.rs"]
+mod cedar_spike_tests;

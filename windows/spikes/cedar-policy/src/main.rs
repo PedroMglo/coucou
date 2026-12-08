@@ -1,7 +1,31 @@
 use std::io::Write;
 
 fn main() {
-    if std::env::args().nth(1).as_deref() == Some("--idle-probe") {
+    let mut args = std::env::args_os().skip(1);
+    let command = args.next();
+    if command.as_deref() == Some(std::ffi::OsStr::new("--admission-snapshot")) {
+        let result = args
+            .map(|path| {
+                let data = std::fs::read(path).map_err(|error| error.to_string())?;
+                serde_json::from_slice(&data).map_err(|error| error.to_string())
+            })
+            .collect::<Result<Vec<_>, _>>()
+            .and_then(|snapshots| coucou_cedar_spike::admission::compare(&snapshots));
+        match result {
+            Ok(report) => {
+                println!("{}", serde_json::to_string_pretty(&report).unwrap());
+                if !report["mismatches"].as_array().unwrap().is_empty() {
+                    std::process::exit(1);
+                }
+            }
+            Err(error) => {
+                eprintln!("{error}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+    if command.as_deref() == Some(std::ffi::OsStr::new("--idle-probe")) {
         let (_, owner, policy, query) = coucou_cedar_spike::experiment::fixtures().remove(0);
         let captured = coucou_cedar_spike::ScopedPolicy {
             owner,

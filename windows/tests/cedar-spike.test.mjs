@@ -25,3 +25,22 @@ test("Cedar proof is scoped to the executed native System matcher and exact test
     assert.equal(canonicalSourceHash(read(path)), hash, `${path}: stale spike evidence`);
   }
 });
+
+test("Cedar admission evidence binds the compared actions to the tested source", () => {
+  const proof = JSON.parse(read("docs/evidence/m4-cedar-admission/receipt.json"));
+  const system = JSON.parse(read("docs/evidence/m4-cedar/result.json"));
+  const { byAction, comparisons, mismatches } = proof.differential;
+  const count = (rows) => rows.reduce((total, { allowed, denied }) => total + allowed + denied, 0);
+
+  assert.equal(proof.cedarBinarySha256, system.binarySha256);
+  assert.equal(proof.productionAdopted, false);
+  assert.equal(proof.installedAcceptance, false);
+  assert.deepEqual(mismatches, []);
+  assert.equal(count(Object.values(byAction)), comparisons);
+  assert.equal(count([byAction.planningPrepare, byAction.planningConfirm, byAction.planningClaim]),
+    proof.scope.planning.comparisons);
+  assert.equal(count([byAction.ruleAdmit, byAction.ruleClaim]), proof.scope.ruleOccurrences.comparisons);
+  for (const [path, hash] of Object.entries(proof.sourceFileSha256)) {
+    assert.equal(canonicalSourceHash(read(path)), hash, `${path}: stale admission evidence`);
+  }
+});

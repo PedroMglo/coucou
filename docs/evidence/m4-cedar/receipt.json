@@ -31,7 +31,7 @@
     "standaloneResolvedPackages": 163,
     "productionCedarPackages": 0,
     "developmentBinaryBytes": 14372816,
-    "measurement": "result.json, prebuilt request, unoptimized development build; not production performance"
+    "measurement": "Original Debian run, prebuilt request, unoptimized development build. The current Fedora run is recorded in result.json."
   },
   "idleProbe": {
     "elapsedSeconds": 1,

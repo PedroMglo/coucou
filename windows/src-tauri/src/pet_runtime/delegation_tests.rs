@@ -56,3 +56,44 @@ fn approve(s:&Setup,g:&Record,o:&Owned,index:usize)->crate::pet_runtime::lease_c
 }
 
 #[path="funding_tests.rs"]mod funding_tests;
+
+#[test]
+fn export_cedar_native_delegation_cases() {
+    let cases: Vec<Value> = [
+        "agent_codex", "agent_copilot", "agent_antigravity", "ai_ollama",
+        "ai_lmstudio", "ai_openai", "integration_spotify",
+    ]
+    .into_iter()
+    .map(|pet| {
+        let mut setup = Setup::new();
+        setup.settings.active_integrations = setup.config.pets.keys().cloned().collect();
+        let (goal, owned) = pool(&setup, pet, 1, budget());
+        let approved = approve(&setup, &goal, &owned, 0);
+        let now = crate::assistant_memory::now();
+        let receipt = owned.send_message(&goal, &approved, now, || setup.observe()).unwrap();
+        let envelope = receipt.envelope();
+        let inbox = setup.a.message_inbox_reply_view(&envelope.recipient.pet_id, None, 16, now, false, true).unwrap();
+        assert_eq!(inbox.items.len(), 1);
+        assert!(!inbox.execution_authorized);
+        let grant: crate::pet_runtime::authority::GrantEnvelope = serde_json::from_slice(&setup.bytes(&goal)).unwrap();
+        let allowance = &envelope.delegation.as_ref().unwrap().allowance;
+        json!({
+            "case": format!("{pet}:delegate:recipient-inherits-model-calls"),
+            "action": "invokeGrant",
+            "principal": envelope.recipient.pet_id,
+            "resource": envelope.origin.goal_id,
+            "owner": envelope.origin.pet_id,
+            "goal": grant.body.goal_id,
+            "context": {
+                "phase": grant.body.phase,
+                "operation": grant.body.operation,
+                "maxModelCalls": allowance.model_calls,
+            },
+            "nativeAllowed": inbox.execution_authorized,
+        })
+    })
+    .collect();
+    if let Some(path) = std::env::var_os("COUCOU_CEDAR_DELEGATION_SNAPSHOT") {
+        fs::write(path, serde_json::to_vec_pretty(&json!({"schema": 1, "cases": cases})).unwrap()).unwrap();
+    }
+}

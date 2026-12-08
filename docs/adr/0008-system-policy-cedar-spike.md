@@ -31,6 +31,28 @@ this is not an independent replacement of the whole authorization system.
 Delegation does not lend a sender's policy to its recipient. Restoring policy
 bytes does not make an already retired scope current again.
 
+On Fedora the same standalone workspace also compares the finite response lane
+with fixtures exported by native tests. Five actual consent records are issued
+and queued independently for Codex, Copilot, Antigravity, Ollama and Notion. The
+native oracle calls `Review::prepare`, `Review::approve`, `Evidence::for_claim`
+and `Authority::verify_queued`. The inputs include a signed grant's phase and
+operation and typed facts about its scope, evidence, budget and time. The
+decision stays outside the Cedar request. Each native revocation is checked
+against all five records. Seven further fixtures read the native inbox after
+funded delivery and compare the recipient's ability to invoke the sender's
+grant. See [the Fedora receipt](../evidence/m4-cedar-admission/receipt.json).
+
+The planning comparison uses Spotify transport, peer correspondence, peer
+delegation and iterative peer delegation without selected data. The cases go
+through native preparation, confirmation, certification and queue verification.
+They cover catalog permissions and bounds, stale evidence, signed revocation
+and the requirement for consent in the planning domain.
+
+The rule occurrence comparison uses the signed, no-data daily rule with the
+skip policy. It tests original reservation and child admission, repeated
+admission, claim, parent revocation and carry-over to a signed successor. The
+checks include the exact bound budget and occurrence reference of the child.
+
 Cedar's documented evaluation skips an individual erroneous policy. A different
 permit can still yield Allow. Therefore the spike rejects **any** evaluation
 diagnostic error, even when Cedar's decision is Allow. This case is exercised
@@ -38,10 +60,12 @@ against the real SDK, not a mock. Default extensions are disabled.
 
 ## Why adoption remains deferred
 
-The differential checks match the selected System grant shapes. They do not
-establish parity for complete goal admission: provenance/signatures, native
-consent, budgets/reservations, leases, freshness, recovery and installed behavior
-are still outside this experiment. Existing native host tests are retained.
+The comparisons cover System grants, finite response, planning without
+selected data and a no-data rule occurrence. The native boundary supplies
+verified provenance, native consent, validated records, evidence revisions and
+durable grant transitions. Selected-data occurrences, alternatives to the skip
+policy, continuation, recovery, leases, effect reservations, memory and
+disclosure admissions and installed behavior require separate evidence.
 
 Cedar adds a translator and an evaluator while the existing structural matcher
 is still necessary; no authorization module can yet be deleted. Development-build
@@ -51,8 +75,9 @@ package count and binary size are recorded separately from production costs.
 
 No daemon is introduced. An idle probe after one authorization retains the policy
 and samples process CPU ticks; it does not certify the full application's idle
-CPU behavior. Fedora/native goal-admission parity remains necessary before a
-future adoption decision. #77 stays open for this remaining scope and review.
+CPU behavior. Complete native goal-admission parity remains necessary before
+a future adoption decision. #77 stays open for the remaining branches and
+review.
 
 ## Sources
 

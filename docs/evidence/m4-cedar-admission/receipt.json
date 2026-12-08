@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "issue": 77,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "sourceFileSha256": {
+    "windows/spikes/cedar-policy/Cargo.lock": "096dbf41ceda21a55462ca33c4db46286361dabbfbc46301807358d73bc3f2c0",
+    "windows/spikes/cedar-policy/src/admission.rs": "fd01594d38688da7ddf8898d65493d029896febe57f2f974c5312ad214667f0b",
+    "windows/spikes/cedar-policy/src/lib.rs": "48df3f717b00a3cd0e0214e3b5e1526540daf6cc2cc280103dbbe70cc0ea2c23",
+    "windows/spikes/cedar-policy/src/main.rs": "f506b3223a43b362f38ea8ac45d51071d85e6fb7f7ddd4461895f8bb84930573",
+    "windows/src-tauri/src/pet_runtime/admission.rs": "4980c4883d5e40630b6b06375bf83ffe4f169991f69b365bad0fcb372bc918d2",
+    "windows/src-tauri/src/pet_runtime/admission_cedar_planning_tests.rs": "2ddd51b44b8a9810127245a3d1b15e4256a711d7d984911dc96187ae406949cc",
+    "windows/src-tauri/src/pet_runtime/admission_cedar_rule_tests.rs": "0587cdfeb05e48c96d54aa2851fc8eb13f7c51d9b54878f1780275411477261b",
+    "windows/src-tauri/src/pet_runtime/admission_cedar_spike_tests.rs": "52917ef1a3e4df6ee31cb7a8bf0bfedf12d00bf679191679ff2b25a39a4fe48a",
+    "windows/src-tauri/src/pet_runtime/delegation_tests.rs": "0f3e73fde4cc283ed9091b1365a7b4c202d3b4f768a9872b2b75021de21bb348",
+    "windows/src-tauri/src/pet_runtime/rule_succession_tests.rs": "df0034ebcf19186c9b43424e00fa924a0104531637652faed9e80ccbf7d1f981"
+  },
+  "platform": "Fedora Linux 44 x86_64, private synthetic profiles",
+  "toolchain": "rustc 1.96.1",
+  "sdkId": "e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6",
+  "nativeTestBinarySha256": "478203e39bc8e999a14caa157a8ea8510e6e9ce7dea8761ae25c07dc78f69ec4",
+  "cedarBinarySha256": "1992578d732ceef666b90c0a2025f1019f85a6f02063366b8e738ac376784508",
+  "differential": {
+    "schema": 1,
+    "cedarVersion": "4.14.0",
+    "comparisons": 324,
+    "byAction": {
+      "claim": {
+        "denied": 30,
+        "allowed": 15
+      },
+      "confirm": {
+        "denied": 45,
+        "allowed": 10
+      },
+      "invokeGrant": {
+        "denied": 7,
+        "allowed": 0
+      },
+      "planningClaim": {
+        "denied": 8,
+        "allowed": 4
+      },
+      "planningConfirm": {
+        "denied": 8,
+        "allowed": 4
+      },
+      "planningPrepare": {
+        "denied": 100,
+        "allowed": 12
+      },
+      "prepare": {
+        "denied": 44,
+        "allowed": 16
+      },
+      "ruleAdmit": {
+        "denied": 9,
+        "allowed": 3
+      },
+      "ruleClaim": {
+        "denied": 7,
+        "allowed": 2
+      }
+    },
+    "mismatches": []
+  },
+  "scope": {
+    "signedFiniteResponseOwners": [
+      "codex",
+      "copilot",
+      "antigravity",
+      "ollama",
+      "integration_notion"
+    ],
+    "revocation": "Five sequential signed revocations; all five unchanged queue records checked after each revocation.",
+    "delegation": "Seven native funded deliveries. The recipient inbox grants no execution authority.",
+    "oracle": "Native prepare and approve, current claim evidence and signed queue verification; Cedar evaluates fixture facts with the oracle removed from context.",
+    "planning": {
+      "comparisons": 136,
+      "catalogs": [
+        "spotifyTransportV1",
+        "peerCorrespondenceV1",
+        "peerDelegationV1",
+        "peerDelegationIterationV1"
+      ],
+      "dataScope": "Unselected data, synthetic dedicated contexts; Ollama and a nonlocal Codex control.",
+      "covers": [
+        "Native prepare bounds and catalog permissions",
+        "Native confirmation with policy change and review expiry",
+        "Four independently signed planning grants, revocation and rejection of the response consent domain"
+      ]
+    },
+    "ruleOccurrences": {
+      "comparisons": 21,
+      "scope": "Signed daily rule with skip policy, no selected data and original finite allocation.",
+      "covers": [
+        "Native occurrence materialization and signed queue claim",
+        "Grace, deadline, current source and exact model/policy",
+        "Reserved occurrence after grace and idempotent retry with the original admission",
+        "Tampered child budget or reference, parent revocation, successor carry-over and allocation exhaustion"
+      ]
+    }
+  },
+  "validation": {
+    "nativeExporterTestsPassed": 4,
+    "cedarTestsPassed": 7,
+    "nativeRegression": {
+      "filters": [
+        "pet_runtime::admission_tests",
+        "pet_runtime::authority_tests",
+        "delegation_tests"
+      ],
+      "passed": 160,
+      "failed": 0,
+      "ignored": 7,
+      "scope": "Broad native admission, authority, delegation and recovery regression on the planning export build. The current rule export build has a separate focused run.",
+      "binarySha256": "f7b187b525f2f73e8d2356284f55d520972b5ea1615ca03b40f4f82550a78f20"
+    },
+    "systemMatcherRerun": {
+      "fixtures": 5,
+      "cases": 1890,
+      "nativeAllowed": 11,
+      "mismatches": []
+    },
+    "nativePlanningContract": {
+      "filter": "pet_runtime::planning_tests::",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 0
+    },
+    "clippy": "Unavailable for the pinned Rust toolchain on this host.",
+    "currentNativeRegression": {
+      "filters": [
+        "pet_runtime::admission_tests",
+        "pet_runtime::authority_tests",
+        "pet_runtime::planning_tests::",
+        "export_cedar_native",
+        "rule_succession_core_",
+        "rule_revision_core_",
+        "rule_contract_",
+        "rule_probe_recovery_core_",
+        "authority_store::rules::tests"
+      ],
+      "passed": 114,
+      "failed": 0,
+      "ignored": 1
+    }
+  },
+  "reproduce": [
+    "Build the native library tests under the reviewed SDK using storage-governance build-run and cargo test --offline --locked --lib -p coucou --no-run.",
+    "Run the native test binary with the export_cedar_native filter and absolute COUCOU_CEDAR_ADMISSION_SNAPSHOT, COUCOU_CEDAR_DELEGATION_SNAPSHOT, COUCOU_CEDAR_PLANNING_SNAPSHOT and COUCOU_CEDAR_RULE_SNAPSHOT paths.",
+    "From the Cedar workspace, run the governed offline/locked Cargo build, then coucou-cedar-spike --admission-snapshot ADMISSION_JSON DELEGATION_JSON PLANNING_JSON RULE_JSON."
+  ],
+  "privateArtifactSha256": {
+    "admission-rule-run.json": "83499f4db65718696648d0196c081807d8cc4ad9d3dafeb3485e2a14d6788e70",
+    "delegation-rule-run.json": "918b4079e90120d5eee5153631231767ef384a2a437d8cd11955d2813a212cbf",
+    "planning-rule-run.json": "407dd599d8c3ab9c47aef5bc97d4f87f9dea259eb9f3e33ce91df288e488360f",
+    "rules.json": "15f31dcdc1dd6d4d0bc96c798406e187f39aa86144c9e14655e185670f297faa",
+    "rule-differential.json": "48846197cb1add844d7ada84ba5f05da363b74b106f4e7a4220108502b91c63e",
+    "native-rule-export.log": "acb2ed46089d875ebfb8a738ec3b80a2e8701e96c1107bdcb92471900ffd6f08",
+    "native-rule-focused.log": "fdaec1ee9a4a45efe0a355a728293525b7284b1e1c95f3ff5451ddc15d8aba0b",
+    "cedar-rule-build-test.log": "1b2c0abde61ada6f094bb0753b751f546754bd5015442fd9b80a5883eb74130f",
+    "native-planning-regression.log": "a7bb1a7f8820ae48b0fd44157f40bf8fee27e5445bb1c195c24434506ea222d6"
+  },
+  "limits": [
+    "Finite response, isolated delegation, planning without selected data and a no-data rule with skip policy. Other rule modes, continuation, recovery, memory and disclosure lanes and effect reservations remain outside this comparison.",
+    "The application supplies signed grant verification, typed evidence and the native commit. The isolated Cedar executable evaluates exported fixture facts.",
+    "The tests use generated profiles without installed application acceptance or actual model calls."
+  ],
+  "decision": "Keep native authorization per ADR 0008. Compare the remaining admission branches before considering adoption.",
+  "productionAdopted": false,
+  "installedAcceptance": false,
+  "issueClosed": false
+}
