@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "dirty": true,
+  "mode": "native-crash",
+  "cases": [
+    {
+      "case": "native-effect-crash",
+      "filter": "pet_runtime::system_effect_crash_tests::native_system_effect_crash_preserves_unknown_budget_and_refuses_replay_before_and_after_real_effect",
+      "returncode": 0,
+      "passed": 1,
+      "failed": 0,
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "scope": "original native library fixtures; no installed desktop or reboot acceptance",
+  "installedAcceptance": false,
+  "issuesClosed": false
+}

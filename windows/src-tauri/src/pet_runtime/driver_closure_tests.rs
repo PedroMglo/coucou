@@ -3,10 +3,37 @@ use crate::pet_runtime::{generated_effect_tests as generated,admission_tests::Fi
 use crate::pet_runtime::lease_controller::writer::tests::{run,setup_planning,fixture_with_hook,local_metadata,stream,ledger};
 use std::{fs::{self,OpenOptions,File},os::fd::AsRawFd,sync::atomic::AtomicUsize};
 struct Env{url:Option<String>,captures:AtomicUsize,drains:AtomicUsize,notices:Mutex<Vec<Status>>}
+#[test]fn concurrent_cancel_between_stop_read_and_commit_retries_only_the_original_closure(){
+    for already_recorded in [false,true]{
+        let(f,a,g,_p,owner,main)=generated::setup(true);let env=Env::new(None);let driver=Driver::new(Arc::new(owner),Arc::new(generated::native(&f)),env.clone()).unwrap();let usage=ledger(&f,&g);let closing=driver.prepare_closure(Phase::Stopped,0,None,None).unwrap();
+        if already_recorded{let row=&g.admissions[0];a.request_stop(&row.spec,row.proof.as_ref().unwrap(),crate::pet_runtime::leases::StopReason::Cancel,crate::assistant_memory::now()).unwrap();}
+        let result=driver.sync_funded_stop_before_commit(|source|{
+            let stopped=crate::pet_runtime::authority_store::mutate_with_authority(&generated::native(&f),&root(&f),&source.id,"ai_ollama",&source.revision,"concurrent-exact-cancel".into(),Action::Cancel,crate::assistant_memory::now()).unwrap();
+            assert_ne!(stopped.status,model::CommitStatus::Uncertain);assert_eq!(stopped.record.state,State::Stopping);
+        });
+        assert_eq!(result.err(),Some(model::Error::Busy));
+        assert_eq!(ledger(&f,&g),usage);assert_eq!(env.captures.load(Ordering::Acquire),0);assert!(!main.runtime_resources().busy().unwrap().is_empty());assert!(Arc::ptr_eq(&closing,driver.state.lock().unwrap().closing.as_ref().unwrap()));
+        assert_eq!(run(driver.run()).unwrap().phase,Phase::Stopped);
+        let done=generated::native(&f).read(&g.id,"ai_ollama").unwrap();assert_eq!(done.state,State::Cancelled);assert!(done.completion.is_none());assert_eq!(done.admissions.len(),1);assert_eq!(ledger(&f,&g),usage);
+        assert_eq!(env.captures.load(Ordering::Acquire),0);assert_eq!(env.drains.load(Ordering::Acquire),1);assert!(main.runtime_resources().busy().unwrap().is_empty());
+    }
+}
 #[test]fn a_bounded_retry_keeps_the_same_proof_for_an_explicit_cleanup_only_restart(){
     let(f,_a,g,_p,owner,main)=generated::setup(true);let deadline=owner.lease().deadline_at;let env=Env::new(None);let driver=Driver::new(Arc::new(owner),Arc::new(generated::native(&f)),env.clone()).unwrap();let lock=shared(&f);let closing=driver.prepare_closure(Phase::Stopped,0,None,None).unwrap();let usage=ledger(&f,&g);
     assert_eq!(run(driver.run()).err(),Some(model::Error::Busy));let status=driver.status().unwrap();assert_eq!(status.phase,Phase::Closing);assert!(!status.active&&status.retained_closure);assert!(!driver.removable());assert_eq!(driver.owner.lease().deadline_at,deadline);assert!(Arc::ptr_eq(&closing,driver.state.lock().unwrap().closing.as_ref().unwrap()));assert!(main.runtime_resources().acquire("ollama",Arc::default(),None).is_err());drop(lock);
     assert_eq!(run(driver.run()).unwrap().phase,Phase::Stopped);assert_eq!(ledger(&f,&g),usage);assert_eq!(env.captures.load(Ordering::Acquire),0);assert_eq!(driver.owner.lease().deadline_at,deadline);assert!(main.runtime_resources().busy().unwrap().is_empty());
+}
+#[test]fn stop_revision_race_cannot_retry_against_a_new_admission(){
+    let(f,a,g,_p,owner,_main)=generated::setup(true);let env=Env::new(None);let driver=Driver::new(Arc::new(owner),Arc::new(generated::native(&f)),env.clone()).unwrap();let after=std::cell::RefCell::new(Vec::new());
+    let result=driver.sync_funded_stop_before_commit(|source|{
+        let store=generated::native(&f);crate::pet_runtime::authority_store::mutate_with_authority(&store,&root(&f),&source.id,"ai_ollama",&source.revision,"pause-before-new-admission".into(),Action::Pause,crate::assistant_memory::now()).unwrap();
+        let proof=driver.owner.drain(DrainOutcome::Confirmed).unwrap();let paused=store.drain_owned(&a,&proof,crate::assistant_memory::now()).unwrap().record;
+        let now=crate::assistant_memory::now();let draft=store.mutate(&g.id,"ai_ollama",&paused.revision,"new-draft-after-stop-race".into(),Action::ResumeDraft,now).unwrap().record;
+        let approved=crate::pet_runtime::admission::Review::prepare(&draft,crate::pet_runtime::admission_tests::evidence(&draft,now+1),g.admissions[0].spec.budget.clone(),"new-admission-after-stop-race".into(),crate::pet_runtime::store::nonce().unwrap(),now+1).unwrap().approve(&draft,crate::pet_runtime::admission_tests::evidence(&draft,now+2),now+2).unwrap();
+        let certificate=a.certify(&approved,&draft,now+3).unwrap();let queued=store.enqueue_certified(&certificate,now+4).unwrap().record;assert_eq!(queued.admissions.len(),2);
+        *after.borrow_mut()=fs::read(f.path.join("goals").join(format!("{}.json",g.id))).unwrap();
+    });
+    assert_eq!(result.err(),Some(model::Error::Conflict));assert_eq!(fs::read(f.path.join("goals").join(format!("{}.json",g.id))).unwrap(),*after.borrow());assert_eq!(env.captures.load(Ordering::Acquire),0);assert_eq!(env.drains.load(Ordering::Acquire),0);
 }
 #[test]fn an_old_unacknowledged_closure_cannot_write_over_a_new_admission_of_the_same_goal(){
     let(f,a,g,_p,owner,_main)=generated::setup(true);crate::pet_runtime::authority_store::mutate_with_authority(&generated::native(&f),&root(&f),&g.id,"ai_ollama",&g.revision,"pause-before-uncertain-close".into(),Action::Pause,crate::assistant_memory::now()).unwrap();let env=Env::new(None);let mut store=generated::native(&f);store.fault=StoreFault::AfterPublish;let driver=Driver::new(Arc::new(owner),Arc::new(store),env.clone()).unwrap();let closing=driver.prepare_closure(Phase::Stopped,0,None,None).unwrap();assert_eq!(closing.attempt(&driver).err(),Some(model::Error::StorageUnavailable));
