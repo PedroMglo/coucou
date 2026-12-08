@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "issue": 76,
+  "relatedIssues": [
+    19,
+    81
+  ],
+  "sourceRevision": "68b2175afb5808670d7491cc3ec938b1f5152482",
+  "sourceFileSha256": {
+    "windows/spikes/acp-sdk/Cargo.toml": "5bcf7d1a5337c225db59be3ef01c303f0fb4989ef9068da2e2ab7c7a86f79b27",
+    "windows/spikes/acp-sdk/Cargo.lock": "c8958ee437d43b3eb5b2341796c606814526696bca6fe64a936f21cadc59451a",
+    "windows/spikes/acp-sdk/src/lib.rs": "177851c45b9cbc4c29a0b38060bbf71c946be013dff7946a3de50f431de813e8",
+    "windows/src-tauri/src/copilot_chat/rpc.rs": "51c67df921342881df4aefb93ec1aaf4093d2651762b5fd2537cad91cd085e09",
+    "windows/src-tauri/src/gravity_chat/rpc.rs": "88abbfab33dbcbd5aab007b334b84ab59dde4c204b9ddb6e79d2f416ecf7e028",
+    "windows/src-tauri/src/copilot_chat/tests.rs": "8917af3d13e01b55b0ed8eef4a63b287a998378b22e1144e765e2fe66bafd270"
+  },
+  "platform": "Fedora Linux 44 x86_64",
+  "toolchain": "rustc 1.96.1",
+  "sdkId": "e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6",
+  "sdk": {
+    "name": "agent-client-protocol",
+    "version": "5.6.1",
+    "sourceRevision": "4656755a625c6747ecde84b3358a0a9e8af9f9b0",
+    "license": "Apache-2.0",
+    "protocol": "ACP v1",
+    "directFeatures": [],
+    "schemaVersion": "1.22.0",
+    "schemaFeatures": [
+      "unstable_proxy_chains"
+    ],
+    "lockedPackagesAllTargets": 123,
+    "linuxResolvedRegistryPackages": 94,
+    "linuxResolvedRegistryLicenses": {
+      "(MIT OR Apache-2.0) AND Unicode-3.0": 1,
+      "Apache-2.0": 3,
+      "Apache-2.0 OR MIT": 12,
+      "MIT": 20,
+      "MIT OR Apache-2.0": 49,
+      "MIT/Apache-2.0": 2,
+      "Unlicense OR MIT": 5,
+      "Zlib": 1,
+      "Zlib OR Apache-2.0 OR MIT": 1
+    },
+    "namesAbsentFromApplicationResolution": [
+      "agent-client-protocol",
+      "agent-client-protocol-derive",
+      "agent-client-protocol-schema",
+      "convert_case",
+      "futures-concurrency",
+      "pin-project",
+      "pin-project-internal",
+      "strum",
+      "strum_macros",
+      "tokio-util",
+      "unicode-xid"
+    ],
+    "auditScope": "Declared licenses and resolved features on the locked Fedora graph. The name comparison is against the existing application workspace resolution, without simulating a merged application lockfile."
+  },
+  "comparison": {
+    "sdkTestsPassed": 8,
+    "sdkTestsFailed": 0,
+    "sdkTestBinarySha256": "f7e9567e1a42218a918a710e2653fe503270885108ae756fd72305bef443c195",
+    "nativeBaseline": {
+      "baseRevision": "744f2429f92926e14079582201be7beed806b0b3",
+      "nativeTestBinarySha256": "78f83d9e03b3b5a0bcc1e8dc2212a558a6a4b2a313a440490577ae1bfc3f2467",
+      "copilotPassed": 34,
+      "gravityPassed": 10,
+      "failed": 0
+    },
+    "transport": "Synthetic local wire peer on a memory duplex stream. No provider account, network, command execution or installed profile participates.",
+    "observed": [
+      "ACP v1 initialization, own session and streamed text only from that session.",
+      "Selection of one exact allow-once ID on explicit fixture approval and denial of a foreign session.",
+      "Pending permission withdrawn before session cancel, then matching terminal cancelled response.",
+      "Configuration change, peer withdrawal, terminal prompt and EOF all prevent a late positive resolution.",
+      "Configured frame budget rejects a wire response; injected partial write closes the transport without replay."
+    ],
+    "idle": {
+      "cpuTicks": 0,
+      "elapsedMs": 2001,
+      "clockTicksPerSecond": 100,
+      "scope": "One initialized test connection with an open session and no prompt; not an installed sleeping-pet measurement."
+    },
+    "codeSurface": {
+      "copilot": {
+        "totalRpcPhysicalLines": 575,
+        "boundedReaderLines": [
+          545,
+          554
+        ],
+        "netProductLinesRemoved": 0
+      },
+      "gravity": {
+        "totalRpcPhysicalLines": 421,
+        "reviewedPrivateFramingAndEventSpans": [
+          [
+            284,
+            289
+          ],
+          [
+            313,
+            313
+          ],
+          [
+            317,
+            318
+          ],
+          [
+            331,
+            376
+          ]
+        ],
+        "netProductLinesRemoved": 0
+      },
+      "limits": "The selected Gravity ranges include native result, output and failure checks that need equivalents. The SDK comparison did not implement a production replacement."
+    },
+    "linuxNetworkNamespaceReplay": {
+      "command": "unshare --user --map-root-user --net -- TEST_BINARY --test-threads=1 --nocapture",
+      "passed": 8,
+      "failed": 0,
+      "idleCpuTicks": 0,
+      "idleElapsedMs": 2001
+    }
+  },
+  "privateArtifactSha256": {
+    "acp-sdk-final.log": "ee2561b665cc6131428051d8ddd1b49ca49e658b3ca52b838ab93a65952a03c8",
+    "native-copilot-baseline.log": "8354d3a9c4fe7f301c053772e3032a5df04c970f54c4cfb8472dbd36cd99b31d",
+    "native-gravity-baseline.log": "bbcf4911c7999ecee604ff670c50011857c638c46fbcb2be6eea9993bac940f4",
+    "acp-dependency-tree.txt": "83a65379b0df1aa5861a3780fbc41931d322852ae383f6dec01495e4b25dbdba",
+    "acp-network-isolated.log": "47d19d72d8eff8b9388f8cea08140cd0f3e6a069191a8c4b6d16b86ab380a983"
+  },
+  "reproduce": "From windows/spikes/acp-sdk under the reviewed storage-governance build-run, run cargo test --offline --locked -- --test-threads=1 --nocapture. The initial fetch uses the locked project Cargo registry.",
+  "decision": "Keep the existing product transports while proving an authoritative physical write fence and a live native-approved Coucou effect. The SDK queue boundary remains distinct from a native write acknowledgement.",
+  "installedAcceptance": false,
+  "productionAdopted": false,
+  "issueClosed": false
+}

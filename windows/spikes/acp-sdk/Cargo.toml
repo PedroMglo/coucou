@@ -1,0 +1,19 @@
+[package]
+name = "coucou-acp-sdk-spike"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# Compare the official v1 client outside the application dependency graph.
+[workspace]
+
+[dependencies]
+agent-client-protocol = { version = "=5.6.1", default-features = false }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "io-util", "sync", "time"] }
+tokio-util = { version = "0.7", default-features = false, features = ["codec"] }
+
+[profile.dev]
+debug = 0

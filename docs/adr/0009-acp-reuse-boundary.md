@@ -59,6 +59,24 @@ adoption. Use explicit stable v1 APIs, not preview v2.
 | Extract existing Copilot client | Reuses working ACP and existing dependencies | Still owns generic protocol maintenance; host-coupled decisions must not leak into a supposedly portable client |
 | Keep both transports indefinitely | No immediate migration risk | Duplicated private protocol work; retain only until replacement gates pass |
 
+## Fedora protocol comparison
+
+The standalone test under `windows/spikes/acp-sdk` uses the pinned official SDK
+over a local byte stream, with bounded framing supplied by the spike. The
+fixture exercises explicit one-time selection, foreign-session isolation,
+withdrawal, terminal cancellation, EOF and loss during a partial write. A
+short idle sample recorded zero process CPU ticks. The existing Copilot and
+Gravity client tests passed against the same production sources. The
+[comparison receipt](../evidence/m4-acp-sdk/receipt.json) records the exact
+lockfile, target licenses and source ranges.
+
+The SDK's permission responder queues the result. A production integration
+must preserve the current gate at the physical write, including the native
+ticket, captured host context and partial-write outcome. The bounded transport
+and tests leave that integration for the next gate. The source audit measures
+the existing wire ranges and records zero product lines removed so far.
+The current production transports remain in use.
+
 ## Host guarantees are not protocol features
 
 Preserve ADR-0007's host-prepared identity, account/model/endpoint binding and
