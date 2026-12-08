@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "issue": 78,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "sourceFileSha256": {
+    "windows/src-tauri/src/pet_runtime/store.rs": "bbff4c7653e5a0f8c79d3b1cc2503e9a3580728d255404b07a5d823789407661",
+    "windows/src-tauri/src/pet_runtime/store_wal_spike.rs": "848c8be6e535844ed04c58f08de0889df0a18298907add88bed316e58ee435eb",
+    "windows/src-tauri/src/pet_runtime/system_effect_crash_tests.rs": "5797df85a37c67e4de8fbe416339c08ed9b25e913c723a16ab15a03cc432e3b7"
+  },
+  "platform": "Fedora Linux, private synthetic profiles and private virtual PipeWire/Pulse output",
+  "sdkId": "e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6",
+  "testBinarySha256": "4ce1a113b92dc1c5ab94ee5a1ad4f5910132879fd7b09992cc8f7d41241022e0",
+  "sqlite": "3.51.2",
+  "testScopes": [
+    {
+      "test": "pet_runtime::store::wal_spike::tests::wal_store_commit_visibility",
+      "case": "commit-boundary",
+      "exitCode": 0,
+      "passed": true,
+      "backendVerified": true,
+      "storage": [
+        {
+          "case": "afterCommit",
+          "sqlite": true,
+          "jsonGoalFiles": 0
+        },
+        {
+          "case": "beforeCommit",
+          "sqlite": true,
+          "jsonGoalFiles": 0
+        }
+      ]
+    },
+    {
+      "test": "pet_runtime::system_effect_crash_tests::native_system_effect_crash_preserves_unknown_budget_and_refuses_replay_before_and_after_real_effect",
+      "case": "json-original-worker",
+      "exitCode": 0,
+      "passed": true,
+      "backendVerified": true,
+      "storage": [
+        {
+          "case": "afterDispatch",
+          "sqlite": false,
+          "jsonGoalFiles": 1
+        },
+        {
+          "case": "beforeDispatch",
+          "sqlite": false,
+          "jsonGoalFiles": 1
+        },
+        {
+          "case": "commitSent",
+          "sqlite": false,
+          "jsonGoalFiles": 1
+        }
+      ]
+    },
+    {
+      "test": "pet_runtime::system_effect_crash_tests::native_system_effect_crash_preserves_unknown_budget_and_refuses_replay_before_and_after_real_effect",
+      "case": "wal-original-worker",
+      "exitCode": 0,
+      "passed": true,
+      "backendVerified": true,
+      "storage": [
+        {
+          "case": "afterDispatch",
+          "sqlite": true,
+          "jsonGoalFiles": 0
+        },
+        {
+          "case": "beforeDispatch",
+          "sqlite": true,
+          "jsonGoalFiles": 0
+        },
+        {
+          "case": "commitSent",
+          "sqlite": true,
+          "jsonGoalFiles": 0
+        }
+      ]
+    }
+  ],
+  "storageCommitCrash": [
+    {
+      "phase": "beforeCommit",
+      "signal": "SIGKILL",
+      "goalVisibleAfterRestart": false,
+      "walBytesBeforeReopen": 12392
+    },
+    {
+      "phase": "afterCommit",
+      "signal": "SIGKILL",
+      "goalVisibleAfterRestart": true,
+      "walBytesBeforeReopen": 20632
+    }
+  ],
+  "originalNativeEffectCrash": {
+    "json": [
+      {
+        "phase": "beforeDispatch",
+        "signal": "SIGKILL",
+        "privateVolumeBeforePercent": 100.0,
+        "privateVolumeAfterPercent": 100.0,
+        "unknownAttempts": 1,
+        "canonicalReceiptMissing": true,
+        "preservedOriginalBudget": true,
+        "recoveryAndNewClaimRefused": true,
+        "postReopenInspectionReadOnly": true,
+        "ownedHelpersReaped": true
+      },
+      {
+        "phase": "commitSent",
+        "signal": "SIGKILL",
+        "privateVolumeBeforePercent": 100.0,
+        "privateVolumeAfterPercent": 35.0,
+        "unknownAttempts": 1,
+        "canonicalReceiptMissing": true,
+        "preservedOriginalBudget": true,
+        "recoveryAndNewClaimRefused": true,
+        "postReopenInspectionReadOnly": true,
+        "ownedHelpersReaped": true
+      },
+      {
+        "phase": "afterDispatch",
+        "signal": "SIGKILL",
+        "privateVolumeBeforePercent": 100.0,
+        "privateVolumeAfterPercent": 35.0,
+        "unknownAttempts": 1,
+        "canonicalReceiptMissing": true,
+        "preservedOriginalBudget": true,
+        "recoveryAndNewClaimRefused": true,
+        "postReopenInspectionReadOnly": true,
+        "ownedHelpersReaped": true
+      }
+    ],
+    "sqliteWal": [
+      {
+        "phase": "beforeDispatch",
+        "signal": "SIGKILL",
+        "privateVolumeBeforePercent": 100.0,
+        "privateVolumeAfterPercent": 100.0,
+        "unknownAttempts": 1,
+        "canonicalReceiptMissing": true,
+        "preservedOriginalBudget": true,
+        "recoveryAndNewClaimRefused": true,
+        "postReopenInspectionReadOnly": true,
+        "ownedHelpersReaped": true
+      },
+      {
+        "phase": "commitSent",
+        "signal": "SIGKILL",
+        "privateVolumeBeforePercent": 100.0,
+        "privateVolumeAfterPercent": 35.0,
+        "unknownAttempts": 1,
+        "canonicalReceiptMissing": true,
+        "preservedOriginalBudget": true,
+        "recoveryAndNewClaimRefused": true,
+        "postReopenInspectionReadOnly": true,
+        "ownedHelpersReaped": true
+      },
+      {
+        "phase": "afterDispatch",
+        "signal": "SIGKILL",
+        "privateVolumeBeforePercent": 100.0,
+        "privateVolumeAfterPercent": 35.0,
+        "unknownAttempts": 1,
+        "canonicalReceiptMissing": true,
+        "preservedOriginalBudget": true,
+        "recoveryAndNewClaimRefused": true,
+        "postReopenInspectionReadOnly": true,
+        "ownedHelpersReaped": true
+      }
+    ]
+  },
+  "pathnameVfsProbe": [
+    {
+      "path": "direct",
+      "nofollow": true,
+      "code": 0,
+      "canonicalizedToPathname": true
+    },
+    {
+      "path": "via-dirfd",
+      "nofollow": false,
+      "code": 0,
+      "canonicalizedToPathname": true
+    },
+    {
+      "path": "via-dirfd",
+      "nofollow": true,
+      "code": 1550,
+      "canonicalizedToPathname": false
+    }
+  ],
+  "build": {
+    "rust": "cargo test --offline --locked --lib -p coucou --no-run",
+    "managedExistingTarget": true,
+    "logSha256": "0141cac0757b587386b7fe4267359159c7d37b924a1f5dc1d51b665fa683f9fb"
+  },
+  "privateTestLogSha256": {
+    "RESULT.json": "bf5e0933a0f8c1212b14d687cc1da7d36f17dc8870abe60eda33c3e66c7a02da",
+    "commit-boundary.log": "29b0f140ac0b58e2b32a66d1016b3b8641c290037360f5990e9ffaeaf92e9fc3",
+    "json-original-worker.log": "6c62c88dba287d208bda17ebe43fc48ba118a8000be463185343da5e5bf002c8",
+    "wal-original-worker.log": "c49a58e79968c65cd609ebb064b7550e0a3365cc07b7c9e018d390d552e41cd3"
+  },
+  "complexity": {
+    "spikeModuleLines": 322,
+    "scope": "Includes the C test binding, prototype backend and commit crash fixture. It is not a measurement of production maintenance or throughput.",
+    "retained": "Native catalog lock, authority verification, signed grants, effect journal and reconciliation.",
+    "additional": "Test connection settings, row CAS/inventory, WAL sidecars and checkpoint handling."
+  },
+  "decision": "Keep fd-relative JSON publication in production. The stock pathname SQLite VFS fails the descriptor anchoring prerequisite.",
+  "limits": [
+    "Process SIGKILL validates these boundaries, without simulating power loss or hardware IO faults.",
+    "The tested effect ends with a missing receipt and an unknown charge preserved. It cannot safely replay. This does not establish parity for all recovery and receipt types.",
+    "The prototype changes only goal-envelope storage in explicit fixture directories. Signed Authority remains file-backed.",
+    "No migration, host configuration, installed acceptance or GitHub mutation."
+  ]
+}

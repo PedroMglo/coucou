@@ -12,6 +12,8 @@ use ring::rand::{SecureRandom,SystemRandom};
 #[path="store_goal_data.rs"]mod goal_data;
 #[path="store_received_request.rs"]mod received_request;
 pub(in crate::pet_runtime)use plan_commit::{PlanPublished,PlanAbsent,NativePlanPublished,NativePlanAbsent};
+#[cfg(test)]
+#[path="store_wal_spike.rs"] mod wal_spike;
 const PROTOCOL:&[u8]=b"{\"version\":1,\"kind\":\"coucou-goals\"}\n";
 const MARKER:&str=".protocol.json";
 const LOCK:&str=".catalog.lock";
@@ -38,12 +40,15 @@ impl Dir{
         let f=unsafe{File::from_raw_fd(fd)};if !f.metadata().is_ok_and(|m|private_file(&m)){return Err(Error::UnsafePath);}Ok(Some(f))
     }
     pub(super)fn bytes(&self,s:&str,limit:usize)->Result<Option<(Vec<u8>,Stamp)>>{
+        #[cfg(test)] if wal_spike::goal_row(self, s) { return wal_spike::bytes(self, s, limit); }
         let Some(f)=self.open_file(s,libc::O_RDONLY)?else{return Ok(None);};let before=f.metadata().map_err(|_|Error::StorageUnavailable)?;
         if before.len()>limit as u64{return Err(Error::LimitReached);}let mut bytes=vec![];(&f).take(limit as u64+1).read_to_end(&mut bytes).map_err(|_|Error::StorageUnavailable)?;
         let after=f.metadata().map_err(|_|Error::StorageUnavailable)?;let current=self.open_file(s,libc::O_RDONLY)?.ok_or(Error::Conflict)?.metadata().map_err(|_|Error::StorageUnavailable)?;
         if bytes.len()>limit||stamp(&before)!=stamp(&after)||stamp(&before)!=stamp(&current){return Err(Error::Conflict);}Ok(Some((bytes,stamp(&before))))
     }
-    pub(super)fn has_stamp(&self,name:&str,expected:&Stamp)->Result<bool>{let Some(file)=self.open_file(name,libc::O_RDONLY)?else{return Ok(false);};Ok(stamp(&file.metadata().map_err(|_|Error::StorageUnavailable)?)==*expected)}
+    pub(super)fn has_stamp(&self,name:&str,expected:&Stamp)->Result<bool>{
+        #[cfg(test)] if wal_spike::goal_row(self, name) { return Ok(wal_spike::bytes(self, name, MAX_BYTES)?.is_some_and(|(_, stamp)| stamp == *expected)); }
+        let Some(file)=self.open_file(name,libc::O_RDONLY)?else{return Ok(false);};Ok(stamp(&file.metadata().map_err(|_|Error::StorageUnavailable)?)==*expected)}
     pub(super)fn sync(&self)->Result<()>{self.check()?;self.file.sync_all().map_err(|_|Error::StorageUnavailable)}
     pub(super)fn durable(&self)->Result<()>{
         self.sync()?;
@@ -54,7 +59,9 @@ impl Dir{
         self.check()?;let mut names=vec![];
         for entry in std::fs::read_dir(format!("/proc/self/fd/{}",self.file.as_raw_fd())).map_err(|_|Error::StorageUnavailable)?{
             if names.len()>=4096{return Err(Error::LimitReached);}let entry=entry.map_err(|_|Error::StorageUnavailable)?;names.push(entry.file_name().to_str().ok_or(Error::UnsafePath)?.to_owned());
-        }Ok(names)
+        }
+        #[cfg(test)] if wal_spike::enabled(self) { wal_spike::append_names(self, &mut names)?; }
+        Ok(names)
     }
     pub(super)fn rename(&self,from:&str,to:&Dir,target:&str,new:bool)->Result<()>{
         self.check()?;to.check()?;let from=name(from)?;let target=name(target)?;
@@ -159,6 +166,10 @@ impl Store{
         if record.id!=id{return Err(Error::InvalidRecord);}Ok(Some((record,stamp)))
     }
     fn stabilize(&self,record:Record)->Receipt{
+        #[cfg(test)] if wal_spike::enabled(&self.dir) {
+            let good = wal_spike::stabilize(&self.dir, &format!("{}.json", record.id));
+            return Receipt { record, status: if good { CommitStatus::Unchanged } else { CommitStatus::Uncertain } };
+        }
         let good=self.dir.open_file(&format!("{}.json",record.id),libc::O_RDONLY).ok().flatten().is_some_and(|f|f.sync_all().is_ok())&&self.dir.durable().is_ok();
         Receipt{record,status:if good{CommitStatus::Unchanged}else{CommitStatus::Uncertain}}
     }
@@ -169,7 +180,12 @@ impl Store{
         current_guard()?;
         record.validate()?;let bytes=serde_json::to_vec(&record).map_err(|_|Error::InvalidRecord)?;
         if bytes.len()>if control{MAX_BYTES}else{MAX_BYTES-CONTROL_RESERVE}{return Err(Error::LimitReached);}
-        let target=format!("{}.json",record.id);let temp=format!(".tmp-{}",nonce()?);let file=self.dir.write_new(&temp,&bytes)?;
+        let target=format!("{}.json",record.id);
+        #[cfg(test)] if wal_spike::enabled(&self.dir) {
+            let status = wal_spike::publish(&self.dir, &target, &bytes, before, self.fault, current_guard)?;
+            return Ok(Receipt { record, status });
+        }
+        let temp=format!(".tmp-{}",nonce()?);let file=self.dir.write_new(&temp,&bytes)?;
         if let Err(error)=current_guard(){self.dir.remove_own(&temp,&file);return Err(error);}
         let current=self.dir.bytes(&target,MAX_BYTES)?;
         if current.as_ref().map(|(_,s)|s)!=before{self.dir.remove_own(&temp,&file);return Err(Error::Conflict);}
