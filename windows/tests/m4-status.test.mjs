@@ -24,7 +24,7 @@ test("M4 keeps the original inventory and closes only a proved, explicitly scope
       assert.ok(JSON.parse(read(row.closure.evidence)));
     }
   }
-  assert.deepEqual(m4.issues.filter((row) => row.state === "closed").map((row) => row.issue), [14, 54, 83, 84, 85, 86, 109]);
+  assert.deepEqual(m4.issues.filter((row) => row.state === "closed").map((row) => row.issue), [14, 54, 83, 84, 85, 86, 109, 113]);
   const requirements = JSON.parse(read("docs/status/requirements.json")).requisitos;
   assert.equal(requirements.find((row) => row.issue === 14).estado, "documentado");
   assert.equal(requirements.find((row) => row.issue === 54).estado, "decidido_sem_necessidade");
