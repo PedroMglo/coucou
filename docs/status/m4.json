@@ -5,12 +5,13 @@
   "baseBranch": "fork/main",
   "snapshotRevision": "e75149876570bc854a4f91e31d33f3ab46daa62c",
   "snapshotOpenIssues": 38,
-  "closurePolicy": "keep_open_for_owner_review",
+  "closurePolicy": "close_only_verified_scope",
   "states": [
     "pending",
     "in_progress",
     "blocked_native",
-    "ready_for_review"
+    "ready_for_review",
+    "closed"
   ],
   "issues": [
     {
@@ -69,10 +70,15 @@
     {
       "issue": 14,
       "title": "[ARC-01] Separar arquitetura, estado e histórico; atualizar prioridade para arquitetura e pets",
-      "state": "ready_for_review",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Concluído para revisão no âmbito documental: os mesmos 49 IDs, títulos e grupos; vista de estado gerada; 253 ligações a ficheiros verificadas e 448 referências privadas separadas, sem promover aceitação.",
-      "nextStep": "Rever o PR #111 e manter a proteção contra divergências; ARC-03 conserva a aceitação integral do sistema."
+      "decision": "Fechada no âmbito documental entregue no PR #111: os mesmos 49 IDs, títulos e grupos; vista de estado gerada; 253 ligações a ficheiros verificadas e 448 referências privadas separadas, sem promover aceitação instalada.",
+      "nextStep": "Manter a proteção contra divergências; ARC-03 conserva a aceitação integral do sistema.",
+      "closure": {
+        "scope": "Repository documentation and checker regressions; not installed system acceptance.",
+        "deliveredRevision": "28b55adddb00387ae733bfa72f39c76497a133cd",
+        "evidence": "docs/evidence/m4-docs/receipt.json"
+      }
     },
     {
       "issue": 15,
@@ -80,7 +86,7 @@
       "state": "in_progress",
       "dependsOn": [],
       "decision": "ADR-0007 e ADR-0008 ligam as fronteiras de transporte e de dados de política ao código e às provas; o formato persistido Policy1 foi preservado.",
-      "nextStep": "Validar a integração do port no host com o SDK nativo e ligar a decisão à prova."
+      "nextStep": "Manter decisões ligadas a código, migração e prova; o port já tem prova nativa Fedora em docs/evidence/m4-provider-fedora/receipt.json, sem aceitação instalada."
     },
     {
       "issue": 16,
@@ -118,8 +124,8 @@
         76,
         81
       ],
-      "decision": "Os cartões de chat distinguem escolhas nativas de sessão e nativeRemembered, com apresentação individual legível e ausência explícita das opções não anunciadas. allow_always/reject_always não provam âmbito de sessão. O cartão hook é pontual e oferece passagem não autorizadora ao terminal; a paridade integral permanece aberta.",
-      "nextStep": "Validar os cartões na candidata Tauri e a integração dos quatro pets; resolver opções de sessão do hook com protocolo nativo ou grants de identidade, âmbito, expiração e revogação, sem bypass para efeitos destrutivos/externos."
+      "decision": "Sondas nativas em Codex, agy e Copilot confirmaram resposta e cancelamento sem aprovar permissões. Os cartões de chat distinguem escolhas nativas e consentimento memorizado. O cartão hook explicita o âmbito pontual e permite passar ao terminal para decidir. As escolhas anunciadas pelas CLIs não estabelecem um grant de sessão.",
+      "nextStep": "Provar capacidades nativas e definir grants de sessão com identidade, âmbito, expiração e revogação; sem allow-all global nem bypass para efeitos destrutivos/externos."
     },
     {
       "issue": 20,
@@ -173,22 +179,22 @@
     {
       "issue": 25,
       "title": "[RUN-04] Recuperação, pausa, Stop e retoma após falha",
-      "state": "pending",
+      "state": "in_progress",
       "dependsOn": [
         82
       ],
-      "decision": "O runner inclui driver_closure e recuperações entre processos; ainda não executado no Fedora.",
-      "nextStep": "Validar Stop, pausa, retoma, ACK perdido e efeitos incertos no percurso nativo."
+      "decision": "O runner F2 passou 52 testes de biblioteca e um ensaio nativo de crash em Fedora, incluindo recuperação entre processos e o fecho com Stop concorrente da #113.",
+      "nextStep": "Validar os percursos restantes de retoma e reconciliação de Close e ACK na candidata, com a autoridade original."
     },
     {
       "issue": 26,
       "title": "[RUN-05] Prioridades e justiça entre trabalho manual e rotinas",
-      "state": "pending",
+      "state": "in_progress",
       "dependsOn": [
         82
       ],
-      "decision": "Não foram alteradas prioridades nem ativados objetivos históricos.",
-      "nextStep": "Provar justiça entre regras, pedidos manuais, delegações e dispositivos sem UI."
+      "decision": "A prova Fedora com Ollama sintético no loopback confirmou que a rotina assinada, o pedido explícito e a delegação financiada progridem no mesmo recurso por ordem de espera, conservando as admissões, os limites e os recibos.",
+      "nextStep": "Repetir o ensaio na candidata sem UI e provar a concorrência entre modelos e dispositivos físicos. A prova local está em docs/evidence/m4-resource-fairness/receipt.json."
     },
     {
       "issue": 27,
@@ -280,44 +286,49 @@
     {
       "issue": 54,
       "title": "[DATA-02] Decisão e eventual backend PostgreSQL",
-      "state": "ready_for_review",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Concluído no âmbito decisório atual: PostgreSQL não é requisito da entrega e não foi introduzido. Estado decidido_sem_necessidade preservado.",
-      "nextStep": "Rever a decisão de manter o backend atual; reavaliar só perante benefício medido."
+      "decision": "Fechada no âmbito decisório entregue no PR #111: manter o backend atual, sem necessidade medida de PostgreSQL. Estado decidido_sem_necessidade preservado; não foi introduzido serviço nem migração.",
+      "nextStep": "Reavaliar a adoção só perante necessidade e benefício medidos, com critérios próprios de migração, restauro e rollback.",
+      "closure": {
+        "scope": "Decision to retain existing persistence; no PostgreSQL implementation or installed acceptance claimed.",
+        "deliveredRevision": "ad712814da28eec6bbc850cf3c16c0ba1888a750",
+        "evidence": "docs/evidence/m4-provider/receipt.json"
+      }
     },
     {
       "issue": 76,
       "title": "[Spike S1] Adaptador ACP (Agent Client Protocol) para Codex ou Copilot CLI",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "Sonda sem quota (#116, windows/spikes/acp-probe): Copilot (--acp --stdio) e agy (acp) falam ACP v1; Codex não tem ACP. copilot_chat/rpc.rs já é cliente ACP; gravity_chat (stream-json) é candidato a ACP. Sem session/prompt.",
-      "nextStep": "Com autorização explícita de quota, testar sessão, aprovação e cancelamento reais (preferência agy), sem tocar no Driver."
+      "decision": "SDK ACP v1 5.6.1 testado no Fedora sem acesso à rede: 8 testes passaram, incluindo escolha pontual, cancelamento terminal e escrita parcial. Os clientes atuais passaram 34 regressões Copilot e 10 Gravity. O ensaio registou zero ticks de CPU em dois segundos e 94 dependências resolvidas para Linux.",
+      "nextStep": "Validar pelo Coucou uma ação benigna com aprovação nativa, preservar o controlo final no momento da escrita e medir remoção real de código dos adaptadores. A prova local do SDK está em docs/evidence/m4-acp-sdk/receipt.json."
     },
     {
       "issue": 77,
       "title": "[Spike S2] Cedar para avaliar 5 grants reais da admissão",
       "state": "in_progress",
       "dependsOn": [],
-      "decision": "Cedar 4.14.0 isolado: 1 890 comparações de cinco concessões reais do contrato de Sistema, sem divergências. Avaliador nativo partilhado em pets-core; Cedar não adotado em produção (ADR-0008).",
-      "nextStep": "Rever o resultado limitado a Sistema e provar paridade dos restantes ramos da admissão de objetivos no ambiente nativo antes de eventual adoção."
+      "decision": "Cedar 4.14.0 isolado coincidiu nas 1 890 comparações de Sistema e em 324 decisões nativas Fedora. A prova inclui resposta finita, delegação, planeamento sem dados selecionados e ocorrências de regras com a política de saltar. A ADR 0008 conserva a autorização nativa.",
+      "nextStep": "Rever o recibo em docs/evidence/m4-cedar-admission/receipt.json e comparar as restantes políticas de regras, recuperação, continuação, memória e divulgação."
     },
     {
       "issue": 78,
       "title": "[Spike S3] SQLite WAL como Store do pet_runtime com kill -9 por fase",
-      "state": "in_progress",
+      "state": "ready_for_review",
       "dependsOn": [],
-      "decision": "Ensaio da API C SQLite 3.46.1 documentado na issue: NOFOLLOW recusa symlinks/proc-fd e uma ligação WAL aberta não substitui o fence de identidade do diretório. Nenhuma migração do kernel.",
-      "nextStep": "Preservar fd, O_NOFOLLOW, identidade/revisão e durabilidade no desenho WAL; executar kill -9 por fase no código real."
+      "decision": "Protótipo local test/m4-wal-spike executou o Store real com SQLite WAL 3.51.2 em perfis privados. Dois SIGKILL confirmaram a visibilidade antes e depois do commit. Nas três fases do efeito nativo, JSON e WAL preservaram a tentativa incerta e recusaram a repetição. A ADR 0010 propõe manter JSON em produção: o VFS padrão não preserva a âncora por descritor.",
+      "nextStep": "Rever a ADR 0010 e o recibo na branch test/m4-wal-spike para o fecho do spike. Uma futura migração exige VFS ancorado por descritor e provas de restauro e recuperação completas."
     },
     {
       "issue": 80,
       "title": "[Spike S5] rmcp: expor 3 ferramentas do Guardian como MCP com grants por cima",
-      "state": "pending",
+      "state": "ready_for_review",
       "dependsOn": [
         110
       ],
-      "decision": "Dependência #110 é da M5; a precedência deve ser resolvida antes da adoção rmcp. Não foi criado processo residente.",
-      "nextStep": "Definir a fronteira de sonda do Guardian e testar três ferramentas MCP com grants."
+      "decision": "O spike Fedora executou três sondas nativas do Guardian por rmcp, numa sessão em memória com concessões próprias. Validou o pet e o RPM exatos, a revogação e o encerramento das tarefas. Passaram o ensaio MCP e 19 regressões. rmcp está apenas nas dependências de teste deste spike.",
+      "nextStep": "Rever a ADR 0011 e o recibo em docs/evidence/m4-guardian-mcp/receipt.json para o fecho do spike. A adoção em produção exige a fronteira de sonda da #110 e uma origem nativa de chamada."
     },
     {
       "issue": 81,
@@ -326,8 +337,8 @@
       "dependsOn": [
         109
       ],
-      "decision": "Matriz gerada de testes executados em docs/status/adapters.json; apenas quatro capacidades do transporte LM Studio têm fixtures passadas, as restantes ficam not_run.",
-      "nextStep": "Executar a matriz completa por adaptador no host e recolher evidência instalada."
+      "decision": "Matriz sintética em docs/status/adapters.json preservada. Prova nativa separada em docs/evidence/m4-ai-pets/: os quatro providers responderam; Codex, agy e Copilot confirmaram cancelamento. Ollama usou Qwen3 1.7B existente no SSD num endpoint temporário protegido, sem copiar pesos; o catálogo global vazio não significa modelos ausentes.",
+      "nextStep": "Testar os quatro pets pelo adaptador/UI do Coucou, incluindo ferramentas, consumo, falhas e cancelamento Ollama; resolver a ligação do pet ao modelo existente sem promover o endpoint temporário a configuração global."
     },
     {
       "issue": 82,
@@ -337,56 +348,81 @@
         109,
         113
       ],
-      "decision": "Runner corrigido (#115) e reexecutado no sourceRevision a7ccae0f84e6389e781ca7efd8a2e3f2d05c3aaf: local-chat 18, ollama-native 6, funded-recovery 1, peer-recovery 16, memory-recovery 2 e stop-closure 7 passaram (50/50). native-crash 1 passou na execução anterior. #113 não foi reproduzida; nenhum issue foi fechado nem a aceitação instalada afirmada.",
-      "nextStep": "Obter prova determinística/decisão para #113; depois validar janela fechada, reboot e candidata RPM."
+      "decision": "Runner corrigido (#115). A corrida #113 foi entretanto reproduzida deterministicamente e corrigida na branch fix/m4-cancel-during-io-race: 52 fixtures F2 e 1 crash privado passaram. Prova em docs/evidence/m4-cancel-race/receipt.json nessa branch; correção ainda sem commit nem integração, publicação adiada e sem aceitação instalada.",
+      "nextStep": "Rever e integrar a correção #113 quando autorizado; depois validar janela fechada, reboot e candidata RPM, sem repetir o diagnóstico já concluído."
     },
     {
       "issue": 83,
       "title": "[Defeito] Memória do renderer das Definições +44 MiB PSS vs .63",
-      "state": "blocked_native",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Bloqueio observado: sem as RPMs comparáveis, GTK/WebKit do projeto ou desktop Fedora nesta sessão; nenhuma correção por hipótese.",
-      "nextStep": "Medir quatro arranques comparáveis e localizar a retenção no renderer."
+      "decision": "A correção foi integrada em #132. Em dois pares com a .107 isolada, 90 transições e 30 s de repouso, o renderer reteve menos 5,37 e 27,52 MiB; os 35 desenhos comparados coincidiram píxel a píxel.",
+      "nextStep": "A validação em pacote candidato de 180 transições e a aceitação instalada permanecem lacunas da M4; conservar os limites em docs/evidence/m4-hub-canvas-lifecycle/receipt.json e docs/evidence/m4-renderer-memory/receipt.json.",
+      "closure": {
+        "scope": "Canvas lifecycle fix and bounded native WebKit candidate-module measurements; no candidate-package installation or installed acceptance claimed.",
+        "deliveredRevision": "25d3a6f6a864e829b4a57504e2aa0daf769d94c5",
+        "evidence": "docs/evidence/m4-hub-canvas-lifecycle/receipt.json"
+      }
     },
     {
       "issue": 84,
       "title": "[Defeito] Fallback do relay rápido do terminal sem causa demonstrada",
-      "state": "blocked_native",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Bloqueio observado: sem o peer/terminal/Wayland operacional; não foi introduzida cache nem protocolo por palpite.",
-      "nextStep": "Reproduzir o fallback com o peer vivo e o relay rápido no terminal real."
+      "decision": "GitHub fechado como concluído. A corrida de origem do relay está corrigida em eec7a571 e foi revalidada com 20 testes nativos em Fedora, além do ensaio Hyprland/WezTerm 0/3 → 3/3.",
+      "nextStep": "Verificar a paridade instalada dos adaptadores na #81.",
+      "closure": {
+        "scope": "Fast relay exit and authenticated origin capture with historical native reproduction and current Fedora regression tests.",
+        "deliveredRevision": "eec7a571390e7256d50f6f4274b52ef5bfee7c67",
+        "evidence": "docs/evidence/m4-relay-origin-review/receipt.json"
+      }
     },
     {
       "issue": 85,
       "title": "[Defeito] Cartão de permissão em Xvfb: apresentação por validar",
-      "state": "in_progress",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "A observação anterior no Hyprland encontrou Deny N e Allow Y no cartão hook, distinto dos pedidos nativos do chat. Corrigidos rótulo pontual, terminal para todos os agentes do hook, retenção em falha de handoff e legibilidade das escolhas nativas. Regressões dos construtores reais e fixture browser não equivalem a prova Tauri nem concluem a autorização de sessão.",
-      "nextStep": "Compilar por intervenção do proprietário e validar candidata Hyprland/Xvfb; concluir o protocolo/grant explícito limitado à sessão sem inventar capacidade no relay pontual."
+      "decision": "GitHub fechado como concluído. A candidata Tauri composta dos PRs #125 e #126 foi compilada em Fedora sem instalação; em Xvfb privado, mostrou comando, âmbito e controlos. Seis relays deram as respostas esperadas a pedidos sintéticos. Copilot usa o modo Assisted nativo ativado manualmente; Coucou não cria grants de sessão nem altera opções globais.",
+      "nextStep": "A validação de sessões reais e do percurso gerido Gravity continua na #19/#81.",
+      "closure": {
+        "scope": "Presentation validation of the corrected permission card and non-authorizing relay handoff in the composed Fedora/Xvfb candidate. No installed acceptance or real permission approval.",
+        "deliveredRevision": "d5afd97c315fdf63f97825e1c051beda3a9c70ed",
+        "evidence": "docs/evidence/m4-permission-cards-fedora/receipt.json"
+      }
     },
     {
       "issue": 86,
       "title": "[Defeito] Banner do aviso diário por observar no desktop operacional (DMS)",
-      "state": "blocked_native",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Bloqueio observado: o desktop DMS do utilizador não está ligado a esta sessão; nenhuma notificação real foi enviada.",
-      "nextStep": "Observar o banner no DMS operacional e ausência fora da janela autorizada."
+      "decision": "GitHub fechado como concluído. O DMS operacional mostrou “Resposta pronta” depois do único Notify sintético encaminhado dentro da janela. A execução fora da janela produziu a resposta com zero chamadas Notify.",
+      "nextStep": "Conservar o recibo e a cobertura de silêncio no âmbito AUTO-03/05.",
+      "closure": {
+        "scope": "Operational DMS banner and outside-window suppression on the .107 native candidate. The revision is the published base of the exact hashed .107 package.",
+        "deliveredRevision": "3f24f2921d40f25d2aa07ec4e4a5350476019235",
+        "evidence": "docs/evidence/m4-dms-notification/receipt.json"
+      }
     },
     {
       "issue": 109,
       "title": "Port de provider para os adaptadores de chat (base de pets-adapters)",
-      "state": "in_progress",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Port com fake, cancelamento, consumo e erros tipados; transporte real extraído para pets-adapters. CI Windows compila a integração Tauri e passa os testes aplicáveis; falta a aceitação nativa Fedora.",
-      "nextStep": "Executar testes Unix locais/runtime com o SDK Fedora e confirmar a candidata instalada."
+      "decision": "GitHub fechado como concluído. O port, o fake e o primeiro transporte real foram integrados no PR #111; 26 testes das crates e 46 testes distintos da integração passaram no Fedora.",
+      "nextStep": "Validar os restantes providers e a composição instalada nas #20, #81 e #82.",
+      "closure": {
+        "scope": "Provider port with fake, first extracted LM Studio/OpenAI-compatible transport and measured crate boundary.",
+        "deliveredRevision": "08230529d7994ae5e07453bb85625820da4289ec",
+        "evidence": "docs/evidence/m4-provider-fedora/receipt.json"
+      }
     },
     {
       "issue": 113,
       "title": "[Defeito] Cancelamento durante IO do filho F2 devolve Conflict (raro) em vez de Busy/Stopped",
-      "state": "in_progress",
+      "state": "ready_for_review",
       "dependsOn": [],
-      "decision": "Falha rara previamente observada em bound_inference_after_parent_recovery_cancel_during_io; não reproduzida em 20/20 execuções isoladas nem no peer-recovery F2 16/16. Não prova correção; sem alterar a semântica por palpite (invariante 3).",
-      "nextStep": "Adicionar sincronização determinística em torno do cancelamento do pai/fecho do filho e decidir a semântica com a ordem observada; não converter Conflict globalmente em Busy."
+      "decision": "Corrida reproduzida deterministicamente entre leitura e commit do Stop: Conflict em vez de Busy. Correção na branch fix/m4-cancel-during-io-race só repete o fecho original após comprovar Stop autenticado na mesma spec/contexto/admissão/lease; conserva Closing/DrainProof, consumo incerto e recusa nova admissão. F2 completo: 52 fixtures e 1 crash privado passaram.",
+      "nextStep": "Assinar e publicar a correção staged quando a YubiKey estiver disponível. Rever a integração antes de fechar; a aceitação instalada e de reboot permanece na #82."
     }
   ]
 }

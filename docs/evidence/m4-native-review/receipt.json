@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "delivery": "m4-native-review-r1",
+  "issues": [83, 85, 86, 82],
+  "scope": "Reconcile the remaining native defects with existing evidence and current artifact/desktop availability. No new product change, native application run or installed acceptance.",
+  "reviewedStatusRevision": "3dc047f99c4cffe47daff65805d36e3ab875a5a4",
+  "memory83": {
+    "state": "in_progress",
+    "historicalEvidence": [
+      {
+        "privateProjectReceipt": ".build/flow-view-pss-20261123/VERIFIED.json",
+        "sha256": "628c6fc4afbd98801eda7d14d5ee7b5b73f4856b5209b33c9c669b2fd79561f9",
+        "referencedDigestChecks": 36,
+        "finding": "Four fresh profiles, exact .63/.106, two first-page orders. A separate post-measurement calibration identified the settings renderer by PID/starttime. The excess was localized to Hub anonymous PSS, not its native allocation sites."
+      },
+      {
+        "privateProjectReceipt": ".build/flow-collection-20261124/VERIFIED.json",
+        "sha256": "458ea0cf3afc364302844b5c6dd06dc04642c44ffbcced54340a975f97d7347c",
+        "referencedDigestChecks": 32,
+        "finding": "After 34 transitions and cooldown, .107 retained 26 observed retired JS wrappers versus one in .63. Continuous JSC collection did not remove the difference. WeakRef reachability is not native allocation attribution."
+      },
+      {
+        "privateProjectReceipt": ".build/flow-canvas-causes-20261124/VERIFIED.json",
+        "sha256": "79e4f2ab20b853786d261f862d7239fac85524c638238521eb24a5ffb9b722c5",
+        "referencedDigestChecks": 37,
+        "finding": "A separate full collection left one wrapper. Disabling label observation or trimming retired canvases did not meaningfully reduce PSS. Suppressing new hero contexts changed navigation Hub anonymous PSS from 314.0703125 to 257.49609375 MiB, but also suppressed painting; one run per diagnostic is not a production fix."
+      },
+      {
+        "privateProjectReceipt": ".build/flow-hero-reuse-20261124/COMPARISON.json",
+        "sha256": "d33167573f007d06b09aacfb30c437982778aada247ac92e72d1c3071dc96b83",
+        "referencedDigestChecks": 26,
+        "finding": "Four generated profiles, exact .107/.108, reversed first-page orders. Reusing one canvas instead of 30 did not consistently reduce Hub navigation PSS and did not resolve the excess against .63."
+      },
+      {
+        "privateProjectReceipt": ".build/flow-hero-reuse-20261124/ART-REVIEW.json",
+        "sha256": "1107343a10cd574e535b91beac27cfa07de985bd7822d6c531fb87ea0602b6a4",
+        "referencedDigestChecks": 5,
+        "finding": "A later historical review records visible banner, particles, sprites and controls in all four final Dictionary captures. This supersedes the earlier comparison's pending-inspection flag, not its unresolved memory finding. Captures remain private."
+      }
+    ],
+    "paired108Minus107NavigationMiB": [
+      {"firstPage": "Snippets", "treePss": -3.61669921875, "hubAnonymousPss": 0.1015625},
+      {"firstPage": "Styles", "treePss": -5.04736328125, "hubAnonymousPss": -8.525390625}
+    ],
+    "currentValidation": {
+      "historicalRecordHashesChecked": 5,
+      "referencedDigestChecks": 136,
+      "digestChecksAreUniqueAcrossRecords": false,
+      "missingOrMismatched": 0,
+      "historicalMeasurementsRerun": false
+    },
+    "decision": "Keep #83 open. The four-start and renderer-localization work already exists; neither .108 nor wrapper reachability establishes a fix or a long-term bound.",
+    "nextStep": "Attribute native allocation growth in the identified Hub renderer, then measure boundedness or verify a targeted fix with painting and visibility behaviour preserved. Reuse the existing protocol and retained artifacts instead of repeating completed first-line experiments."
+  },
+  "permissionCard85": {
+    "state": "blocked_native",
+    "frontendPr": 125,
+    "hookContractPr": 126,
+    "availableBinarySha256": "fb4138733cd4cf957436e78c298a5d9d0dbdc7f9ae2a58ae7e8a842216de91e0",
+    "availableBinaryModifiedUtc": "2026-12-06T15:57:36.970662101Z",
+    "layoutDistIndexSha256": "04ec66faa669bcb9875eaec8ef0caba21283f842c70a001239d2a630391cf416",
+    "layoutDistIndexModifiedUtc": "2026-12-06T16:39:16.677007594Z",
+    "decision": "The retained native binary predates the final frontend layout. Existing native captures reproduce the old clipping, while the corrected browser fixture is not native acceptance.",
+    "nextStep": "Owner-run Tauri compilation with attested source and embedded resources; inspect real native cards and provider-specific replies. Compose the hook contract correction when testing that path. Do not equate a remembered native choice with a session-scoped grant."
+  },
+  "dailyNotification86": {
+    "state": "in_progress",
+    "desktopReadiness": {
+      "sessionReady": true,
+      "locked": false,
+      "notificationServer": "quickshell",
+      "notificationSpecification": "1.2",
+      "doNotDisturb": false,
+      "desktopConfigurationChanged": false
+    },
+    "availableIsolationTools": ["xdg-dbus-proxy", "WebKitWebDriver"],
+    "existingRunner": ".build/daily-preparation-107-20261124/native-calendar.py",
+    "existingRunnerScope": "Generated HOME/XDG, private network/display and private notification bus. Prior native runtime tests do not observe the operational DMS banner.",
+    "decision": "The previous absent-desktop blocker is obsolete. No operational notification was sent in this review; GetServerInformation and DND status are readiness checks only.",
+    "nextStep": "Reuse the native daily-rule path with synthetic data and separate runtime/socket. Review a narrowly allowed notification bridge to DMS without exposing credentials or the full session bus; observe the actual banner and no delivery outside the authorized window. A standalone notify-send is not end-to-end evidence."
+  },
+  "repositoryReferences": [
+    "docs/archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-navegacao-106-2311",
+    "docs/archive/PETS-UPSTREAM-PARITY-2026-11-11.md#flow-tela-108-2411"
+  ],
+  "relatedBranchEvidence": [
+    {"branch": "fix/m4-permission-cards", "receipt": "docs/evidence/m4-permission-cards/receipt.json", "pr": 125},
+    {"branch": "fix/m4-hook-reply-contracts", "receipt": "docs/evidence/m4-hook-contracts/receipt.json", "pr": 126},
+    {"branch": "fix/m4-cancel-during-io-race", "receipt": "docs/evidence/m4-cancel-race/receipt.json", "uncommitted": true}
+  ],
+  "publication": "deferred_by_owner",
+  "issuesClosed": [],
+  "installedAcceptance": false,
+  "limits": [
+    "Historical measurements and capture reviews were checked, not repeated or promoted to current installed acceptance.",
+    "No Tauri compilation, notification delivery, personal profile access, native consent or persistent host change occurred in this review.",
+    "The deterministic #113 fix has local F2 evidence, but remains uncommitted and unintegrated; closed-window/reboot/RPM acceptance remains in #82."
+  ]
+}

@@ -33,7 +33,7 @@
    "estado": "documentado",
    "estado_original": "documentado",
    "lacuna": "Os 49 IDs, títulos e grupos e as ligações a ficheiros dos contratos são verificados no repositório. Recibos privados, âncoras e URLs externas não foram validados; a aceitação global pertence a ARC-03.",
-   "proximo_criterio": "Rever a entrega documental do PR #111; preservar os mesmos 49 IDs e a separação entre arquitetura, estado e histórico nas alterações seguintes.",
+   "proximo_criterio": "Preservar os mesmos 49 IDs e a separação entre arquitetura, estado e histórico; entrega documental verificada no PR #111, sem aceitação global do sistema.",
    "issue": 14,
    "evidencia_documental": {
     "issue": 14,

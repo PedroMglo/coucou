@@ -8,9 +8,9 @@ const root = new URL("../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const m4 = JSON.parse(read("docs/status/m4.json"));
 
-test("M4 snapshot keeps every issue open for review and makes blockers explicit", () => {
+test("M4 keeps the original inventory and closes only a proved, explicitly scoped delivery", () => {
   assert.equal(m4.schema, 1);
-  assert.equal(m4.closurePolicy, "keep_open_for_owner_review");
+  assert.equal(m4.closurePolicy, "close_only_verified_scope");
   assert.equal(m4.issues.length, m4.snapshotOpenIssues);
   assert.equal(new Set(m4.issues.map((r) => r.issue)).size, m4.issues.length);
   for (const row of m4.issues) {
@@ -18,7 +18,17 @@ test("M4 snapshot keeps every issue open for review and makes blockers explicit"
     assert.ok(row.decision && row.nextStep);
     assert.ok(!row.dependsOn.includes(row.issue));
     for (const dependency of row.dependsOn) assert.ok(m4.issues.some((r) => r.issue === dependency) || dependency === 110);
+    if (row.state === "closed") {
+      assert.ok(row.closure.scope);
+      assert.match(row.closure.deliveredRevision, /^[a-f0-9]{40}$/);
+      assert.ok(JSON.parse(read(row.closure.evidence)));
+    }
   }
+  assert.deepEqual(m4.issues.filter((row) => row.state === "closed").map((row) => row.issue), [14, 54, 83, 84, 85, 86, 109]);
+  const requirements = JSON.parse(read("docs/status/requirements.json")).requisitos;
+  assert.equal(requirements.find((row) => row.issue === 14).estado, "documentado");
+  assert.equal(requirements.find((row) => row.issue === 54).estado, "decidido_sem_necessidade");
+  assert.notEqual(m4.issues.find((row) => row.issue === 16).state, "closed");
   assert.equal(read("docs/status/M4.md").replaceAll("\r\n", "\n"), renderM4(m4));
 });
 
