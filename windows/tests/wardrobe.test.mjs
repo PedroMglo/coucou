@@ -8,6 +8,33 @@ import {
   seasonalOutfit, wardrobeHeader,
 } from "../src/mochi/wardrobe.ts";
 import { DEFAULT_SETTINGS } from "../src/core/state.ts";
+import { drawOutfitFront, makeHead } from "../src/mochi/outfits.ts";
+
+test("the beanie paint reuses its knit outline and does not resample fixed ring angles", (t) => {
+  const noOp = () => {};
+  globalThis.Path2D = class {
+    moveTo() {}
+    lineTo() {}
+    closePath() {}
+    rect() {}
+    addPath() {}
+  };
+  t.after(() => delete globalThis.Path2D);
+  const clips = [];
+  const gradient = () => ({ addColorStop: noOp });
+  const context = {
+    clip: (path) => clips.push(path),
+    createLinearGradient: gradient,
+    createRadialGradient: gradient,
+    save: noOp, restore: noOp, translate: noOp, scale: noOp,
+    fillRect: noOp, fill: noOp, stroke: noOp, beginPath: noOp, moveTo: noOp, lineTo: noOp,
+    arc: noOp,
+  };
+  const sine = t.mock.method(Math, "sin");
+  drawOutfitFront(context, "beanie", makeHead(13, 0.3, -0.2), { presence: 1, morph: 0 });
+  assert.equal(clips.filter((clip) => clip === clips[2]).length, 2);
+  assert.ok(sine.mock.callCount() < 500, `${sine.mock.callCount()} sine calls for one small beanie`);
+});
 
 /** A local calendar day, at noon so no time zone can push it into the next one. */
 const day = (y, m, d) => new Date(y, m - 1, d, 12);
