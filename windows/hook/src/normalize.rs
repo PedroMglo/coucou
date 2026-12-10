@@ -75,8 +75,9 @@ pub fn fields(map: &mut Map<String, Value>, env: &dyn Fn(&str) -> Option<String>
     }
 
     if !map.contains_key("tool_input") {
-        // Copilot sends toolArgs as an object, or as the JSON text of one.
-        let args = match map.get("toolArgs") {
+        // Copilot sends toolArgs as an object, or as the JSON text of one; its
+        // permissionRequest sends toolInput instead.
+        let args = match map.get("toolArgs").or_else(|| map.get("toolInput")) {
             Some(Value::Object(o)) => Some(o.clone()),
             Some(Value::String(s)) => serde_json::from_str::<Value>(s)
                 .ok()
@@ -215,6 +216,14 @@ mod tests {
         let mut m = obj(json!({ "toolName": "edit", "toolArgs": { "path": "a.rs" } }));
         fields(&mut m, &no_env);
         assert_eq!(m["tool_input"]["path"], "a.rs");
+
+        // Copilot CLI 1.0.121 permissionRequest payload, as captured.
+        let mut m = obj(json!({
+            "hookName": "permissionRequest", "sessionId": "s-10", "cwd": "/tmp/w",
+            "toolName": "bash", "toolInput": { "command": "touch a.txt" }, "permissionSuggestions": []
+        }));
+        fields(&mut m, &no_env);
+        assert_eq!(m["tool_input"]["command"], "touch a.txt");
     }
 
     #[test]

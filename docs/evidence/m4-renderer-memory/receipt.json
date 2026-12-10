@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "issue": 83,
+  "version": "0.5.1-mochi.107",
+  "binarySha256": "255abbfbd9b98f268c688d7002bb49e25086195f3bee9f8602c8feb068789a0d",
+  "scope": "180 Flow page transitions in six 30-second blocks, then 60 seconds on Dictionary, using stock GC in isolated headless Wayland.",
+  "rendererIdentity": {
+    "window": "settings",
+    "pidAndStartTimeMatchedInAllSamples": true,
+    "postMeasurementCalibrationAnonDeltaMiB": 47.85
+  },
+  "hubAnonymousPss": {
+    "DICTATION": {
+      "seconds": 5.1,
+      "medianMiB": 218.08,
+      "minMiB": 127.27,
+      "maxMiB": 220.44
+    },
+    "DICTIONARY-FIRST": {
+      "seconds": 5.0,
+      "medianMiB": 250.93,
+      "minMiB": 247.91,
+      "maxMiB": 255.78
+    },
+    "DICTIONARY-RETURN": {
+      "seconds": 5.0,
+      "medianMiB": 270.55,
+      "minMiB": 268.52,
+      "maxMiB": 274.88
+    },
+    "FLOW-NAVIGATION-1": {
+      "seconds": 30.0,
+      "medianMiB": 320.77,
+      "minMiB": 271.73,
+      "maxMiB": 333.84
+    },
+    "FLOW-NAVIGATION-2": {
+      "seconds": 30.0,
+      "medianMiB": 337.89,
+      "minMiB": 326.93,
+      "maxMiB": 347.38
+    },
+    "FLOW-NAVIGATION-3": {
+      "seconds": 30.0,
+      "medianMiB": 330.44,
+      "minMiB": 326.47,
+      "maxMiB": 336.68
+    },
+    "FLOW-NAVIGATION-4": {
+      "seconds": 30.0,
+      "medianMiB": 333.87,
+      "minMiB": 331.5,
+      "maxMiB": 341.07
+    },
+    "FLOW-NAVIGATION-5": {
+      "seconds": 30.0,
+      "medianMiB": 332.2,
+      "minMiB": 329.45,
+      "maxMiB": 338.16
+    },
+    "FLOW-NAVIGATION-6": {
+      "seconds": 30.0,
+      "medianMiB": 332.52,
+      "minMiB": 330.23,
+      "maxMiB": 338.55
+    },
+    "DICTIONARY-COOLDOWN": {
+      "seconds": 60.1,
+      "medianMiB": 333.2,
+      "minMiB": 330.8,
+      "maxMiB": 335.31
+    }
+  },
+  "endMinusBeforeNavigationMappingPssMiB": {
+    "unlabelled rw-p": 55.72,
+    "[heap]": 7.02,
+    "unlabelled rwxp": 0.57,
+    "file: other": -0.08
+  },
+  "finalDictionaryAppearance": "Visible hero, sprites and particles, synthetic terms and input controls in the final capture.",
+  "privateArtifactSha256": {
+    "RESULT.json": "206d8d0fb394c950f2ae794e39f804d0ef9c1bd1c1f952b82f0f30c1e92a91b9",
+    "HUB-PROCESS-PROBE.json": "2787c1ed03b2243bc58c550fa026387a2fcdc22ea55c8cd426d85f413303e31d",
+    "NATIVE-MAPPING-TOTALS.json": "298b9f9f9e40aadf2deb720094e3beda3e0a2060d1f01ddad7b85cd017c3952e",
+    "FIRST-DICTIONARY.png": "d9b6d01f2ae3bc8070c4590375e240331836dbfc17af9dfa9f31223ec1b08e3c",
+    "LAST-DICTIONARY.png": "6727498fe8ee5835bf8d707593af9e0ab1d46369e9789dc7118467315ff64e88",
+    "DICTIONARY-COOLDOWN.json": "328e6ea2b9f9f9c2c000062690a179479c951b94db26128a1d611436dd9b8e9f"
+  },
+  "decision": "The .107 Hub stabilised after the early increase in this workload and retained a 59.81 MiB median anonymous PSS excess over .63 during cooldown. The largest end-of-run difference was in unlabelled private writable mappings.",
+  "limits": [
+    "One prolonged run per version in the current matched headless Wayland protocol. Earlier short comparisons remain separate evidence.",
+    "The uninstrumented mapping accounting distinguishes anonymous private writable mappings from the process heap. Native attribution below covers a separate instrumented run.",
+    "No product change, installed acceptance or general long-term bound."
+  ],
+  "matchedControl": {
+    "version": "0.5.1-mochi.63",
+    "binarySha256": "275faf40d00b7d3f83db3857928c4d8107e05787c827235fb61111604dac38a0",
+    "navigationCount": 180,
+    "rendererAnonCalibrationDeltaMiB": 46.67,
+    "hubAnonymousPss": {
+      "DICTATION": {
+        "seconds": 5.1,
+        "medianMiB": 183.0,
+        "minMiB": 117.19,
+        "maxMiB": 187.05
+      },
+      "DICTIONARY-FIRST": {
+        "seconds": 5.0,
+        "medianMiB": 216.02,
+        "minMiB": 212.33,
+        "maxMiB": 222.88
+      },
+      "DICTIONARY-RETURN": {
+        "seconds": 5.0,
+        "medianMiB": 238.24,
+        "minMiB": 235.59,
+        "maxMiB": 244.94
+      },
+      "FLOW-NAVIGATION-1": {
+        "seconds": 30.0,
+        "medianMiB": 251.52,
+        "minMiB": 240.56,
+        "maxMiB": 262.2
+      },
+      "FLOW-NAVIGATION-2": {
+        "seconds": 30.0,
+        "medianMiB": 257.51,
+        "minMiB": 252.38,
+        "maxMiB": 264.64
+      },
+      "FLOW-NAVIGATION-3": {
+        "seconds": 30.0,
+        "medianMiB": 260.51,
+        "minMiB": 256.14,
+        "maxMiB": 269.4
+      },
+      "FLOW-NAVIGATION-4": {
+        "seconds": 30.0,
+        "medianMiB": 266.01,
+        "minMiB": 261.19,
+        "maxMiB": 274.08
+      },
+      "FLOW-NAVIGATION-5": {
+        "seconds": 30.0,
+        "medianMiB": 265.43,
+        "minMiB": 260.82,
+        "maxMiB": 272.51
+      },
+      "FLOW-NAVIGATION-6": {
+        "seconds": 30.0,
+        "medianMiB": 266.43,
+        "minMiB": 262.6,
+        "maxMiB": 277.29
+      },
+      "DICTIONARY-COOLDOWN": {
+        "seconds": 60.0,
+        "medianMiB": 273.39,
+        "minMiB": 264.8,
+        "maxMiB": 277.79
+      }
+    },
+    "candidateMinusControlCooldownMedianMiB": 59.81,
+    "candidateMinusControlEndMappingPssMiB": {
+      "unlabelled rw-p": 65.55,
+      "[heap]": -5.26,
+      "unlabelled rwxp": 0.2,
+      "file: other": 0.32
+    },
+    "finalDictionaryAppearance": "Visible hero, sprites and particles, synthetic terms and input controls in the final capture.",
+    "privateArtifactSha256": {
+      "RESULT.json": "2d1349ccac1bf946e7475b49a0c14489ab49fc1f13c606416b5ff530a86c19fb",
+      "HUB-PROCESS-PROBE.json": "f1481c2654e3f5cc4eb3f5bc97ae27ae536e03541e0d9cedb63aa422257e9baf",
+      "NATIVE-MAPPING-TOTALS.json": "69213f4797311e6bf2d08fdf4666f3cec60ef8dc52e3e6282707deb0a51ca20c",
+      "FIRST-DICTIONARY.png": "d996f7bd79c139385c29d089f0c5160df2a3a40c66e52229afdd05d300b313cd",
+      "LAST-DICTIONARY.png": "c5b351a1eae7bcf07cde18c202ce1f47203845f70766ff2fb0a89827e37bd6b8",
+      "DICTIONARY-COOLDOWN.json": "ddbeb48252e1078f67c1031bf5dee8b41e4719a39f09e7f9521347f0df4c30e0"
+    }
+  },
+  "nativeMappingAttribution": {
+    "scope": "Matched 90-transition runs with 12-second cooldown in the same private headless Wayland setup. The temporary preload logged mapping, unmapping and remapping calls in each WebKit WebProcess.",
+    "method": "Replay successful mapping calls and join complete anonymous private writable VMAs by address and renderer PID/start time. Count a call site only when the entire VMA has the same owner at the checkpoint and 100 ms earlier. Unmatched or unstable ranges remain unresolved.",
+    "javascriptCoreBuildId": "a1566c1197fe242ef8359cd87b73d556506ee3d6",
+    "allocation": {
+      "library": "libjavascriptcoregtk-4.1.so.0",
+      "symbol": "pas_page_malloc_try_allocate_without_deallocating_padding",
+      "mmapCallOffset": "0x1b4c09c",
+      "returnOffset": "0x1b4c0a1",
+      "symbolEvidence": "Fedora embedded mini debug symbols and the direct mmap call in the same installed ELF, inspected offline."
+    },
+    "versions": {
+      ".63": {
+        "binarySha256": "275faf40d00b7d3f83db3857928c4d8107e05787c827235fb61111604dac38a0",
+        "rendererMappingEvents": 1005,
+        "checkpoints": {
+          "before": {
+            "anonymousPrivateWritablePssKiB": 143084,
+            "exactLibpasSitePssKiB": 28632,
+            "unresolvedPssKiB": 113800
+          },
+          "FLOW-NAVIGATION-1": {
+            "anonymousPrivateWritablePssKiB": 147348,
+            "exactLibpasSitePssKiB": 30568,
+            "unresolvedPssKiB": 116124
+          },
+          "FLOW-NAVIGATION-2": {
+            "anonymousPrivateWritablePssKiB": 151944,
+            "exactLibpasSitePssKiB": 32984,
+            "unresolvedPssKiB": 118304
+          },
+          "FLOW-NAVIGATION-3": {
+            "anonymousPrivateWritablePssKiB": 157940,
+            "exactLibpasSitePssKiB": 36916,
+            "unresolvedPssKiB": 120368
+          },
+          "after-cooldown": {
+            "anonymousPrivateWritablePssKiB": 157988,
+            "exactLibpasSitePssKiB": 36964,
+            "unresolvedPssKiB": 120368
+          }
+        },
+        "privateArtifactSha256": {
+          "result": "f125b710e49e903c97b157ad5e232e43d6ca82ff28fa6ea68579d22a256a1a0d",
+          "rendererCalibration": "aa8dbebcc3a6ef4be0bec97668f8ae59d8542a7fbeb0590ebef92d025b6f4a4d",
+          "rendererMappingTrace": "05133eb81711068c6e5f61302bbc5591971ec89194ebcb7c54f11175d9da9327",
+          "attribution": "4fa7cb054a2730cce147724fd3960d12e804424efc6daba06bdb0eba13fcc210"
+        }
+      },
+      ".107": {
+        "binarySha256": "255abbfbd9b98f268c688d7002bb49e25086195f3bee9f8602c8feb068789a0d",
+        "rendererMappingEvents": 1104,
+        "checkpoints": {
+          "before": {
+            "anonymousPrivateWritablePssKiB": 171240,
+            "exactLibpasSitePssKiB": 28948,
+            "unresolvedPssKiB": 141688
+          },
+          "FLOW-NAVIGATION-1": {
+            "anonymousPrivateWritablePssKiB": 223044,
+            "exactLibpasSitePssKiB": 43632,
+            "unresolvedPssKiB": 178808
+          },
+          "FLOW-NAVIGATION-2": {
+            "anonymousPrivateWritablePssKiB": 241064,
+            "exactLibpasSitePssKiB": 59400,
+            "unresolvedPssKiB": 181060
+          },
+          "FLOW-NAVIGATION-3": {
+            "anonymousPrivateWritablePssKiB": 255000,
+            "exactLibpasSitePssKiB": 71348,
+            "unresolvedPssKiB": 183048
+          },
+          "after-cooldown": {
+            "anonymousPrivateWritablePssKiB": 255968,
+            "exactLibpasSitePssKiB": 72132,
+            "unresolvedPssKiB": 183208
+          }
+        },
+        "privateArtifactSha256": {
+          "result": "cddaf2caad5895b5dd4e366fa4ade4dc3ea7aeb4211b274c58b90e431913a2f6",
+          "rendererCalibration": "9cd30b5b0b54c94f8c1718118070cfc3a941738e8cad381a6ea0a65ce87bc55c",
+          "rendererMappingTrace": "50cbd10096575e1c9914e5bf006ffadd416d366d67c801bdcc15db1e863ea03b",
+          "attribution": "c585bb03c66285e3eaa07322df727caceba4a9c5e36a94b278ac6672e172445f"
+        }
+      }
+    },
+    "differentialGrowthMiB": {
+      "totalAnonymousPrivateWritable": 68.19,
+      "exactLibpasSite": 34.04,
+      "unresolved": 34.13
+    },
+    "stackExample": {
+      "scope": "Separate .107 run with 30 transitions. One stack captured at the reservation site after initial navigation setup.",
+      "caller": "operationNewArrayWithSize → JSC::JSArray::tryCreate → JSC::LocalAllocator::allocateSlowCase → JSC::BlockDirectory::tryAllocateBlock → libpas",
+      "reservedMiB": 32,
+      "containedAnonymousPrivateWritablePssAtCooldownKiB": 492,
+      "privateSymbolizedStackSha256": "00729f361a3078fbe5e6eebca6888b711c18cc7c2e55430379c712ab000bc56c"
+    },
+    "privateProbeSourcesSha256": {
+      "trace.c": "38856685f5c38277b4b93accf4ecb8a83a19e14089e8b927768ee3949d6b01dd",
+      "trace.so": "2353efb17908c990ae3e4408060f15f5cafb61959cf0bbca7d1bef4992f15255",
+      "run.py": "1bd75684e454b10a6f524fbeb5d64ec38ea04415d0df828439681cdb3a8a7d37",
+      "attribute.py": "1605bf405ff80021ee9d42bea519092188885e6fcf35da94dffc95d9d6ab578f",
+      "stacks/trace.c": "04f597fdc9a1413e554c4e10e8dc1ea75a39518c2d73db76357b88536adad7e5",
+      "stacks/trace.so": "8728af4dbe0609b9413dedeed7d06a632f0389c83b9d3de0760333bbaaac1aa5",
+      "stacks/symbols.py": "d10e88aff92e45c7d91bfedf4a56881758822c68d8c433a95b3aa495224acddb"
+    },
+    "limits": [
+      "The instrumented runs are distinct from the 180-transition comparison and are not measurements of the original 59.81 MiB result.",
+      "A mapping call identifies the origin of the reservation. It cannot identify every client or live object later backed by that region.",
+      "The single Array stack demonstrates one reservation. Its 492 KiB resident share does not account for the overall excess.",
+      "No product change, host setting change or application installation."
+    ]
+  },
+  "fourStartReproduction": {
+    "sourceDate": "2026-11-24T09:28:59.516889+00:00",
+    "sourceReceiptSha256": "458ea0cf3afc364302844b5c6dd06dc04642c44ffbcced54340a975f97d7347c",
+    "scope": "Two matched pairs in private Sway, one pair per collector mode. These precede the separate 180-transition stock-collector comparison and the mapping trace.",
+    "verifiedArtifactHashes": 32,
+    "starts": [
+      {
+        "version": "0.5.1-mochi.63",
+        "collection": "normal",
+        "binarySha256": "275faf40d00b7d3f83db3857928c4d8107e05787c827235fb61111604dac38a0",
+        "transitionsObserved": 34,
+        "detachedWrappersReachable": 1,
+        "hubAnonymousPssMiB": {
+          "DICTATION": 187.16,
+          "DICTIONARY-FIRST": 223.09,
+          "FLOW-NAVIGATION": 269.27,
+          "DICTIONARY-COOLDOWN": 274.18
+        },
+        "launchSha256": "8cef4b39e58533ee47e169a6f9f48c597230f793b87da2d751e6c2f8facfb56a"
+      },
+      {
+        "version": "0.5.1-mochi.107",
+        "collection": "continuous",
+        "binarySha256": "255abbfbd9b98f268c688d7002bb49e25086195f3bee9f8602c8feb068789a0d",
+        "transitionsObserved": 34,
+        "detachedWrappersReachable": 26,
+        "hubAnonymousPssMiB": {
+          "DICTATION": 220.32,
+          "DICTIONARY-FIRST": 246.52,
+          "FLOW-NAVIGATION": 316.81,
+          "DICTIONARY-COOLDOWN": 326.23
+        },
+        "launchSha256": "6ab24139d3efe227e3047080a84b5e8495f22de0a6796a155767d9cfac2f3439"
+      },
+      {
+        "version": "0.5.1-mochi.63",
+        "collection": "continuous",
+        "binarySha256": "275faf40d00b7d3f83db3857928c4d8107e05787c827235fb61111604dac38a0",
+        "transitionsObserved": 34,
+        "detachedWrappersReachable": 1,
+        "hubAnonymousPssMiB": {
+          "DICTATION": 187.02,
+          "DICTIONARY-FIRST": 217.29,
+          "FLOW-NAVIGATION": 271.52,
+          "DICTIONARY-COOLDOWN": 273.15
+        },
+        "launchSha256": "e7f570a1da5aa0fa173c8b89a882d46be03af0c1052dc9fcd4854065c8880367"
+      },
+      {
+        "version": "0.5.1-mochi.107",
+        "collection": "normal",
+        "binarySha256": "255abbfbd9b98f268c688d7002bb49e25086195f3bee9f8602c8feb068789a0d",
+        "transitionsObserved": 34,
+        "detachedWrappersReachable": 26,
+        "hubAnonymousPssMiB": {
+          "DICTATION": 219.49,
+          "DICTIONARY-FIRST": 251.59,
+          "FLOW-NAVIGATION": 321.08,
+          "DICTIONARY-COOLDOWN": 330.25
+        },
+        "launchSha256": "374461d802ac4d278a59ccf6b0dd2eb11ca17d8b91a23e9c23a3308db721bbb4"
+      }
+    ]
+  },
+  "documentedLimit": {
+    "workload": "One uninstrumented matched pair of exact .63 and .107 binaries with 180 navigations and a 60-second cooldown.",
+    "observation": "The last three 30-second navigation blocks on .107 had median anonymous renderer PSS from 332.20 to 333.87 MiB. The following 60-second Dictionary median was 333.20 MiB, 59.81 MiB above .63.",
+    "attribution": "The separate matched mapping trace attributed 34.04 MiB of the 68.19 MiB differential growth in private writable anonymous mappings to exact libpas reservation sites. The reservation does not identify every live client.",
+    "decision": "Document the observed cost and keep the Flow art. The .108 canvas reuse trial preserved painting but did not remove the excess. This evidence establishes the measured workload's plateau and leaves longer-scenario bounds and a product fix open.",
+    "caseForReview": "The issue permits documenting a limit. The limit is a measured workload result, not a memory ceiling or installed acceptance."
+  }
+}

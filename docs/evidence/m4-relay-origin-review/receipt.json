@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "delivery": "m4-relay-origin-review-r1",
+  "issues": [84, 81],
+  "scope": "Reconcile the stale 17 November relay-origin defect with its already integrated fix and later native evidence. No new product change or protocol.",
+  "deliveredRevision": "eec7a571390e7256d50f6f4274b52ef5bfee7c67",
+  "reviewedRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "platform": "Fedora 44, Linux x86_64",
+  "compiler": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+  "sourceFilesSha256": {
+    "windows/src-tauri/src/platform/linux_focus.rs": "b1a4a1cacb5d23e50cfcd557861aa644c34188b5edcebdb769ef85bee9114582",
+    "windows/src-tauri/src/pipe.rs": "fd99af545684a6c53f830447289309bb9190ed34b998bcebf74e604c912317a8",
+    "windows/src-tauri/src/session_window.rs": "df5f0a055ebd021fdfc09e9afc9d52eb5f1bac63b9672624921ebf99ad195a63"
+  },
+  "causeAndFix": {
+    "failure": "The relay exits and is reaped after the server accepts queued bytes but before deferred payload decoding reads /proc.",
+    "existingFix": "Capture the socket-authenticated relay and original parent/starttime at accept only when data is already queued; validate the witnessed parent's starttime before completing ancestry.",
+    "intentionalFallback": "Without a usable authenticated origin, open only the session folder. An idle accepted connection does not acquire focus authority retrospectively.",
+    "carryForwardReview": "linux_focus.rs is unchanged since deliveredRevision. Later pipe.rs changes leave the Linux origin capture, deferred ancestry and note_session_window paths unchanged. session_window.rs changes only the visibility of MAX_SESSIONS and valid_session."
+  },
+  "currentValidation": {
+    "command": "cargo test --offline --locked -p coucou --lib -- platform::linux_focus:: session_window:: --test-threads=1",
+    "buildProtocol": "Pinned project environment; storage-governance build-run; existing target and compatibility lock.",
+    "passed": 20,
+    "failed": 0,
+    "ignored": 0,
+    "privateLogSha256": "49e8dd84788d827674c423b742ee8860817426c969a5667e2c3ef580924bd578",
+    "coverage": "Actual child reap and retained parent, stale starttime refusal, ancestry boundaries, backend/session isolation and native-window selection."
+  },
+  "existingNativeEvidence": {
+    "qualification": "Historical private native runs reviewed, not re-executed in this delivery. No screenshots or personal profiles published.",
+    "development": {
+      "privateProjectReceipt": ".build/fast-relay-origin-20261121/NATIVE-DEVELOPMENT-VERIFIED.json",
+      "sha256": "775c8a9360e3d36fc300bc37778ffde57eac68a0ac0637cbc808e5156a36e26b",
+      "platform": "Private Hyprland 0.57.2 with real WezTerm and distributive coucou-hook",
+      "bufferedBefore": {"nativeFocusVerified": false, "exactFolderFallback": true},
+      "bufferedAfter": {"nativeFocusVerified": true, "closedTerminalFallbackVerified": true},
+      "idleAfter": {"nativeFocusVerified": false, "exactFolderFallback": true},
+      "fastRelayBefore": {"passed": 0, "trials": 3},
+      "fastRelayAfter": {"passed": 3, "trials": 3}
+    },
+    "intermediateX11": {
+      "privateProjectReceipt": ".build/fast-relay-origin-20261121/FOCUSED-SCOPE.json",
+      "sha256": "26e8083c2dcaae5759608ac58b19cabc0eda3001641ae22058516da6b7212df5",
+      "focusPassed": 4,
+      "trials": 5,
+      "fallbackObserved": true,
+      "qualification": "This earlier intermediate result was not perfect and is not silently discarded."
+    },
+    "rpm62": {
+      "privateProjectReceipt": ".build/pet-goal-execution-next-r1/release62-calcom-x11-20261121/DELIVERY-TECHNICAL.json",
+      "sha256": "41c3db33e9fe67951b8eee502f8957d02bef4cdf07b8b7b3d0a80851cc6c98d1",
+      "binarySha256": "a4fd2bc26737bc1369701885b8e91ad889284103ce6bc7b959cac37f1675de5f",
+      "documentedX11Series": [5, 5],
+      "documentedWayland": "Backend-specific session terminal and chat button focus passed; originless connections retain folder fallback."
+    }
+  },
+  "repositoryReferences": [
+    "docs/archive/PETS-VALIDATION.md#relay-origem-2111",
+    "docs/archive/PETS-VALIDATION.md#rpm62-nativo-2111",
+    "docs/archive/PETS-UPSTREAM-PARITY-2026-11-11.md#ilha-terminal-1711"
+  ],
+  "issueClosed": false,
+  "publication": "deferred_by_owner",
+  "installedAcceptance": false,
+  "limits": [
+    "Current validation is library-level; there was no new app, desktop, installed RPM or reboot acceptance.",
+    "The old November 17 result alone is not the latest evidence; later red/green native comparison explains the captured-origin race.",
+    "The original queued-data condition remains required; no promise that an exited, unauthenticated or idle sender can select a window.",
+    "Broader current/installed adapter parity remains in #81."
+  ]
+}

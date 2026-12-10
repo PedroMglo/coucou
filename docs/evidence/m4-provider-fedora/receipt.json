@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "delivery": "m4-provider-fedora-r1",
+  "issues": [109, 20, 81, 82],
+  "scope": "Provider port, fake, first extracted LM Studio/OpenAI-compatible HTTP text transport and native host integration; not all adapters or installed product acceptance.",
+  "deliveredRevision": "08230529d7994ae5e07453bb85625820da4289ec",
+  "implementationRevision": "ad712814da28eec6bbc850cf3c16c0ba1888a750",
+  "testedBaseRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "testedWorkingTreeDirty": true,
+  "runtimeDelta": {
+    "scope": "Concurrent Stop read/commit correction tracked separately in #113; provider/chat source unchanged.",
+    "windows/src-tauri/src/pet_runtime/funded_response_driver.rs": "52cc0ca42f7cad6d2b418c82a50f22c9bda141a1f7db828c534b2f35d3c3fb88",
+    "windows/src-tauri/src/pet_runtime/driver_closure_tests.rs": "b6448971467ee5a744df5ed437a0a323c1f18d541b6068809029f13ca6249e17"
+  },
+  "platform": "Fedora 44, Linux x86_64",
+  "compiler": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+  "sdkId": "e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6",
+  "buildProtocol": "Pinned projectEnvironment; storage-governance build-run; existing target and compatibility lock; offline/locked; RUST_MIN_STACK=4194304.",
+  "sourceFilesSha256": {
+    "windows/Cargo.lock": "242e75513e2e0fa1c1284028e35c033eac79657c08622aff9b656b718be54ff4",
+    "windows/src-tauri/src/local_chat.rs": "cc9e66362f1bc4cfb5b16b5e6577f7ac98c1f8b06cb2117aa8e121893bf73009",
+    "windows/src-tauri/src/openai_compat.rs": "75d270106fa8d2994c36bae06b27394ace95c3284e2fa7fcb00b34797496462a",
+    "windows/crates/pets-core/src/provider.rs": "659229342778f05d40d8ee5b2d17e98f27119f700bcc73b25e66e8d116ad4689",
+    "windows/crates/pets-adapters/src/openai.rs": "cfd18e9ebbcf3c3781dfe9d7e30370ed8681eb3aa5908b3e7e2ef7fe1e2b3d18"
+  },
+  "nativeTests": {
+    "crates": {
+      "command": "cargo test --offline --locked -p pets-core -p pets-adapters",
+      "petsCorePassed": 16,
+      "petsAdaptersPassed": 10,
+      "failed": 0,
+      "ignored": 0
+    },
+    "host": {
+      "referenceRunnerCases": {
+        "local_chat::tests::": 18,
+        "local_chat::runtime_ollama::tests::": 6
+      },
+      "remainingCommand": "cargo test --offline --locked -p coucou --lib -- local_chat:: openai_compat:: --skip local_chat::tests:: --skip local_chat::runtime_ollama::tests:: --test-threads=1",
+      "remainingPassed": 22,
+      "totalUniquePassed": 46,
+      "failed": 0,
+      "ignored": 0,
+      "compilerWarnings": 181
+    }
+  },
+  "measurement": {
+    "command": "node windows/scripts/measure-provider-boundary.mjs",
+    "method": "lexical-direct-crate-references-including-tests",
+    "localChat": {"files": 1, "lines": 1143, "directHostModules": 16},
+    "openaiCompat": {"files": 1, "lines": 601, "directHostModules": 10},
+    "petsCore": {"files": 7, "lines": 941, "directHostModules": 0},
+    "petsAdapters": {"files": 3, "lines": 662, "directHostModules": 0},
+    "limit": "Not a transitive dependency/SCC analysis; the conversation adapters remain host glue."
+  },
+  "lint": {
+    "nativeClippy": {
+      "exitCode": 1,
+      "reason": "cargo-clippy is not installed for the native stable 1.96.1 toolchain; no global installation or toolchain change made."
+    },
+    "existingPureRustCi": {
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/PedroMglo/coucou/actions/runs/47674846387/job/146162145962",
+      "scope": "Unchanged provider crates; Clippy -D warnings and the existing formatter check with Rust 1.94.0."
+    },
+    "localFormatter": {
+      "toolchain": "Existing Rust 1.88.0",
+      "files": ["windows/crates/pets-core/src/provider.rs", "windows/crates/pets-core/src/system_access.rs", "windows/crates/pets-adapters/src/lib.rs"],
+      "exitCode": 0
+    }
+  },
+  "closure": {
+    "issue": 109,
+    "state": "deferred_by_owner",
+    "scope": "All three original implementation criteria, already merged in #111: provider trait/fake, first real adapter through the port, dependency measurement and justified crate extraction.",
+    "remainingAcceptanceIssues": [20, 81, 82],
+    "reason": "The owner's current instruction permits closing verified delivered scopes; installed/live-provider acceptance is not claimed or removed from its dedicated issues."
+  },
+  "issueClosed": false,
+  "installedAcceptance": false,
+  "liveProviders": "not_run; no real inference or account quota used",
+  "milestoneClosed": false,
+  "limits": [
+    "The earlier Debian receipt remains unchanged; this is supplemental native Fedora evidence.",
+    "No candidate RPM, personal profile migration, desktop acceptance or PC reboot.",
+    "Native Ollama and cloud function-call paths remain on their existing transports; no claim that all adapters were extracted.",
+    "The existing complete-SSE-line 1 MiB bound remains the deliberate behavior clarification recorded in ADR-0007."
+  ]
+}
