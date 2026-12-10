@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "sourceRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "dirty": true,
+  "mode": "fixtures",
+  "cases": [
+    {
+      "case": "local-chat",
+      "filter": "local_chat::tests::",
+      "returncode": 0,
+      "passed": 18,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "case": "ollama-native",
+      "filter": "local_chat::runtime_ollama::tests::",
+      "returncode": 0,
+      "passed": 6,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "case": "funded-recovery",
+      "filter": "pet_runtime::lease_controller::message_controller::tests::delegation_tests::funding_tests::funded_inference_tests::peer_iteration_driver_tests::peer_publication_recovery_tests::process_tests::selected_memory_process_recovery_tests::funded_planning_recovery::funded_planning_real_process_handoff_preserves_original_escrow_and_late_revocation",
+      "returncode": 0,
+      "passed": 1,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "case": "peer-recovery",
+      "filter": "pet_runtime::lease_controller::message_controller::tests::delegation_tests::funding_tests::funded_inference_tests::peer_iteration_driver_tests::peer_publication_recovery_tests::process_tests::",
+      "returncode": 0,
+      "passed": 16,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "case": "memory-recovery",
+      "filter": "pet_runtime::lease_controller::message_controller::tests::delegation_tests::funding_tests::funded_inference_tests::peer_iteration_driver_tests::peer_publication_recovery_tests::process_tests::selected_memory_process_recovery_tests::",
+      "returncode": 0,
+      "passed": 2,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "case": "stop-closure",
+      "filter": "pet_runtime::lease_controller::dispatcher::closure::tests::",
+      "returncode": 0,
+      "passed": 9,
+      "failed": 0,
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "scope": "original native library fixtures; no installed desktop or reboot acceptance",
+  "installedAcceptance": false,
+  "issuesClosed": false
+}

@@ -419,10 +419,15 @@
     {
       "issue": 113,
       "title": "[Defeito] Cancelamento durante IO do filho F2 devolve Conflict (raro) em vez de Busy/Stopped",
-      "state": "ready_for_review",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Corrida reproduzida deterministicamente entre leitura e commit do Stop: Conflict em vez de Busy. Correção na branch fix/m4-cancel-during-io-race só repete o fecho original após comprovar Stop autenticado na mesma spec/contexto/admissão/lease; conserva Closing/DrainProof, consumo incerto e recusa nova admissão. F2 completo: 52 fixtures e 1 crash privado passaram.",
-      "nextStep": "Assinar e publicar a correção staged quando a YubiKey estiver disponível. Rever a integração antes de fechar; a aceitação instalada e de reboot permanece na #82."
+      "decision": "A corrida entre leitura e commit do Stop foi reproduzida deterministicamente. A correção em 91119c4 só converte Conflict em Busy após reler um Stop autenticado na mesma spec/contexto/admissão/lease; conserva Closing/DrainProof e consumo, sem repetir IO nem substituir nova admissão. O teste dirigido e as 52 fixtures F2 passaram sobre a base atual.",
+      "nextStep": "A aceitação instalada e de reboot permanece na #82; este fecho não altera grants, consumo, efeitos já enviados nem a aceitação global do F2.",
+      "closure": {
+        "scope": "Deterministic cancellation race and cleanup-only retry for the original authenticated Stop/Closing; no installed acceptance or reboot validation.",
+        "deliveredRevision": "91119c4cb4d44308ac0d36229375ca448633a988",
+        "evidence": "docs/evidence/m4-cancel-race/receipt.json"
+      }
     }
   ]
 }

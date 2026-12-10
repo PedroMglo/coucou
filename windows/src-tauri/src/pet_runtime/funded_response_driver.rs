@@ -3,6 +3,9 @@
 use super::*;
 impl Driver{
  pub(super)fn sync_funded_stop(&self)->model::Result<bool>{
+  self.sync_funded_stop_before_commit(|_|{})
+ }
+ pub(super)fn sync_funded_stop_before_commit(&self,before_commit:impl FnOnce(&Record))->model::Result<bool>{
   let g=self.store.read_control(&self.owner.lease().goal_id,&self.owner.live.spec.owner.pet_id)?;
   if g.admissions.last().is_none_or(|r|model::fingerprint(&r.spec).ok()!=model::fingerprint(&self.owner.live.spec).ok()){return Err(model::Error::Conflict);}
   // Pause is a common authority-reducing control. A concurrent Cancel remains
@@ -10,10 +13,26 @@ impl Driver{
   let reason=self.authority()?.recorded_stop_reason(&self.owner.live.spec,&self.owner.live.proof).map_err(crate::pet_runtime::authority::Failure::control_error)?;
   let cancel=reason==Some(crate::pet_runtime::leases::StopReason::Cancel);
   if g.state==model::State::Leased||g.state==model::State::Stopping&&cancel&&g.admissions.last().is_some_and(|r|r.stop_reason!=reason){
-   let receipt=crate::pet_runtime::authority_store::mutate_with_authority(self.store.as_ref(),&self.owner.live.authority_path,&g.id,&g.spec.owner.pet_id,&g.revision,format!("funded-response-close-{}-{}",self.owner.lease().id,if cancel{"cancel"}else{"pause"}),if cancel{model::Action::Cancel}else{model::Action::Pause},crate::assistant_memory::now())?;
+   before_commit(&g);
+   let receipt=match crate::pet_runtime::authority_store::mutate_with_authority(self.store.as_ref(),&self.owner.live.authority_path,&g.id,&g.spec.owner.pet_id,&g.revision,format!("funded-response-close-{}-{}",self.owner.lease().id,if cancel{"cancel"}else{"pause"}),if cancel{model::Action::Cancel}else{model::Action::Pause},crate::assistant_memory::now()){
+    // Only a signed Stop on this original admission permits another cleanup
+    // attempt. The caller retains its drain proof; no effect is retried.
+    Err(model::Error::Conflict)if self.original_stop_advanced(&g)?=>return Err(model::Error::Busy),
+    result=>result?,
+   };
    if receipt.status==CommitStatus::Uncertain{return Err(model::Error::StorageUnavailable);}
   }
   Ok(cancel)
+ }
+ fn original_stop_advanced(&self,source:&Record)->model::Result<bool>{
+  use crate::pet_runtime::leases::StopReason::{Pause,Cancel};
+  let current=self.store.read_control(&source.id,&source.spec.owner.pet_id)?;
+  if current.revision==source.revision||current.spec!=source.spec||current.execution_context!=source.execution_context{return Ok(false);}
+  let Some(row)=current.admissions.last()else{return Ok(false);};
+  if row.lease.as_ref()!=Some(self.owner.lease())||model::fingerprint(&row.spec)?!=model::fingerprint(&self.owner.live.spec)?{return Ok(false);}
+  if !matches!((current.state,row.stop_reason),(model::State::Stopping|model::State::Paused,Some(Pause))|(model::State::Stopping|model::State::Cancelled,Some(Cancel))){return Ok(false);}
+  let signed=self.authority()?.recorded_stop_reason(&self.owner.live.spec,&self.owner.live.proof).map_err(crate::pet_runtime::authority::Failure::control_error)?;
+  Ok(signed==row.stop_reason||signed==Some(Cancel)&&row.stop_reason==Some(Pause))
  }
  async fn close_funded_response(&self,phase:Phase,reason:&str)->model::Result<()>{
   self.finish(phase,1,Some(reason)).await

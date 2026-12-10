@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "delivery": "m4-cancel-race-r1",
+  "issues": [113, 82],
+  "baseRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "platform": "Fedora 44, Linux x86_64",
+  "compiler": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+  "sdkId": "e4a6195572a0a833c484ead53265c4cf50d56711530dcd25d91262a3fb7f62a6",
+  "buildProtocol": "Pinned projectEnvironment; storage-governance build-run; existing target and compatibility lock; offline/locked; RUST_MIN_STACK=4194304.",
+  "sourceFilesSha256": {
+    "windows/src-tauri/src/pet_runtime/funded_response_driver.rs": "52cc0ca42f7cad6d2b418c82a50f22c9bda141a1f7db828c534b2f35d3c3fb88",
+    "windows/src-tauri/src/pet_runtime/driver_closure_tests.rs": "b6448971467ee5a744df5ed437a0a323c1f18d541b6068809029f13ca6249e17",
+    "linux/test-m4-reference.py": "65a0a1a85f4789687ff7d7b285d4e7ce90cd8dadca77b58838649a5814e91bf7"
+  },
+  "reproduction": {
+    "test": "concurrent_cancel_between_stop_read_and_commit_retries_only_the_original_closure",
+    "synchronization": "Apply the actual Cancel authority/Goal mutation after the driver's Stop read and before its conditional commit.",
+    "beforeFix": {
+      "passed": 0,
+      "failed": 1,
+      "expected": "Some(Busy)",
+      "actual": "Some(Conflict)",
+      "privateLogSha256": "ef52e47a74ff1029298ae08163b099e87f6304c337296cdfd63dced3842cf4e3",
+      "scope": "Initial deterministic regression before the production fix; final test additionally asserts retained Closing identity and drain completion."
+    },
+    "afterFix": {
+      "closureSuitePassed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "privateLogSha256": "95eb7740a8bb169a35fa3c813627908ab1a7c01f6213562d202e96d5f48b9128"
+    },
+    "assertions": [
+      "Cancel signed before or during the read/commit window becomes a cleanup-only Busy.",
+      "The original Closing and DrainProof remain retained, with unchanged consumption and no provider capture.",
+      "The retained closure finishes Cancelled/Stopped without completion or a new admission, and retires its resource once.",
+      "A replacement admission of the same Goal remains Conflict and its persisted bytes are unchanged."
+    ]
+  },
+  "semantics": {
+    "retry": "Only after re-reading an authenticated Stop with unchanged spec/context and the original admission/lease; signed Cancel may lead its Pause projection.",
+    "unchanged": "Existing bounded Closing retry; no new authority, approval, budget, IO replay or persistent format.",
+    "adr": "No new decision: this implements the existing common closure contract in PET-DETERMINISTIC-RUNTIME.md."
+  },
+  "reference": {
+    "fixtures": {
+      "command": "python3 linux/test-m4-reference.py --mode fixtures --sdk-id <sdkId> --target <pinned-target> --compatibility-lock <existing-lock>",
+      "passed": 52,
+      "failed": 0,
+      "receipt": "docs/evidence/m4-cancel-race/f2-fixtures.json",
+      "includesClosureSuite": true
+    },
+    "nativeCrash": {
+      "command": "python3 linux/test-m4-reference.py --mode native-crash --sdk-id <sdkId> --target <pinned-target> --compatibility-lock <existing-lock>",
+      "passed": 1,
+      "failed": 0,
+      "receipt": "docs/evidence/m4-cancel-race/f2-native-crash.json",
+      "scope": "Real child process crash and private fixture effect; no personal system state changed."
+    },
+    "hostCompilerWarnings": 181
+  },
+  "installedAcceptance": false,
+  "issuesClosed": false,
+  "milestoneClosed": false,
+  "limits": [
+    "Library fixtures and private subprocesses only; no installed desktop, RPM replacement or PC reboot.",
+    "No real provider quota, permission grant, schema migration or persistent host change.",
+    "The complete Rust suite was not repeated; the complete existing F2 runner and affected closure suite were run."
+  ]
+}
