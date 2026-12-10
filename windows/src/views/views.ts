@@ -616,7 +616,7 @@ const CLICK_GUARD_MS = 600;
  * and leaves the request waiting — nothing is answered (Mac #290). Opening the
  * island again brings the card back.
  */
-function foldButton(actions: ViewActions): HTMLElement {
+function foldButton(actions: Pick<ViewActions,'foldApproval'>): HTMLElement {
   return h(
     "button",
     { class: "icon-btn fold", title: tl("Later — keep it waiting"), onclick: () => actions.foldApproval() },
@@ -624,13 +624,17 @@ function foldButton(actions: ViewActions): HTMLElement {
   );
 }
 
-function buildApproval(actions: ViewActions): ViewHost {
+export function buildApproval(actions: Pick<ViewActions,'decide'|'answerInTerminal'|'foldApproval'>): ViewHost {
   const who = h("div");
   const code = h("div", { class: "code" });
   const row = h("div", { class: "actions" });
   const feedback=h('p',{class:'approval-feedback',role:'status'});
+  const body = stack(116, 16, who, code, row, feedback);
+  body.classList.add("approval-stack");
+  body.style.paddingTop = "0";
+  body.style.paddingBottom = "0";
   const el = h("div", { class: "view" },
-    card("amber", stack(116, 16, who, code, row,feedback), foldButton(actions)));
+    card("amber", body, foldButton(actions)));
   let rowKey = "";
   // The card pops up under a cursor that was busy with something else: a click
   // meant for the window underneath must not land on Allow. Clicks in the first
@@ -667,15 +671,13 @@ function buildApproval(actions: ViewActions): ViewHost {
       code.textContent = State.pendingApproval?.command || State.pendingApproval?.tool || "…";
       // Preserve nodes within one request; replace them for a new identity so
       // a delayed old activation can never dispatch against another request.
-      if(changed){rowKey=key;clear(row);row.append(btn(tl('Deny'),'secondary',guarded(context,'deny'),'N'),btn(tl('Allow'),'primary',guarded(context,'allow'),'Y'));
-        if (req.pillId === "agent_antigravity") {
-          row.append(btn(tl("Reply in terminal"), "secondary", () => {
-            if (interactive(context)) inTerminal(context);
-          }));
-        }
+      if(changed){rowKey=key;clear(row);row.append(btn(tl('Deny'),'secondary',guarded(context,'deny'),'N'),btn(tl('Allow once'),'primary',guarded(context,'allow'),'Y'));
+        row.append(btn(tl("Reply in terminal"), "secondary", () => {
+          if (interactive(context)) inTerminal(context);
+        }));
       }
       for(const button of row.querySelectorAll('button'))button.disabled=!req.presentationReady||!!req.answering||performance.now()-shownAt<CLICK_GUARD_MS;
-      feedback.textContent=req.feedback??(!req.presentationReady?'A apresentar o pedido…':'');feedback.hidden=!feedback.textContent;
+      feedback.textContent=req.feedback||(!req.presentationReady?'A apresentar o pedido…':'Este hook só aprova esta chamada. Para opções de sessão ou memorização, responde no terminal.');feedback.hidden=!feedback.textContent;
     },
   };
 }

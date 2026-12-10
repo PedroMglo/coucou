@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "baseRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "issues": [19, 85],
+  "scope": "Frontend permission-card scope disclosures, native-choice layout and non-authorizing hook handoff. No new session grant or relay protocol.",
+  "platform": "Linux; Node.js v24.22.3; synthetic browser layout observed in Brave on Hyprland.",
+  "validation": {
+    "web": {
+      "command": "cd windows && npm test",
+      "passed": 1852,
+      "failed": 0
+    },
+    "typecheck": {
+      "command": "cd windows && ./node_modules/.bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    "frontendBuild": {
+      "command": "cd windows && ./node_modules/.bin/vite build --logLevel warn",
+      "exitCode": 0
+    },
+    "documentation": {
+      "command": "node windows/scripts/check-pets-docs.mjs",
+      "checkedRepositoryFileLinks": 253,
+      "missing": [],
+      "historicalPrivateReferencesNotValidated": 448
+    },
+    "regressions": [
+      "The actual hook-card constructor exposes Allow once and terminal handoff for Codex, Copilot and agy, without issuing permission on handoff.",
+      "The 600 ms guard, visibility and captured request identity reject stale or hidden hook-card activation.",
+      "A failed handoff retains the exact request, reports the error and releases its busy state; concurrent clicks and a late failure cannot affect the replacement.",
+      "Native choices retain local IDs and explicit scopes; missing extended options are disclosed, never synthesized."
+    ],
+    "browserFixture": {
+      "hookCardLogicalPixels": [640, 184],
+      "nativeChoiceContainerWidth": 440,
+      "allMeasuredButtonsInside": true,
+      "fixtureRemoved": true,
+      "screenshots": "Private session artifacts, not published or versioned."
+    }
+  },
+  "limits": [
+    "No Rust or Tauri compilation was performed for this change.",
+    "No installed-candidate or Xvfb acceptance is claimed.",
+    "The hook relay still supports only once-only permission; session authorization remains open.",
+    "ACP allow_always is agent-defined remembrance, not session scope.",
+    "No provider permission was approved and no global allow-all grant was added."
+  ],
+  "installedAcceptance": false,
+  "sourceNormalization": "LF",
+  "sourceSha256": {
+    "windows/src/island/island.ts": "466ec7608fc9a314ecfc395ebbc4e8645767a31335ad933d3676bd255099caf1",
+    "windows/src/views/views.ts": "f63285a363e487db06d1a626f0d4a9a1025c9f5118d084297627ab142ec9bf63",
+    "windows/src/views/approval-actions.ts": "82d773ab25fdf3386384b0790960453608464523b6540bee631280d3b1e3728e",
+    "windows/src/style.css": "c62e4ac88648068aa2d2334447a4f47bf737de7cac088d2b89735f69ba726a47",
+    "windows/tests/hook-approval-card.test.mjs": "9fcbe5e862e04283c5d75534ecf97179f894929705ea7eec169228ad2acdc890",
+    "windows/tests/approval-presentation.test.mjs": "35169ae32f85e3e8b54d0be9f97ea13ae39dc636520f6ce48a860acefea968d7",
+    "windows/tests/approval-actions.test.mjs": "d054711f38170aacbe65d8808326d16fdee02951911c4022dfa82ea5fb1e88c9",
+    "docs/pets/PET-REFERENCE-VALIDATION.md": "ab8a4c8c8bdafd9c4fa6443b6836760cfd613235d81701678869b43427807e17"
+  }
+}

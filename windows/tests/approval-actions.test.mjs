@@ -12,6 +12,21 @@ test('native scopes are explicit and buttons send only their local choice ID',()
 test('an extended-only native list never gains a generic allow-once action',()=>{
  const view=approvalActions({kind:'permission',nativeChoices:[choice('remember','nativeRemembered')]},()=>{});assert.equal(view.el.find('button').length,1);assert.match(view.el.textContent,/memoriza/);assert.ok(!view.el.textContent.includes('Allow once'));
 });
+test('remembered native choices are visible without inventing a session action',()=>{
+ const sent=[];const view=approvalActions({kind:'permission',nativeChoices:[choice('once','once'),choice('remember','nativeRemembered'),choice('deny','once',false)]},(...args)=>sent.push(args));
+ assert.match(view.el.textContent,/sessão.*não.*disponibiliz/);
+ assert.match(view.el.textContent,/memoriza/);
+ assert.equal(view.el.find('button').some(b=>b.dataset.scope==='session'),false);
+ view.el.find('button').find(b=>b.dataset.nativeChoice==='remember').fire('click');
+ assert.deepEqual(sent,[[true,'remember']]);
+});
+test('once-only native permissions explain both missing extended choices but questions do not',()=>{
+ const permission=approvalActions({kind:'permission',nativeChoices:[choice('once','once')]},()=>{});
+ assert.match(permission.el.textContent,/sessão.*não.*disponibiliz/);
+ assert.match(permission.el.textContent,/memorização.*não.*disponibiliz/);
+ const question=approvalActions({kind:'question'},()=>{});
+ assert.doesNotMatch(question.el.textContent,/sessão|memorização/);
+});
 test('malformed empty duplicate or unknown-scope lists cannot fall back to generic approval',()=>{
  for(const nativeChoices of[[],null,[choice('same','once'),choice('same','session')],[choice('unknown','_future')],[{id:'missing',label:'Missing scope',allow:true}]]){const sent=[];const view=approvalActions({kind:'permission',nativeChoices},(...a)=>sent.push(a));assert.equal(view.el.find('button').length,0);assert.deepEqual(sent,[]);assert.match(view.el.textContent,/não estão disponíveis/);}
 });
