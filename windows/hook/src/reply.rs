@@ -2,9 +2,9 @@
 //! agent's stdout contract. Same replies as the Mac relay (HookServer.swift).
 //!
 //! The one rule that matters: **nothing that allows anything is ever printed
-//! without a decision a human clicked.** With no decision the reply is silence,
-//! an empty `{}`, or Copilot's explicit "ask", and every agent then asks in its
-//! own terminal exactly as if Coucou were not installed.
+//! without a decision a human clicked.** With no decision the reply is silence
+//! or an empty `{}`, and every agent then asks in its own terminal exactly as if
+//! Coucou were not installed.
 
 use serde_json::{json, Map, Value};
 
@@ -49,19 +49,26 @@ pub fn stdout(agent: &str, event: &str, decision: Option<&str>, question: Option
     }
     let decision = decision.filter(|_| takes_decisions(agent));
     match agent {
-        // Copilot CLI and Muse Code read a bare permissionDecision. Copilot is
-        // fail-closed: it must always get valid JSON, so silence is an "ask".
-        "copilot" | "muse" => {
+        // Copilot CLI's permissionRequest reads a bare `behavior` (verified against
+        // Copilot CLI 1.0.121: `permissionDecision`, which only preToolUse reads,
+        // and Claude's hookSpecificOutput are both ignored there). It always gets
+        // valid JSON; `{}` leaves the request to Copilot's own prompt.
+        "copilot" => Some(
+            match decision.map(str::trim) {
+                Some("allow" | "always") => json!({ "behavior": "allow" }),
+                Some("deny") => json!({ "behavior": "deny", "message": "Denied from Coucou" }),
+                _ => json!({}),
+            }
+            .to_string(),
+        ),
+        // Muse Code reads a bare permissionDecision (not re-verified here).
+        "muse" => {
             let word = match decision.map(str::trim) {
                 Some("allow" | "always") => Some("allow"),
                 Some("deny") => Some("deny"),
                 _ => None,
             };
-            match word {
-                Some(word) => Some(json!({ "permissionDecision": word }).to_string()),
-                None if agent == "copilot" => Some(json!({ "permissionDecision": "ask" }).to_string()),
-                None => None,
-            }
+            word.map(|word| json!({ "permissionDecision": word }).to_string())
         }
         // Claude Code, Claude Desktop and Codex share the documented hookSpecificOutput.
         // Claude Code and Claude Desktop can ask questions.
@@ -214,12 +221,20 @@ mod tests {
         assert_eq!(stdout("opencode", "PermissionRequest", None, None), None);
         assert_eq!(stdout("opencode", "PreToolUse", None, None), None);
         for agent in ["copilot", "muse"] {
-            assert_eq!(stdout(agent, "PermissionRequest", Some("allow"), None).unwrap(), r#"{"permissionDecision":"allow"}"#);
-            assert_eq!(stdout(agent, "PermissionRequest", Some("deny"), None).unwrap(), r#"{"permissionDecision":"deny"}"#);
             assert_eq!(stdout(agent, "PreToolUse", None, None).unwrap(), "{}");
         }
-        // Copilot is fail-closed: no decision is an explicit "ask", never silence.
-        assert_eq!(stdout("copilot", "PermissionRequest", None, None).unwrap(), r#"{"permissionDecision":"ask"}"#);
+        // Copilot's permissionRequest contract, checked against Copilot CLI 1.0.121:
+        // a bare `behavior`. The preToolUse word `permissionDecision` is ignored there.
+        assert_eq!(stdout("copilot", "PermissionRequest", Some("allow"), None).unwrap(), r#"{"behavior":"allow"}"#);
+        assert_eq!(stdout("copilot", "PermissionRequest", Some("always"), None).unwrap(), r#"{"behavior":"allow"}"#);
+        assert_eq!(
+            stdout("copilot", "PermissionRequest", Some("deny"), None).unwrap(),
+            r#"{"behavior":"deny","message":"Denied from Coucou"}"#
+        );
+        // Copilot always gets valid JSON: no decision is `{}`, its own prompt decides.
+        assert_eq!(stdout("copilot", "PermissionRequest", None, None).unwrap(), "{}");
+        assert_eq!(stdout("muse", "PermissionRequest", Some("allow"), None).unwrap(), r#"{"permissionDecision":"allow"}"#);
+        assert_eq!(stdout("muse", "PermissionRequest", Some("deny"), None).unwrap(), r#"{"permissionDecision":"deny"}"#);
         assert_eq!(stdout("muse", "PermissionRequest", None, None), None);
         // Antigravity needs a decision on PreToolUse: "ask" leaves it to Antigravity's own prompt;
         // other lifecycle events receive "{}".

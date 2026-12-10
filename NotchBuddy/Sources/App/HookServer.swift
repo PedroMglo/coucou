@@ -3665,7 +3665,7 @@ else
     done
     if [ "$_cop" -eq 1 ]; then
         if [ "$_perm" -eq 1 ]; then
-            printf '{"permissionDecision":"ask"}\\n'
+            printf '{}\\n'
         else
             printf '{}\\n'
         fi
@@ -4171,8 +4171,10 @@ def main():
                         sys.stdout.flush()
                     sys.exit(0)
                 if decision in ('allow', 'always'):
-                    # Copilot/Muse use {"permissionDecision":"allow"} directly
-                    if agent in ('copilot', 'muse'):
+                    # Copilot permissionRequest uses its behavior response shape.
+                    if agent == 'copilot':
+                        out = {'behavior': 'allow'}
+                    elif agent == 'muse':
                         out = {'permissionDecision': 'allow'}
                     elif decision == 'always' and agent != 'codex':
                         # Let Claude Code persist the rule via updatedPermissions
@@ -4192,7 +4194,9 @@ def main():
                     sys.stdout.flush()
                     sys.exit(0)
                 elif decision == 'deny':
-                    if agent in ('copilot', 'muse'):
+                    if agent == 'copilot':
+                        out = {'behavior': 'deny', 'message': 'Denied from Coucou'}
+                    elif agent == 'muse':
                         out = {'permissionDecision': 'deny'}
                     else:
                         out = {'hookSpecificOutput': {'hookEventName': 'PermissionRequest', 'decision': {'behavior': 'deny', 'message': 'Denied from Coucou'}}}
@@ -4221,7 +4225,7 @@ def main():
         # Copilot is fail-closed: must always output valid JSON so it re-asks rather than deny
         # Hermes: no output → json.loads raises in plugin → transport_fallback: builtin activates
         if agent == 'copilot':
-            sys.stdout.write('{"permissionDecision":"ask"}\\n')
+            sys.stdout.write('{}\\n')
             sys.stdout.flush()
         sys.exit(0)
 
@@ -4580,8 +4584,10 @@ def main():
                         sys.stdout.flush()
                     sys.exit(0)
                 if decision in ('allow', 'always'):
-                    # Copilot/Muse use {"permissionDecision":"allow"} directly
-                    if agent in ('copilot', 'muse'):
+                    # Copilot permissionRequest uses its behavior response shape.
+                    if agent == 'copilot':
+                        out = {'behavior': 'allow'}
+                    elif agent == 'muse':
                         out = {'permissionDecision': 'allow'}
                     elif decision == 'always' and agent != 'codex':
                         # Let Claude Code persist the rule via updatedPermissions
@@ -4601,7 +4607,9 @@ def main():
                     sys.stdout.flush()
                     sys.exit(0)
                 elif decision == 'deny':
-                    if agent in ('copilot', 'muse'):
+                    if agent == 'copilot':
+                        out = {'behavior': 'deny', 'message': 'Denied from Coucou'}
+                    elif agent == 'muse':
                         out = {'permissionDecision': 'deny'}
                     else:
                         out = {'hookSpecificOutput': {'hookEventName': 'PermissionRequest', 'decision': {'behavior': 'deny', 'message': 'Denied from Coucou'}}}
@@ -4630,7 +4638,7 @@ def main():
         # Copilot is fail-closed: must always output valid JSON so it re-asks rather than deny
         # Hermes: no output → json.loads raises in plugin → transport_fallback: builtin activates
         if agent == 'copilot':
-            sys.stdout.write('{"permissionDecision":"ask"}\\n')
+            sys.stdout.write('{}\\n')
             sys.stdout.flush()
         sys.exit(0)
 
