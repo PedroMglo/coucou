@@ -354,10 +354,15 @@
     {
       "issue": 83,
       "title": "[Defeito] Memória do renderer das Definições +44 MiB PSS vs .63",
-      "state": "ready_for_review",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "A correção local liberta os canvases das páginas retiradas e reutiliza a projeção dos acessórios. Em dois pares com a .107 isolada, 90 transições e 30 s de repouso, o renderer reteve menos 5,37 e 27,52 MiB. Os 35 desenhos comparados coincidiram píxel a píxel.",
-      "nextStep": "Integrar a correção em docs/evidence/m4-hub-canvas-lifecycle/receipt.json e repetir o percurso .63/.107 de 180 transições na candidata. O limite histórico está em docs/evidence/m4-renderer-memory/receipt.json."
+      "decision": "A correção foi integrada em #132. Em dois pares com a .107 isolada, 90 transições e 30 s de repouso, o renderer reteve menos 5,37 e 27,52 MiB; os 35 desenhos comparados coincidiram píxel a píxel.",
+      "nextStep": "A validação em pacote candidato de 180 transições e a aceitação instalada permanecem lacunas da M4; conservar os limites em docs/evidence/m4-hub-canvas-lifecycle/receipt.json e docs/evidence/m4-renderer-memory/receipt.json.",
+      "closure": {
+        "scope": "Canvas lifecycle fix and bounded native WebKit candidate-module measurements; no candidate-package installation or installed acceptance claimed.",
+        "deliveredRevision": "25d3a6f6a864e829b4a57504e2aa0daf769d94c5",
+        "evidence": "docs/evidence/m4-hub-canvas-lifecycle/receipt.json"
+      }
     },
     {
       "issue": 84,
