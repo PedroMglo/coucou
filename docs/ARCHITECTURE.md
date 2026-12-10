@@ -137,6 +137,12 @@ Conectores em falta → issue em `PedroMglo/PIF`; sem extratores paralelos.
 | Relay de hooks | `windows/hook/` | `coucou-hook` |
 | Testes | `windows/tests/` (JS), `#[test]` Rust | ver `AGENTS.md` |
 
+O Hub de Definições anima os canvases montados na janela visível. Remover uma
+página liberta os bitmaps e os ouvintes globais do ponteiro, mesmo com a janela
+oculta. Um canvas remontado volta a desenhar com as dimensões da vista. O
+desenho dos acessórios reutiliza as amostras de ângulo da cabeça e conserva
+uma cópia dos pontos de cada arco devolvido.
+
 ### Ledger de consumo (`pet_observability`)
 
 O consumo por tentativa é registado como snapshots do servidor com sequência,

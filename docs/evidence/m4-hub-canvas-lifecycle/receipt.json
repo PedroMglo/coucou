@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "issue": 83,
+  "delivery": "m4-hub-canvas-lifecycle",
+  "baseRevision": "744f2429f92926e14079582201be7beed806b0b3",
+  "sourceFileSha256": {
+    "windows/src/hub/hero.ts": "452ad95aaba26f9868c6ebf30c99c81f93085657a68b16fc9ab7b2c2d5506523",
+    "windows/src/hub/shell.ts": "fe119ed0111db22915ec14e4db2aa8938b2a3a68617dfc3c8a8b1e08fe8329f3",
+    "windows/tests/hub-canvas-lifecycle.test.mjs": "5d26f3edc50567170ec9bc4c137a965f885309ccd01e24c78625077869d64999",
+    "windows/src/mochi/outfits.ts": "ad93708d2ca19f30fa6b8d124f3a8ed5873288d684c99fe0b632b3ab2e4e2049",
+    "windows/tests/wardrobe.test.mjs": "0bf4f5d3d63beb8b3e5147f4cfe6bba5f269bbc8fa5a1e0d772c6847ba94909f"
+  },
+  "referenceSource": {
+    "version": "0.5.1-mochi.107",
+    "archiveSha256": "9b1542847a9c323c14f074c8e309d317cf1c29b24b9edf2a72c8cd52c14185c6",
+    "module": "windows/src/hub/hero.ts",
+    "scope": "Canvas registration, removal and pointer listener cleanup."
+  },
+  "nativeWebKit": {
+    "platform": "Fedora Linux 44 x86_64",
+    "webKitPackage": "webkit2gtk4.1-2.54.3-2.fc44.x86_64",
+    "hostBinaryVersion": "0.5.1-mochi.107",
+    "hostBinarySha256": "255abbfbd9b98f268c688d7002bb49e25086195f3bee9f8602c8feb068789a0d",
+    "baselineHeroSha256": "f29a4bd4320ed7b243caeb3098050bde4159dcc6fc07fbf3a8cfbe926ec30009",
+    "scope": "Each bundled hero module ran in its own document in the isolated Settings WebKit process. The fixture painted the background, troupe and empty-state Mochi before and after a hidden removal and remount.",
+    "transitionLoop": "34 separately mounted empty states removed while the animation loop was suspended. The fixture retained explicit references to measure released backing-store dimensions.",
+    "measured": {
+      "baseline": {
+        "bundleSha256": "8cd5e248e89cb0bbc5abe85732159c1d6c188ec16b78dbb7e8c2d98dd0bd77b3",
+        "ok": true,
+        "repeated": {
+          "removed": 34,
+          "pointers": 35,
+          "zeroSized": 0
+        },
+        "visible": {
+          "painted": [
+            92898,
+            2127,
+            4636
+          ],
+          "dimensions": [
+            [
+              690,
+              135
+            ],
+            [
+              690,
+              135
+            ],
+            [
+              120,
+              75
+            ]
+          ],
+          "pointers": 1
+        },
+        "remounted": {
+          "painted": [
+            92898,
+            2127,
+            4644
+          ],
+          "dimensions": [
+            [
+              690,
+              135
+            ],
+            [
+              690,
+              135
+            ],
+            [
+              120,
+              75
+            ]
+          ],
+          "pointers": 1
+        },
+        "removed": {
+          "pointers": 1,
+          "dimensions": [
+            [
+              690,
+              135
+            ],
+            [
+              690,
+              135
+            ],
+            [
+              120,
+              75
+            ]
+          ]
+        },
+        "draftListeners": 1
+      },
+      "candidate": {
+        "bundleSha256": "a8e1be7a49245acf3ce22a4006dc96d86dc27c9af01052cb0a826941a175502d",
+        "ok": true,
+        "repeated": {
+          "removed": 34,
+          "pointers": 0,
+          "zeroSized": 34
+        },
+        "visible": {
+          "painted": [
+            92898,
+            2131,
+            4601
+          ],
+          "dimensions": [
+            [
+              690,
+              135
+            ],
+            [
+              690,
+              135
+            ],
+            [
+              120,
+              75
+            ]
+          ],
+          "pointers": 1
+        },
+        "remounted": {
+          "painted": [
+            92898,
+            2129,
+            4596
+          ],
+          "dimensions": [
+            [
+              690,
+              135
+            ],
+            [
+              690,
+              135
+            ],
+            [
+              120,
+              75
+            ]
+          ],
+          "pointers": 1
+        },
+        "removed": {
+          "pointers": 0,
+          "dimensions": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "draftListeners": 0
+      }
+    },
+    "paintReview": "Both remounted arms showed the background, particles, troupe and the sleeping empty-state Mochi in private captures.",
+    "profile": "Generated data, private headless Wayland, isolated D-Bus and network namespace.",
+    "knownOwnedProcessesLive": [],
+    "networkAttempts": 0
+  },
+  "tests": {
+    "regressionBefore": "The focused test found a global pointer listener on an unmounted draft.",
+    "regressionAfter": "The focused test verifies removal, same-batch moves and remounting.",
+    "hubTestsPassed": 11,
+    "typescriptCheckPassed": true,
+    "documentationLinks": {
+      "checked": 253,
+      "missing": 0
+    },
+    "webSuite": {
+      "command": "cd windows && npm test",
+      "passed": 1846,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "logSha256": "de75cba22f9238a5291bc2c317a5e83312a3c0c52d961400606790fe1262cec1"
+    }
+  },
+  "privateArtifactSha256": {
+    "CANVAS-LIFECYCLE.json": "4444fba6965feb4e5adc2a474694fce05a37baf24766175d8da247f0f8cf1a90",
+    "RESULT.json": "aacebfd9aac2c198f7ed7b006f0418073df5a320c92ba0d9de8dca26253d7763",
+    "RUNNER.py": "bb1e1cd17fa88508f0c721eb277995354a26b225783df5ca3594b2f9798948ac",
+    "baseline.png": "227b9ea94e2feb307b149618d3fd48c0198af80cdaaff513826886a44de031fa",
+    "candidate.png": "ec3226e66c46d91d46af2b9173fcc062a71798257a7e0b6c9b5f01eff6ad8a22"
+  },
+  "limits": [
+    "The WebKit tests used isolated profiles on the exact .107 executable with injected test modules. The integrated candidate build and installed acceptance remain pending.",
+    "The outfit projection comparison used 90 transitions and a 30-second cooldown within .107. The historical .63/.107 comparison used 180 transitions and a 60-second cooldown and remains a separate measurement.",
+    "The navigation CPU samples combine WebKit content processes, while the anonymous PSS values are specific to the identified Settings renderer."
+  ],
+  "installedAcceptance": false,
+  "issueClosed": false,
+  "outfitProjection": {
+    "change": "Precompute longitude samples, reuse a bounded projection buffer, materialize only the selected arc and reuse the exact knit clip within one beanie draw.",
+    "baselineOutfitsSha256": "fabf04a71f60f15f6a5e15d7f7d90e22559ee46f4d85f724ae3a2c8a2eff027f",
+    "hostBinarySha256": "255abbfbd9b98f268c688d7002bb49e25086195f3bee9f8602c8feb068789a0d",
+    "original107HeroSha256": "799720a7b17d2a313132a940f74f218dd5da6f4f88677177f15ee3af40b55a03",
+    "bundleSha256": {
+      "baseline": "88903aa43bec4c14ce635e8f0584db7580c8207a7c47b2652caf0708daedb564",
+      "candidate": "743aa6b6880e7fca27d8009a2d16248b9cfe7c3165bc629f1ca8fa5581af6623"
+    },
+    "protocol": "Four isolated launches of the exact .107 binary in headless Wayland. Both arms replaced only the Flow hero module with the same archived .107 source, with the candidate changing outfit projection. Each run performed 90 transitions in three 30-second blocks, then spent 30 seconds in Dictionary. Calibration identified the same Settings renderer throughout each measurement.",
+    "matchedPairs": {
+      "navigation": {
+        "launchOrder": [
+          "baseline",
+          "candidate"
+        ],
+        "firstFlowPage": "Snippets",
+        "navigationPssDeltasMiB": [
+          -6.022,
+          -5.959,
+          -6.67
+        ],
+        "navigationWebProcessCpuDeltasPoints": [
+          -2.681,
+          -5.188,
+          -2.835
+        ],
+        "baselineCooldown": {
+          "medianRendererAnonymousPssMiB": 378.006,
+          "rangeRendererAnonymousPssMiB": [
+            376.332,
+            379.914
+          ],
+          "webProcessCpuPoints": 71.608,
+          "durationSeconds": 30.05
+        },
+        "candidateCooldown": {
+          "medianRendererAnonymousPssMiB": 372.637,
+          "rangeRendererAnonymousPssMiB": [
+            370.926,
+            375.336
+          ],
+          "webProcessCpuPoints": 70.37,
+          "durationSeconds": 30.06
+        },
+        "cooldownPssDeltaMiB": -5.369
+      },
+      "styles-first": {
+        "launchOrder": [
+          "candidate",
+          "baseline"
+        ],
+        "firstFlowPage": "Styles",
+        "navigationPssDeltasMiB": [
+          -4.428,
+          -18.308,
+          -30.824
+        ],
+        "navigationWebProcessCpuDeltasPoints": [
+          -5.815,
+          -3.665,
+          -3.934
+        ],
+        "baselineCooldown": {
+          "medianRendererAnonymousPssMiB": 403.557,
+          "rangeRendererAnonymousPssMiB": [
+            401.992,
+            406.199
+          ],
+          "webProcessCpuPoints": 72.613,
+          "durationSeconds": 30.05
+        },
+        "candidateCooldown": {
+          "medianRendererAnonymousPssMiB": 376.039,
+          "rangeRendererAnonymousPssMiB": [
+            367.367,
+            378.09
+          ],
+          "webProcessCpuPoints": 70.314,
+          "durationSeconds": 30.05
+        },
+        "cooldownPssDeltaMiB": -27.518
+      }
+    },
+    "rasterComparison": {
+      "exactRgbaFrames": 35,
+      "mismatches": 0,
+      "outfits": [
+        "beanie",
+        "crown",
+        "partyHat",
+        "roundGlasses",
+        "santaHat",
+        "scarf",
+        "witchHat"
+      ]
+    },
+    "regressionTest": {
+      "baseline": "failed because the knit clip was drawn from two separate paths",
+      "candidate": "passed, with one shared clip and bounded per-draw trigonometry"
+    },
+    "paintReview": "Both arms in both pairs retained the Dictionary backdrop, particles, dressed Mochis, labels and synthetic input fields.",
+    "privateArtifactSha256": {
+      "build-bundles.mjs": "c4b8bae6a426f932e5cd07f74adda42da1a9a2892e49515eed6a3ace88682633",
+      "flow-bounded.py": "69dbdacb98a884ccd7f7a2c036604a37f5f453db0b824725a4a0cd74285e06cf",
+      "summary.json": "b8927f5a80f2b7c62faf06d4e2edaa967b4da154bebf2b430b7c714bd2bd4b80",
+      "typescript-red.log": "24cce67cbec6757e25962b56d4a9d3e1b45bf81c371accd8e38da6cc59b6231e",
+      "typescript-green.log": "2b02f74bb1932886049a59b85445d58684053ddd775e6fb28614d00e10b485d3",
+      "projection-pixels-verified/OUTFIT-PIXELS.json": "b2b7fabcdc808a90e3b21ad22767708db5964269ba84110a7a820c43a70ba562",
+      "baseline-navigation/RESULT.json": "e151894df291f2e0fbc57989184df6249553ddc87d8208f109b66d4f61747073",
+      "baseline-navigation/HUB-PROCESS-PROBE.json": "002eb0b943c9d90c8e5c791c1c9303982bb99c1d8aedf75316701ed5ffbff4b7",
+      "baseline-navigation/DICTIONARY-COOLDOWN.json": "5b967b1bdf3a384d7dac5d8944d11f7206ec7ffe08d59865e2979efd282c5267",
+      "baseline-navigation/LAST-DICTIONARY.png": "508db5edfbcf5759eed60155ad5e6f6a762cf74adb559adb0c55a15e1cbbb996",
+      "candidate-navigation/RESULT.json": "28342b0f39f478a6fcf13fbaa8950271b87b99a97170dbb203ffbdbc3d2152cd",
+      "candidate-navigation/HUB-PROCESS-PROBE.json": "9f67b629f896181c1c2eba075ebc9725725e864c6dda6627cf25fbee5dae83a5",
+      "candidate-navigation/DICTIONARY-COOLDOWN.json": "ff5e99ee66ca6b19fd2f0c802c2ea829a1886bf49cafd011e3cf691595c5d2e5",
+      "candidate-navigation/LAST-DICTIONARY.png": "550dec80fd9a54822c382ba6f3b12f99d735c7454110afd846328d372aae81ff",
+      "candidate-styles-first/RESULT.json": "c03f2b29c06640074e29cdd1670871da32082c0fc06c8fd4adff36053b95952a",
+      "candidate-styles-first/HUB-PROCESS-PROBE.json": "5cbb922c3c5432145fa59f137cf7a320283fc4e61568e7657381df9736051305",
+      "candidate-styles-first/DICTIONARY-COOLDOWN.json": "17ffa89f1a1a2c7ab6f2bd6c95d61583e288d28acf86d553cfc5b3285e016221",
+      "candidate-styles-first/LAST-DICTIONARY.png": "175bb96336d05f38985ecfd38932b6b1af62c1db759d143d9da6db5eb7743535",
+      "baseline-styles-first/RESULT.json": "ef19e5db4c5c74a7ec60eaa1f4c82b520df226d3616b6f30b8eab8dd5f2c40d2",
+      "baseline-styles-first/HUB-PROCESS-PROBE.json": "bc72084c3c4f85fec91bc215c9ce1e1467a12010a6b13a964f2f8a7e1945de72",
+      "baseline-styles-first/DICTIONARY-COOLDOWN.json": "883a70427c1ebb074bec9ed50634877922188632cca9a9674a797d449ed0b068",
+      "baseline-styles-first/LAST-DICTIONARY.png": "c4e2fa3255643b501db069d52e457653f3a4b5fbbbf20828176de502103217a1"
+    }
+  }
+}

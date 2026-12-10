@@ -75,43 +75,67 @@ function surf(y: number, lon: number, s = 1): Vec3 {
   return [r * Math.sin(lon), y, r * Math.cos(lon)];
 }
 
-/** The visible half of a projected closed ring, left → right, cut at its silhouette. */
-function frontSilhouette(pts: P3[]): P3[] {
-  const n = pts.length;
-  if (n < 2) return pts;
-  let minI = 0;
-  let maxI = 0;
-  for (let i = 1; i < n; i++) {
-    if (pts[i].x < pts[minI].x) minI = i;
-    if (pts[i].x > pts[maxI].x) maxI = i;
-  }
-  if (minI === maxI) return [pts[minI]];
-  const walk = (step: number) => {
-    const out: P3[] = [];
-    let i = minI;
-    for (;;) {
-      out.push(pts[i]);
-      if (i === maxI || out.length > n) break;
-      i = (i + step + n) % n;
-    }
-    return out;
-  };
-  const a = walk(1);
-  const b = walk(-1);
-  const za = a.reduce((s, q) => s + q.z, 0) / a.length;
-  const zb = b.reduce((s, q) => s + q.z, 0) / b.length;
-  return za >= zb ? a : b;
+const RING_SAMPLES = 120;
+const ringSine = new Float64Array(RING_SAMPLES);
+const ringCosine = new Float64Array(RING_SAMPLES);
+for (let i = 0; i < RING_SAMPLES; i++) {
+  const longitude = -Math.PI + (i / RING_SAMPLES) * 2 * Math.PI;
+  ringSine[i] = Math.sin(longitude);
+  ringCosine[i] = Math.cos(longitude);
 }
+// Used only during synchronous projection. The returned arc owns its points.
+const ringPoints = Array.from({ length: RING_SAMPLES }, (): P3 => ({ x: 0, y: 0, z: 0 }));
 
-function ring(H: Head, y: number, s: number, n = 120): P3[] {
-  const pts: P3[] = [];
-  for (let i = 0; i < n; i++) pts.push(proj(H, surf(y, -Math.PI + (i / n) * 2 * Math.PI, s)));
-  return pts;
+/** The visible half of a projected closed ring, left → right. */
+function frontSilhouette(points: P3[], copyPoints = false): P3[] {
+  const n = points.length;
+  if (n < 2) return points;
+  let left = 0;
+  let right = 0;
+  for (let i = 1; i < n; i++) {
+    if (points[i].x < points[left].x) left = i;
+    if (points[i].x > points[right].x) right = i;
+  }
+  const forward = (right - left + n) % n;
+  const backward = n - forward;
+  let direction = 1;
+  let count = forward + 1;
+  if (forward > 0) {
+    let frontDepth = 0;
+    let backDepth = 0;
+    for (let i = 0; i <= forward; i++) frontDepth += points[(left + i) % n].z;
+    for (let i = 0; i <= backward; i++) backDepth += points[(left - i + n) % n].z;
+    if (frontDepth / count < backDepth / (backward + 1)) {
+      direction = -1;
+      count = backward + 1;
+    }
+  }
+  const arc: P3[] = [];
+  for (let i = 0; i < count; i++) {
+    const point = points[(left + i * direction + n) % n];
+    arc.push(copyPoints ? { ...point } : point);
+  }
+  return arc;
 }
 
 /** Front arc of the ring at height y, ordered left → right. */
 function frontArc(H: Head, y: number, s: number): P3[] {
-  return frontSilhouette(ring(H, y, s));
+  const radius = ringR(y) * s;
+  const cy = Math.cos(H.yaw);
+  const sy = Math.sin(H.yaw);
+  const pitch = VIEW_TILT + H.pitch * ACC_PITCH;
+  const cp = Math.cos(pitch);
+  const sp = Math.sin(pitch);
+  for (let i = 0; i < RING_SAMPLES; i++) {
+    const x = radius * ringSine[i];
+    const z = radius * ringCosine[i];
+    const z1 = -x * sy + z * cy;
+    const point = ringPoints[i];
+    point.x = (x * cy + z * sy) * H.rx;
+    point.y = -(y * cp + z1 * sp) * H.ry;
+    point.z = -y * sp + z1 * cp;
+  }
+  return frontSilhouette(ringPoints, true);
 }
 
 /** The part of the head above the front arc of ring y — what a cap covers. */
@@ -276,6 +300,7 @@ function beanie(ctx: Ctx, H: Head, body: Path2D, simple: boolean) {
   const yEdge = 0.42;
   const yCuff = 0.58;
   const head = bodyOutline(H.rx * s, H.ry * s);
+  const knitClip = capClip(H, yCuff, s);
 
   // shadow on the head under the cuff
   ctx.save();
@@ -287,7 +312,7 @@ function beanie(ctx: Ctx, H: Head, body: Path2D, simple: boolean) {
 
   // knit body
   ctx.save();
-  ctx.clip(capClip(H, yCuff, s));
+  ctx.clip(knitClip);
   ctx.fillStyle = lin(ctx, H.rx * 0.5, -H.ry * 1.1, -H.rx * 0.6, H.ry * 0.2, [[0, "#7DB6FF"], [1, "#2F6FE0"]]);
   ctx.fill(head);
   if (!simple) {
@@ -333,7 +358,7 @@ function beanie(ctx: Ctx, H: Head, body: Path2D, simple: boolean) {
 
   // top highlight
   ctx.save();
-  ctx.clip(capClip(H, yCuff, s));
+  ctx.clip(knitClip);
   ctx.clip(head);
   ctx.fillStyle = rad(ctx, H.rx * 0.3, -H.ry * 0.85, 0, H.R * 0.45, [[0, "rgba(255,255,255,0.35)"], [1, "rgba(255,255,255,0)"]]);
   ctx.fill(head);
