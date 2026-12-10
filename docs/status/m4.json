@@ -375,10 +375,15 @@
     {
       "issue": 85,
       "title": "[Defeito] Cartão de permissão em Xvfb: apresentação por validar",
-      "state": "ready_for_review",
+      "state": "closed",
       "dependsOn": [],
-      "decision": "Candidata Tauri composta dos PRs #125 e #126, compilada em Fedora sem instalação. Em Xvfb privado, o cartão corrigido mostrou comando, âmbito e controlos. Seis relays devolveram as recusas esperadas a pedidos sintéticos; Copilot devolveu {} no encaminhamento para o terminal. Evidência em docs/evidence/m4-permission-cards-fedora/receipt.json.",
-      "nextStep": "Rever e integrar #125/#126 quando a publicação retomar. A validação de sessões reais e do percurso gerido Gravity segue na #19/#81."
+      "decision": "GitHub fechado como concluído. A candidata Tauri composta dos PRs #125 e #126 foi compilada em Fedora sem instalação; em Xvfb privado, mostrou comando, âmbito e controlos. Seis relays deram as respostas esperadas a pedidos sintéticos. Copilot usa o modo Assisted nativo ativado manualmente; Coucou não cria grants de sessão nem altera opções globais.",
+      "nextStep": "A validação de sessões reais e do percurso gerido Gravity continua na #19/#81.",
+      "closure": {
+        "scope": "Presentation validation of the corrected permission card and non-authorizing relay handoff in the composed Fedora/Xvfb candidate. No installed acceptance or real permission approval.",
+        "deliveredRevision": "d5afd97c315fdf63f97825e1c051beda3a9c70ed",
+        "evidence": "docs/evidence/m4-permission-cards-fedora/receipt.json"
+      }
     },
     {
       "issue": 86,

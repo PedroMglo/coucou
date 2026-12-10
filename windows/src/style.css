@@ -903,9 +903,34 @@ body {
   gap: 5px;
 }
 
+.approval-stack {
+  gap: 2px;
+}
+
+.approval-stack .btn {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.approval-stack .approval-feedback {
+  max-height: 24px;
+  line-height: 1.2;
+}
+
 .actions {
   display: flex;
   gap: 8px;
+}
+
+.actions.native-approval-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.native-approval-choice .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
 }
 
 /* Options to pick from when Claude Code asks a question. */
